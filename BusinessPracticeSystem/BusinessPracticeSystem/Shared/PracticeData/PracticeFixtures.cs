@@ -62,6 +62,9 @@ public sealed class PracticeFixtures(PracticeDatabase database, PracticeSchema s
                 ("@s", scope),
                 ("@p", ProductA));
 
+            SeedProduct(connection, transaction, database.Context.Scope(10), ProductA, "BAR", "Fictional metal bar", "m", 25000, 10000);
+            SeedProduct(connection, transaction, database.Context.Scope(10), ProductB, "BOLT", "Fictional bolt", "piece", 30000, 5000);
+
             cancellationToken.ThrowIfCancellationRequested();
 
             database.Checkpoint?.Invoke("BeforeSeedCommit");
@@ -69,7 +72,7 @@ public sealed class PracticeFixtures(PracticeDatabase database, PracticeSchema s
             transaction.Commit();
 
             return Result<PracticeWorkspace>.Success(
-                new(database.Context.Workspace, database.Paths.DirectoryPath, 1, 2),
+                new(database.Context.Workspace, database.Paths.DirectoryPath, 1, 4),
                 "Synthetic practice workspace created.");
         }
         catch (OperationCanceledException)

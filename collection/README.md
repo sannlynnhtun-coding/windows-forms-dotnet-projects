@@ -15,7 +15,7 @@ Generated from applications.json. Planned titles are not launchable applications
 | 7 | Warehouse Stock Control System | Planned | Planned: BusinessPracticeSystem |
 | 8 | Wholesale Distribution Management | Planned | Planned: BusinessPracticeSystem |
 | 9 | Garment & Apparel Shop POS | Planned | Planned: BusinessPracticeSystem |
-| 10 | Hardware Store Billing App | Planned | Planned: BusinessPracticeSystem |
+| 10 | Hardware Store Billing App | In progress | [BusinessPracticeSystem](../BusinessPracticeSystem/docs/10-HardwareBilling.md) |
 | 11 | Mobile Shop Inventory & IMEI Tracker | Planned | Planned: BusinessPracticeSystem |
 | 12 | Bookstore Management System | Planned | Planned: BusinessPracticeSystem |
 | 13 | Jewelry Shop Billing & Gold Rate App | Planned | Planned: BusinessPracticeSystem |

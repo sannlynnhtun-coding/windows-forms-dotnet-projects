@@ -5838,6 +5838,28 @@
       "project": "BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj",
       "actions": [
         {
+          "action": "CompleteHardwareSale",
+          "group": "Business",
+          "workflow": "HardwareBilling",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.HardwareBilling",
+          "directory": "Features/Business/HardwareBilling",
+          "serviceType": "BusinessPracticeSystem.Features.Business.HardwareBilling.HardwareBillingCompleteHardwareSaleService",
+          "entryMethod": "CompleteHardwareSale",
+          "registration": "AddCompleteHardwareSaleFeature"
+        },
+        {
+          "action": "ShowHardwareBilling",
+          "group": "Business",
+          "workflow": "HardwareBilling",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.HardwareBilling",
+          "directory": "Features/Business/HardwareBilling",
+          "serviceType": "BusinessPracticeSystem.Features.Business.HardwareBilling.HardwareBillingShowHardwareBillingService",
+          "entryMethod": "ShowHardwareBilling",
+          "registration": "AddShowHardwareBillingFeature"
+        },
+        {
           "action": "CompleteSupermarketSale",
           "group": "Business",
           "workflow": "SupermarketCheckout",
@@ -5971,6 +5993,10 @@
         }
       ],
       "forms": {
+        "HardwareBillingForm": {
+          "directory": "Features/Business/HardwareBilling",
+          "namespace": "BusinessPracticeSystem.Features.Business.HardwareBilling"
+        },
         "SupermarketCheckoutForm": {
           "directory": "Features/Business/SupermarketCheckout",
           "namespace": "BusinessPracticeSystem.Features.Business.SupermarketCheckout"
@@ -5995,6 +6021,12 @@
       "resourceIdentities": [],
       "domainPolicyOwners": [],
       "screenRegistrations": [
+        {
+          "form": "HardwareBillingForm",
+          "file": "Features/Business/HardwareBilling/HardwareBillingScreenRegistration.cs",
+          "method": "AddHardwareBillingScreen",
+          "beforeAction": "ShowHardwareBilling"
+        },
         {
           "form": "SupermarketCheckoutForm",
           "file": "Features/Business/SupermarketCheckout/SupermarketCheckoutScreenRegistration.cs",
@@ -6051,10 +6083,12 @@
         {
           "directory": "Shared/Stock",
           "types": [
-            "StockCapability"
+            "StockCapability",
+            "SalePosting"
           ],
           "contracts": [
-            "StockModels.cs"
+            "StockModels.cs",
+            "SaleModels.cs"
           ]
         },
         {
@@ -6076,7 +6110,8 @@
         {
           "directory": "Shared/Presentation",
           "types": [
-            "PracticeNavigation"
+            "PracticeNavigation",
+            "PendingConfirmation"
           ],
           "contracts": [
             "PracticeNavigation.cs"

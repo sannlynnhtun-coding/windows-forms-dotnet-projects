@@ -17,13 +17,6 @@ internal static class BusinessPracticeHardwareBillingChecks
         var database = new PracticeDatabase((PracticeContext)fixture.Context);
         BusinessPracticeFixture.Require(new PracticeFixtures(database, new PracticeSchema(database)).Create().IsSuccess, "Hardware fixture created");
         var scope = database.Context.Scope(10);
-        using (var connection = database.Open())
-        {
-            connection.Apply(null, "INSERT INTO Product(ScopeId,ProductId,Sku,Name,Unit,UnitPriceScaled) VALUES(@s,@p,'BAR','Fictional metal bar','m',25000)", ("@s", scope), ("@p", PracticeFixtures.ProductA));
-            connection.Apply(null, "INSERT INTO Product(ScopeId,ProductId,Sku,Name,Unit,UnitPriceScaled) VALUES(@s,@p,'BOLT','Fictional bolt','piece',30000)", ("@s", scope), ("@p", PracticeFixtures.ProductB));
-            connection.Apply(null, "INSERT INTO StockBalance(ScopeId,ProductId,QuantityScaled) VALUES(@s,@p,10000)", ("@s", scope), ("@p", PracticeFixtures.ProductA));
-            connection.Apply(null, "INSERT INTO StockBalance(ScopeId,ProductId,QuantityScaled) VALUES(@s,@p,5000)", ("@s", scope), ("@p", PracticeFixtures.ProductB));
-        }
 
         var catalog = new CatalogCapability();
         var posting = new SalePosting(catalog, new StockCapability());
