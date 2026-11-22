@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>InventorySystem</RootNamespace>
+    <AssemblyName>InventorySystem</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Features\ShowInventoryDashboard\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+      <LogicalName>InventorySystem.Form1.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetItems\frmItems.resx">
+      <DependentUpon>frmItems.cs</DependentUpon>
+      <LogicalName>InventorySystem.frmItems.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetReturnedStockHistory\frmListReturned.resx">
+      <DependentUpon>frmListReturned.cs</DependentUpon>
+      <LogicalName>InventorySystem.frmListReturned.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetStockOutHistory\frmListStockout.resx">
+      <DependentUpon>frmListStockout.cs</DependentUpon>
+      <LogicalName>InventorySystem.frmListStockout.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\AuthenticateUser\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+      <LogicalName>InventorySystem.frmLogin.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ShowInventoryReports\frmReport.resx">
+      <DependentUpon>frmReport.cs</DependentUpon>
+      <LogicalName>InventorySystem.frmReport.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ReturnStock\frmReturn.resx">
+      <DependentUpon>frmReturn.cs</DependentUpon>
+      <LogicalName>InventorySystem.frmReturn.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetCategories\frmSettings.resx">
+      <DependentUpon>frmSettings.cs</DependentUpon>
+      <LogicalName>InventorySystem.frmSettings.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\IssueStock\frmStockOut.resx">
+      <DependentUpon>frmStockOut.cs</DependentUpon>
+      <LogicalName>InventorySystem.frmStockOut.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetUsers\frmUsers.resx">
+      <DependentUpon>frmUsers.cs</DependentUpon>
+      <LogicalName>InventorySystem.frmUsers.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="App.config" />
+    <None Include="Resources\lock_open.png" />
+    <None Include="Resources\login.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <Content Include="reports\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\compatibility\ReportBridge.cs" Link="Reporting\ReportBridge.cs" />
+    <ProjectReference Include="..\..\compatibility\LegacyReportSystem\LegacyReportSystem.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <Target Name="CopyReportHost" AfterTargets="Build">
+    <ItemGroup>
+      <ReportHostFiles Include="..\..\compatibility\LegacyReportSystem\bin\$(Configuration)\net48\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ReportHostFiles)" DestinationFolder="$(TargetDir)ReportHost" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishReportHost" AfterTargets="Publish">
+    <ItemGroup>
+      <PublishReportHostFiles Include="..\..\compatibility\LegacyReportSystem\bin\$(Configuration)\net48\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PublishReportHostFiles)" DestinationFolder="$(PublishDir)ReportHost" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
+    <Compile Include="Shared\Result.cs" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\AppServices.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Features\**\*.cs" />
+    <Compile Include="Shared\DatabaseConnections.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\AuthenticateUser\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\AuthenticateUser\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Compile Include="Shared\Sql.cs" />
+    <Compile Include="Shared\FormUi.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\GetItems\frmItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetItems\frmItems.Designer.cs">
+      <DependentUpon>frmItems.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\IssueStock\frmStockOut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\IssueStock\frmStockOut.Designer.cs">
+      <DependentUpon>frmStockOut.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ReturnStock\frmReturn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ReturnStock\frmReturn.Designer.cs">
+      <DependentUpon>frmReturn.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetCategories\frmSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetCategories\frmSettings.Designer.cs">
+      <DependentUpon>frmSettings.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetUsers\frmUsers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetUsers\frmUsers.Designer.cs">
+      <DependentUpon>frmUsers.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowInventoryReports\frmReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowInventoryReports\frmReport.Designer.cs">
+      <DependentUpon>frmReport.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetStockOutHistory\frmListStockout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetStockOutHistory\frmListStockout.Designer.cs">
+      <DependentUpon>frmListStockout.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetReturnedStockHistory\frmListReturned.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetReturnedStockHistory\frmListReturned.Designer.cs">
+      <DependentUpon>frmListReturned.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowInventoryDashboard\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowInventoryDashboard\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+</Project>
