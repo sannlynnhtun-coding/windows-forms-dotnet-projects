@@ -140,7 +140,28 @@ for project in MANIFEST["projects"]:
                          remainingLegacySqlFiles=sorted(set(legacy_sql)), remainingLegacyEntityFrameworkForms=sorted(set(legacy_ef)),
                          architectureViolations=violations, fullyMigrated=not legacy_sql and not legacy_ef and not violations))
 
-report = dict(fullyMigrated=all(p["fullyMigrated"] for p in projects),
+coverage_violations = []
+inventory_path = ROOT / "migration-projects.json"
+if inventory_path.exists():
+    registered = {p["application"] for p in MANIFEST["projects"]}
+    for entry in json.loads(inventory_path.read_text()):
+        if entry["name"] not in registered:
+            coverage_violations.append(entry["name"] + ": build application has no declared owner")
+    solution = ROOT / "WindowsFormsSystem.slnx"
+    if solution.exists():
+        build_paths = {str(p["project"]).replace("\\", "/") for p in json.loads(inventory_path.read_text())}
+        for node in ET.parse(solution).iter("Project"):
+            path = node.get("Path", "").replace("\\", "/")
+            # This helper intentionally remains outside the application workflow inventory.
+            if path == "compatibility/LegacyReportSystem/LegacyReportSystem.csproj":
+                continue
+            if path not in build_paths:
+                coverage_violations.append(path + ": solution application is absent from build inventory")
+for violation in coverage_violations:
+    print("COVERAGE " + violation)
+
+report = dict(fullyMigrated=not coverage_violations and all(p["fullyMigrated"] for p in projects),
+              coverageViolations=coverage_violations,
               checkedScope="Global workflow structure, action contracts, receiver helpers, and detected legacy SQL/EF presentation code. Runtime and interactive validation remain separate.", projects=projects)
 (ROOT / "architecture/migration-status.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 for project in projects:
