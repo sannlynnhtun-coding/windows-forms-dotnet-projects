@@ -1,66 +1,25 @@
+using BusinessPracticeSystem.Shared.Stock;
 using Microsoft.Data.Sqlite;
-using Shared;
 
 namespace BusinessPracticeSystem.Features.Business.SupermarketCheckout;
 
 internal static class SupermarketReceiptStore
 {
-    internal static IReadOnlyList<SupermarketReceipt> Recent(SqliteConnection connection, string scope)
+    internal static SupermarketReceipt Present(SaleReceipt receipt)
     {
-        #region Read persisted receipt headers without current-price joins
+        #region Map capability output into the existing supermarket contract
 
-        var receipts = new List<SupermarketReceipt>();
+        return new(receipt.SaleId, receipt.BusinessDate, receipt.Currency, receipt.Subtotal, receipt.Tax, receipt.Total, receipt.Tender, receipt.Change,
+            receipt.Lines.Select(line => new SupermarketReceiptLine(line.Number, line.ProductId, line.Name, line.Unit, line.Quantity, line.UnitPrice, line.Total)).ToArray());
 
-        using (var command = connection.Command(
-            null,
-            "SELECT SaleId,BusinessDate,Currency,GrossMinor,TaxMinor,TotalMinor,TenderMinor,ChangeMinor FROM Sale WHERE ScopeId=@s ORDER BY rowid DESC LIMIT 20",
-            ("@s", scope)))
-        using (var reader = command.ExecuteReader())
-        {
-            while (reader.Read())
-                receipts.Add(
-                    new(
-                    reader.GetString(0),
-                    DateOnly.ParseExact(reader.GetString(1), "yyyy-MM-dd"),
-                    reader.GetString(
-                    2),
-                    reader.GetInt64(3) / 100m,
-                    reader.GetInt64(4) / 100m,
-                    reader.GetInt64(5) / 100m,
-                    reader.GetInt64(6) / 100m,
-                    reader.GetInt64(7) / 100m,
-                    Array.Empty<SupermarketReceiptLine>()));
-        }
+        #endregion
+    }
 
-        for (var index = 0; index < receipts.Count; index++)
-        {
-            var receipt = receipts[index];
-            using var command = connection.Command(
-                null,
-                "SELECT LineNumber,ProductId,Name,Unit,QuantityScaled,UnitPriceScaled,LineTotalMinor FROM SaleLine WHERE ScopeId=@s AND SaleId=@id ORDER BY LineNumber",
-                ("@s", scope),
-                ("@id", receipt.SaleId));
-            using var reader = command.ExecuteReader();
-            var lines = new List<SupermarketReceiptLine>();
+    internal static IReadOnlyList<SupermarketReceipt> Recent(SqliteConnection connection, string scope, SalePosting posting)
+    {
+        #region Preserve the supermarket history boundary and original contract
 
-            while (reader.Read())
-                lines.Add(
-                    new(
-                    reader.GetInt32(0),
-                    reader.GetString(1),
-                    reader.GetString(2),
-                    reader.GetString(3),
-                    reader.GetInt64(4) / 1000m,
-                    reader.GetInt64(5) / 10000m,
-                    reader.GetInt64(6) / 100m));
-
-            receipts[index] = receipt with
-            {
-                Lines = lines.AsReadOnly()
-            };
-        }
-
-        return receipts.AsReadOnly();
+        return posting.Recent(connection, scope).Take(20).Select(Present).ToArray();
 
         #endregion
     }

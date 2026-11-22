@@ -9,7 +9,7 @@ namespace BusinessPracticeSystem.Features.Business.SupermarketCheckout;
 
 public sealed class SupermarketCheckoutShowSupermarketCheckoutService(
     PracticeDatabase database,
-    CatalogCapability catalog)
+    CatalogCapability catalog, SalePosting posting)
 {
     public Result<ShowSupermarketCheckoutResponse> ShowSupermarketCheckout(
         ShowSupermarketCheckoutRequest request,
@@ -45,7 +45,7 @@ public sealed class SupermarketCheckoutShowSupermarketCheckoutService(
                     product.Revision,
                     product.QuantityScaled / 1000m))
                 .ToArray();
-            var receipts = SupermarketReceiptStore.Recent(connection, request.ScopeId);
+            var receipts = SupermarketReceiptStore.Recent(connection, request.ScopeId, posting);
 
             return Result<ShowSupermarketCheckoutResponse>.Success(new(currency, products, receipts));
         },

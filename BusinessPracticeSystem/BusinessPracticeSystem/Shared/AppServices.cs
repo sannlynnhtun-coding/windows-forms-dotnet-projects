@@ -31,6 +31,7 @@ public static class AppServices
         services.AddSingleton<OperationLedger>();
 
         services.AddSingleton<StockCapability>();
+        services.AddSingleton<SalePosting>();
 
         services.AddSingleton<CatalogCapability>();
 
