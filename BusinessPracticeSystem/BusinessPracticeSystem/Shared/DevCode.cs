@@ -1,3 +1,5 @@
+using BusinessPracticeSystem.Shared;
+using BusinessPracticeSystem.Shared.Money;
 using Microsoft.Data.Sqlite;
 using System.Diagnostics.CodeAnalysis;
 
@@ -10,6 +12,71 @@ public static class DevCode
     public static bool IsNullOrEmpty([NotNullWhen(false)] this string? value) => string.IsNullOrWhiteSpace(value);
 
     public static bool IsNullOrZeroLength([NotNullWhen(false)] this string? value) => string.IsNullOrEmpty(value);
+
+    #endregion
+
+    #region Checked practice money and quantity precision
+
+    public static Result<ScaledValue> QuantityScaled(this decimal value, bool whole)
+    {
+        try
+        {
+            var scaled = checked(value * 1000m);
+
+            if (value <= 0 || decimal.Truncate(scaled) != scaled || (whole && decimal.Truncate(value) != value))
+                return Result<ScaledValue>.ValidationError("Enter a positive quantity with at most three decimal places; whole items cannot be fractional.");
+
+            return Result<ScaledValue>.Success(new(checked((long)scaled)));
+        }
+        catch (OverflowException)
+        {
+            return Result<ScaledValue>.ValidationError("Quantity is too large.");
+        }
+    }
+
+    public static Result<ScaledValue> MoneyMinor(this decimal value)
+    {
+        try
+        {
+            if (value < 0)
+                return Result<ScaledValue>.ValidationError("Money cannot be negative.");
+
+            return Result<ScaledValue>.Success(new(checked((long)decimal.Round(checked(value * 100m), 0, MidpointRounding.AwayFromZero))));
+        }
+        catch (OverflowException)
+        {
+            return Result<ScaledValue>.ValidationError("Money value is too large.");
+        }
+    }
+
+    public static Result<ScaledValue> PriceScaled(this decimal value)
+    {
+        try
+        {
+            var scaled = checked(value * 10000m);
+
+            if (value < 0 || scaled != decimal.Truncate(scaled))
+                return Result<ScaledValue>.ValidationError("Enter a nonnegative price with at most four decimal places.");
+
+            return Result<ScaledValue>.Success(new(checked((long)scaled)));
+        }
+        catch (OverflowException)
+        {
+            return Result<ScaledValue>.ValidationError("Price is too large.");
+        }
+    }
+
+    public static Result<ScaledValue> LineMinor(this long quantityScaled, long unitPriceScaled)
+    {
+        try
+        {
+            return checked(quantityScaled / 1000m * (unitPriceScaled / 10000m)).MoneyMinor();
+        }
+        catch (OverflowException)
+        {
+            return Result<ScaledValue>.ValidationError("Line total is too large.");
+        }
+    }
 
     #endregion
 

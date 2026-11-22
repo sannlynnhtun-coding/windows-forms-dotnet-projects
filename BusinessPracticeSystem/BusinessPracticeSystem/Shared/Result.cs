@@ -53,6 +53,9 @@ public sealed class Result<T>
         Message = message
     };
 
+    public static Result<T> FromError<TOther>(Result<TOther> other) => Create(
+        (EnumRespType)(int)other.Type, other.Message);
+
     public static Result<T> Success(T data, string message = "Success") => Create(EnumRespType.Success, message, data);
 
     public static Result<T> ValidationError(string message, T data = default!) => Create(
