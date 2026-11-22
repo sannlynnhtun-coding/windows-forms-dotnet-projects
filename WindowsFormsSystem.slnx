@@ -43,6 +43,9 @@
   <Folder Name="/CafePointOfSaleSystem/">
     <Project Path="CafePointOfSaleSystem/CafePointOfSaleSystem/CafePointOfSaleSystem.csproj" />
   </Folder>
+  <Folder Name="/BusinessPracticeSystem/">
+    <Project Path="BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj" />
+  </Folder>
   <Folder Name="/compatibility/">
     <Project Path="compatibility/LegacyReportSystem/LegacyReportSystem.csproj" />
   </Folder>

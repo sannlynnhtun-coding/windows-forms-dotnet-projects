@@ -89,5 +89,16 @@
     "originalNamespace": "NewPOS",
     "folder": "CafePointOfSaleSystem",
     "solution": "CafePointOfSaleSystem/CafePointOfSaleSystem.slnx"
+  },
+  {
+    "name": "BusinessPracticeSystem",
+    "project": "BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj",
+    "originalNamespace": "BusinessPracticeSystem",
+    "folder": "BusinessPracticeSystem",
+    "solution": "BusinessPracticeSystem/BusinessPracticeSystem.slnx",
+    "startupForm": "BusinessPracticeSystem.Features.Home.CollectionHome.CollectionHomeForm",
+    "targetFramework": "net10.0-windows",
+    "runtimeIdentifier": null,
+    "validationProfile": "practice"
   }
 ]
