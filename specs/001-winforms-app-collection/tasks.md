@@ -27,7 +27,7 @@
 - [X] T002 Create `BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj`, `BusinessPracticeSystem/BusinessPracticeSystem/Program.cs` and `BusinessPracticeSystem/BusinessPracticeSystem.slnx` targeting net10.0-windows WinForms, System naming, x64 and compatible Any CPU mappings; preserve `global.json` and inherited `.editorconfig`.
 - [X] T003 Pin/restore the planned DI 10.0.15, Microsoft.Data.Sqlite 10.0.0 and PDFsharp-GDI 6.2.0 baselines in `BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj`; enable `BusinessPracticeSystem/BusinessPracticeSystem/packages.lock.json`, verify compatibility/advisories without suppressions and record any supported patch adjustment and MIT notices in `BusinessPracticeSystem/THIRD-PARTY-NOTICES.md`; do not upgrade legacy packages.
 - [X] T004 Register the new project in `WindowsFormsSystem.slnx` and `migration-projects.json` with explicit startupForm, targetFramework, nullable runtimeIdentifier and practice validationProfile; retain original entries/defaults and individual solution mappings.
-- [ ] T005 [P] Create `BusinessPracticeSystem/README.md` and `BusinessPracticeSystem/samples/README.md` with synthetic-data/setup/run boundaries, explicitly showing unimplemented titles as planned without creating later-category hosts.
+- [X] T005 [P] Create `BusinessPracticeSystem/README.md` and `BusinessPracticeSystem/samples/README.md` with synthetic-data/setup/run boundaries, explicitly showing unimplemented titles as planned without creating later-category hosts.
 
 ## Phase 2: Foundational prerequisites
 
