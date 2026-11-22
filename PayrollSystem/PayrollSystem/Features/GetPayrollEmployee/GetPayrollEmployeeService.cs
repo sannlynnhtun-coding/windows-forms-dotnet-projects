@@ -1,0 +1,46 @@
+using Shared;
+using System;
+using System.Data;
+using System.Linq;
+using MySql.Data.MySqlClient;
+using PayrollSystem.Shared;
+
+namespace PayrollSystem.Features.GetPayrollEmployee;
+
+public sealed class GetPayrollEmployeeService(IDatabaseConnections connections)
+{
+    public Result<GetPayrollEmployeeResponse> Execute(GetPayrollEmployeeRequest request)
+    {
+        #region Get Payroll Employee
+
+        if (request.Code.IsNullOrZeroLength())
+            return Result<GetPayrollEmployeeResponse>.NotFoundError("Employee not found.");
+
+        try
+        {
+            using var connection = connections.CreateConnection();
+
+            connection.Open();
+
+            var table = Sql.Read(
+                connection,
+                "SELECT CONCAT(e.emp_fname,' ',e.emp_lname,' ',e.emp_mname) AS EmployeeName, ew.d_rate, ew.p_method FROM employee e JOIN employee_workinfo ew ON e.emp_code=ew.emp_code WHERE e.emp_code=@code",
+                ("@code", request.Code));
+
+            if (table.Rows.Count == 0)
+                return Result<GetPayrollEmployeeResponse>.NotFoundError("Employee not found.");
+
+            return Result<GetPayrollEmployeeResponse>.Success(new(table));
+        }
+        catch (MySqlException ex) when (ex.Number == 1062)
+        {
+            return Result<GetPayrollEmployeeResponse>.DuplicateRecordError("This record already exists.");
+        }
+        catch (Exception ex)
+        {
+            return Result<GetPayrollEmployeeResponse>.SystemError(ex.Message);
+        }
+
+        #endregion
+    }
+}
