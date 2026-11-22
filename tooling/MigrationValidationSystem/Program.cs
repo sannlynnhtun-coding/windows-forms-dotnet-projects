@@ -71,11 +71,21 @@ internal static class Program
                 return 0;
             }
 
+            if (args.Length > 2 && args[1] == "--practice-check")
+            {
+                BusinessPracticeChecks.Run(assembly, args[2]);
+
+                return 0;
+            }
+
             int count = 0;
 
             if (args.Length > 1 && args[1] == "--feature-tests")
             {
                 FeatureChecks.Run(assembly);
+
+                if (assembly.GetName().Name == "BusinessPracticeSystem")
+                    BusinessPracticeChecks.Run(assembly);
 
                 return 0;
             }
