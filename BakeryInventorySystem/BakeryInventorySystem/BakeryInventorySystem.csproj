@@ -1,0 +1,219 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>BakeryInventorySystem</RootNamespace>
+    <AssemblyName>BakeryInventorySystem</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Features\ShowBakeryDashboard\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.Form1.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\UpdateProduct\frmEditProduct.resx">
+      <DependentUpon>frmEditProduct.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmEditProduct.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ShowBakeryInventoryReports\frmInventoryReports.resx">
+      <DependentUpon>frmInventoryReports.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmInventoryReports.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetProducts\frmListofProducts.resx">
+      <DependentUpon>frmListofProducts.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmListofProducts.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetStockReceipts\frmListStockin.resx">
+      <DependentUpon>frmListStockin.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmListStockin.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetStockIssues\frmListStockout.resx">
+      <DependentUpon>frmListStockout.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmListStockout.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\AuthenticateUser\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmLogin.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ShowBakeryReportPreview\frmPrint.resx">
+      <DependentUpon>frmPrint.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmPrint.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\CreateProduct\frmProduct.resx">
+      <DependentUpon>frmProduct.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmProduct.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ReceiveStock\frmStockin.resx">
+      <DependentUpon>frmStockin.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmStockin.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\IssueStock\frmStockout.resx">
+      <DependentUpon>frmStockout.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmStockout.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetUsers\frmUser.resx">
+      <DependentUpon>frmUser.cs</DependentUpon>
+      <LogicalName>BakeryInventorySystem.frmUser.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="App.config" />
+    <None Include="Resources\download.png" />
+    <None Include="Resources\images.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <PackageReference Include="System.Data.OleDb" Version="10.0.0" />
+    <Content Include="reports\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="dbBakeshop.accdb">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\compatibility\ReportBridge.cs" Link="Reporting\ReportBridge.cs" />
+    <ProjectReference Include="..\..\compatibility\LegacyReportSystem\LegacyReportSystem.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <Target Name="CopyReportHost" AfterTargets="Build">
+    <ItemGroup>
+      <ReportHostFiles Include="..\..\compatibility\LegacyReportSystem\bin\$(Configuration)\net48\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ReportHostFiles)" DestinationFolder="$(TargetDir)ReportHost" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishReportHost" AfterTargets="Publish">
+    <ItemGroup>
+      <PublishReportHostFiles Include="..\..\compatibility\LegacyReportSystem\bin\$(Configuration)\net48\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PublishReportHostFiles)" DestinationFolder="$(PublishDir)ReportHost" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
+    <Content Include="bg\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="errorlogs\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\Result.cs" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\AppServices.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Features\**\*.cs" />
+    <Compile Include="Shared\DatabaseConnections.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\AuthenticateUser\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\AuthenticateUser\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Compile Include="Shared\Sql.cs" />
+    <Compile Include="Shared\FormUi.cs" />
+    <Compile Include="Shared\StockRules.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\CreateProduct\frmProduct.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\CreateProduct\frmProduct.Designer.cs">
+      <DependentUpon>frmProduct.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\UpdateProduct\frmEditProduct.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\UpdateProduct\frmEditProduct.Designer.cs">
+      <DependentUpon>frmEditProduct.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetProducts\frmListofProducts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetProducts\frmListofProducts.Designer.cs">
+      <DependentUpon>frmListofProducts.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ReceiveStock\frmStockin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ReceiveStock\frmStockin.Designer.cs">
+      <DependentUpon>frmStockin.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\IssueStock\frmStockout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\IssueStock\frmStockout.Designer.cs">
+      <DependentUpon>frmStockout.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetStockReceipts\frmListStockin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetStockReceipts\frmListStockin.Designer.cs">
+      <DependentUpon>frmListStockin.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetStockIssues\frmListStockout.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetStockIssues\frmListStockout.Designer.cs">
+      <DependentUpon>frmListStockout.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetUsers\frmUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetUsers\frmUser.Designer.cs">
+      <DependentUpon>frmUser.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowBakeryInventoryReports\frmInventoryReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowBakeryInventoryReports\frmInventoryReports.Designer.cs">
+      <DependentUpon>frmInventoryReports.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowBakeryReportPreview\frmPrint.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowBakeryReportPreview\frmPrint.Designer.cs">
+      <DependentUpon>frmPrint.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowBakeryDashboard\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowBakeryDashboard\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+</Project>
