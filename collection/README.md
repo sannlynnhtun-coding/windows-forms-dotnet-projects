@@ -6,7 +6,7 @@ Generated from applications.json. Planned titles are not launchable applications
 
 | ID | Exact title | Status | Application / instructions |
 | --- | --- | --- | --- |
-| 1 | Supermarket Billing & POS System | Planned | Planned: BusinessPracticeSystem |
+| 1 | Supermarket Billing & POS System | In progress | [BusinessPracticeSystem](../BusinessPracticeSystem/docs/01-supermarket.md) |
 | 2 | Pharmacy & Medical Store Management | Planned | Planned: BusinessPracticeSystem |
 | 3 | Restaurant Point of Sale (POS) | Planned | Planned: BusinessPracticeSystem |
 | 4 | Cafe Billing Dashboard | Planned | Planned: BusinessPracticeSystem |

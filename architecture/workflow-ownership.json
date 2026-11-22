@@ -5836,11 +5836,164 @@
     {
       "application": "BusinessPracticeSystem",
       "project": "BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj",
-      "actions": [],
-      "forms": {},
+      "actions": [
+        {
+          "action": "CompleteSupermarketSale",
+          "group": "Business",
+          "workflow": "SupermarketCheckout",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.SupermarketCheckout",
+          "directory": "Features/Business/SupermarketCheckout",
+          "serviceType": "BusinessPracticeSystem.Features.Business.SupermarketCheckout.SupermarketCheckoutCompleteSupermarketSaleService",
+          "entryMethod": "CompleteSupermarketSale",
+          "registration": "AddCompleteSupermarketSaleFeature"
+        },
+        {
+          "action": "ShowSupermarketCheckout",
+          "group": "Business",
+          "workflow": "SupermarketCheckout",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.SupermarketCheckout",
+          "directory": "Features/Business/SupermarketCheckout",
+          "serviceType": "BusinessPracticeSystem.Features.Business.SupermarketCheckout.SupermarketCheckoutShowSupermarketCheckoutService",
+          "entryMethod": "ShowSupermarketCheckout",
+          "registration": "AddShowSupermarketCheckoutFeature"
+        },
+        {
+          "action": "GetPracticeProducts",
+          "group": "Catalog",
+          "workflow": "CatalogMaintenance",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance",
+          "directory": "Features/Catalog/CatalogMaintenance",
+          "serviceType": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance.CatalogMaintenanceGetPracticeProductsService",
+          "entryMethod": "GetPracticeProducts",
+          "registration": "AddGetPracticeProductsFeature"
+        },
+        {
+          "action": "SavePracticeBarcode",
+          "group": "Catalog",
+          "workflow": "CatalogMaintenance",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance",
+          "directory": "Features/Catalog/CatalogMaintenance",
+          "serviceType": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance.CatalogMaintenanceSavePracticeBarcodeService",
+          "entryMethod": "SavePracticeBarcode",
+          "registration": "AddSavePracticeBarcodeFeature"
+        },
+        {
+          "action": "SavePracticeProduct",
+          "group": "Catalog",
+          "workflow": "CatalogMaintenance",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance",
+          "directory": "Features/Catalog/CatalogMaintenance",
+          "serviceType": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance.CatalogMaintenanceSavePracticeProductService",
+          "entryMethod": "SavePracticeProduct",
+          "registration": "AddSavePracticeProductFeature"
+        },
+        {
+          "action": "ShowCatalogMaintenance",
+          "group": "Catalog",
+          "workflow": "CatalogMaintenance",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance",
+          "directory": "Features/Catalog/CatalogMaintenance",
+          "serviceType": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance.CatalogMaintenanceShowCatalogMaintenanceService",
+          "entryMethod": "ShowCatalogMaintenance",
+          "registration": "AddShowCatalogMaintenanceFeature"
+        },
+        {
+          "action": "ShowCollectionHome",
+          "group": "Home",
+          "workflow": "CollectionHome",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Home.CollectionHome",
+          "directory": "Features/Home/CollectionHome",
+          "serviceType": "BusinessPracticeSystem.Features.Home.CollectionHome.CollectionHomeShowCollectionHomeService",
+          "entryMethod": "ShowCollectionHome",
+          "registration": "AddShowCollectionHomeFeature"
+        },
+        {
+          "action": "CreatePracticeWorkspace",
+          "group": "Practice",
+          "workflow": "PracticeSetup",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Practice.PracticeSetup",
+          "directory": "Features/Practice/PracticeSetup",
+          "serviceType": "BusinessPracticeSystem.Features.Practice.PracticeSetup.PracticeSetupCreatePracticeWorkspaceService",
+          "entryMethod": "CreatePracticeWorkspace",
+          "registration": "AddCreatePracticeWorkspaceFeature"
+        },
+        {
+          "action": "ResetPracticeWorkspace",
+          "group": "Practice",
+          "workflow": "PracticeSetup",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Practice.PracticeSetup",
+          "directory": "Features/Practice/PracticeSetup",
+          "serviceType": "BusinessPracticeSystem.Features.Practice.PracticeSetup.PracticeSetupResetPracticeWorkspaceService",
+          "entryMethod": "ResetPracticeWorkspace",
+          "registration": "AddResetPracticeWorkspaceFeature"
+        },
+        {
+          "action": "ShowPracticeSetup",
+          "group": "Practice",
+          "workflow": "PracticeSetup",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Practice.PracticeSetup",
+          "directory": "Features/Practice/PracticeSetup",
+          "serviceType": "BusinessPracticeSystem.Features.Practice.PracticeSetup.PracticeSetupShowPracticeSetupService",
+          "entryMethod": "ShowPracticeSetup",
+          "registration": "AddShowPracticeSetupFeature"
+        }
+      ],
+      "forms": {
+        "SupermarketCheckoutForm": {
+          "directory": "Features/Business/SupermarketCheckout",
+          "namespace": "BusinessPracticeSystem.Features.Business.SupermarketCheckout"
+        },
+        "CatalogMaintenanceForm": {
+          "directory": "Features/Catalog/CatalogMaintenance",
+          "namespace": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance"
+        },
+        "CollectionHomeForm": {
+          "directory": "Features/Home/CollectionHome",
+          "namespace": "BusinessPracticeSystem.Features.Home.CollectionHome"
+        },
+        "PracticeSetupForm": {
+          "directory": "Features/Practice/PracticeSetup",
+          "namespace": "BusinessPracticeSystem.Features.Practice.PracticeSetup"
+        }
+      },
       "resourceIdentities": [],
       "domainPolicyOwners": [],
-      "screenRegistrations": []
+      "screenRegistrations": [
+        {
+          "form": "SupermarketCheckoutForm",
+          "file": "Features/Business/SupermarketCheckout/SupermarketCheckoutScreenRegistration.cs",
+          "method": "AddSupermarketCheckoutScreen",
+          "beforeAction": "ShowSupermarketCheckout"
+        },
+        {
+          "form": "CatalogMaintenanceForm",
+          "file": "Features/Catalog/CatalogMaintenance/CatalogMaintenanceScreenRegistration.cs",
+          "method": "AddCatalogMaintenanceScreen",
+          "beforeAction": "ShowCatalogMaintenance"
+        },
+        {
+          "form": "CollectionHomeForm",
+          "file": "Features/Home/CollectionHome/CollectionHomeScreenRegistration.cs",
+          "method": "AddCollectionHomeScreen",
+          "beforeAction": "ShowCollectionHome"
+        },
+        {
+          "form": "PracticeSetupForm",
+          "file": "Features/Practice/PracticeSetup/PracticeSetupScreenRegistration.cs",
+          "method": "AddPracticeSetupScreen",
+          "beforeAction": "ShowPracticeSetup"
+        }
+      ]
     }
   ]
 }
