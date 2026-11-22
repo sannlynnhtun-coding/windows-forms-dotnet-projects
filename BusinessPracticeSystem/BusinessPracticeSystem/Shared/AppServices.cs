@@ -1,3 +1,5 @@
+using BusinessPracticeSystem.Shared.Presentation;
+using BusinessPracticeSystem.Features.Home.CollectionHome;
 using Microsoft.Extensions.DependencyInjection;
 using BusinessPracticeSystem.Shared.Database;
 using BusinessPracticeSystem.Shared.Catalog;
@@ -21,6 +23,9 @@ public static class AppServices
         services.AddSingleton<OperationLedger>();
         services.AddSingleton<StockCapability>();
         services.AddSingleton<CatalogCapability>();
+        services.AddSingleton<PracticeNavigation>();
+        services.AddCollectionHomeScreen();
+        services.AddShowCollectionHomeFeature();
         services.AddPracticeSetupScreen();
         services.AddShowPracticeSetupFeature();
         services.AddCreatePracticeWorkspaceFeature();
