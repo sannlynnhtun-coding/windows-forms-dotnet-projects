@@ -1,8 +1,9 @@
+extern alias practice;
 using System.Reflection;
-using BusinessPracticeSystem.Shared;
-using BusinessPracticeSystem.Shared.Database;
+using practice::BusinessPracticeSystem.Shared;
+using practice::BusinessPracticeSystem.Shared.Database;
 using Microsoft.Data.Sqlite;
-using Shared;
+using static practice::Shared.DevCode;
 
 internal static class BusinessPracticeFoundationChecks
 {
@@ -58,7 +59,7 @@ internal static class BusinessPracticeFoundationChecks
             return Result<FoundationProbe>.Success(new(7));
         });
         BusinessPracticeFixture.Require(first.IsSuccess, "Operation mutation commits");
-        var replay = ledger.Write("title-01/practice", id, "Probe", new { Value = 1 }, (connection, transaction) =>
+        var replay = ledger.Write<FoundationProbe>("title-01/practice", id, "Probe", new { Value = 1 }, (connection, transaction) =>
             throw new InvalidOperationException("Replay executed the mutation twice"));
         BusinessPracticeFixture.Require(replay.IsSuccess && replay.Data.Value == 7, "Replay returns saved result");
         var changed = ledger.Write<FoundationProbe>("title-01/practice", id, "Probe", new { Value = 2 }, (c, t) => Result<FoundationProbe>.Success(new(8)));

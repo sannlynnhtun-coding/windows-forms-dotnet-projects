@@ -9,6 +9,6 @@
     <EmbeddedResource Include="../../architecture/workflow-ownership.json" LogicalName="WorkflowOwnership.json" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj" />
+    <ProjectReference Include="../../BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj" Aliases="practice" />
   </ItemGroup>
 </Project>
