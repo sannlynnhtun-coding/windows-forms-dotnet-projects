@@ -126,3 +126,10 @@ Ownership source: [HumanResourceManagementSystem project](../../HumanResourceMan
 - Do not inject action services into each other or copy unrelated workflow contracts to facilitate reuse. Shared capabilities retain one explicit owner.
 - A title moves to Accepted only after its own core capabilities, sample setup, validation/failure scenarios, restart checks and governing repository checks pass. Architectural migration status does not substitute for this evidence.
 - Store implementation acceptance evidence alongside the delivered title instructions, with date, environment, steps, expected/observed results and limitations. This register currently records discovery only.
+
+
+## Planning refinement — 2026-11-23
+
+The original R1–R10 entries are discovery candidates, not mandatory host assignments. Phase 0 source/schema inspection refined M1: title 4 lacks durable historical price/quantity/tender; titles 6/7/14 lack serial/bin/threshold state; title 5 lacks client operation identity needed for reliable replay. BusinessPracticeSystem is therefore the primary independent practice host for all M1 titles, with a new SQLite schema. Original CafePointOfSaleSystem, BakeryInventorySystem and InventorySystem remain unchanged and available. No cross-app action calls, hidden metadata in descriptions, or dual-database writes are planned to preserve a nominal reuse mapping.
+
+Bakery historical OUTTOTPRICE can safely support a separately owned read-only daily summary without changing its legacy report calculation; that optional extension is not part of M1 acceptance or a substitute for its retry-safe sale ledger. Later reuse candidates (Enrollment, SchoolLibrary, Payroll) have an explicit capability/schema gate and independent category-store fallback in [collection-roadmap.md](collection-roadmap.md). See [research.md](research.md) for evidence and alternatives.
