@@ -1,0 +1,27 @@
+# .NET and IDE outputs
+**/[Bb]in/
+**/[Oo]bj/
+**/packages/
+.vs/
+**/*.user
+**/*.suo
+**/*.sln.docstates
+**/*.pdb
+
+# Python caches
+**/__pycache__/
+**/*.py[cod]
+
+# Local migration inputs and generated artifacts
+/artifacts/
+/sourcecodester-downloads/
+/migration-backup.zip
+/migration-logs/*
+!/migration-logs/architecture-validation-summary.json
+!/migration-logs/build-results.json
+!/migration-logs/runtime-results.json
+
+# Database locks and temporary files (keep supplied sample databases)
+**/*.ldb
+**/*.laccdb
+**/*.tmp

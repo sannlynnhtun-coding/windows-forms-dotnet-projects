@@ -1,0 +1,20 @@
+* text=auto
+*.cs text eol=crlf
+*.csproj text eol=crlf
+*.slnx text eol=crlf
+*.resx text eol=crlf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.dll binary
+*.rpt binary
+*.mdb binary
+*.accdb binary
+*.mdf binary
+*.ldf binary
+*.db binary
+*.sqlite binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
