@@ -85,7 +85,7 @@
 
 **Independent test**: Select any delivered title's isolated fixture and execute its matrix outcome, illegal input/action, dependency failure, replay/rollback and save/reopen checks. Common mechanics alone cannot accept a title. Tests marked [P] use disjoint files after the US1 checkpoint.
 
-- [ ] T038 [P] [US2] Write PartyMaintenance reference/type/revision and result checks in `tooling/MigrationValidationSystem/BusinessPracticePartyChecks.cs`; enforce "reference unique per type" and "no real personal data in fixtures" with synthetic customers/suppliers.
+- [X] T038 [P] [US2] Write PartyMaintenance reference/type/revision and result checks in `tooling/MigrationValidationSystem/BusinessPracticePartyChecks.cs`; enforce "reference unique per type" and "no real personal data in fixtures" with synthetic customers/suppliers.
 - [ ] T039 [US2] Implement SavePracticeParty and GetPracticeParties models, flat services/registrations and separate `PartyMaintenanceForm.cs` under `BusinessPracticeSystem/BusinessPracticeSystem/Features/Catalog/PartyMaintenance/`; register its starting screen/actions in `BusinessPracticeSystem/BusinessPracticeSystem/Shared/AppServices.cs` and `architecture/workflow-ownership.json`; use independent shared Party primitives, not another workflow's DTO/service.
 
 ### Title 10 — Hardware Store Billing App
