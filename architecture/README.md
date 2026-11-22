@@ -65,4 +65,4 @@ Behavior checks cover result states, authentication binding and failure cases, o
 
 The x64 ACE provider is not installed on the validation machine, so Bakery’s native database test reports a skip. Its adapter-based behavior checks still run. External MySQL and SQL Server deployments are not verified end to end. Build checks do not constitute an interactive review of every screen or every report with production data.
 
-Logs and structured build/runtime results are in `../migration-logs/`. `../migration-backup.zip` retains the original source. Temporary database fixtures are removed after validation; the supplied source databases are not modified by these tests.
+Structured build/runtime results are committed in `../migration-logs/`; full logs are generated locally. The local `../migration-backup.zip` retains the original source and is excluded from Git. Temporary database fixtures are removed after validation; the supplied source databases are not modified by these tests.

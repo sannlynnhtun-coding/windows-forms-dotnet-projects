@@ -99,6 +99,6 @@ Bakery’s native Access check is skipped on this machine because a compatible x
 
 These checks do not verify every database operation, report populated with live data, or interactive workflow. Warning fixes include updated SQL providers, removal of obsolete formatter constructors and unused declarations, complete image-file reads, and using the actual open Purchase form instead of an uninitialized field.
 
-Build and runtime check logs are in `migration-logs`. `migration-projects.json` records each project's current path. `build_all.py` builds application projects sequentially; `validate_runtime.py` uses the validation tool under `tooling/MigrationValidationSystem`.
+Full build and runtime logs are generated locally in `migration-logs`; the repository includes the structured validation summaries. `migration-projects.json` records each project's current path. `build_all.py` builds application projects sequentially; `validate_runtime.py` uses the validation tool under `tooling/MigrationValidationSystem`.
 
-`migration-backup.zip` preserves the original source files, excluding legacy build output and package caches. The downloaded source archives in `sourcecodester-downloads` are unchanged.
+The local `migration-backup.zip` preserves the original source, and `sourcecodester-downloads` retains the downloaded archives. These migration inputs, build outputs, and caches are excluded from Git. The source assets needed by the applications are included.
