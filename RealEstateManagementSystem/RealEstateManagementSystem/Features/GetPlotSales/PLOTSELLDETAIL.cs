@@ -1,0 +1,55 @@
+using System;
+using System.Data;
+using System.Linq;
+using System.Collections.Generic;
+using System.Windows.Forms;
+using Microsoft.Extensions.DependencyInjection;
+using RealEstateManagementSystem.Shared;
+using RealEstateManagementSystem.Features.GetPlotSales;
+
+namespace RealEstateManagementSystem;
+
+public partial class PLOTSELLDETAIL : Form
+{
+    private readonly IServiceProvider services;
+
+    public PLOTSELLDETAIL() : this(AppServices.Provider)
+    {
+    }
+
+    public PLOTSELLDETAIL(IServiceProvider services)
+    {
+        #region Initialize PLOTSELLDETAIL
+
+        this.services = services;
+
+        InitializeComponent();
+
+        #endregion
+    }
+
+    public void loadgrid() => LoadRows(false);
+
+    private void btnView_Click(object sender, EventArgs e) => LoadRows(false);
+
+    private void btnSearch_Click(object sender, EventArgs e) => LoadRows(true);
+
+    private void LoadRows(bool dates)
+    {
+        #region Load Rows
+
+        var result = services.GetRequiredService<GetPlotSalesService>().Execute(
+            new(
+            lblpath.Text,
+            dates,
+            dtpDateFrom.Value,
+            dtpDateTo.Value));
+
+        if (result.IsSuccess)
+            FormUi.Rows(dgvinstallment, result.Data.Table);
+        else
+            MessageBox.Show(result.Message);
+
+        #endregion
+    }
+}

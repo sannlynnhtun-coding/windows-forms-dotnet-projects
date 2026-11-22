@@ -1,0 +1,46 @@
+using System;
+using System.Data;
+using System.Linq;
+using RealEstateManagementSystem.Shared;
+
+namespace RealEstateManagementSystem.Features.DeleteServiceCall;
+
+public sealed class DeleteServiceCallService(IDatabaseConnections connections)
+{
+    public Result<DeleteServiceCallResponse> Execute(DeleteServiceCallRequest request)
+    {
+        #region Delete Call
+
+        if (request.Id <= 0)
+            return Result<DeleteServiceCallResponse>.InvalidDataError("Select a call.");
+
+        try
+        {
+            using var connection = connections.CreateConnection(request.ConnectionString);
+
+            connection.Open();
+
+            using var delete = Sql.Command(
+                connection,
+                null,
+                "DELETE FROM CallRecorder WHERE CALLID=@id",
+                ("@id", request.Id));
+
+            if (delete.ExecuteNonQuery() == 0)
+                return Result<DeleteServiceCallResponse>.NotFoundError("Call not found.");
+
+            return Result<DeleteServiceCallResponse>.Success(new(), "Call deleted.");
+        }
+        catch (System.Data.OleDb.OleDbException ex)
+        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        {
+            return Result<DeleteServiceCallResponse>.DuplicateRecordError("This record already exists.");
+        }
+        catch (Exception ex)
+        {
+            return Result<DeleteServiceCallResponse>.SystemError(ex.Message);
+        }
+
+        #endregion
+    }
+}

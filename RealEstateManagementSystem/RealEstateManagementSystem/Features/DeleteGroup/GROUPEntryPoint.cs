@@ -1,0 +1,30 @@
+using Microsoft.Extensions.DependencyInjection;
+using RealEstateManagementSystem.Shared;
+using RealEstateManagementSystem.Features.DeleteGroup;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace RealEstateManagementSystem;
+
+public partial class GROUP
+{
+    private void btnDelete_Click(object sender, EventArgs e)
+    {
+        #region btn Delete Click
+
+        var result = services.GetRequiredService<DeleteGroupService>().Execute(new(lblpath.Text, lblgroupid.Text));
+
+        MessageBox.Show(result.Message);
+
+        if (result.IsSuccess)
+            Reset();
+
+        #endregion
+    }
+}

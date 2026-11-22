@@ -1,0 +1,34 @@
+using Microsoft.Extensions.DependencyInjection;
+using RealEstateManagementSystem.Shared;
+using RealEstateManagementSystem.Features.CreateProductCompany;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace RealEstateManagementSystem;
+
+public partial class PRODUCTCOMPANY
+{
+    private void btnSave_Click(object sender, EventArgs e)
+    {
+        #region btn Save Click
+
+        var result = services.GetRequiredService<CreateProductCompanyService>().Execute(
+            new(
+            lblpath.Text,
+            lblcompanyid.Text,
+            txtCompanyName.Text));
+
+        MessageBox.Show(result.Message);
+
+        if (result.IsSuccess)
+            Reset();
+
+        #endregion
+    }
+}

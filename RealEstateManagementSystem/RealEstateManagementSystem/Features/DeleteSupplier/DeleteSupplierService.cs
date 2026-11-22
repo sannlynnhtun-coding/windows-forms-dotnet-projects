@@ -1,0 +1,46 @@
+using System;
+using System.Data;
+using System.Linq;
+using RealEstateManagementSystem.Shared;
+
+namespace RealEstateManagementSystem.Features.DeleteSupplier;
+
+public sealed class DeleteSupplierService(IDatabaseConnections connections)
+{
+    public Result<DeleteSupplierResponse> Execute(DeleteSupplierRequest request)
+    {
+        #region Delete Supplier
+
+        if (!int.TryParse(request.ACCOUNTID, out var valueACCOUNTID))
+            return Result<DeleteSupplierResponse>.ValidationError("Enter a valid accountid.");
+
+        try
+        {
+            using var connection = connections.CreateConnection(request.ConnectionString);
+
+            connection.Open();
+
+            using var command = Sql.Command(
+                connection,
+                null,
+                "DELETE FROM Account WHERE ACCOUNTID=@ACCOUNTID",
+                ("@ACCOUNTID", valueACCOUNTID));
+
+            if (command.ExecuteNonQuery() == 0)
+                return Result<DeleteSupplierResponse>.NotFoundError("Record not found.");
+
+            return Result<DeleteSupplierResponse>.Success(new(), "Saved successfully.");
+        }
+        catch (System.Data.OleDb.OleDbException ex)
+        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        {
+            return Result<DeleteSupplierResponse>.DuplicateRecordError("This record already exists.");
+        }
+        catch (Exception ex)
+        {
+            return Result<DeleteSupplierResponse>.SystemError(ex.Message);
+        }
+
+        #endregion
+    }
+}

@@ -1,0 +1,147 @@
+using Microsoft.Extensions.DependencyInjection;
+using RealEstateManagementSystem.Shared;
+using RealEstateManagementSystem.Features.GetGroupEditor;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace RealEstateManagementSystem
+{
+    public partial class GROUP : Form
+    {
+        PRODUCTCREATION ths;
+
+        private readonly IServiceProvider services;
+
+        public GROUP(PRODUCTCREATION frm) : this(frm, AppServices.Provider)
+        {
+        }
+
+        public GROUP(PRODUCTCREATION frm, IServiceProvider services)
+        {
+            #region Initialize GROUP
+
+            this.services = services;
+
+            InitializeComponent();
+
+            ths = frm;
+
+            lblpath.Text = ths.lblpath.Text;
+
+            #endregion
+        }
+
+        public static string SetValueForText1 = "";
+
+        public void Reset()
+        {
+            #region Prepare operation data
+
+            var result = services.GetRequiredService<GetGroupEditorService>().Execute(new(lblpath.Text));
+
+            #endregion
+
+            #region Process conditional steps
+
+            if (result.IsError)
+            {
+                MessageBox.Show(result.Message);
+
+                return;
+            }
+
+            #endregion
+
+            #region Apply operation changes
+
+            FormUi.Clear(this);
+
+            lblgroupid.Text = result.Data.NextId;
+
+            dgwGroup.Rows.Clear();
+
+            #endregion
+
+            #region Process items
+
+            foreach (System.Data.DataRow row in result.Data.Table.Rows)
+                dgwGroup.Rows.Add(row.ItemArray);
+
+            #endregion
+
+            #region Apply operation changes
+
+            btnSave.Enabled = true;
+
+            btnUpdate.Enabled = false;
+
+            btnDelete.Enabled = false;
+
+            #endregion
+        }
+
+        private void btnNew_Click(object sender, EventArgs e)
+        {
+            #region btn New Click
+
+            Reset();
+
+            #endregion
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            #region btn Close Click
+
+            this.Close();
+
+            #endregion
+        }
+
+        private void dgwGroup_MouseClick(object sender, MouseEventArgs e)
+        {
+            #region dgw Group Mouse Click
+
+            try
+            {
+                lblgroupid.Text = dgwGroup.SelectedRows[0].Cells[0].Value.ToString();
+
+                txtGroupName.Text = dgwGroup.SelectedRows[0].Cells[1].Value.ToString();
+
+                btnDelete.Enabled = true;
+
+                btnUpdate.Enabled = true;
+
+                btnSave.Enabled = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            #endregion
+        }
+
+        private void GROUP_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            #region GROUP Form Closed
+
+            Form fc = Application.OpenForms["PRODUCTCREATION"];
+
+            if (fc != null)
+            {
+                ths.group();
+
+                ths.cmbGroup.Focus();
+            }
+
+            #endregion
+        }
+    }
+}

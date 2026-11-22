@@ -1,0 +1,149 @@
+using Microsoft.Extensions.DependencyInjection;
+using RealEstateManagementSystem.Shared;
+using RealEstateManagementSystem.Features.GetTaxEditor;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+
+namespace RealEstateManagementSystem
+{
+    public partial class TAX : Form
+    {
+        PRODUCTCREATION ths;
+
+        private readonly IServiceProvider services;
+
+        public TAX(PRODUCTCREATION frm) : this(frm, AppServices.Provider)
+        {
+        }
+
+        public TAX(PRODUCTCREATION frm, IServiceProvider services)
+        {
+            #region Initialize TAX
+
+            this.services = services;
+
+            InitializeComponent();
+
+            ths = frm;
+
+            lblpath.Text = ths.lblpath.Text;
+
+            #endregion
+        }
+
+        public void Reset()
+        {
+            #region Prepare operation data
+
+            var result = services.GetRequiredService<GetTaxEditorService>().Execute(new(lblpath.Text));
+
+            #endregion
+
+            #region Process conditional steps
+
+            if (result.IsError)
+            {
+                MessageBox.Show(result.Message);
+
+                return;
+            }
+
+            #endregion
+
+            #region Apply operation changes
+
+            FormUi.Clear(this);
+
+            lbltaxid.Text = result.Data.NextId;
+
+            dgwTax.Rows.Clear();
+
+            #endregion
+
+            #region Process items
+
+            foreach (System.Data.DataRow row in result.Data.Table.Rows)
+                dgwTax.Rows.Add(row.ItemArray);
+
+            #endregion
+
+            #region Apply operation changes
+
+            btnSave.Enabled = true;
+
+            btnUpdate.Enabled = false;
+
+            btnDelete.Enabled = false;
+
+            #endregion
+        }
+
+        private void btnNew_Click(object sender, EventArgs e)
+        {
+            #region btn New Click
+
+            Reset();
+
+            #endregion
+        }
+
+        private void btnClose_Click(object sender, EventArgs e)
+        {
+            #region btn Close Click
+
+            this.Close();
+
+            #endregion
+        }
+
+        private void dgwTax_MouseClick(object sender, MouseEventArgs e)
+        {
+            #region dgw Tax Mouse Click
+
+            try
+            {
+                lbltaxid.Text = dgwTax.SelectedRows[0].Cells[0].Value.ToString();
+
+                txtTaxName.Text = dgwTax.SelectedRows[0].Cells[1].Value.ToString();
+
+                cmbTaxType.Text = dgwTax.SelectedRows[0].Cells[2].Value.ToString();
+
+                txttaxper.Text = dgwTax.SelectedRows[0].Cells[3].Value.ToString();
+
+                btnDelete.Enabled = true;
+
+                btnUpdate.Enabled = true;
+
+                btnSave.Enabled = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            #endregion
+        }
+
+        private void TAX_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            #region TAX Form Closed
+
+            Form fc = Application.OpenForms["PRODUCTCREATION"];
+
+            if (fc != null)
+            {
+                ths.taxresete();
+
+                ths.cmbTax.Focus();
+            }
+
+            #endregion
+        }
+    }
+}
