@@ -1,0 +1,93 @@
+[
+  {
+    "name": "PayrollSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "PayrollSystem/PayrollSystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "InventorySystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "InventorySystem/InventorySystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "EnrollmentSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "EnrollmentSystem/EnrollmentSystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "SchoolLibrarySystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "SchoolLibrarySystem/SchoolLibrarySystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "BakeryInventorySystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "BakeryInventorySystem/BakeryInventorySystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "LeaveManagementSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "LeaveManagementSystem/LeaveManagementSystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "HumanResourceManagementSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "HumanResourceManagementSystem/HumanResourceManagementSystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "RealEstateManagementSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "RealEstateManagementSystem/RealEstateManagementSystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "PizzaOrderingSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "PizzaOrderingSystem/PizzaOrderingSystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "LibraryManagementSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "LibraryManagementSystem/LibraryManagementSystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "BillingSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "BillingSystem/BillingSystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "MemberManagementSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "MemberManagementSystem/MemberManagementSystem.slnx",
+    "rebuild": true
+  },
+  {
+    "name": "CafePointOfSaleSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "CafePointOfSaleSystem/CafePointOfSaleSystem.slnx",
+    "rebuild": true
+  }
+]

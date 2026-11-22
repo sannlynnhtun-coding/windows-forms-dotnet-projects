@@ -1,0 +1,18 @@
+{
+  "applications": 13,
+  "featureFolders": 387,
+  "architectureAudit": "PASS",
+  "debugBuild": "PASS: 0 warnings, 0 errors",
+  "individualReleaseRebuilds": 13,
+  "runtimeChecksPassed": 13,
+  "populatedCrystalExports": [
+    "rptVatInvoice.rpt",
+    "QuickReceipt.rpt",
+    "rptInvoice.rpt",
+    "rptReceipt.rpt"
+  ],
+  "skippedChecks": [
+    "SKIP native bakery database: compatible x64 ACE provider is not installed."
+  ],
+  "originalSourceBackup": "ZIP integrity verified"
+}

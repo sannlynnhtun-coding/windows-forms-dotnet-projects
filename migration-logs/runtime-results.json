@@ -1,0 +1,69 @@
+[
+  {
+    "name": "PayrollSystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "InventorySystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "EnrollmentSystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "SchoolLibrarySystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "BakeryInventorySystem",
+    "success": true,
+    "skippedChecks": [
+      "SKIP native bakery database: compatible x64 ACE provider is not installed."
+    ]
+  },
+  {
+    "name": "LeaveManagementSystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "HumanResourceManagementSystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "RealEstateManagementSystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "PizzaOrderingSystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "LibraryManagementSystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "BillingSystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "MemberManagementSystem",
+    "success": true,
+    "skippedChecks": []
+  },
+  {
+    "name": "CafePointOfSaleSystem",
+    "success": true,
+    "skippedChecks": []
+  }
+]
