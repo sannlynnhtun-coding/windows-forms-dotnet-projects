@@ -1,3 +1,4 @@
+using Shared;
 using System.Data;
 using System.Data.Common;
 using System.Reflection;
@@ -61,32 +62,30 @@ internal static partial class FeatureChecks
             {
                 #region Prepare service
 
-                var service = feature == "GetNextProductNumber" ? Service(
-                    assembly,
+                var service = feature == "GetNextProductNumber" ? assembly.CreateWorkflowService(
                     feature,
                     factory,
-                    TimeProvider.System) : Service(
-                        assembly,
+                    TimeProvider.System) : assembly.CreateWorkflowService(
                         feature,
                         factory);
-                var result = Execute(service, NamedRequest(assembly, feature, values));
+                var result = service.ExecuteWorkflowAction(assembly.CreateNamedWorkflowRequest(feature, values));
 
                 #endregion
 
                 #region Apply operation changes
 
-                Require(Flag(result, "IsSuccess"), feature + ": " + Property(result, "Message"));
+                Require(result.ResultFlag("IsSuccess"), feature + ": " + result.ReadProperty("Message"));
 
                 #endregion
 
                 #region Return operation result
 
-                return Data(result);
+                return result.ResultData();
 
                 #endregion
             }
 
-            string code = (string)Property(Action("GetNextProductNumber"), "Id");
+            string code = (string)Action("GetNextProductNumber").ReadProperty("Id");
 
             Action(
                 "CreateProduct",
@@ -101,23 +100,25 @@ internal static partial class FeatureChecks
             var details = Action("GetProductDetails", ("Code", code));
 
             Require(
-                Convert.ToInt32(((DataTable)Property(details, "Table")).Rows[0]["PROQTY"]) == 1,
+                Convert.ToInt32(((DataTable)details.ReadProperty("Table")).Rows[0]["PROQTY"]) == 1,
                 "Native bakery stock balance");
 
-            var failed = Execute(
-                Service(assembly, "CancelStockReceipt", factory),
-                NamedRequest(assembly, "CancelStockReceipt", ("TransactionId", Property(receipt, "TransactionId"))));
+            var failed = assembly.CreateWorkflowService("CancelStockReceipt", factory).ExecuteWorkflowAction(
+                assembly.CreateNamedWorkflowRequest(
+                    "CancelStockReceipt",
+                    ("TransactionId", receipt.ReadProperty(
+                    "TransactionId"))));
 
-            Require(Flag(failed, "IsValidationError"), "Cannot reverse a receipt after its stock has been sold");
+            Require(failed.ResultFlag("IsValidationError"), "Cannot reverse a receipt after its stock has been sold");
 
-            Action("CancelStockIssue", ("TransactionId", Property(issue, "TransactionId")));
+            Action("CancelStockIssue", ("TransactionId", issue.ReadProperty("TransactionId")));
 
-            Action("CancelStockReceipt", ("TransactionId", Property(receipt, "TransactionId")));
+            Action("CancelStockReceipt", ("TransactionId", receipt.ReadProperty("TransactionId")));
 
             details = Action("GetProductDetails", ("Code", code));
 
             Require(
-                Convert.ToInt32(((DataTable)Property(details, "Table")).Rows[0]["PROQTY"]) == 0,
+                Convert.ToInt32(((DataTable)details.ReadProperty("Table")).Rows[0]["PROQTY"]) == 0,
                 "Native bakery reversals restore opening balance");
 
             Action("GetStockReceiptReport", ("Period", "Today"), ("Category", "Bread"), ("Search", "O'Brien"));

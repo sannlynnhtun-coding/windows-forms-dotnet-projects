@@ -1,41 +1,15 @@
-using SchoolLibrarySystem.Features.ShowLibraryReports;
-using SchoolLibrarySystem.Features.ShowLibraryDashboard;
-using SchoolLibrarySystem.Features.CalculateOverdueFee;
-using SchoolLibrarySystem.Features.SettleOverdueLoan;
-using SchoolLibrarySystem.Features.ReturnBook;
-using SchoolLibrarySystem.Features.BorrowBook;
-using SchoolLibrarySystem.Features.DeactivateBorrower;
-using SchoolLibrarySystem.Features.UpdateBorrower;
-using SchoolLibrarySystem.Features.CreateBorrower;
-using SchoolLibrarySystem.Features.DeleteLibraryUser;
-using SchoolLibrarySystem.Features.UpdateLibraryUser;
-using SchoolLibrarySystem.Features.CreateLibraryUser;
-using SchoolLibrarySystem.Features.DeleteCategory;
-using SchoolLibrarySystem.Features.UpdateCategory;
-using SchoolLibrarySystem.Features.CreateCategory;
-using SchoolLibrarySystem.Features.DeleteBook;
-using SchoolLibrarySystem.Features.UpdateBook;
-using SchoolLibrarySystem.Features.CreateBook;
-using SchoolLibrarySystem.Features.GetLoanOverdueDuration;
-using SchoolLibrarySystem.Features.GetBorrowingOptions;
-using SchoolLibrarySystem.Features.GetOverdueBooksReport;
-using SchoolLibrarySystem.Features.GetReturnedBooksReport;
-using SchoolLibrarySystem.Features.GetBorrowedBooksReport;
-using SchoolLibrarySystem.Features.GetBookCopyCountReport;
-using SchoolLibrarySystem.Features.GetBookCatalogReport;
-using SchoolLibrarySystem.Features.GetActivityLogsReport;
-using SchoolLibrarySystem.Features.GetLibraryUsers;
-using SchoolLibrarySystem.Features.GetOverdueLoans;
-using SchoolLibrarySystem.Features.GetLoanDetails;
-using SchoolLibrarySystem.Features.GetReturnedBooks;
-using SchoolLibrarySystem.Features.GetReturnableLoans;
-using SchoolLibrarySystem.Features.GetBookLoans;
-using SchoolLibrarySystem.Features.GetBorrowerDetails;
-using SchoolLibrarySystem.Features.GetBorrowers;
-using SchoolLibrarySystem.Features.GetCategories;
-using SchoolLibrarySystem.Features.GetBookDetails;
-using SchoolLibrarySystem.Features.GetBooks;
-using SchoolLibrarySystem.Features.AuthenticateUser;
+using SchoolLibrarySystem.Features.Reports.LibraryReports;
+using SchoolLibrarySystem.Features.Home.Dashboard;
+using SchoolLibrarySystem.Features.Circulation.OverdueSettlement;
+using SchoolLibrarySystem.Features.Circulation.Returns;
+using SchoolLibrarySystem.Features.Circulation.Borrowing;
+using SchoolLibrarySystem.Features.People.Borrowers;
+using SchoolLibrarySystem.Features.Administration.Users;
+using SchoolLibrarySystem.Features.Catalog.Categories;
+using SchoolLibrarySystem.Features.Catalog.Books;
+using SchoolLibrarySystem.Features.Reports.ActivityLogs;
+using SchoolLibrarySystem.Shared.LibraryLookups;
+using SchoolLibrarySystem.Features.Security.SignIn;
 using System;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -60,7 +34,7 @@ internal static class AppServices
         services.AddSingleton<TimeProvider>(TimeProvider.System);
 
         services.AddSingleton(
-            new SchoolLibrarySystem.Shared.BorrowerPhotos(
+            new SchoolLibrarySystem.Features.People.Borrowers.BorrowerPhotos(
             System.IO.Path.Combine(
             AppContext.BaseDirectory,
             "BorrowerPhoto")));
@@ -70,6 +44,8 @@ internal static class AppServices
         services.AddGetBooksFeature();
 
         services.AddGetBookDetailsFeature();
+
+        services.AddCategoriesScreen();
 
         services.AddGetCategoriesFeature();
 

@@ -1,32 +1,10 @@
+using Shared;
 using System.Data;
 using System.Data.Common;
 using System.Reflection;
 
 internal static partial class FeatureChecks
 {
-    private static object NamedRequest(Assembly assembly, string feature, params (string Name, object Value)[] entries)
-    {
-        #region Prepare values
-
-        var values = entries.ToDictionary(x => x.Name, x => x.Value, StringComparer.OrdinalIgnoreCase);
-        var type = assembly.GetType(assembly.GetName().Name + ".Features." + feature + "." + feature + "Request", true);
-        var args = type
-            .GetConstructors()
-            .Single(c => c.IsPublic)
-            .GetParameters()
-            .Select(
-                p => values.TryGetValue(p.Name, out var value) ? value : p.ParameterType == typeof(string) ? "" : p.ParameterType == typeof(DateTime) ? (object)DateTime.Today : p.ParameterType.IsValueType ? Activator.CreateInstance(
-                p.ParameterType) : null)
-            .ToArray();
-
-        #endregion
-
-        #region Return operation result
-
-        return Activator.CreateInstance(type, args);
-
-        #endregion
-    }
 
     private static object EstateExecute(
         Assembly assembly,
@@ -36,40 +14,22 @@ internal static partial class FeatureChecks
     {
         #region Prepare result
 
-        var result = Execute(Service(assembly, feature, factory), NamedRequest(assembly, feature, entries));
+        var result = assembly.CreateWorkflowService(feature, factory).ExecuteWorkflowAction(
+            assembly.CreateNamedWorkflowRequest(
+            feature,
+            entries));
 
         #endregion
 
         #region Apply operation changes
 
-        Require(Flag(result, "IsSuccess"), feature + ": " + Property(result, "Message"));
+        Require(result.ResultFlag("IsSuccess"), feature + ": " + result.ReadProperty("Message"));
 
         #endregion
 
         #region Return operation result
 
-        return Data(result);
-
-        #endregion
-    }
-
-    private static Array One(object value)
-    {
-        #region Prepare array
-
-        var array = Array.CreateInstance(value.GetType(), 1);
-
-        #endregion
-
-        #region Set value
-
-        array.SetValue(value, 0);
-
-        #endregion
-
-        #region Return operation result
-
-        return array;
+        return result.ResultData();
 
         #endregion
     }
@@ -158,7 +118,7 @@ internal static partial class FeatureChecks
         {
             #region Prepare data
 
-            var data = (DataSet)Property(response, "Data");
+            var data = (DataSet)response.ReadProperty("Data");
             string xml = Path.Combine(folder, Path.GetFileNameWithoutExtension(template) + ".xml");
 
             #endregion
@@ -247,7 +207,7 @@ internal static partial class FeatureChecks
                     factory,
                     "Create" + spec.Item1,
                     ("ConnectionString", cs),
-                    (spec.Item2, Property(editor, "NextId")),
+                    (spec.Item2, editor.ReadProperty("NextId")),
                     (spec.Item3, spec.Item4),
                     ("TAXATIONTYPE", "Exclusive"),
                     ("TAXPER", "0"));
@@ -260,7 +220,7 @@ internal static partial class FeatureChecks
                 factory,
                 "CreateCustomerAccount",
                 ("ConnectionString", cs),
-                ("ACCOUNTID", Property(nextAccount, "NextId")),
+                ("ACCOUNTID", nextAccount.ReadProperty("NextId")),
                 ("ACCOUNTNAME", account),
                 ("ADDRESS", "Address"),
                 ("PHONE", "123"),
@@ -292,10 +252,9 @@ internal static partial class FeatureChecks
                 ("OpeningStock", "10"),
                 ("MinimumQuantity", "0"),
                 ("ConversionFactor", "0"));
-            int itemId = (int)Property(item, "Id");
-            var saleLine = One(
-                Model(
-                assembly,
+            int itemId = (int)item.ReadProperty("Id");
+            var saleLine = assembly
+                .CreateWorkflowModel(
                 "CreateSaleInvoice",
                 "CreateSaleInvoiceLine",
                 itemId,
@@ -303,7 +262,9 @@ internal static partial class FeatureChecks
                 "200",
                 "0",
                 "S-1",
-                "M-1"));
+                "M-1")
+                .ToSingletonArray(
+);
             var sale = EstateExecute(
                 assembly,
                 factory,
@@ -312,9 +273,9 @@ internal static partial class FeatureChecks
                 ("AccountName", account),
                 ("Paid", "100"),
                 ("Lines", saleLine));
-            int saleId = (int)Property(sale, "Id");
+            int saleId = (int)sale.ReadProperty("Id");
 
-            Require((decimal)Property(sale, "Total") == 400m, "Estate invoice amount");
+            Require((decimal)sale.ReadProperty("Total") == 400m, "Estate invoice amount");
 
             Require(
                 Convert.ToInt32(Scalar("SELECT COUNT(*) FROM SaleDetail WHERE SALEMASTERID=" + saleId)) == 1,
@@ -330,9 +291,8 @@ internal static partial class FeatureChecks
                 EstateExecute(assembly, factory, "GetSaleInvoiceReport", ("ConnectionString", cs), ("Id", saleId)),
                 @"CrystalReport\rptVatInvoice.rpt");
 
-            var purchaseLine = One(
-                Model(
-                assembly,
+            var purchaseLine = assembly
+                .CreateWorkflowModel(
                 "CreatePurchaseInvoice",
                 "CreatePurchaseInvoiceLine",
                 itemId,
@@ -340,7 +300,9 @@ internal static partial class FeatureChecks
                 "100",
                 "0",
                 "S-2",
-                "M-2"));
+                "M-2")
+                .ToSingletonArray(
+);
 
             EstateExecute(
                 assembly,
@@ -370,7 +332,7 @@ internal static partial class FeatureChecks
                     factory,
                     "GetQuickReceiptReport",
                     ("ConnectionString", cs),
-                    ("PostingId", Property(quick, "PostingId"))),
+                    ("PostingId", quick.ReadProperty("PostingId"))),
                 @"CrystalReport\QuickReceipt.rpt");
 
             EstateExecute(
@@ -385,17 +347,16 @@ internal static partial class FeatureChecks
 
             var schedules = Array.CreateInstance(
                 assembly.GetType(
-                    "RealEstateManagementSystem.Features.CreatePlotSale.CreatePlotSaleInstallment",
+                    "RealEstateManagementSystem.Features.Plots.PlotSales.CreatePlotSaleInstallment",
                     true),
                 2);
 
             schedules.SetValue(
-                Model(assembly, "CreatePlotSale", "CreatePlotSaleInstallment", 1, DateTime.Today, 400),
+                assembly.CreateWorkflowModel("CreatePlotSale", "CreatePlotSaleInstallment", 1, DateTime.Today, 400),
                 0);
 
             schedules.SetValue(
-                Model(
-                    assembly,
+                assembly.CreateWorkflowModel(
                     "CreatePlotSale",
                     "CreatePlotSaleInstallment",
                     2,
@@ -416,7 +377,7 @@ internal static partial class FeatureChecks
                 ("Booking", "100"),
                 ("Agreement", "100"),
                 ("Installments", schedules));
-            int plotId = (int)Property(plot, "Id");
+            int plotId = (int)plot.ReadProperty("Id");
             var receipt = EstateExecute(
                 assembly,
                 factory,
@@ -426,7 +387,7 @@ internal static partial class FeatureChecks
                 ("InstallmentNumber", 1),
                 ("Amount", "400"),
                 ("PaymentMode", "Cash"));
-            int receiptId = (int)Property(receipt, "Id");
+            int receiptId = (int)receipt.ReadProperty("Id");
 
             EstateExecute(
                 assembly,
@@ -442,10 +403,8 @@ internal static partial class FeatureChecks
                 Convert.ToInt32(Scalar("SELECT BALANCEAMOUNT FROM PlotSell WHERE PLOTSELLID=" + plotId)) == 0,
                 "Plot payments settle the balance");
 
-            var excess = Execute(
-                Service(assembly, "RecordPlotReceipt", factory),
-                NamedRequest(
-                    assembly,
+            var excess = assembly.CreateWorkflowService("RecordPlotReceipt", factory).ExecuteWorkflowAction(
+                assembly.CreateNamedWorkflowRequest(
                     "RecordPlotReceipt",
                     ("ConnectionString", cs),
                     ("PlotId", plotId),
@@ -453,7 +412,7 @@ internal static partial class FeatureChecks
                     ("Amount", "1"),
                     ("PaymentMode", "Cash")));
 
-            Require(Flag(excess, "IsValidationError"), "Plot overpayment is rejected");
+            Require(excess.ResultFlag("IsValidationError"), "Plot overpayment is rejected");
 
             EstateExecute(
                 assembly,
@@ -496,12 +455,12 @@ internal static partial class FeatureChecks
 
             EstateExecute(assembly, factory, "GetAccountLedger", ("ConnectionString", cs), ("Id", accountId));
 
-            int call = (int)Property(
-                EstateExecute(
+            int call = (int)EstateExecute(
                     assembly,
                     factory,
                     "GetNextServiceCallNumber",
-                    ("ConnectionString", cs)),
+                    ("ConnectionString", cs))
+                .ReadProperty(
                 "Id");
 
             EstateExecute(
@@ -522,10 +481,8 @@ internal static partial class FeatureChecks
 
             EstateExecute(assembly, factory, "GetServiceCallsReport", ("ConnectionString", cs));
 
-            var unsupported = Execute(
-                Service(assembly, "CreateServiceCall", factory),
-                NamedRequest(
-                    assembly,
+            var unsupported = assembly.CreateWorkflowService("CreateServiceCall", factory).ExecuteWorkflowAction(
+                assembly.CreateNamedWorkflowRequest(
                     "CreateServiceCall",
                     ("ConnectionString", cs),
                     ("CALLID", (call + 1).ToString()),
@@ -535,7 +492,7 @@ internal static partial class FeatureChecks
                     ("WARANTYSTATUS", "In Warranty")));
 
             Require(
-                Flag(unsupported, "IsInvalidData"),
+                unsupported.ResultFlag("IsInvalidData"),
                 "Unsupported call fields produce a clear result without changing the schema");
 
             if (Convert.ToInt32(Scalar("SELECT COUNT(*) FROM Expiry WHERE Sr=1")) == 0)
@@ -543,24 +500,27 @@ internal static partial class FeatureChecks
 
             Command("UPDATE Expiry SET ExpiryDate=NULL,FirstDay=NULL WHERE Sr=1");
 
-            var license = Service(assembly, "CheckApplicationLicense", factory, TimeProvider.System);
-            var licensed = Execute(
-                license,
-                Model(
-                    assembly,
+            var license = assembly.CreateWorkflowService("CheckApplicationLicense", factory, TimeProvider.System);
+            var licensed = license.ExecuteWorkflowAction(
+                assembly.CreateWorkflowModel(
                     "CheckApplicationLicense",
                     "CheckApplicationLicenseRequest",
                     cs));
 
             Require(
-                Flag(licensed, "IsSuccess") && (int)Property(Data(licensed), "RemainingDays") == 10,
-                "Original ten-day trial initialization: " + Property(licensed, "Message"));
+                licensed.ResultFlag("IsSuccess") && (int)licensed.ResultData().ReadProperty("RemainingDays") == 10,
+                "Original ten-day trial initialization: " + licensed.ReadProperty("Message"));
 
             Command("UPDATE Expiry SET ExpiryDate=Date() WHERE Sr=1");
 
             Require(
-                Flag(
-                    Execute(license, Model(assembly, "CheckApplicationLicense", "CheckApplicationLicenseRequest", cs)),
+                license
+                    .ExecuteWorkflowAction(
+                    assembly.CreateWorkflowModel(
+                    "CheckApplicationLicense",
+                    "CheckApplicationLicenseRequest",
+                    cs))
+                    .ResultFlag(
                     "IsInvalidData"),
                 "Trial expiration stays enforced");
 
@@ -569,17 +529,15 @@ internal static partial class FeatureChecks
                     "RealEstateManagementSystem.Shared.CompanyFiles",
                     true),
                 folder);
-            var createCompany = Service(assembly, "CreateCompany", factory, files);
-            var created = Execute(
-                createCompany,
-                NamedRequest(
-                    assembly,
+            var createCompany = assembly.CreateWorkflowService("CreateCompany", factory, files);
+            var created = createCompany.ExecuteWorkflowAction(
+                assembly.CreateNamedWorkflowRequest(
                     "CreateCompany",
                     ("Name", "Company O'Brien"),
                     ("YearFrom", DateTime.Today),
                     ("YearTo", DateTime.Today.AddYears(1))));
 
-            Require(Flag(created, "IsSuccess"), "Company database staging: " + Property(created, "Message"));
+            Require(created.ResultFlag("IsSuccess"), "Company database staging: " + created.ReadProperty("Message"));
 
             Require(
                 File.Exists(Path.Combine(folder, "Company O'Brien", "accountmanagement.mdb")),

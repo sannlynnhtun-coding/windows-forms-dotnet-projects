@@ -13,30 +13,29 @@
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Shared\Presentation\FormPresentation.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Features\ShowPayrollDashboard\Form1.resx">
+    <EmbeddedResource Include="Features\Home\Dashboard\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
       <LogicalName>PayrollSystem.Form1.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetEmployees\frm_Employees.resx">
+    <EmbeddedResource Include="Features\People\Employees\frm_Employees.resx">
       <DependentUpon>frm_Employees.cs</DependentUpon>
       <LogicalName>PayrollSystem.frm_Employees.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\AuthenticateUser\frm_login.resx">
+    <EmbeddedResource Include="Features\Security\SignIn\frm_login.resx">
       <DependentUpon>frm_login.cs</DependentUpon>
       <LogicalName>PayrollSystem.frm_login.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetPayrollHistory\frm_Payroll.resx">
+    <EmbeddedResource Include="Features\Payroll\PayrollProcessing\frm_Payroll.resx">
       <DependentUpon>frm_Payroll.cs</DependentUpon>
       <LogicalName>PayrollSystem.frm_Payroll.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowPayrollReports\frm_reports.resx">
+    <EmbeddedResource Include="Features\Reports\PayrollReports\frm_reports.resx">
       <DependentUpon>frm_reports.cs</DependentUpon>
       <LogicalName>PayrollSystem.frm_reports.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetUsers\frm_user.resx">
+    <EmbeddedResource Include="Features\Administration\Users\frm_user.resx">
       <DependentUpon>frm_user.cs</DependentUpon>
       <LogicalName>PayrollSystem.frm_user.resources</LogicalName>
     </EmbeddedResource>
@@ -97,51 +96,52 @@
     <Compile Include="Shared\DatabaseConnections.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\AuthenticateUser\frm_login.cs">
+    <Compile Update="Features\Security\SignIn\frm_login.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\AuthenticateUser\frm_login.Designer.cs">
+    <Compile Update="Features\Security\SignIn\frm_login.Designer.cs">
       <DependentUpon>frm_login.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <Compile Include="Shared\Sql.cs" />
-    <Compile Include="Shared\PayrollCalculation.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\ShowPayrollDashboard\Form1.cs">
+    <Compile Update="Features\Home\Dashboard\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowPayrollDashboard\Form1.Designer.cs">
+    <Compile Update="Features\Home\Dashboard\Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetEmployees\frm_Employees.cs">
+    <Compile Update="Features\People\Employees\frm_Employees.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetEmployees\frm_Employees.Designer.cs">
+    <Compile Update="Features\People\Employees\frm_Employees.Designer.cs">
       <DependentUpon>frm_Employees.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetUsers\frm_user.cs">
+    <Compile Update="Features\Administration\Users\frm_user.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetUsers\frm_user.Designer.cs">
+    <Compile Update="Features\Administration\Users\frm_user.Designer.cs">
       <DependentUpon>frm_user.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetPayrollHistory\frm_Payroll.cs">
+    <Compile Update="Features\Payroll\PayrollProcessing\frm_Payroll.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetPayrollHistory\frm_Payroll.Designer.cs">
+    <Compile Update="Features\Payroll\PayrollProcessing\frm_Payroll.Designer.cs">
       <DependentUpon>frm_Payroll.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowPayrollReports\frm_reports.cs">
+    <Compile Update="Features\Reports\PayrollReports\frm_reports.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowPayrollReports\frm_reports.Designer.cs">
+    <Compile Update="Features\Reports\PayrollReports\frm_reports.Designer.cs">
       <DependentUpon>frm_reports.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs;Shared\DatabaseConnections.cs;Shared\DevCode.cs" />
   </ItemGroup>
 </Project>

@@ -16,51 +16,51 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Features\ShowLibraryDashboard\Form1.resx">
+    <EmbeddedResource Include="Features\Home\Dashboard\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.Form1.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetBooks\frmBooks.resx">
+    <EmbeddedResource Include="Features\Catalog\Books\frmBooks.resx">
       <DependentUpon>frmBooks.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frmBooks.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetBookLoans\frmBorrow.resx">
+    <EmbeddedResource Include="Features\Circulation\Borrowing\frmBorrow.resx">
       <DependentUpon>frmBorrow.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frmBorrow.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetBorrowers\frmBorrower.resx">
+    <EmbeddedResource Include="Features\People\Borrowers\frmBorrower.resx">
       <DependentUpon>frmBorrower.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frmBorrower.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetCategories\frmCategories.resx">
+    <EmbeddedResource Include="Features\Catalog\Categories\frmCategories.resx">
       <DependentUpon>frmCategories.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frmCategories.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\AuthenticateUser\frmLogin.resx">
+    <EmbeddedResource Include="Features\Security\SignIn\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frmLogin.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetActivityLogsReport\frmLogs.resx">
+    <EmbeddedResource Include="Features\Reports\ActivityLogs\frmLogs.resx">
       <DependentUpon>frmLogs.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frmLogs.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetOverdueLoans\frmOverdue.resx">
+    <EmbeddedResource Include="Features\Circulation\OverdueSettlement\frmOverdue.resx">
       <DependentUpon>frmOverdue.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frmOverdue.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowLibraryReports\frmReport.resx">
+    <EmbeddedResource Include="Features\Reports\LibraryReports\frmReport.resx">
       <DependentUpon>frmReport.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frmReport.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetReturnableLoans\frmReturned.resx">
+    <EmbeddedResource Include="Features\Circulation\Returns\frmReturned.resx">
       <DependentUpon>frmReturned.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frmReturned.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetLibraryUsers\frmUser.resx">
+    <EmbeddedResource Include="Features\Administration\Users\frmUser.resx">
       <DependentUpon>frmUser.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frmUser.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\AuthenticateUser\frm_login.resx">
+    <EmbeddedResource Include="Features\Security\SignIn\frm_login.resx">
       <DependentUpon>frm_login.cs</DependentUpon>
       <LogicalName>LibraryManagementSystem.frm_login.resources</LogicalName>
     </EmbeddedResource>
@@ -129,94 +129,92 @@
     <Compile Include="Shared\DatabaseConnections.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\AuthenticateUser\frmLogin.cs">
+    <Compile Update="Features\Security\SignIn\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\AuthenticateUser\frmLogin.Designer.cs">
+    <Compile Update="Features\Security\SignIn\frmLogin.Designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\AuthenticateUser\frm_login.cs">
+    <Compile Update="Features\Security\SignIn\frm_login.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\AuthenticateUser\frm_login.Designer.cs">
+    <Compile Update="Features\Security\SignIn\frm_login.Designer.cs">
       <DependentUpon>frm_login.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <Compile Include="Shared\Sql.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Shared\LoanRules.cs" />
-    <Compile Include="Shared\BookCopies.cs" />
-    <Compile Include="Shared\BorrowerPhotos.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Shared\FormUi.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\ShowLibraryDashboard\Form1.cs">
+    <Compile Update="Features\Home\Dashboard\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowLibraryDashboard\Form1.Designer.cs">
+    <Compile Update="Features\Home\Dashboard\Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetBooks\frmBooks.cs">
+    <Compile Update="Features\Catalog\Books\frmBooks.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetBooks\frmBooks.Designer.cs">
+    <Compile Update="Features\Catalog\Books\frmBooks.Designer.cs">
       <DependentUpon>frmBooks.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetBorrowers\frmBorrower.cs">
+    <Compile Update="Features\People\Borrowers\frmBorrower.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetBorrowers\frmBorrower.Designer.cs">
+    <Compile Update="Features\People\Borrowers\frmBorrower.Designer.cs">
       <DependentUpon>frmBorrower.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetCategories\frmCategories.cs">
+    <Compile Update="Features\Catalog\Categories\frmCategories.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetCategories\frmCategories.Designer.cs">
+    <Compile Update="Features\Catalog\Categories\frmCategories.Designer.cs">
       <DependentUpon>frmCategories.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetBookLoans\frmBorrow.cs">
+    <Compile Update="Features\Circulation\Borrowing\frmBorrow.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetBookLoans\frmBorrow.Designer.cs">
+    <Compile Update="Features\Circulation\Borrowing\frmBorrow.Designer.cs">
       <DependentUpon>frmBorrow.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetReturnableLoans\frmReturned.cs">
+    <Compile Update="Features\Circulation\Returns\frmReturned.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetReturnableLoans\frmReturned.Designer.cs">
+    <Compile Update="Features\Circulation\Returns\frmReturned.Designer.cs">
       <DependentUpon>frmReturned.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetOverdueLoans\frmOverdue.cs">
+    <Compile Update="Features\Circulation\OverdueSettlement\frmOverdue.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetOverdueLoans\frmOverdue.Designer.cs">
+    <Compile Update="Features\Circulation\OverdueSettlement\frmOverdue.Designer.cs">
       <DependentUpon>frmOverdue.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowLibraryReports\frmReport.cs">
+    <Compile Update="Features\Reports\LibraryReports\frmReport.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowLibraryReports\frmReport.Designer.cs">
+    <Compile Update="Features\Reports\LibraryReports\frmReport.Designer.cs">
       <DependentUpon>frmReport.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetActivityLogsReport\frmLogs.cs">
+    <Compile Update="Features\Reports\ActivityLogs\frmLogs.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetActivityLogsReport\frmLogs.Designer.cs">
+    <Compile Update="Features\Reports\ActivityLogs\frmLogs.Designer.cs">
       <DependentUpon>frmLogs.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetLibraryUsers\frmUser.cs">
+    <Compile Update="Features\Administration\Users\frmUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetLibraryUsers\frmUser.Designer.cs">
+    <Compile Update="Features\Administration\Users\frmUser.Designer.cs">
       <DependentUpon>frmUser.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs;Shared\DatabaseConnections.cs;Shared\DevCode.cs" />
   </ItemGroup>
 </Project>

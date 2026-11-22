@@ -1,35 +1,15 @@
-using LeaveManagementSystem.Features.ShowLeaveDashboard;
-using LeaveManagementSystem.Features.ShowLeaveReportPreview;
-using LeaveManagementSystem.Features.ApplyLeave;
-using LeaveManagementSystem.Features.DeleteUser;
-using LeaveManagementSystem.Features.UpdateUser;
-using LeaveManagementSystem.Features.CreateUser;
-using LeaveManagementSystem.Features.DeleteDepartment;
-using LeaveManagementSystem.Features.UpdateDepartment;
-using LeaveManagementSystem.Features.CreateDepartment;
-using LeaveManagementSystem.Features.DeletePosition;
-using LeaveManagementSystem.Features.UpdatePosition;
-using LeaveManagementSystem.Features.CreatePosition;
-using LeaveManagementSystem.Features.DeleteEmployee;
-using LeaveManagementSystem.Features.UpdateEmployee;
-using LeaveManagementSystem.Features.CreateEmployee;
-using LeaveManagementSystem.Features.GetNextLeaveNumber;
-using LeaveManagementSystem.Features.GetNextUserNumber;
-using LeaveManagementSystem.Features.GetNextEmployeeNumber;
-using LeaveManagementSystem.Features.FindReportEmployees;
-using LeaveManagementSystem.Features.GetEmployeeLeaveReport;
-using LeaveManagementSystem.Features.GetAllEmployeesReport;
-using LeaveManagementSystem.Features.GetSelectedEmployeeReport;
-using LeaveManagementSystem.Features.GetLeaveHistory;
-using LeaveManagementSystem.Features.GetUserDetails;
-using LeaveManagementSystem.Features.GetUsers;
-using LeaveManagementSystem.Features.GetPositions;
-using LeaveManagementSystem.Features.GetDepartments;
-using LeaveManagementSystem.Features.GetLeaveApplicants;
-using LeaveManagementSystem.Features.GetLeaveEmployee;
-using LeaveManagementSystem.Features.GetEmployeeDetails;
-using LeaveManagementSystem.Features.GetEmployees;
-using LeaveManagementSystem.Features.AuthenticateUser;
+using LeaveManagementSystem.Features.Administration.Maintenance;
+using LeaveManagementSystem.Features.Home.Dashboard;
+using LeaveManagementSystem.Shared.ReportPresentation;
+using LeaveManagementSystem.Features.Leave.LeaveApplications;
+using LeaveManagementSystem.Features.Administration.Users;
+using LeaveManagementSystem.Features.People.Departments;
+using LeaveManagementSystem.Features.People.Positions;
+using LeaveManagementSystem.Features.People.Employees;
+using LeaveManagementSystem.Features.Reports.LeaveReports;
+using LeaveManagementSystem.Features.Leave.LeaveHistory;
+using LeaveManagementSystem.Shared.EmploymentLookups;
+using LeaveManagementSystem.Features.Security.SignIn;
 using System;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -64,6 +44,8 @@ internal static class AppServices
         services.AddGetLeaveApplicantsFeature();
 
         services.AddGetDepartmentsFeature();
+
+        services.AddMaintenanceScreen();
 
         services.AddGetPositionsFeature();
 

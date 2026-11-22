@@ -15,51 +15,51 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Features\ShowBakeryDashboard\Form1.resx">
+    <EmbeddedResource Include="Features\Home\Dashboard\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.Form1.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\UpdateProduct\frmEditProduct.resx">
+    <EmbeddedResource Include="Features\Catalog\Products\frmEditProduct.resx">
       <DependentUpon>frmEditProduct.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmEditProduct.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowBakeryInventoryReports\frmInventoryReports.resx">
+    <EmbeddedResource Include="Features\Reports\InventoryReports\frmInventoryReports.resx">
       <DependentUpon>frmInventoryReports.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmInventoryReports.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetProducts\frmListofProducts.resx">
+    <EmbeddedResource Include="Features\Catalog\Products\frmListofProducts.resx">
       <DependentUpon>frmListofProducts.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmListofProducts.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetStockReceipts\frmListStockin.resx">
+    <EmbeddedResource Include="Features\Stock\StockReceipts\frmListStockin.resx">
       <DependentUpon>frmListStockin.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmListStockin.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetStockIssues\frmListStockout.resx">
+    <EmbeddedResource Include="Features\Stock\StockIssues\frmListStockout.resx">
       <DependentUpon>frmListStockout.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmListStockout.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\AuthenticateUser\frmLogin.resx">
+    <EmbeddedResource Include="Features\Security\SignIn\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmLogin.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowBakeryReportPreview\frmPrint.resx">
+    <EmbeddedResource Include="Shared\ReportPresentation\frmPrint.resx">
       <DependentUpon>frmPrint.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmPrint.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\CreateProduct\frmProduct.resx">
+    <EmbeddedResource Include="Features\Catalog\Products\frmProduct.resx">
       <DependentUpon>frmProduct.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmProduct.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ReceiveStock\frmStockin.resx">
+    <EmbeddedResource Include="Features\Stock\StockReceipts\frmStockin.resx">
       <DependentUpon>frmStockin.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmStockin.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\IssueStock\frmStockout.resx">
+    <EmbeddedResource Include="Features\Stock\StockIssues\frmStockout.resx">
       <DependentUpon>frmStockout.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmStockout.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetUsers\frmUser.resx">
+    <EmbeddedResource Include="Features\Administration\Users\frmUser.resx">
       <DependentUpon>frmUser.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmUser.resources</LogicalName>
     </EmbeddedResource>
@@ -132,88 +132,89 @@
     <Compile Include="Shared\DatabaseConnections.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\AuthenticateUser\frmLogin.cs">
+    <Compile Update="Features\Security\SignIn\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\AuthenticateUser\frmLogin.Designer.cs">
+    <Compile Update="Features\Security\SignIn\frmLogin.Designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <Compile Include="Shared\Sql.cs" />
-    <Compile Include="Shared\FormUi.cs" />
-    <Compile Include="Shared\StockRules.cs" />
+    <Compile Include="Shared\StockCalculations\StockRules.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\CreateProduct\frmProduct.cs">
+    <Compile Update="Features\Catalog\Products\frmProduct.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\CreateProduct\frmProduct.Designer.cs">
+    <Compile Update="Features\Catalog\Products\frmProduct.Designer.cs">
       <DependentUpon>frmProduct.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\UpdateProduct\frmEditProduct.cs">
+    <Compile Update="Features\Catalog\Products\frmEditProduct.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\UpdateProduct\frmEditProduct.Designer.cs">
+    <Compile Update="Features\Catalog\Products\frmEditProduct.Designer.cs">
       <DependentUpon>frmEditProduct.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetProducts\frmListofProducts.cs">
+    <Compile Update="Features\Catalog\Products\frmListofProducts.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetProducts\frmListofProducts.Designer.cs">
+    <Compile Update="Features\Catalog\Products\frmListofProducts.Designer.cs">
       <DependentUpon>frmListofProducts.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ReceiveStock\frmStockin.cs">
+    <Compile Update="Features\Stock\StockReceipts\frmStockin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ReceiveStock\frmStockin.Designer.cs">
+    <Compile Update="Features\Stock\StockReceipts\frmStockin.Designer.cs">
       <DependentUpon>frmStockin.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\IssueStock\frmStockout.cs">
+    <Compile Update="Features\Stock\StockIssues\frmStockout.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\IssueStock\frmStockout.Designer.cs">
+    <Compile Update="Features\Stock\StockIssues\frmStockout.Designer.cs">
       <DependentUpon>frmStockout.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetStockReceipts\frmListStockin.cs">
+    <Compile Update="Features\Stock\StockReceipts\frmListStockin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetStockReceipts\frmListStockin.Designer.cs">
+    <Compile Update="Features\Stock\StockReceipts\frmListStockin.Designer.cs">
       <DependentUpon>frmListStockin.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetStockIssues\frmListStockout.cs">
+    <Compile Update="Features\Stock\StockIssues\frmListStockout.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetStockIssues\frmListStockout.Designer.cs">
+    <Compile Update="Features\Stock\StockIssues\frmListStockout.Designer.cs">
       <DependentUpon>frmListStockout.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetUsers\frmUser.cs">
+    <Compile Update="Features\Administration\Users\frmUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetUsers\frmUser.Designer.cs">
+    <Compile Update="Features\Administration\Users\frmUser.Designer.cs">
       <DependentUpon>frmUser.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowBakeryInventoryReports\frmInventoryReports.cs">
+    <Compile Update="Features\Reports\InventoryReports\frmInventoryReports.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowBakeryInventoryReports\frmInventoryReports.Designer.cs">
+    <Compile Update="Features\Reports\InventoryReports\frmInventoryReports.Designer.cs">
       <DependentUpon>frmInventoryReports.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowBakeryReportPreview\frmPrint.cs">
+    <Compile Update="Shared\ReportPresentation\frmPrint.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowBakeryReportPreview\frmPrint.Designer.cs">
+    <Compile Update="Shared\ReportPresentation\frmPrint.Designer.cs">
       <DependentUpon>frmPrint.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowBakeryDashboard\Form1.cs">
+    <Compile Update="Features\Home\Dashboard\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowBakeryDashboard\Form1.Designer.cs">
+    <Compile Update="Features\Home\Dashboard\Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs;Shared\DatabaseConnections.cs;Shared\StockCalculations\StockRules.cs;Shared\DevCode.cs" />
   </ItemGroup>
 </Project>

@@ -1,3 +1,4 @@
+using Shared;
 using System;
 using System.Data;
 using System.Data.Common;
@@ -10,8 +11,7 @@ internal static class PlotAccounting
     {
         #region Rebuild
 
-        var rows = Sql.Read(
-            connection,
+        var rows = connection.ReadTable(
             transaction,
             "SELECT PLOTSELLDATE,TOTALAMOUNT,BOOKINGAMOUNT,AGREEMENTAMOUNT FROM PlotSell WHERE PLOTSELLID=@id",
             ("@id", plot));
@@ -20,8 +20,7 @@ internal static class PlotAccounting
             row["AGREEMENTAMOUNT"]), balance = total;
         DateTime date = Convert.ToDateTime(row["PLOTSELLDATE"]);
 
-        using (var clear = Sql.Command(
-            connection,
+        using (var clear = connection.CreateSqlCommand(
             transaction,
             "DELETE FROM Ledger WHERE PLOTSELLID=@id",
             ("@id", plot)))
@@ -37,8 +36,7 @@ internal static class PlotAccounting
 
             #region Prepare entry
 
-            using var entry = Sql.Command(
-                connection,
+            using var entry = connection.CreateSqlCommand(
                 transaction,
                 "INSERT INTO Ledger(PLOTSELLID,VOUCHERDATE,VOUCHERTYPE,VOUCHERNO,DEBIT,CREDIT,BAL) VALUES(@plot,@date,@type,@voucher,@debit,@credit,@balance)",
                 ("@plot", plot),
@@ -64,8 +62,7 @@ internal static class PlotAccounting
 
         Post(date, "AGREEMENT AMOUNT", plot, 0, agreement);
 
-        var receipts = Sql.Read(
-            connection,
+        var receipts = connection.ReadTable(
             transaction,
             "SELECT RECEIPTID,RECEIPTDATE,INSTALLMENTNO,AMOUNT FROM Receipt WHERE PLOTSELLID=@plot ORDER BY RECEIPTDATE,RECEIPTID",
             ("@plot", plot));
@@ -78,8 +75,7 @@ internal static class PlotAccounting
                 0,
                 Convert.ToInt32(receipt["AMOUNT"]));
 
-        using (var update = Sql.Command(
-            connection,
+        using (var update = connection.CreateSqlCommand(
             transaction,
             "UPDATE PlotSell SET TOTALPAIDAMOUNT=@paid,BALANCEAMOUNT=@balance WHERE PLOTSELLID=@plot",
             ("@paid", checked(total - balance)),
@@ -87,8 +83,7 @@ internal static class PlotAccounting
             ("@plot", plot)))
             update.ExecuteNonQuery();
 
-        var installments = Sql.Read(
-            connection,
+        var installments = connection.ReadTable(
             transaction,
             "SELECT INSTALLMENTNO,INSTALLMENT FROM Installment WHERE PLOTSELLID=@plot",
             ("@plot", plot));
@@ -101,8 +96,7 @@ internal static class PlotAccounting
                 if (Convert.ToInt32(receipt["INSTALLMENTNO"]) == number)
                     paid = checked(paid + Convert.ToInt32(receipt["AMOUNT"]));
 
-            using var status = Sql.Command(
-                connection,
+            using var status = connection.CreateSqlCommand(
                 transaction,
                 "UPDATE Installment SET PAIDSTATUS=@status WHERE PLOTSELLID=@plot AND INSTALLMENTNO=@number",
                 ("@status", paid >= Convert.ToInt32(installment["INSTALLMENT"]) ? "PAID" : "UNPAID"),

@@ -22,9 +22,9 @@ Open [WindowsFormsSystem.slnx](WindowsFormsSystem.slnx) to work with all applica
 
 ## Architecture
 
-The supplied micro-feature vertical-slice rule now applies to existing code in all 13 applications and to future changes. Read [rules.md](rules.md) and the [architecture guide](architecture/README.md). The original specification is preserved at [SKILL.md](architecture/micro-feature-vertical-slice/SKILL.md).
+The global complete-workflow rules apply to existing code in all 13 applications and to future changes. Read [rules.md](rules.md) and the [architecture guide](architecture/README.md). The original action-per-folder specification is preserved as historical material at [SKILL.md](architecture/micro-feature-vertical-slice/SKILL.md).
 
-Business actions live under `Features/<Action>/` with dedicated immutable request/response records, a result-returning service, an explicit `Add<Action>Feature()` registration, and thin WinForms entry points. `Shared/AppServices.cs` composes each application. Form resources and designer layouts retain their original identities.
+Business actions live directly under `Features/<Group>/<Workflow>/` as `<Workflow><Action>Service.cs`, with immutable contracts in `<Workflow>Models.cs`, explicit action registrations, and thin WinForms entry points. Shared capabilities have one owner under `Shared/`. `Shared/AppServices.cs` composes each application. Form resources and designer layouts retain their original identities.
 
 All 13 applications pass the [architecture inventory](architecture/migration-status.json): no SQL or EF access remains in form handlers, and no legacy horizontal business/data layers remain in use. Existing ADO.NET and EF6 providers are retained; EF Core has not been introduced.
 
@@ -74,12 +74,16 @@ The existing SQL Server connection strings explicitly use `Encrypt=Optional` to 
 
 ```powershell
 python tooling/audit_architecture.py
+python -m unittest discover -s tooling -p test_architecture_audit.py
+dotnet run --project tooling/CodeFormattingSystem -- .
 dotnet build WindowsFormsSystem.slnx -c Debug -warnaserror
 dotnet build WindowsFormsSystem.slnx -c Release -warnaserror
 dotnet build tooling/MigrationValidationSystem -c Release -warnaserror
 python validate_runtime.py
 python build_all.py --solutions --rebuild
 ```
+
+The 387 existing actions are owned by 113 complete menu workflows under `Features/<Group>/<Workflow>/`, with shared capabilities under one shared owner. See the [ownership map](architecture/workflow-ownership.json) and [architecture guide](architecture/README.md). Receiver helpers live in each owning project’s `Shared/DevCode.cs`.
 
 The feature checks verify result statuses, immutable feature models, service boundaries, authentication parameter binding and failures, calculations, and transaction behavior. SQLite member CRUD and Real Estate accounting workflows run against disposable databases. Four populated Real Estate Crystal reports are exported to verify their data bindings, including the receipt template’s `Plotdetail` table name.
 

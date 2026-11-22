@@ -49,15 +49,15 @@
       <DependentUpon>rptReceipt.rpt</DependentUpon>
       <SubType>Component</SubType>
     </Compile>
-    <EmbeddedResource Include="Features\CreateServiceCall\CALLRECORDER.resx">
+    <EmbeddedResource Include="Features\Service\ServiceCalls\CALLRECORDER.resx">
       <DependentUpon>CALLRECORDER.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.CALLRECORDER.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetServiceCallsReport\CallRecorderReport.resx">
+    <EmbeddedResource Include="Features\Reports\ServiceCallReports\CallRecorderReport.resx">
       <DependentUpon>CallRecorderReport.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.CallRecorderReport.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\CreateCompany\COMPANY.resx">
+    <EmbeddedResource Include="Features\Administration\Companies\COMPANY.resx">
       <DependentUpon>COMPANY.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.COMPANY.resources</LogicalName>
     </EmbeddedResource>
@@ -71,75 +71,75 @@
       <LastGenOutput>rptVatInvoice.cs</LastGenOutput>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetCustomerEditor\CUSTOMER.resx">
+    <EmbeddedResource Include="Features\People\Customers\CUSTOMER.resx">
       <DependentUpon>CUSTOMER.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.CUSTOMER.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetCustomerAccountEditor\CUSTOMERENTRY.resx">
+    <EmbeddedResource Include="Features\Accounts\CustomerAccounts\CUSTOMERENTRY.resx">
       <DependentUpon>CUSTOMERENTRY.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.CUSTOMERENTRY.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowELECTRICINVOICEScreen\ELECTRICINVOICE.resx">
+    <EmbeddedResource Include="Features\Sales\ElectricInvoices\ELECTRICINVOICE.resx">
       <DependentUpon>ELECTRICINVOICE.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.ELECTRICINVOICE.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\BackupCompanyDatabase\frmBackup.resx">
+    <EmbeddedResource Include="Features\Administration\DatabaseBackup\frmBackup.resx">
       <DependentUpon>frmBackup.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.frmBackup.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowEstateReportPreview\frmReport.resx">
+    <EmbeddedResource Include="Shared\ReportPresentation\frmReport.resx">
       <DependentUpon>frmReport.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.frmReport.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowGlassPurchaseScreen\GlassPurchase.resx">
+    <EmbeddedResource Include="Features\Purchasing\GlassPurchases\GlassPurchase.resx">
       <DependentUpon>GlassPurchase.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.GlassPurchase.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetGroupEditor\GROUP.resx">
+    <EmbeddedResource Include="Features\Catalog\Groups\GROUP.resx">
       <DependentUpon>GROUP.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.GROUP.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetPlotLedger\Ledger.resx">
+    <EmbeddedResource Include="Features\Plots\PlotLedger\Ledger.resx">
       <DependentUpon>Ledger.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.Ledger.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetAccountLedger\LEDGERAM.resx">
+    <EmbeddedResource Include="Features\Accounts\AccountLedger\LEDGERAM.resx">
       <DependentUpon>LEDGERAM.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.LEDGERAM.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\AuthenticateUser\Login.resx">
+    <EmbeddedResource Include="Features\Security\SignIn\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.Login.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowEstateDashboard\MAINFORM.resx">
+    <EmbeddedResource Include="Features\Home\Dashboard\MAINFORM.resx">
       <DependentUpon>MAINFORM.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.MAINFORM.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowOPTICALPURCHASEScreen\OPTICALPURCHASE.resx">
+    <EmbeddedResource Include="Features\Purchasing\OpticalPurchases\OPTICALPURCHASE.resx">
       <DependentUpon>OPTICALPURCHASE.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.OPTICALPURCHASE.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowOPTICALSALEScreen\OPTICALSALE.resx">
+    <EmbeddedResource Include="Features\Sales\OpticalSales\OPTICALSALE.resx">
       <DependentUpon>OPTICALSALE.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.OPTICALSALE.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\RecordQuickPayment\PAYMENT.resx">
+    <EmbeddedResource Include="Features\Accounts\QuickPayments\PAYMENT.resx">
       <DependentUpon>PAYMENT.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.PAYMENT.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\CreatePlotSale\PLOTSELL.resx">
+    <EmbeddedResource Include="Features\Plots\PlotSales\PLOTSELL.resx">
       <DependentUpon>PLOTSELL.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.PLOTSELL.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetPlotSales\PLOTSELLDETAIL.resx">
+    <EmbeddedResource Include="Features\Plots\PlotSales\PLOTSELLDETAIL.resx">
       <DependentUpon>PLOTSELLDETAIL.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.PLOTSELLDETAIL.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetProductCompanyEditor\PRODUCTCOMPANY.resx">
+    <EmbeddedResource Include="Features\Catalog\ProductCompanies\PRODUCTCOMPANY.resx">
       <DependentUpon>PRODUCTCOMPANY.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.PRODUCTCOMPANY.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetEstateItems\PRODUCTCREATION.resx">
+    <EmbeddedResource Include="Features\Catalog\Items\PRODUCTCREATION.resx">
       <DependentUpon>PRODUCTCREATION.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.PRODUCTCREATION.resources</LogicalName>
     </EmbeddedResource>
@@ -153,19 +153,19 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="Features\CreatePurchaseInvoice\Purchase.resx">
+    <EmbeddedResource Include="Features\Purchasing\PurchaseInvoices\Purchase.resx">
       <DependentUpon>Purchase.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.Purchase.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\RecordPlotReceipt\RECEIPT.resx">
+    <EmbeddedResource Include="Features\Plots\PlotReceipts\RECEIPT.resx">
       <DependentUpon>RECEIPT.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.RECEIPT.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetPlotReceipts\RECEIPTDETAIL.resx">
+    <EmbeddedResource Include="Features\Plots\PlotReceipts\RECEIPTDETAIL.resx">
       <DependentUpon>RECEIPTDETAIL.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.RECEIPTDETAIL.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\RecordQuickReceipt\RECEIPTIT.resx">
+    <EmbeddedResource Include="Features\Accounts\QuickReceipts\RECEIPTIT.resx">
       <DependentUpon>RECEIPTIT.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.RECEIPTIT.resources</LogicalName>
     </EmbeddedResource>
@@ -179,27 +179,27 @@
       <LastGenOutput>rptReceipt.cs</LastGenOutput>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\CreateSaleInvoice\SALESINVOICEcs.resx">
+    <EmbeddedResource Include="Features\Sales\SaleInvoices\SALESINVOICEcs.resx">
       <DependentUpon>SALESINVOICEcs.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.SALESINVOICEcs.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetCompanies\SELECTCOMPANY.resx">
+    <EmbeddedResource Include="Features\Administration\Companies\SELECTCOMPANY.resx">
       <DependentUpon>SELECTCOMPANY.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.SELECTCOMPANY.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetEstateStock\STOCKcs.resx">
+    <EmbeddedResource Include="Features\Stock\StockBalances\STOCKcs.resx">
       <DependentUpon>STOCKcs.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.STOCKcs.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetSupplierEditor\SUPPLIER.resx">
+    <EmbeddedResource Include="Features\Accounts\Suppliers\SUPPLIER.resx">
       <DependentUpon>SUPPLIER.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.SUPPLIER.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetTaxEditor\TAX.resx">
+    <EmbeddedResource Include="Features\Catalog\Taxes\TAX.resx">
       <DependentUpon>TAX.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.TAX.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetUnitEditor\UNIT.resx">
+    <EmbeddedResource Include="Features\Catalog\Units\UNIT.resx">
       <DependentUpon>UNIT.cs</DependentUpon>
       <LogicalName>RealEstateManagementSystem.UNIT.resources</LogicalName>
     </EmbeddedResource>
@@ -268,70 +268,67 @@
     <Compile Include="Shared\DatabaseConnections.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\AuthenticateUser\Login.cs">
+    <Compile Update="Features\Security\SignIn\Login.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\AuthenticateUser\Login.Designer.cs">
+    <Compile Update="Features\Security\SignIn\Login.Designer.cs">
       <DependentUpon>Login.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <Compile Include="Shared\Sql.cs" />
-    <Compile Include="Shared\FormUi.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\GetGroupEditor\GROUP.cs">
+    <Compile Update="Features\Catalog\Groups\GROUP.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetGroupEditor\GROUP.Designer.cs">
+    <Compile Update="Features\Catalog\Groups\GROUP.Designer.cs">
       <DependentUpon>GROUP.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetProductCompanyEditor\PRODUCTCOMPANY.cs">
+    <Compile Update="Features\Catalog\ProductCompanies\PRODUCTCOMPANY.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetProductCompanyEditor\PRODUCTCOMPANY.Designer.cs">
+    <Compile Update="Features\Catalog\ProductCompanies\PRODUCTCOMPANY.Designer.cs">
       <DependentUpon>PRODUCTCOMPANY.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetUnitEditor\UNIT.cs">
+    <Compile Update="Features\Catalog\Units\UNIT.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetUnitEditor\UNIT.Designer.cs">
+    <Compile Update="Features\Catalog\Units\UNIT.Designer.cs">
       <DependentUpon>UNIT.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetTaxEditor\TAX.cs">
+    <Compile Update="Features\Catalog\Taxes\TAX.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetTaxEditor\TAX.Designer.cs">
+    <Compile Update="Features\Catalog\Taxes\TAX.Designer.cs">
       <DependentUpon>TAX.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetCustomerEditor\CUSTOMER.cs">
+    <Compile Update="Features\People\Customers\CUSTOMER.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetCustomerEditor\CUSTOMER.Designer.cs">
+    <Compile Update="Features\People\Customers\CUSTOMER.Designer.cs">
       <DependentUpon>CUSTOMER.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetSupplierEditor\SUPPLIER.cs">
+    <Compile Update="Features\Accounts\Suppliers\SUPPLIER.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetSupplierEditor\SUPPLIER.Designer.cs">
+    <Compile Update="Features\Accounts\Suppliers\SUPPLIER.Designer.cs">
       <DependentUpon>SUPPLIER.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetCustomerAccountEditor\CUSTOMERENTRY.cs">
+    <Compile Update="Features\Accounts\CustomerAccounts\CUSTOMERENTRY.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetCustomerAccountEditor\CUSTOMERENTRY.Designer.cs">
+    <Compile Update="Features\Accounts\CustomerAccounts\CUSTOMERENTRY.Designer.cs">
       <DependentUpon>CUSTOMERENTRY.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Shared\RecordNumbers.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\GetEstateItems\PRODUCTCREATION.cs">
+    <Compile Update="Features\Catalog\Items\PRODUCTCREATION.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetEstateItems\PRODUCTCREATION.Designer.cs">
+    <Compile Update="Features\Catalog\Items\PRODUCTCREATION.Designer.cs">
       <DependentUpon>PRODUCTCREATION.cs</DependentUpon>
     </Compile>
   </ItemGroup>
@@ -339,58 +336,58 @@
     <Compile Include="Shared\CompanyFiles.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\CreateCompany\COMPANY.cs">
+    <Compile Update="Features\Administration\Companies\COMPANY.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\CreateCompany\COMPANY.Designer.cs">
+    <Compile Update="Features\Administration\Companies\COMPANY.Designer.cs">
       <DependentUpon>COMPANY.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetCompanies\SELECTCOMPANY.cs">
+    <Compile Update="Features\Administration\Companies\SELECTCOMPANY.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetCompanies\SELECTCOMPANY.Designer.cs">
+    <Compile Update="Features\Administration\Companies\SELECTCOMPANY.Designer.cs">
       <DependentUpon>SELECTCOMPANY.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\BackupCompanyDatabase\frmBackup.cs">
+    <Compile Update="Features\Administration\DatabaseBackup\frmBackup.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\BackupCompanyDatabase\frmBackup.Designer.cs">
+    <Compile Update="Features\Administration\DatabaseBackup\frmBackup.Designer.cs">
       <DependentUpon>frmBackup.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetPlotSales\PLOTSELLDETAIL.cs">
+    <Compile Update="Features\Plots\PlotSales\PLOTSELLDETAIL.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetPlotSales\PLOTSELLDETAIL.Designer.cs">
+    <Compile Update="Features\Plots\PlotSales\PLOTSELLDETAIL.Designer.cs">
       <DependentUpon>PLOTSELLDETAIL.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetPlotReceipts\RECEIPTDETAIL.cs">
+    <Compile Update="Features\Plots\PlotReceipts\RECEIPTDETAIL.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetPlotReceipts\RECEIPTDETAIL.Designer.cs">
+    <Compile Update="Features\Plots\PlotReceipts\RECEIPTDETAIL.Designer.cs">
       <DependentUpon>RECEIPTDETAIL.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetEstateStock\STOCKcs.cs">
+    <Compile Update="Features\Stock\StockBalances\STOCKcs.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetEstateStock\STOCKcs.Designer.cs">
+    <Compile Update="Features\Stock\StockBalances\STOCKcs.Designer.cs">
       <DependentUpon>STOCKcs.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetServiceCallsReport\CallRecorderReport.cs">
+    <Compile Update="Features\Reports\ServiceCallReports\CallRecorderReport.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetServiceCallsReport\CallRecorderReport.Designer.cs">
+    <Compile Update="Features\Reports\ServiceCallReports\CallRecorderReport.Designer.cs">
       <DependentUpon>CallRecorderReport.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\RecordQuickPayment\PAYMENT.cs">
+    <Compile Update="Features\Accounts\QuickPayments\PAYMENT.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\RecordQuickPayment\PAYMENT.Designer.cs">
+    <Compile Update="Features\Accounts\QuickPayments\PAYMENT.Designer.cs">
       <DependentUpon>PAYMENT.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\RecordQuickReceipt\RECEIPTIT.cs">
+    <Compile Update="Features\Accounts\QuickReceipts\RECEIPTIT.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\RecordQuickReceipt\RECEIPTIT.Designer.cs">
+    <Compile Update="Features\Accounts\QuickReceipts\RECEIPTIT.Designer.cs">
       <DependentUpon>RECEIPTIT.cs</DependentUpon>
     </Compile>
   </ItemGroup>
@@ -398,96 +395,98 @@
     <Compile Include="Shared\InvoiceRules.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Shared\PlotRules.cs" />
     <Compile Include="Shared\PlotAccounting.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\CreatePurchaseInvoice\Purchase.cs">
+    <Compile Update="Features\Purchasing\PurchaseInvoices\Purchase.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\CreatePurchaseInvoice\Purchase.Designer.cs">
+    <Compile Update="Features\Purchasing\PurchaseInvoices\Purchase.Designer.cs">
       <DependentUpon>Purchase.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\CreateSaleInvoice\SALESINVOICEcs.cs">
+    <Compile Update="Features\Sales\SaleInvoices\SALESINVOICEcs.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\CreateSaleInvoice\SALESINVOICEcs.Designer.cs">
+    <Compile Update="Features\Sales\SaleInvoices\SALESINVOICEcs.Designer.cs">
       <DependentUpon>SALESINVOICEcs.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\CreatePlotSale\PLOTSELL.cs">
+    <Compile Update="Features\Plots\PlotSales\PLOTSELL.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\CreatePlotSale\PLOTSELL.Designer.cs">
+    <Compile Update="Features\Plots\PlotSales\PLOTSELL.Designer.cs">
       <DependentUpon>PLOTSELL.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\RecordPlotReceipt\RECEIPT.cs">
+    <Compile Update="Features\Plots\PlotReceipts\RECEIPT.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\RecordPlotReceipt\RECEIPT.Designer.cs">
+    <Compile Update="Features\Plots\PlotReceipts\RECEIPT.Designer.cs">
       <DependentUpon>RECEIPT.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetPlotLedger\Ledger.cs">
+    <Compile Update="Features\Plots\PlotLedger\Ledger.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetPlotLedger\Ledger.Designer.cs">
+    <Compile Update="Features\Plots\PlotLedger\Ledger.Designer.cs">
       <DependentUpon>Ledger.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetAccountLedger\LEDGERAM.cs">
+    <Compile Update="Features\Accounts\AccountLedger\LEDGERAM.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetAccountLedger\LEDGERAM.Designer.cs">
+    <Compile Update="Features\Accounts\AccountLedger\LEDGERAM.Designer.cs">
       <DependentUpon>LEDGERAM.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\CreateServiceCall\CALLRECORDER.cs">
+    <Compile Update="Features\Service\ServiceCalls\CALLRECORDER.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\CreateServiceCall\CALLRECORDER.Designer.cs">
+    <Compile Update="Features\Service\ServiceCalls\CALLRECORDER.Designer.cs">
       <DependentUpon>CALLRECORDER.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\ShowELECTRICINVOICEScreen\ELECTRICINVOICE.cs">
+    <Compile Update="Features\Sales\ElectricInvoices\ELECTRICINVOICE.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowELECTRICINVOICEScreen\ELECTRICINVOICE.Designer.cs">
+    <Compile Update="Features\Sales\ElectricInvoices\ELECTRICINVOICE.Designer.cs">
       <DependentUpon>ELECTRICINVOICE.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowEstateReportPreview\frmReport.cs">
+    <Compile Update="Shared\ReportPresentation\frmReport.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowEstateReportPreview\frmReport.Designer.cs">
+    <Compile Update="Shared\ReportPresentation\frmReport.Designer.cs">
       <DependentUpon>frmReport.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowGlassPurchaseScreen\GlassPurchase.cs">
+    <Compile Update="Features\Purchasing\GlassPurchases\GlassPurchase.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowGlassPurchaseScreen\GlassPurchase.Designer.cs">
+    <Compile Update="Features\Purchasing\GlassPurchases\GlassPurchase.Designer.cs">
       <DependentUpon>GlassPurchase.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowEstateDashboard\MAINFORM.cs">
+    <Compile Update="Features\Home\Dashboard\MAINFORM.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowEstateDashboard\MAINFORM.Designer.cs">
+    <Compile Update="Features\Home\Dashboard\MAINFORM.Designer.cs">
       <DependentUpon>MAINFORM.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowOPTICALPURCHASEScreen\OPTICALPURCHASE.cs">
+    <Compile Update="Features\Purchasing\OpticalPurchases\OPTICALPURCHASE.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowOPTICALPURCHASEScreen\OPTICALPURCHASE.Designer.cs">
+    <Compile Update="Features\Purchasing\OpticalPurchases\OPTICALPURCHASE.Designer.cs">
       <DependentUpon>OPTICALPURCHASE.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowOPTICALSALEScreen\OPTICALSALE.cs">
+    <Compile Update="Features\Sales\OpticalSales\OPTICALSALE.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowOPTICALSALEScreen\OPTICALSALE.Designer.cs">
+    <Compile Update="Features\Sales\OpticalSales\OPTICALSALE.Designer.cs">
       <DependentUpon>OPTICALSALE.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs;Shared\DatabaseConnections.cs;Shared\RecordNumbers.cs;Shared\CompanyFiles.cs;Shared\InvoiceRules.cs;Features\Plots\PlotSales\PlotRules.cs;Shared\PlotAccounting.cs;Shared\DevCode.cs" />
   </ItemGroup>
 </Project>

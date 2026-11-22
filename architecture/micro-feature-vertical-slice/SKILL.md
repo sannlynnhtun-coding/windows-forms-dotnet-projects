@@ -5,6 +5,8 @@ description: Architect, scaffold, and refactor C# and .NET solutions (Console, W
 
 # Micro-Level Feature-Based Vertical Slice Architecture
 
+> Historical source specification. Current repository work follows the global complete-workflow rules and [repository rules](../../rules.md), with ownership recorded in [workflow-ownership.json](../workflow-ownership.json). Preserve this document as the original migration reference; do not use its action-per-folder layout to split the current menu workflows.
+
 Organize C# and .NET applications into granular, single-use-case feature folders (`Features/<UseCase>/`) rather than broad macro-level domain buckets (`Features/Orders/`) or horizontal technical layers (`Controllers/`, `Services/`, `Repositories/`).
 
 ## When to Use

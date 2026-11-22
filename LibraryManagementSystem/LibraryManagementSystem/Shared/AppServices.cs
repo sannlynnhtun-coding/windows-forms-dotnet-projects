@@ -1,41 +1,16 @@
-using LibraryManagementSystem.Features.ShowLibraryReports;
-using LibraryManagementSystem.Features.ShowLibraryDashboard;
-using LibraryManagementSystem.Features.CalculateOverdueFee;
-using LibraryManagementSystem.Features.SettleOverdueLoan;
-using LibraryManagementSystem.Features.ReturnBook;
-using LibraryManagementSystem.Features.BorrowBook;
-using LibraryManagementSystem.Features.DeactivateBorrower;
-using LibraryManagementSystem.Features.UpdateBorrower;
-using LibraryManagementSystem.Features.CreateBorrower;
-using LibraryManagementSystem.Features.DeleteLibraryUser;
-using LibraryManagementSystem.Features.UpdateLibraryUser;
-using LibraryManagementSystem.Features.CreateLibraryUser;
-using LibraryManagementSystem.Features.DeleteCategory;
-using LibraryManagementSystem.Features.UpdateCategory;
-using LibraryManagementSystem.Features.CreateCategory;
-using LibraryManagementSystem.Features.DeleteBook;
-using LibraryManagementSystem.Features.UpdateBook;
-using LibraryManagementSystem.Features.CreateBook;
-using LibraryManagementSystem.Features.GetLoanOverdueDuration;
-using LibraryManagementSystem.Features.GetBorrowingOptions;
-using LibraryManagementSystem.Features.GetOverdueBooksReport;
-using LibraryManagementSystem.Features.GetReturnedBooksReport;
-using LibraryManagementSystem.Features.GetBorrowedBooksReport;
-using LibraryManagementSystem.Features.GetBookCopyCountReport;
-using LibraryManagementSystem.Features.GetBookCatalogReport;
-using LibraryManagementSystem.Features.GetActivityLogsReport;
-using LibraryManagementSystem.Features.GetLibraryUsers;
-using LibraryManagementSystem.Features.GetOverdueLoans;
-using LibraryManagementSystem.Features.GetLoanDetails;
-using LibraryManagementSystem.Features.GetReturnedBooks;
-using LibraryManagementSystem.Features.GetReturnableLoans;
-using LibraryManagementSystem.Features.GetBookLoans;
-using LibraryManagementSystem.Features.GetBorrowerDetails;
-using LibraryManagementSystem.Features.GetBorrowers;
-using LibraryManagementSystem.Features.GetCategories;
-using LibraryManagementSystem.Features.GetBookDetails;
-using LibraryManagementSystem.Features.GetBooks;
-using LibraryManagementSystem.Features.AuthenticateUser;
+using LibraryManagementSystem.Shared.ActivityLogReads;
+using LibraryManagementSystem.Features.Reports.LibraryReports;
+using LibraryManagementSystem.Features.Home.Dashboard;
+using LibraryManagementSystem.Features.Circulation.OverdueSettlement;
+using LibraryManagementSystem.Features.Circulation.Returns;
+using LibraryManagementSystem.Features.Circulation.Borrowing;
+using LibraryManagementSystem.Features.People.Borrowers;
+using LibraryManagementSystem.Features.Administration.Users;
+using LibraryManagementSystem.Features.Catalog.Categories;
+using LibraryManagementSystem.Features.Catalog.Books;
+using LibraryManagementSystem.Features.Reports.ActivityLogs;
+using LibraryManagementSystem.Shared.LibraryLookups;
+using LibraryManagementSystem.Features.Security.SignIn;
 using System;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -60,7 +35,7 @@ internal static class AppServices
         services.AddSingleton<TimeProvider>(TimeProvider.System);
 
         services.AddSingleton(
-            new LibraryManagementSystem.Shared.BorrowerPhotos(
+            new LibraryManagementSystem.Features.People.Borrowers.BorrowerPhotos(
             System.IO.Path.Combine(
             AppContext.BaseDirectory,
             "BorrowerPhoto")));
@@ -70,6 +45,8 @@ internal static class AppServices
         services.AddGetBooksFeature();
 
         services.AddGetBookDetailsFeature();
+
+        services.AddCategoriesScreen();
 
         services.AddGetCategoriesFeature();
 
@@ -88,6 +65,8 @@ internal static class AppServices
         services.AddGetOverdueLoansFeature();
 
         services.AddGetLibraryUsersFeature();
+
+        services.AddActivityLogsScreen();
 
         services.AddGetActivityLogsReportFeature();
 

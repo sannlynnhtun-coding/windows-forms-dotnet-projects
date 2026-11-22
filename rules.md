@@ -2,14 +2,18 @@
 
 These rules apply to all 13 Windows Forms applications and their supporting projects.
 
-## Micro-feature vertical slices
+The global rules at `C:/Users/Sann Lynn Htun/.codex/rules.md` apply in full. The conventions below adapt their workflow structure to these existing Windows Forms applications.
 
-- Organize application behavior by concrete use case under `Features/<ActionName>/`. A folder represents one action, not an entire domain or an assortment of CRUD operations.
-- Keep each feature's immutable request and response records, business service, registration, and thin WinForms entry point together. Use `<ActionName>Request`, `<ActionName>Response`, and `<ActionName>Service`.
+## Complete menu workflows
+
+- Organize application behavior under `Features/<Group>/<Workflow>/`. Keep the starting screen, subsequent screens, action services, contracts, and success/failure handling for one complete menu workflow together. Keep independent workflows separate, including independent workflows hosted by a common maintenance shell.
+- Put action services directly in the workflow folder as `<Workflow><ActionName>Service.cs`. Use the existing action identifier as the public service method name; do not use a generic `Execute` method or append `Async` to an agreed action identifier.
+- Keep the workflow's named immutable `<ActionName>Request` and `<ActionName>Response` records in `<Workflow>Models.cs`. Keep partial WinForms entry points beside their owning services. Preserve the forms' CLR namespaces, designer event bindings, resource identities, and layouts. These hosts have no web controllers or Razor pages to introduce.
 - Keep presentation, binding, confirmation dialogs, and navigation in the WinForms entry point. Business validation and database operations belong in the feature service.
 - Every feature service operation returns `Shared.Result<TResponse>`. Use the supplied `EnumRespType` statuses and boolean helpers. Read `result.Data` and display `result.Message`; expected failures are results, not exceptions.
-- Do not share feature request/response DTOs or inject one feature service into another. Put reusable domain rules and focused infrastructure in `Shared/`.
-- Register each feature through an explicit `Add<ActionName>Feature()` extension and call registrations from the composition root. Do not use MediatR, Scrutor, assembly scanning, or reflection-based feature discovery.
+- Do not inject one action service into another or reuse workflow DTOs across unrelated workflows. Give shared lookup/calculation capabilities one explicit owner under `Shared/<Capability>/`, including their own contracts and registrations. Put domain policy used by one workflow with that workflow; keep genuinely shared domain policy under one shared owner.
+- Register each action through its existing explicit `Add<ActionName>Feature()` extension and call registrations from the composition root. Register starting screens in their owning workflow. Preserve registration order and lifetimes. Do not use MediatR, Scrutor, assembly scanning, or reflection-based feature discovery in application dispatch.
+- Put reusable helpers with natural receivers in each owning project's `Shared/DevCode.cs`, using `namespace Shared` and `public static class DevCode`. Group extensions by purpose, call them with receiver syntax, and retain each application's provider and null-handling behavior. Keep application-specific domain operations with their established owner.
 - Inject dependencies through constructors. Services must not depend on WinForms controls or use message boxes.
 - Pass cancellation tokens through asynchronous I/O. Use transactions for multi-table writes.
 
@@ -29,7 +33,7 @@ These rules apply to all 13 Windows Forms applications and their supporting proj
 - Do not claim an application is fully migrated while SQL or business rules remain in legacy form handlers or horizontal service layers. Record outstanding work explicitly in the architecture inventory.
 - Do not automatically prepend `codex/` to branch names.
 
-The source specification is preserved in `architecture/micro-feature-vertical-slice/SKILL.md`.
+The current ownership map is `architecture/workflow-ownership.json`; verify it with `python tooling/audit_architecture.py`. The earlier action-per-folder specification is preserved as historical material in `architecture/micro-feature-vertical-slice/SKILL.md`; the current global workflow rules take precedence.
 
 ## Global code formatting
 

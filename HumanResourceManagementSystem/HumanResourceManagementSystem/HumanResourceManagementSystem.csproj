@@ -36,49 +36,49 @@
     <Compile Include="UserControls\Header.Designer.cs">
       <DependentUpon>Header.cs</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Features\GetAttendance\Attendance_Details.resx">
+    <EmbeddedResource Include="Features\People\Attendance\Attendance_Details.resx">
       <DependentUpon>Attendance_Details.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.Attendance_Details.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetDepartments\DepartmentDetails.resx">
+    <EmbeddedResource Include="Features\People\Departments\DepartmentDetails.resx">
       <DependentUpon>DepartmentDetails.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.DepartmentDetails.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetEmployees\Employee_Details.resx">
+    <EmbeddedResource Include="Features\People\Employees\Employee_Details.resx">
       <DependentUpon>Employee_Details.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.Employee_Details.resources</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Emp_Rpt.rdlc" />
-    <EmbeddedResource Include="Features\GetEmployeeReport\Emp_RPT.resx">
+    <EmbeddedResource Include="Features\Reports\EmployeeReports\Emp_RPT.resx">
       <DependentUpon>Emp_RPT.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.Emp_RPT.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetJobHistory\JobHistoryDetails.resx">
+    <EmbeddedResource Include="Features\People\JobHistory\JobHistoryDetails.resx">
       <DependentUpon>JobHistoryDetails.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.JobHistoryDetails.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetLeaves\Leave_Details.resx">
+    <EmbeddedResource Include="Features\Leave\LeaveRecords\Leave_Details.resx">
       <DependentUpon>Leave_Details.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.Leave_Details.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\AuthenticateUser\Login.resx">
+    <EmbeddedResource Include="Features\Security\SignIn\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.Login.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowHumanResourceDashboard\MainMenu.resx">
+    <EmbeddedResource Include="Features\Home\Dashboard\MainMenu.resx">
       <DependentUpon>MainMenu.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.MainMenu.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetPayments\Payment_Details.resx">
+    <EmbeddedResource Include="Features\Payroll\Payments\Payment_Details.resx">
       <DependentUpon>Payment_Details.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.Payment_Details.resources</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="PayRpt.rdlc" />
-    <EmbeddedResource Include="Features\GetPaymentReport\Pay_RPT.resx">
+    <EmbeddedResource Include="Features\Reports\PaymentReports\Pay_RPT.resx">
       <DependentUpon>Pay_RPT.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.Pay_RPT.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowHumanResourceShortcuts\ShortCutMenu.resx">
+    <EmbeddedResource Include="Features\Home\Dashboard\ShortCutMenu.resx">
       <DependentUpon>ShortCutMenu.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.ShortCutMenu.resources</LogicalName>
     </EmbeddedResource>
@@ -95,7 +95,7 @@
     <EmbeddedResource Include="UserControls\Header.resx">
       <DependentUpon>Header.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowUserEditor\Users.resx">
+    <EmbeddedResource Include="Features\Administration\Users\Users.resx">
       <DependentUpon>Users.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.Users.resources</LogicalName>
     </EmbeddedResource>
@@ -177,90 +177,89 @@
     <Compile Include="Shared\DatabaseConnections.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\AuthenticateUser\Login.cs">
+    <Compile Update="Features\Security\SignIn\Login.cs">
       <SubType>Form</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\AuthenticateUser\Login.Designer.cs">
+    <Compile Update="Features\Security\SignIn\Login.Designer.cs">
       <DependentUpon>Login.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Shared\Sql.cs" />
-    <Compile Include="Shared\FormUi.cs" />
-    <Compile Include="Shared\EmployeeRules.cs" />
-    <Compile Include="Shared\PaymentRules.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\GetEmployees\Employee_Details.cs">
+    <Compile Update="Features\People\Employees\Employee_Details.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetEmployees\Employee_Details.Designer.cs">
+    <Compile Update="Features\People\Employees\Employee_Details.Designer.cs">
       <DependentUpon>Employee_Details.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetDepartments\DepartmentDetails.cs">
+    <Compile Update="Features\People\Departments\DepartmentDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetDepartments\DepartmentDetails.Designer.cs">
+    <Compile Update="Features\People\Departments\DepartmentDetails.Designer.cs">
       <DependentUpon>DepartmentDetails.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetAttendance\Attendance_Details.cs">
+    <Compile Update="Features\People\Attendance\Attendance_Details.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetAttendance\Attendance_Details.Designer.cs">
+    <Compile Update="Features\People\Attendance\Attendance_Details.Designer.cs">
       <DependentUpon>Attendance_Details.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetJobHistory\JobHistoryDetails.cs">
+    <Compile Update="Features\People\JobHistory\JobHistoryDetails.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetJobHistory\JobHistoryDetails.Designer.cs">
+    <Compile Update="Features\People\JobHistory\JobHistoryDetails.Designer.cs">
       <DependentUpon>JobHistoryDetails.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetLeaves\Leave_Details.cs">
+    <Compile Update="Features\Leave\LeaveRecords\Leave_Details.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetLeaves\Leave_Details.Designer.cs">
+    <Compile Update="Features\Leave\LeaveRecords\Leave_Details.Designer.cs">
       <DependentUpon>Leave_Details.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetPayments\Payment_Details.cs">
+    <Compile Update="Features\Payroll\Payments\Payment_Details.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetPayments\Payment_Details.Designer.cs">
+    <Compile Update="Features\Payroll\Payments\Payment_Details.Designer.cs">
       <DependentUpon>Payment_Details.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowUserEditor\Users.cs">
+    <Compile Update="Features\Administration\Users\Users.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowUserEditor\Users.Designer.cs">
+    <Compile Update="Features\Administration\Users\Users.Designer.cs">
       <DependentUpon>Users.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetEmployeeReport\Emp_RPT.cs">
+    <Compile Update="Features\Reports\EmployeeReports\Emp_RPT.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetEmployeeReport\Emp_RPT.Designer.cs">
+    <Compile Update="Features\Reports\EmployeeReports\Emp_RPT.Designer.cs">
       <DependentUpon>Emp_RPT.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetPaymentReport\Pay_RPT.cs">
+    <Compile Update="Features\Reports\PaymentReports\Pay_RPT.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetPaymentReport\Pay_RPT.Designer.cs">
+    <Compile Update="Features\Reports\PaymentReports\Pay_RPT.Designer.cs">
       <DependentUpon>Pay_RPT.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowHumanResourceDashboard\MainMenu.cs">
+    <Compile Update="Features\Home\Dashboard\MainMenu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowHumanResourceDashboard\MainMenu.Designer.cs">
+    <Compile Update="Features\Home\Dashboard\MainMenu.Designer.cs">
       <DependentUpon>MainMenu.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowHumanResourceShortcuts\ShortCutMenu.cs">
+    <Compile Update="Features\Home\Dashboard\ShortCutMenu.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowHumanResourceShortcuts\ShortCutMenu.Designer.cs">
+    <Compile Update="Features\Home\Dashboard\ShortCutMenu.Designer.cs">
       <DependentUpon>ShortCutMenu.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs;Shared\DatabaseConnections.cs;Shared\DevCode.cs" />
   </ItemGroup>
 </Project>

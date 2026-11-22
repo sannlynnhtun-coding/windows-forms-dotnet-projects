@@ -1,3 +1,4 @@
+using Shared;
 using System.Collections;
 using System.Data;
 using System.Data.Common;
@@ -11,6 +12,8 @@ internal static partial class FeatureChecks
         #region Configure culture info
 
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+
+        CheckReceiverHelpers(assembly);
 
         #endregion
 
@@ -38,21 +41,26 @@ internal static partial class FeatureChecks
         {
             var result = resultType.GetMethod(pair.Item1).Invoke(null, ["message", null]);
 
-            Require(Flag(result, pair.Item2) && Flag(result, "IsError") && !Flag(result, "IsSuccess"), pair.Item1);
+            Require(
+                result.ResultFlag(pair.Item2) && result.ResultFlag("IsError") && !result.ResultFlag("IsSuccess"),
+                pair.Item1);
         }
 
         #endregion
 
         #region Apply operation changes
 
-        Require(Flag(resultType.GetMethod("Success").Invoke(null, ["data", "message"]), "IsSuccess"), "Success result");
+        Require(
+            resultType.GetMethod("Success").Invoke(null, ["data", "message"]).ResultFlag("IsSuccess"),
+            "Success result");
 
         #endregion
 
         #region Process items
 
         foreach (var service in assembly.GetTypes().Where(
-            t => t.Namespace?.StartsWith(app + ".Features.") == true
+            t => (t.Namespace?.StartsWith(app + ".Features.") == true
+                || t.Namespace?.StartsWith(app + ".Shared.") == true)
             && t.Name.EndsWith("Service")))
         {
             foreach (var constructor in service.GetConstructors())
@@ -75,7 +83,18 @@ internal static partial class FeatureChecks
                     "Response belongs to its feature: " + service.Name);
             }
 
-            string feature = service.Namespace.Split('.').Last();
+            var operation = service
+                .GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly)
+                .Single();
+            string feature = operation.Name;
+
+            Require(
+                service.Name == service.Namespace.Split('.').Last() + feature + "Service",
+                "Workflow action service name: " + service.Name);
+
+            Require(
+                operation.GetParameters()[0].ParameterType.Name == feature + "Request",
+                "Action method matches its request: " + service.Name);
 
             foreach (string suffix in new[]
             {
@@ -176,30 +195,6 @@ internal static partial class FeatureChecks
         #endregion
     }
 
-    private static object Model(Assembly assembly, string feature, string model, params object[] args) => Activator.CreateInstance(
-        assembly.GetType(
-            assembly
-                .GetName()
-                .Name + ".Features." + feature + "." + model,
-            true),
-        args);
-
-    private static object Service(Assembly assembly, string feature, params object[] args) => Model(
-        assembly,
-        feature,
-        feature + "Service",
-        args);
-
-    private static object Execute(object service, object request) => service.GetType().GetMethod("Execute").Invoke(
-        service,
-        [request]);
-
-    private static object Data(object result) => result.GetType().GetProperty("Data").GetValue(result);
-
-    private static bool Flag(object result, string flag) => (bool)result.GetType().GetProperty(flag).GetValue(result);
-
-    private static object Property(object value, string name) => value.GetType().GetProperty(name).GetValue(value);
-
     private static void Require(bool condition, string message)
     {
         #region Require
@@ -234,14 +229,22 @@ internal static partial class FeatureChecks
 
         #region Prepare enroll
 
-        var enroll = Service(assembly, "EnrollStudent", factory);
-        var request = Model(assembly, "EnrollStudent", "EnrollStudentRequest", "7", "Grade 1", "A", "2026-2027");
+        var enroll = assembly.CreateWorkflowService("EnrollStudent", factory);
+        var request = assembly.CreateWorkflowModel(
+            "EnrollStudent",
+            "EnrollStudentRequest",
+            "7",
+            "Grade 1",
+            "A",
+            "2026-2027");
 
         #endregion
 
         #region Apply operation changes
 
-        Require(Flag(Execute(enroll, request), "IsSuccess") && connection.Committed, "Enrollment commits all writes");
+        Require(
+            enroll.ExecuteWorkflowAction(request).ResultFlag("IsSuccess") && connection.Committed,
+            "Enrollment commits all writes");
 
         Require(
             connection.Calls.Single(c => c.Sql.StartsWith("INSERT INTO grades")).Parameters.Values.Contains(99L),
@@ -257,7 +260,8 @@ internal static partial class FeatureChecks
             "Duplicate enrollment must not write");
 
         Require(
-            Flag(Execute(enroll, request), "IsDuplicateRecord") && !connection.Committed && connection.RolledBack,
+            enroll.ExecuteWorkflowAction(request).ResultFlag("IsDuplicateRecord") && !connection.Committed
+                && connection.RolledBack,
             "Duplicate enrollment rolls back");
 
         connection.Calls.Clear();
@@ -272,9 +276,8 @@ internal static partial class FeatureChecks
 
         #region Prepare create
 
-        var create = Service(assembly, "CreateStudent", factory, TimeProvider.System);
-        var student = Model(
-            assembly,
+        var create = assembly.CreateWorkflowService("CreateStudent", factory, TimeProvider.System);
+        var student = assembly.CreateWorkflowModel(
             "CreateStudent",
             "CreateStudentRequest",
             DateTime.Today.Year + "0001",
@@ -301,7 +304,8 @@ internal static partial class FeatureChecks
         #region Apply operation changes
 
         Require(
-            Flag(Execute(create, student), "IsSystemError") && connection.RolledBack && !connection.Committed,
+            create.ExecuteWorkflowAction(student).ResultFlag("IsSystemError") && connection.RolledBack
+                && !connection.Committed,
             "Registration rolls back student and requirements together");
 
         Require(connection.Calls.All(c => !c.Sql.Contains("O'Brien")), "Student name is parameterized");
@@ -352,17 +356,16 @@ internal static partial class FeatureChecks
     {
         #region Prepare total
 
-        var total = Execute(
-            Service(assembly, "CalculateStockTotal"),
-            Model(assembly, "CalculateStockTotal", "CalculateStockTotalRequest", "2.50", "3", "10"));
+        var total = assembly.CreateWorkflowService("CalculateStockTotal").ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel("CalculateStockTotal", "CalculateStockTotalRequest", "2.50", "3", "10"));
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(total, "IsSuccess") && (decimal)Property(Data(total), "Total") == 7.5m
-                && (int)Property(Data(total), "Remaining") == 7,
+            total.ResultFlag("IsSuccess") && (decimal)total.ResultData().ReadProperty("Total") == 7.5m
+                && (int)total.ResultData().ReadProperty("Remaining") == 7,
             "Bakery stock arithmetic");
 
         #endregion
@@ -387,14 +390,21 @@ internal static partial class FeatureChecks
 
         #region Prepare request
 
-        var request = Model(assembly, "IssueStock", "IssueStockRequest", "O'Brien", "3", DateTime.Today, "Piece");
+        var request = assembly.CreateWorkflowModel(
+            "IssueStock",
+            "IssueStockRequest",
+            "O'Brien",
+            "3",
+            DateTime.Today,
+            "Piece");
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(Execute(Service(assembly, "IssueStock", factory), request), "IsSuccess") && connection.Committed,
+            assembly.CreateWorkflowService("IssueStock", factory).ExecuteWorkflowAction(request).ResultFlag("IsSuccess")
+                && connection.Committed,
             "Bakery stock transaction");
 
         #endregion
@@ -419,7 +429,8 @@ internal static partial class FeatureChecks
             "UPDATE tblProductInfo") ? 0 : 1;
 
         Require(
-            Flag(Execute(Service(assembly, "IssueStock", factory), request), "IsValidationError")
+            assembly.CreateWorkflowService("IssueStock", factory).ExecuteWorkflowAction(request).ResultFlag(
+                "IsValidationError")
                 && !connection.Committed
                 && connection.RolledBack,
             "Insufficient bakery stock rolls back counter and writes");
@@ -432,10 +443,8 @@ internal static partial class FeatureChecks
 
         #region Prepare report
 
-        var report = Execute(
-            Service(assembly, "GetStockReceiptReport", factory),
-            Model(
-                assembly,
+        var report = assembly.CreateWorkflowService("GetStockReceiptReport", factory).ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel(
                 "GetStockReceiptReport",
                 "GetStockReceiptReportRequest",
                 "Today",
@@ -448,7 +457,7 @@ internal static partial class FeatureChecks
 
         #region Apply operation changes
 
-        Require(Flag(report, "IsSuccess"), "Bakery report result");
+        Require(report.ResultFlag("IsSuccess"), "Bakery report result");
 
         Require(
             connection.Calls.Single().Parameters.Values.Count(v => Equals(v, "%O'Brien%")) == 2,
@@ -461,21 +470,23 @@ internal static partial class FeatureChecks
     {
         #region Prepare total
 
-        var total = Execute(
-            Service(assembly, "CalculatePayment"),
-            Model(assembly, "CalculatePayment", "CalculatePaymentRequest", "1000", "200", "50"));
+        var total = assembly.CreateWorkflowService("CalculatePayment").ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel("CalculatePayment", "CalculatePaymentRequest", "1000", "200", "50"));
 
         #endregion
 
         #region Apply operation changes
 
-        Require(Flag(total, "IsSuccess") && (decimal)Property(Data(total), "Total") == 1250m, "HR salary components");
+        Require(
+            total.ResultFlag("IsSuccess") && (decimal)total.ResultData().ReadProperty("Total") == 1250m,
+            "HR salary components");
 
         Require(
-            Flag(
-                Execute(
-                    Service(assembly, "CalculatePayment"),
-                    Model(assembly, "CalculatePayment", "CalculatePaymentRequest", "bad", "200", "50")),
+            assembly
+                .CreateWorkflowService("CalculatePayment")
+                .ExecuteWorkflowAction(
+                    assembly.CreateWorkflowModel("CalculatePayment", "CalculatePaymentRequest", "bad", "200", "50"))
+                .ResultFlag(
                 "IsValidationError"),
             "Invalid salary input");
 
@@ -493,7 +504,7 @@ internal static partial class FeatureChecks
                 true),
             () => connection);
         var requestType = assembly.GetType(
-            "HumanResourceManagementSystem.Features.CreatePayment.CreatePaymentRequest",
+            "HumanResourceManagementSystem.Features.Payroll.Payments.CreatePaymentRequest",
             true);
         var values = requestType
             .GetConstructors()
@@ -508,8 +519,13 @@ internal static partial class FeatureChecks
         #region Apply operation changes
 
         Require(
-            Flag(
-                Execute(Service(assembly, "CreatePayment", factory), Activator.CreateInstance(requestType, values)),
+            assembly
+                .CreateWorkflowService("CreatePayment", factory)
+                .ExecuteWorkflowAction(
+                Activator.CreateInstance(
+                requestType,
+                values))
+                .ResultFlag(
                 "IsSuccess"),
             "HR payment write");
 
@@ -594,15 +610,17 @@ internal static partial class FeatureChecks
             "SELECT PRICE") ? Stock(
             5) : 1;
 
-        var line = Model(assembly, "IssueStock", "IssueStockLine", "I-1", 2);
+        var line = assembly.CreateWorkflowModel("IssueStock", "IssueStockLine", "I-1", 2);
         var lines = Array.CreateInstance(line.GetType(), 1);
 
         lines.SetValue(line, 0);
 
-        var request = Model(assembly, "IssueStock", "IssueStockRequest", "O'Brien", lines);
-        var issue = Service(assembly, "IssueStock", factory, TimeProvider.System);
+        var request = assembly.CreateWorkflowModel("IssueStock", "IssueStockRequest", "O'Brien", lines);
+        var issue = assembly.CreateWorkflowService("IssueStock", factory, TimeProvider.System);
 
-        Require(Flag(Execute(issue, request), "IsSuccess") && connection.Committed, "Stock issue commits all writes");
+        Require(
+            issue.ExecuteWorkflowAction(request).ResultFlag("IsSuccess") && connection.Committed,
+            "Stock issue commits all writes");
 
         Require(
             connection.Calls.All(c => !c.Sql.Contains("O'Brien"))
@@ -625,7 +643,8 @@ internal static partial class FeatureChecks
             1) : 1;
 
         Require(
-            Flag(Execute(issue, request), "IsValidationError") && !connection.Committed && connection.RolledBack,
+            issue.ExecuteWorkflowAction(request).ResultFlag("IsValidationError") && !connection.Committed
+                && connection.RolledBack,
             "Insufficient stock rolls back");
 
         Require(
@@ -636,7 +655,7 @@ internal static partial class FeatureChecks
 
         connection.RolledBack = false;
 
-        var returnLine = Model(assembly, "ReturnStock", "ReturnStockLine", "17", 2);
+        var returnLine = assembly.CreateWorkflowModel("ReturnStock", "ReturnStockLine", "17", 2);
         var returns = Array.CreateInstance(returnLine.GetType(), 1);
 
         returns.SetValue(returnLine, 0);
@@ -663,11 +682,10 @@ internal static partial class FeatureChecks
             return 1;
         };
 
-        var returned = Execute(
-            Service(assembly, "ReturnStock", factory, TimeProvider.System),
-            Model(assembly, "ReturnStock", "ReturnStockRequest", "OUT0001", returns));
+        var returned = assembly.CreateWorkflowService("ReturnStock", factory, TimeProvider.System).ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel("ReturnStock", "ReturnStockRequest", "OUT0001", returns));
 
-        Require(Flag(returned, "IsSuccess") && connection.Committed, "Return commits atomically");
+        Require(returned.ResultFlag("IsSuccess") && connection.Committed, "Return commits atomically");
 
         Require(
             connection.Calls.Any(
@@ -692,11 +710,11 @@ internal static partial class FeatureChecks
         #region Apply operation changes
 
         Require(
-            Flag(result, "IsSuccess") && (decimal)Data(result) == 0.5m,
+            result.ResultFlag("IsSuccess") && (decimal)result.ResultData() == 0.5m,
             "Leave half-day policy across month boundary");
 
         Require(
-            Flag(duration.Invoke(null, [end, start]), "IsValidationError"),
+            duration.Invoke(null, [end, start]).ResultFlag("IsValidationError"),
             "Reverse leave dates cannot credit leave");
 
         #endregion
@@ -735,7 +753,7 @@ internal static partial class FeatureChecks
 
         )
         {
-            var request = assembly.GetType("LeaveManagementSystem.Features." + name + "." + name + "Request", true);
+            var request = assembly.WorkflowModelType(name, name + "Request");
             var args = request
                 .GetConstructors()
                 .Single(c => c.IsPublic)
@@ -745,12 +763,10 @@ internal static partial class FeatureChecks
                     p.ParameterType))
                 .ToArray();
             var service = provider.GetService(
-                assembly.GetType(
-                "LeaveManagementSystem.Features." + name + "." + name + "Service",
-                true));
+                assembly.WorkflowServiceType(name));
 
             Require(
-                Flag(Execute(service, Activator.CreateInstance(request, args)), "IsValidationError"),
+                service.ExecuteWorkflowAction(Activator.CreateInstance(request, args)).ResultFlag("IsValidationError"),
                 name + " validates before database I/O");
         }
 
@@ -804,43 +820,60 @@ internal static partial class FeatureChecks
                 Path.Combine(
                     folder,
                     "members.db"));
-            var initialize = Service(assembly, "InitializeMemberDatabase", database);
+            var initialize = assembly.CreateWorkflowService("InitializeMemberDatabase", database);
 
             Require(
-                Flag(
-                    Execute(initialize, Model(assembly, "InitializeMemberDatabase", "InitializeMemberDatabaseRequest")),
+                initialize
+                    .ExecuteWorkflowAction(
+                    assembly.CreateWorkflowModel(
+                    "InitializeMemberDatabase",
+                    "InitializeMemberDatabaseRequest"))
+                    .ResultFlag(
                     "IsSuccess"),
                 "Initialize members");
 
-            var create = Service(assembly, "CreateMember", database);
+            var create = assembly.CreateWorkflowService("CreateMember", database);
 
             Require(
-                Flag(
-                    Execute(create, Model(assembly, "CreateMember", "CreateMemberRequest", "", "", "", "", "")),
+                create
+                    .ExecuteWorkflowAction(
+                    assembly.CreateWorkflowModel(
+                    "CreateMember",
+                    "CreateMemberRequest",
+                    "",
+                    "",
+                    "",
+                    "",
+                    ""))
+                    .ResultFlag(
                     "IsValidationError"),
                 "Required member fields");
 
-            var created = Execute(
-                create,
-                Model(assembly, "CreateMember", "CreateMemberRequest", "O'Brien", "Member", "Address", "30", "Female"));
+            var created = create.ExecuteWorkflowAction(
+                assembly.CreateWorkflowModel(
+                    "CreateMember",
+                    "CreateMemberRequest",
+                    "O'Brien",
+                    "Member",
+                    "Address",
+                    "30",
+                    "Female"));
 
-            Require(Flag(created, "IsSuccess"), "Create member with apostrophe");
+            Require(created.ResultFlag("IsSuccess"), "Create member with apostrophe");
 
-            long id = (long)Property(Data(created), "Id");
-            var get = Service(assembly, "GetMembers", database);
-            var listed = Execute(get, Model(assembly, "GetMembers", "GetMembersRequest"));
-            var members = ((IEnumerable)Property(Data(listed), "Members")).Cast<object>().ToList();
+            long id = (long)created.ResultData().ReadProperty("Id");
+            var get = assembly.CreateWorkflowService("GetMembers", database);
+            var listed = get.ExecuteWorkflowAction(assembly.CreateWorkflowModel("GetMembers", "GetMembersRequest"));
+            var members = ((IEnumerable)listed.ResultData().ReadProperty("Members")).Cast<object>().ToList();
 
-            Require(members.Count == 1 && (string)Property(members[0], "Firstname") == "O'Brien", "List members");
+            Require(members.Count == 1 && (string)members[0].ReadProperty("Firstname") == "O'Brien", "List members");
 
-            var update = Service(assembly, "UpdateMember", database);
+            var update = assembly.CreateWorkflowService("UpdateMember", database);
 
             Require(
-                Flag(
-                    Execute(
-                        update,
-                        Model(
-                            assembly,
+                update
+                    .ExecuteWorkflowAction(
+                        assembly.CreateWorkflowModel(
                             "UpdateMember",
                             "UpdateMemberRequest",
                             id,
@@ -848,16 +881,15 @@ internal static partial class FeatureChecks
                             "Member",
                             "Address",
                             "31",
-                            "Female")),
+                            "Female"))
+                    .ResultFlag(
                     "IsSuccess"),
                 "Update member");
 
             Require(
-                Flag(
-                    Execute(
-                        update,
-                        Model(
-                            assembly,
+                update
+                    .ExecuteWorkflowAction(
+                        assembly.CreateWorkflowModel(
                             "UpdateMember",
                             "UpdateMemberRequest",
                             id + 100,
@@ -865,22 +897,32 @@ internal static partial class FeatureChecks
                             "Member",
                             "Address",
                             "31",
-                            "Female")),
+                            "Female"))
+                    .ResultFlag(
                     "IsNotFound"),
                 "Missing update result");
 
-            var delete = Service(assembly, "DeleteMember", database);
+            var delete = assembly.CreateWorkflowService("DeleteMember", database);
 
             Require(
-                Flag(Execute(delete, Model(assembly, "DeleteMember", "DeleteMemberRequest", id)), "IsSuccess"),
+                delete
+                    .ExecuteWorkflowAction(assembly.CreateWorkflowModel("DeleteMember", "DeleteMemberRequest", id))
+                    .ResultFlag(
+                    "IsSuccess"),
                 "Delete member");
 
             Require(
-                Flag(Execute(delete, Model(assembly, "DeleteMember", "DeleteMemberRequest", id)), "IsNotFound"),
+                delete
+                    .ExecuteWorkflowAction(assembly.CreateWorkflowModel("DeleteMember", "DeleteMemberRequest", id))
+                    .ResultFlag(
+                    "IsNotFound"),
                 "Repeated delete result");
 
             Require(
-                Flag(Execute(delete, Model(assembly, "DeleteMember", "DeleteMemberRequest", 0L)), "IsInvalidData"),
+                delete
+                    .ExecuteWorkflowAction(assembly.CreateWorkflowModel("DeleteMember", "DeleteMemberRequest", 0L))
+                    .ResultFlag(
+                    "IsInvalidData"),
                 "Invalid member selection");
         }
         finally
@@ -902,7 +944,7 @@ internal static partial class FeatureChecks
     {
         #region Prepare service
 
-        var service = Service(assembly, "CalculateBill");
+        var service = assembly.CreateWorkflowService("CalculateBill");
         object[] args = Enumerable.Repeat<object>("0", 17).ToArray();
 
         #endregion
@@ -919,34 +961,47 @@ internal static partial class FeatureChecks
 
         #region Prepare result
 
-        var result = Execute(service, Model(assembly, "CalculateBill", "CalculateBillRequest", args));
+        var result = service.ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel(
+            "CalculateBill",
+            "CalculateBillRequest",
+            args));
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(result, "IsSuccess") && (decimal)Property(Data(result), "SubTotal") == 5m
-                && (decimal)Property(Data(result), "Tax") == 0.0225m
-                && (decimal)Property(Data(result), "Total") == 5.0225m,
+            result.ResultFlag("IsSuccess") && (decimal)result.ResultData().ReadProperty("SubTotal") == 5m
+                && (decimal)result.ResultData().ReadProperty("Tax") == 0.0225m
+                && (decimal)result.ResultData().ReadProperty("Total") == 5.0225m,
             "Bill prices and original tax rate");
 
         args[16] = "$2.50";
 
         Require(
-            Flag(Execute(service, Model(assembly, "CalculateBill", "CalculateBillRequest", args)), "IsSuccess"),
+            service
+                .ExecuteWorkflowAction(assembly.CreateWorkflowModel("CalculateBill", "CalculateBillRequest", args))
+                .ResultFlag(
+                "IsSuccess"),
             "Recalculate formatted service charge");
 
         args[0] = "bad";
 
         Require(
-            Flag(Execute(service, Model(assembly, "CalculateBill", "CalculateBillRequest", args)), "IsValidationError"),
+            service
+                .ExecuteWorkflowAction(assembly.CreateWorkflowModel("CalculateBill", "CalculateBillRequest", args))
+                .ResultFlag(
+                "IsValidationError"),
             "Invalid bill quantity");
 
         args[0] = decimal.MaxValue.ToString(CultureInfo.InvariantCulture);
 
         Require(
-            Flag(Execute(service, Model(assembly, "CalculateBill", "CalculateBillRequest", args)), "IsValidationError"),
+            service
+                .ExecuteWorkflowAction(assembly.CreateWorkflowModel("CalculateBill", "CalculateBillRequest", args))
+                .ResultFlag(
+                "IsValidationError"),
             "Bill overflow returns a result");
 
         #endregion
@@ -956,7 +1011,7 @@ internal static partial class FeatureChecks
     {
         #region Prepare drink
 
-        var drink = Model(assembly, "QuotePizzaOrder", "QuotePizzaOrderDrink", "Coke - Can", "2");
+        var drink = assembly.CreateWorkflowModel("QuotePizzaOrder", "QuotePizzaOrderDrink", "Coke - Can", "2");
         var drinks = Array.CreateInstance(drink.GetType(), 1);
 
         #endregion
@@ -970,10 +1025,9 @@ internal static partial class FeatureChecks
         #region Prepare existing type
 
         var existingType = assembly.GetType(
-            "PizzaOrderingSystem.Features.QuotePizzaOrder.QuotePizzaOrderExistingLine",
+            "PizzaOrderingSystem.Features.Ordering.PizzaOrders.QuotePizzaOrderExistingLine",
             true);
-        var request = Model(
-            assembly,
+        var request = assembly.CreateWorkflowModel(
             "QuotePizzaOrder",
             "QuotePizzaOrderRequest",
             0,
@@ -982,30 +1036,28 @@ internal static partial class FeatureChecks
             drinks,
             new[] { "Chicken Wings" },
             Array.CreateInstance(existingType, 0));
-        var quote = Execute(Service(assembly, "QuotePizzaOrder"), request);
+        var quote = assembly.CreateWorkflowService("QuotePizzaOrder").ExecuteWorkflowAction(request);
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(quote, "IsSuccess") && (decimal)Property(Data(quote), "SubTotal") == 10.65m
-                && (decimal)Property(Data(quote), "Tax") == 1.3845m,
+            quote.ResultFlag("IsSuccess") && (decimal)quote.ResultData().ReadProperty("SubTotal") == 10.65m
+                && (decimal)quote.ResultData().ReadProperty("Tax") == 1.3845m,
             "Pizza catalog and tax");
 
         #endregion
 
         #region Prepare extreme
 
-        var extreme = Model(
-            assembly,
+        var extreme = assembly.CreateWorkflowModel(
             "QuotePizzaOrder",
             "QuotePizzaOrderExistingLine",
             "Extreme",
             "1",
             decimal.MaxValue.ToString(CultureInfo.InvariantCulture));
-        var extremeRequest = Model(
-            assembly,
+        var extremeRequest = assembly.CreateWorkflowModel(
             "QuotePizzaOrder",
             "QuotePizzaOrderRequest",
             null,
@@ -1013,25 +1065,24 @@ internal static partial class FeatureChecks
             Array.Empty<string>(),
             Array.CreateInstance(drink.GetType(), 0),
             Array.Empty<string>(),
-            One(extreme));
+            extreme.ToSingletonArray());
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(Execute(Service(assembly, "QuotePizzaOrder"), extremeRequest), "IsValidationError"),
+            assembly.CreateWorkflowService("QuotePizzaOrder").ExecuteWorkflowAction(extremeRequest).ResultFlag(
+                "IsValidationError"),
             "Pizza overflow returns a result");
 
         #endregion
 
         #region Prepare payment
 
-        var payment = Service(assembly, "TakePizzaPayment");
-        var insufficient = Execute(
-            payment,
-            Model(
-                assembly,
+        var payment = assembly.CreateWorkflowService("TakePizzaPayment");
+        var insufficient = payment.ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel(
                 "TakePizzaPayment",
                 "TakePizzaPaymentRequest",
                 "First",
@@ -1047,17 +1098,16 @@ internal static partial class FeatureChecks
         #region Apply operation changes
 
         Require(
-            Flag(insufficient, "IsValidationError") && (decimal)Property(Data(insufficient), "Change") == -5m,
+            insufficient.ResultFlag("IsValidationError")
+                && (decimal)insufficient.ResultData().ReadProperty("Change") == -5m,
             "Insufficient payment");
 
         #endregion
 
         #region Prepare paid
 
-        var paid = Execute(
-            payment,
-            Model(
-                assembly,
+        var paid = payment.ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel(
                 "TakePizzaPayment",
                 "TakePizzaPaymentRequest",
                 "First",
@@ -1072,7 +1122,9 @@ internal static partial class FeatureChecks
 
         #region Apply operation changes
 
-        Require(Flag(paid, "IsSuccess") && (decimal)Property(Data(paid), "Change") == 10m, "Payment change");
+        Require(
+            paid.ResultFlag("IsSuccess") && (decimal)paid.ResultData().ReadProperty("Change") == 10m,
+            "Payment change");
 
         #endregion
     }
@@ -1081,7 +1133,7 @@ internal static partial class FeatureChecks
     {
         #region Prepare request type
 
-        var requestType = assembly.GetType(app + ".Features.AuthenticateUser.AuthenticateUserRequest", true);
+        var requestType = assembly.WorkflowModelType("AuthenticateUser", "AuthenticateUserRequest");
         var emptyArgs = requestType
             .GetConstructors()
             .Single(c => c.IsPublic)
@@ -1092,7 +1144,7 @@ internal static partial class FeatureChecks
             .GetType(app + ".Shared.AppServices", true)
             .GetProperty("Provider", BindingFlags.NonPublic | BindingFlags.Static)
             .GetValue(null);
-        var type = assembly.GetType(app + ".Features.AuthenticateUser.AuthenticateUserService", true);
+        var type = assembly.WorkflowServiceType("AuthenticateUser");
         var service = provider.GetService(type);
 
         #endregion
@@ -1100,7 +1152,8 @@ internal static partial class FeatureChecks
         #region Apply operation changes
 
         Require(
-            Flag(Execute(service, Activator.CreateInstance(requestType, emptyArgs)), "IsValidationError"),
+            service.ExecuteWorkflowAction(Activator.CreateInstance(requestType, emptyArgs)).ResultFlag(
+                "IsValidationError"),
             "Authentication input validation");
 
         #endregion
@@ -1113,7 +1166,7 @@ internal static partial class FeatureChecks
             var contract = assembly.GetType(app + ".Shared.IDatabaseConnections", true);
             var factory = ConnectionFactoryProxy.Create(contract, () => connection);
 
-            service = Service(assembly, "AuthenticateUser", factory);
+            service = assembly.CreateWorkflowService("AuthenticateUser", factory);
 
             var args = emptyArgs
                 .Select(
@@ -1129,7 +1182,7 @@ internal static partial class FeatureChecks
             connection.Respond = (sql, parameters) => users;
 
             Require(
-                Flag(Execute(service, Activator.CreateInstance(requestType, args)), "IsSuccess"),
+                service.ExecuteWorkflowAction(Activator.CreateInstance(requestType, args)).ResultFlag("IsSuccess"),
                 "Authentication accepts a matching account");
 
             Require(
@@ -1141,20 +1194,21 @@ internal static partial class FeatureChecks
                 args[1] = "casesensitivepassword";
 
                 Require(
-                    Flag(Execute(service, Activator.CreateInstance(requestType, args)), "IsInvalidData"),
+                    service.ExecuteWorkflowAction(Activator.CreateInstance(requestType, args)).ResultFlag(
+                        "IsInvalidData"),
                     "Password comparison preserves case sensitivity");
             }
 
             connection.Respond = (sql, parameters) => users.Clone();
 
             Require(
-                Flag(Execute(service, Activator.CreateInstance(requestType, args)), "IsInvalidData"),
+                service.ExecuteWorkflowAction(Activator.CreateInstance(requestType, args)).ResultFlag("IsInvalidData"),
                 "Missing account returns an expected failure");
 
             connection.Respond = (sql, parameters) => throw new DataException("Injected database failure");
 
             Require(
-                Flag(Execute(service, Activator.CreateInstance(requestType, args)), "IsSystemError"),
+                service.ExecuteWorkflowAction(Activator.CreateInstance(requestType, args)).ResultFlag("IsSystemError"),
                 "Authentication database failures return results");
         }
 
@@ -1165,15 +1219,24 @@ internal static partial class FeatureChecks
     {
         #region Prepare cart
 
-        var cart = Activator.CreateInstance(assembly.GetType("CafePointOfSaleSystem.Shared.CafeCart", true));
-        var add = Service(assembly, "AddCartItem", cart);
-        var missingPrice = Execute(add, Model(assembly, "AddCartItem", "AddCartItemRequest", 1, "Coffee", null));
+        var cart = Activator.CreateInstance(
+            assembly.GetType(
+            "CafePointOfSaleSystem.Features.Sales.Checkout.CafeCart",
+            true));
+        var add = assembly.CreateWorkflowService("AddCartItem", cart);
+        var missingPrice = add.ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel(
+            "AddCartItem",
+            "AddCartItemRequest",
+            1,
+            "Coffee",
+            null));
 
         #endregion
 
         #region Apply operation changes
 
-        Require(Flag(missingPrice, "IsInvalidData"), "A product without a price cannot be sold");
+        Require(missingPrice.ResultFlag("IsInvalidData"), "A product without a price cannot be sold");
 
         #endregion
 
@@ -1181,8 +1244,15 @@ internal static partial class FeatureChecks
 
         for (int count = 0; count < 2; count++)
             Require(
-                Flag(
-                    Execute(add, Model(assembly, "AddCartItem", "AddCartItemRequest", 1, "Coffee", 2.50m)),
+                add
+                    .ExecuteWorkflowAction(
+                    assembly.CreateWorkflowModel(
+                    "AddCartItem",
+                    "AddCartItemRequest",
+                    1,
+                    "Coffee",
+                    2.50m))
+                    .ResultFlag(
                     "IsSuccess"),
                 "Add cart line");
 
@@ -1190,56 +1260,72 @@ internal static partial class FeatureChecks
 
         #region Apply operation changes
 
-        Require((decimal)Property(cart, "Total") == 5m, "Repeated cart quantities");
+        Require((decimal)cart.ReadProperty("Total") == 5m, "Repeated cart quantities");
 
         #endregion
 
         #region Prepare remove
 
-        var remove = Service(assembly, "RemoveCartItem", cart);
+        var remove = assembly.CreateWorkflowService("RemoveCartItem", cart);
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(Execute(remove, Model(assembly, "RemoveCartItem", "RemoveCartItemRequest", -1)), "IsInvalidData"),
+            remove
+                .ExecuteWorkflowAction(assembly.CreateWorkflowModel("RemoveCartItem", "RemoveCartItemRequest", -1))
+                .ResultFlag(
+                "IsInvalidData"),
             "Missing cart selection");
 
         Require(
-            Flag(Execute(remove, Model(assembly, "RemoveCartItem", "RemoveCartItemRequest", 0)), "IsSuccess")
-                && (decimal)Property(cart, "Total") == 2.50m,
+            remove
+                .ExecuteWorkflowAction(assembly.CreateWorkflowModel("RemoveCartItem", "RemoveCartItemRequest", 0))
+                .ResultFlag(
+                "IsSuccess")
+                && (decimal)cart.ReadProperty("Total") == 2.50m,
             "Remove cart line");
 
         #endregion
 
         #region Prepare payment
 
-        var payment = Service(assembly, "TakeCafePayment");
-        var partial = Execute(payment, Model(assembly, "TakeCafePayment", "TakeCafePaymentRequest", 10m, "4"));
+        var payment = assembly.CreateWorkflowService("TakeCafePayment");
+        var partial = payment.ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel(
+            "TakeCafePayment",
+            "TakeCafePaymentRequest",
+            10m,
+            "4"));
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(partial, "IsSuccess") && !(bool)Property(Data(partial), "IsPaid")
-                && (decimal)Property(Data(partial), "Remaining") == 6m,
+            partial.ResultFlag("IsSuccess") && !(bool)partial.ResultData().ReadProperty("IsPaid")
+                && (decimal)partial.ResultData().ReadProperty("Remaining") == 6m,
             "Partial cafe payment");
 
         #endregion
 
         #region Prepare settled
 
-        var settled = Execute(payment, Model(assembly, "TakeCafePayment", "TakeCafePaymentRequest", 6m, "10"));
+        var settled = payment.ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel(
+            "TakeCafePayment",
+            "TakeCafePaymentRequest",
+            6m,
+            "10"));
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(settled, "IsSuccess") && (bool)Property(Data(settled), "IsPaid")
-                && (decimal)Property(Data(settled), "Change") == 4m,
+            settled.ResultFlag("IsSuccess") && (bool)settled.ResultData().ReadProperty("IsPaid")
+                && (decimal)settled.ResultData().ReadProperty("Change") == 4m,
             "Cafe payment settlement");
 
         #endregion
@@ -1252,31 +1338,39 @@ internal static partial class FeatureChecks
             System.Linq.Expressions.Expression.New(typeof(InvalidOperationException)),
             contextType);
         var factory = System.Linq.Expressions.Expression.Lambda(factoryType, failure).Compile();
-        var registration = Service(assembly, "RegisterUser", factory);
+        var registration = assembly.CreateWorkflowService("RegisterUser", factory);
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(
-                Execute(registration, Model(assembly, "RegisterUser", "RegisterUserRequest", "", "", "", "", "")),
+            registration
+                .ExecuteWorkflowAction(
+                assembly.CreateWorkflowModel(
+                "RegisterUser",
+                "RegisterUserRequest",
+                "",
+                "",
+                "",
+                "",
+                ""))
+                .ResultFlag(
                 "IsValidationError"),
             "Registration validation before I/O");
 
         Require(
-            Flag(
-                Execute(
-                    registration,
-                    Model(
-                        assembly,
+            registration
+                .ExecuteWorkflowAction(
+                    assembly.CreateWorkflowModel(
                         "RegisterUser",
                         "RegisterUserRequest",
                         "user",
                         "password",
                         "Name",
                         "Surname",
-                        "email")),
+                        "email"))
+                .ResultFlag(
                 "IsSystemError"),
             "Registration database error result");
 
@@ -1284,15 +1378,23 @@ internal static partial class FeatureChecks
 
         #region Prepare create
 
-        var create = Service(assembly, "CreateProduct", factory);
+        var create = assembly.CreateWorkflowService("CreateProduct", factory);
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(
-                Execute(create, Model(assembly, "CreateProduct", "CreateProductRequest", "", "bad", null, null)),
+            create
+                .ExecuteWorkflowAction(
+                assembly.CreateWorkflowModel(
+                "CreateProduct",
+                "CreateProductRequest",
+                "",
+                "bad",
+                null,
+                null))
+                .ResultFlag(
                 "IsValidationError"),
             "Product validation before I/O");
 
@@ -1300,24 +1402,23 @@ internal static partial class FeatureChecks
 
         #region Prepare item type
 
-        var itemType = assembly.GetType("CafePointOfSaleSystem.Features.RecordCafeSale.RecordCafeSaleItem", true);
-        var sale = Service(assembly, "RecordCafeSale", factory);
+        var itemType = assembly.GetType("CafePointOfSaleSystem.Features.Sales.Checkout.RecordCafeSaleItem", true);
+        var sale = assembly.CreateWorkflowService("RecordCafeSale", factory);
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(
-                Execute(
-                    sale,
-                    Model(
-                        assembly,
+            sale
+                .ExecuteWorkflowAction(
+                    assembly.CreateWorkflowModel(
                         "RecordCafeSale",
                         "RecordCafeSaleRequest",
                         Array.CreateInstance(
                         itemType,
-                        0))),
+                        0)))
+                .ResultFlag(
                 "IsInvalidData"),
             "An empty sale does not write to the database");
 
@@ -1328,28 +1429,37 @@ internal static partial class FeatureChecks
     {
         #region Prepare calculator
 
-        var calculator = Service(assembly, "CalculatePayroll");
+        var calculator = assembly.CreateWorkflowService("CalculatePayroll");
         object[] inputs = ["800", "5", "2", "1", "100", "50", "25", "10", "20", "30", "40"];
-        var result = Execute(calculator, Model(assembly, "CalculatePayroll", "CalculatePayrollRequest", inputs));
+        var result = calculator.ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel(
+            "CalculatePayroll",
+            "CalculatePayrollRequest",
+            inputs));
 
         #endregion
 
         #region Apply operation changes
 
         Require(
-            Flag(result, "IsSuccess") && (decimal)Property(Data(result), "RateWage") == 4000m
-                && (decimal)Property(Data(result), "Overtime") == 200m
-                && (decimal)Property(Data(result), "HolidayPay") == 800m
-                && (decimal)Property(Data(result), "Gross") == 5000m
-                && (decimal)Property(Data(result), "Deductions") == 275m
-                && (decimal)Property(Data(result), "Net") == 4725m,
+            result.ResultFlag("IsSuccess") && (decimal)result.ResultData().ReadProperty("RateWage") == 4000m
+                && (decimal)result.ResultData().ReadProperty("Overtime") == 200m
+                && (decimal)result.ResultData().ReadProperty("HolidayPay") == 800m
+                && (decimal)result.ResultData().ReadProperty("Gross") == 5000m
+                && (decimal)result.ResultData().ReadProperty("Deductions") == 275m
+                && (decimal)result.ResultData().ReadProperty("Net") == 4725m,
             "Payroll earnings and deductions");
 
         inputs[0] = "bad";
 
         Require(
-            Flag(
-                Execute(calculator, Model(assembly, "CalculatePayroll", "CalculatePayrollRequest", inputs)),
+            calculator
+                .ExecuteWorkflowAction(
+                assembly.CreateWorkflowModel(
+                "CalculatePayroll",
+                "CalculatePayrollRequest",
+                inputs))
+                .ResultFlag(
                 "IsValidationError"),
             "Invalid payroll amounts");
 
@@ -1374,7 +1484,7 @@ internal static partial class FeatureChecks
 
         )
         {
-            var type = assembly.GetType("PayrollSystem.Features." + feature + "." + feature + "Request", true);
+            var type = assembly.WorkflowModelType(feature, feature + "Request");
             var args = type
                 .GetConstructors()
                 .Single(c => c.IsPublic)
@@ -1382,12 +1492,10 @@ internal static partial class FeatureChecks
                 .Select(p => p.ParameterType == typeof(DateTime) ? (object)DateTime.Today : "")
                 .ToArray();
             var service = provider.GetService(
-                assembly.GetType(
-                "PayrollSystem.Features." + feature + "." + feature + "Service",
-                true));
+                assembly.WorkflowServiceType(feature));
 
             Require(
-                Flag(Execute(service, Activator.CreateInstance(type, args)), "IsValidationError"),
+                service.ExecuteWorkflowAction(Activator.CreateInstance(type, args)).ResultFlag("IsValidationError"),
                 feature + " validates before I/O");
         }
 
@@ -1398,11 +1506,9 @@ internal static partial class FeatureChecks
     {
         #region Prepare calculator
 
-        var calculator = Service(assembly, "CalculateOverdueFee");
-        var quoted = Execute(
-            calculator,
-            Model(
-                assembly,
+        var calculator = assembly.CreateWorkflowService("CalculateOverdueFee");
+        var quoted = calculator.ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel(
                 "CalculateOverdueFee",
                 "CalculateOverdueFeeRequest",
                 "49",
@@ -1415,18 +1521,16 @@ internal static partial class FeatureChecks
         #region Apply operation changes
 
         Require(
-            Flag(quoted, "IsSuccess") && (decimal)Property(Data(quoted), "Total") == 10m
-                && (decimal)Property(Data(quoted), "Change") == 10m,
+            quoted.ResultFlag("IsSuccess") && (decimal)quoted.ResultData().ReadProperty("Total") == 10m
+                && (decimal)quoted.ResultData().ReadProperty("Change") == 10m,
             "Original whole-period library fee policy");
 
         #endregion
 
         #region Prepare invalid
 
-        var invalid = Execute(
-            calculator,
-            Model(
-                assembly,
+        var invalid = calculator.ExecuteWorkflowAction(
+            assembly.CreateWorkflowModel(
                 "CalculateOverdueFee",
                 "CalculateOverdueFeeRequest",
                 "49",
@@ -1438,7 +1542,7 @@ internal static partial class FeatureChecks
 
         #region Apply operation changes
 
-        Require(Flag(invalid, "IsValidationError"), "A zero fee interval does not divide by zero");
+        Require(invalid.ResultFlag("IsValidationError"), "A zero fee interval does not divide by zero");
 
         #endregion
 
@@ -1463,19 +1567,18 @@ internal static partial class FeatureChecks
 
         )
         {
-            string prefix = assembly.GetName().Name + ".Features." + feature + "." + feature;
-            var request = assembly.GetType(prefix + "Request", true);
+            var request = assembly.WorkflowModelType(feature, feature + "Request");
             var args = request
                 .GetConstructors()
                 .Single(c => c.IsPublic)
                 .GetParameters()
                 .Select(p => p.ParameterType == typeof(DateTime) ? (object)DateTime.Today : "")
                 .ToArray();
-            var module = provider.GetService(assembly.GetType(prefix + "Service", true));
-            var result = Execute(module, Activator.CreateInstance(request, args));
+            var module = provider.GetService(assembly.WorkflowServiceType(feature));
+            var result = module.ExecuteWorkflowAction(Activator.CreateInstance(request, args));
 
             Require(
-                Flag(result, "IsValidationError") || Flag(result, "IsInvalidData"),
+                result.ResultFlag("IsValidationError") || result.ResultFlag("IsInvalidData"),
                 feature + " validates before database I/O");
         }
 

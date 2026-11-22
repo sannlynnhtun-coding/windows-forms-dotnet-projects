@@ -5,4 +5,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="../../architecture/workflow-ownership.json" LogicalName="WorkflowOwnership.json" />
+  </ItemGroup>
 </Project>

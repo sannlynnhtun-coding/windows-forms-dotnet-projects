@@ -1,0 +1,29 @@
+using System;
+using System.Data;
+using System.IO;
+using System.Windows.Forms;
+using Microsoft.Extensions.DependencyInjection;
+using SchoolLibrarySystem.Shared;
+
+namespace SchoolLibrarySystem;
+
+public partial class frmReport
+{
+    private void ShowOverdueReport(string period)
+    {
+        #region Prepare result
+
+        var result = overdue.GetOverdueBooksReport(new(period, dtp_strtDate.Value.Date, dtp_endDate.Value.Date));
+
+        #endregion
+
+        #region Process conditional steps
+
+        if (result.IsSuccess)
+            Render(result.Data.Table, result.Data.TemplateName);
+        else
+            MessageBox.Show(result.Message);
+
+        #endregion
+    }
+}

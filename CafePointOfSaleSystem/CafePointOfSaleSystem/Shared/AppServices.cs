@@ -1,14 +1,8 @@
-using CafePointOfSaleSystem.Features.ShowCafeSaleScreen;
-using CafePointOfSaleSystem.Features.RemoveCartItem;
-using CafePointOfSaleSystem.Features.AddCartItem;
-using CafePointOfSaleSystem.Features.TakeCafePayment;
-using CafePointOfSaleSystem.Features.RecordCafeSale;
-using CafePointOfSaleSystem.Features.CreateCategory;
-using CafePointOfSaleSystem.Features.CreateProduct;
-using CafePointOfSaleSystem.Features.GetProducts;
-using CafePointOfSaleSystem.Features.GetCategories;
-using CafePointOfSaleSystem.Features.RegisterUser;
-using CafePointOfSaleSystem.Features.AuthenticateUser;
+using CafePointOfSaleSystem.Features.Sales.Checkout;
+using CafePointOfSaleSystem.Features.Catalog.Products;
+using CafePointOfSaleSystem.Shared.CatalogLookups;
+using CafePointOfSaleSystem.Features.Security.Registration;
+using CafePointOfSaleSystem.Features.Security.SignIn;
 using System;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -35,6 +29,8 @@ internal static class AppServices
         services.AddRegisterUserFeature();
 
         services.AddGetCategoriesFeature();
+
+        services.AddProductsScreen();
 
         services.AddGetProductsFeature();
 

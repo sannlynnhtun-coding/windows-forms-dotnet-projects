@@ -45,15 +45,15 @@
     <Compile Include="tblUsers.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Features\ShowCafeSaleScreen\Form1.resx">
+    <EmbeddedResource Include="Features\Sales\Checkout\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
       <LogicalName>CafePointOfSaleSystem.Form1.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\AuthenticateUser\LoginForm.resx">
+    <EmbeddedResource Include="Features\Security\SignIn\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
       <LogicalName>CafePointOfSaleSystem.LoginForm.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\TakeCafePayment\PayForm.resx">
+    <EmbeddedResource Include="Features\Sales\Checkout\PayForm.resx">
       <DependentUpon>PayForm.cs</DependentUpon>
       <LogicalName>CafePointOfSaleSystem.PayForm.resources</LogicalName>
     </EmbeddedResource>
@@ -66,11 +66,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="Features\RegisterUser\RegisterForm.resx">
+    <EmbeddedResource Include="Features\Security\Registration\RegisterForm.resx">
       <DependentUpon>RegisterForm.cs</DependentUpon>
       <LogicalName>CafePointOfSaleSystem.RegisterForm.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetProducts\ViewProductsForm.resx">
+    <EmbeddedResource Include="Features\Catalog\Products\ViewProductsForm.resx">
       <DependentUpon>ViewProductsForm.cs</DependentUpon>
       <LogicalName>CafePointOfSaleSystem.ViewProductsForm.resources</LogicalName>
     </EmbeddedResource>
@@ -126,44 +126,46 @@
     <Compile Include="Features\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\AuthenticateUser\LoginForm.cs">
+    <Compile Update="Features\Security\SignIn\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\AuthenticateUser\LoginForm.Designer.cs">
+    <Compile Update="Features\Security\SignIn\LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <Compile Include="Shared\CafeCart.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\ShowCafeSaleScreen\Form1.cs">
+    <Compile Update="Features\Sales\Checkout\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowCafeSaleScreen\Form1.Designer.cs">
+    <Compile Update="Features\Sales\Checkout\Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetProducts\ViewProductsForm.cs">
+    <Compile Update="Features\Catalog\Products\ViewProductsForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetProducts\ViewProductsForm.Designer.cs">
+    <Compile Update="Features\Catalog\Products\ViewProductsForm.Designer.cs">
       <DependentUpon>ViewProductsForm.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\RegisterUser\RegisterForm.cs">
+    <Compile Update="Features\Security\Registration\RegisterForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\RegisterUser\RegisterForm.Designer.cs">
+    <Compile Update="Features\Security\Registration\RegisterForm.Designer.cs">
       <DependentUpon>RegisterForm.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\TakeCafePayment\PayForm.cs">
+    <Compile Update="Features\Sales\Checkout\PayForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\TakeCafePayment\PayForm.Designer.cs">
+    <Compile Update="Features\Sales\Checkout\PayForm.Designer.cs">
       <DependentUpon>PayForm.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs;Features\Sales\Checkout\CafeCart.cs;Shared\DevCode.cs" />
   </ItemGroup>
 </Project>

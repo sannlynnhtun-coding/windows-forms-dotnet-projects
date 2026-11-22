@@ -1,6 +1,4 @@
-using PizzaOrderingSystem.Features.ShowPizzaOrderScreen;
-using PizzaOrderingSystem.Features.QuotePizzaOrder;
-using PizzaOrderingSystem.Features.TakePizzaPayment;
+using PizzaOrderingSystem.Features.Ordering.PizzaOrders;
 using System;
 using Microsoft.Extensions.DependencyInjection;
 

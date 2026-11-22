@@ -1,10 +1,17 @@
 {
   "applications": 13,
-  "featureFolders": 387,
-  "architectureAudit": "PASS",
+  "workflowFolders": 113,
+  "existingActions": 387,
+  "serviceActionBodiesVerifiedUnchanged": 360,
+  "sourceFilesFormattingChecked": 1630,
+  "architectureAudit": "PASS: zero checked violations",
+  "architectureRegressionTestsPassed": 9,
   "debugBuild": "PASS: 0 warnings, 0 errors",
+  "releaseBuild": "PASS: 0 warnings, 0 errors",
   "individualReleaseRebuilds": 13,
   "runtimeChecksPassed": 13,
+  "assetsVerifiedUnchanged": 398,
+  "embeddedResourceIdentitiesPreserved": 151,
   "populatedCrystalExports": [
     "rptVatInvoice.rpt",
     "QuickReceipt.rpt",
@@ -14,5 +21,8 @@
   "skippedChecks": [
     "SKIP native bakery database: compatible x64 ACE provider is not installed."
   ],
-  "originalSourceBackup": "ZIP integrity verified"
+  "validationLimits": [
+    "External MySQL and SQL Server deployments were not exercised end to end.",
+    "Build and runtime checks do not constitute an interactive review of every screen with production data."
+  ]
 }

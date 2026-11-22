@@ -1,11 +1,8 @@
 using System;
 using Microsoft.Extensions.DependencyInjection;
 using System.IO;
-using MemberManagementSystem.Features.InitializeMemberDatabase;
-using MemberManagementSystem.Features.GetMembers;
-using MemberManagementSystem.Features.CreateMember;
-using MemberManagementSystem.Features.UpdateMember;
-using MemberManagementSystem.Features.DeleteMember;
+using MemberManagementSystem.Shared.DatabaseSetup;
+using MemberManagementSystem.Features.Membership.Members;
 
 namespace MemberManagementSystem.Shared;
 

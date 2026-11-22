@@ -15,7 +15,7 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Features\ShowBillingScreen\Form1.resx">
+    <EmbeddedResource Include="Features\Sales\Billing\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
       <LogicalName>BillingSystem.Form1.resources</LogicalName>
     </EmbeddedResource>
@@ -51,12 +51,15 @@
     <Compile Include="Features\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\ShowBillingScreen\Form1.cs">
+    <Compile Update="Features\Sales\Billing\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowBillingScreen\Form1.Designer.cs">
+    <Compile Update="Features\Sales\Billing\Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup />
+  <ItemGroup>
+    <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs" />
+  </ItemGroup>
 </Project>

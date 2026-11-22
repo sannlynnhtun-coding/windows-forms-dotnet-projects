@@ -15,67 +15,67 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Features\ShowEnrollmentDashboard\Form1.resx">
+    <EmbeddedResource Include="Features\Home\Dashboard\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.Form1.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\CreateStudent\frmAddStudent.resx">
+    <EmbeddedResource Include="Features\Students\StudentRecords\frmAddStudent.resx">
       <DependentUpon>frmAddStudent.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmAddStudent.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\UpdateStudent\frmEditStudent.resx">
+    <EmbeddedResource Include="Features\Students\StudentRecords\frmEditStudent.resx">
       <DependentUpon>frmEditStudent.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmEditStudent.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\UpdateSubject\frmEditSubject.resx">
+    <EmbeddedResource Include="Features\Academics\Subjects\frmEditSubject.resx">
       <DependentUpon>frmEditSubject.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmEditSubject.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetEnrolledStudents\frmEnrolledStudents.resx">
+    <EmbeddedResource Include="Features\Enrollment\StudentEnrollment\frmEnrolledStudents.resx">
       <DependentUpon>frmEnrolledStudents.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmEnrolledStudents.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\EnrollStudent\frmEnrollStudents.resx">
+    <EmbeddedResource Include="Features\Enrollment\StudentEnrollment\frmEnrollStudents.resx">
       <DependentUpon>frmEnrollStudents.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmEnrollStudents.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetLevels\frmLevel.resx">
+    <EmbeddedResource Include="Features\Academics\Levels\frmLevel.resx">
       <DependentUpon>frmLevel.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmLevel.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetStudents\frmListofStudents.resx">
+    <EmbeddedResource Include="Features\Students\StudentRecords\frmListofStudents.resx">
       <DependentUpon>frmListofStudents.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmListofStudents.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetSubjects\frmListofSubject.resx">
+    <EmbeddedResource Include="Features\Academics\Subjects\frmListofSubject.resx">
       <DependentUpon>frmListofSubject.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmListofSubject.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\AuthenticateUser\frmLogin.resx">
+    <EmbeddedResource Include="Features\Security\SignIn\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmLogin.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetEnrolledSubjectsReport\frmPrintEnrolledSubject.resx">
+    <EmbeddedResource Include="Features\Enrollment\StudentEnrollment\frmPrintEnrolledSubject.resx">
       <DependentUpon>frmPrintEnrolledSubject.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmPrintEnrolledSubject.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\ShowEnrollmentReports\frmReports.resx">
+    <EmbeddedResource Include="Features\Reports\EnrollmentReports\frmReports.resx">
       <DependentUpon>frmReports.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmReports.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetSections\frmSection.resx">
+    <EmbeddedResource Include="Features\Academics\Sections\frmSection.resx">
       <DependentUpon>frmSection.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmSection.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\CreateSubject\frmSubjects.resx">
+    <EmbeddedResource Include="Features\Academics\Subjects\frmSubjects.resx">
       <DependentUpon>frmSubjects.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmSubjects.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetAcademicYears\frmSy.resx">
+    <EmbeddedResource Include="Features\Academics\AcademicYears\frmSy.resx">
       <DependentUpon>frmSy.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmSy.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\GetUsers\frmUser.resx">
+    <EmbeddedResource Include="Features\Administration\Users\frmUser.resx">
       <DependentUpon>frmUser.cs</DependentUpon>
       <LogicalName>EnrollmentSystem.frmUser.resources</LogicalName>
     </EmbeddedResource>
@@ -152,112 +152,112 @@
     <Compile Include="Shared\DatabaseConnections.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\AuthenticateUser\frmLogin.cs">
+    <Compile Update="Features\Security\SignIn\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\AuthenticateUser\frmLogin.Designer.cs">
+    <Compile Update="Features\Security\SignIn\frmLogin.Designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup />
   <ItemGroup>
-    <Compile Include="Shared\Sql.cs" />
-    <Compile Include="Shared\FormUi.cs" />
-    <Compile Include="Shared\StudentRules.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\CreateStudent\frmAddStudent.cs">
+    <Compile Update="Features\Students\StudentRecords\frmAddStudent.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\CreateStudent\frmAddStudent.Designer.cs">
+    <Compile Update="Features\Students\StudentRecords\frmAddStudent.Designer.cs">
       <DependentUpon>frmAddStudent.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\UpdateStudent\frmEditStudent.cs">
+    <Compile Update="Features\Students\StudentRecords\frmEditStudent.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\UpdateStudent\frmEditStudent.Designer.cs">
+    <Compile Update="Features\Students\StudentRecords\frmEditStudent.Designer.cs">
       <DependentUpon>frmEditStudent.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\CreateSubject\frmSubjects.cs">
+    <Compile Update="Features\Academics\Subjects\frmSubjects.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\CreateSubject\frmSubjects.Designer.cs">
+    <Compile Update="Features\Academics\Subjects\frmSubjects.Designer.cs">
       <DependentUpon>frmSubjects.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\UpdateSubject\frmEditSubject.cs">
+    <Compile Update="Features\Academics\Subjects\frmEditSubject.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\UpdateSubject\frmEditSubject.Designer.cs">
+    <Compile Update="Features\Academics\Subjects\frmEditSubject.Designer.cs">
       <DependentUpon>frmEditSubject.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetStudents\frmListofStudents.cs">
+    <Compile Update="Features\Students\StudentRecords\frmListofStudents.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetStudents\frmListofStudents.Designer.cs">
+    <Compile Update="Features\Students\StudentRecords\frmListofStudents.Designer.cs">
       <DependentUpon>frmListofStudents.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetSubjects\frmListofSubject.cs">
+    <Compile Update="Features\Academics\Subjects\frmListofSubject.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetSubjects\frmListofSubject.Designer.cs">
+    <Compile Update="Features\Academics\Subjects\frmListofSubject.Designer.cs">
       <DependentUpon>frmListofSubject.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetLevels\frmLevel.cs">
+    <Compile Update="Features\Academics\Levels\frmLevel.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetLevels\frmLevel.Designer.cs">
+    <Compile Update="Features\Academics\Levels\frmLevel.Designer.cs">
       <DependentUpon>frmLevel.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetSections\frmSection.cs">
+    <Compile Update="Features\Academics\Sections\frmSection.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetSections\frmSection.Designer.cs">
+    <Compile Update="Features\Academics\Sections\frmSection.Designer.cs">
       <DependentUpon>frmSection.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetAcademicYears\frmSy.cs">
+    <Compile Update="Features\Academics\AcademicYears\frmSy.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetAcademicYears\frmSy.Designer.cs">
+    <Compile Update="Features\Academics\AcademicYears\frmSy.Designer.cs">
       <DependentUpon>frmSy.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\EnrollStudent\frmEnrollStudents.cs">
+    <Compile Update="Features\Enrollment\StudentEnrollment\frmEnrollStudents.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\EnrollStudent\frmEnrollStudents.Designer.cs">
+    <Compile Update="Features\Enrollment\StudentEnrollment\frmEnrollStudents.Designer.cs">
       <DependentUpon>frmEnrollStudents.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetEnrolledStudents\frmEnrolledStudents.cs">
+    <Compile Update="Features\Enrollment\StudentEnrollment\frmEnrolledStudents.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetEnrolledStudents\frmEnrolledStudents.Designer.cs">
+    <Compile Update="Features\Enrollment\StudentEnrollment\frmEnrolledStudents.Designer.cs">
       <DependentUpon>frmEnrolledStudents.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetUsers\frmUser.cs">
+    <Compile Update="Features\Administration\Users\frmUser.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetUsers\frmUser.Designer.cs">
+    <Compile Update="Features\Administration\Users\frmUser.Designer.cs">
       <DependentUpon>frmUser.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowEnrollmentReports\frmReports.cs">
+    <Compile Update="Features\Reports\EnrollmentReports\frmReports.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowEnrollmentReports\frmReports.Designer.cs">
+    <Compile Update="Features\Reports\EnrollmentReports\frmReports.Designer.cs">
       <DependentUpon>frmReports.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\GetEnrolledSubjectsReport\frmPrintEnrolledSubject.cs">
+    <Compile Update="Features\Enrollment\StudentEnrollment\frmPrintEnrolledSubject.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\GetEnrolledSubjectsReport\frmPrintEnrolledSubject.Designer.cs">
+    <Compile Update="Features\Enrollment\StudentEnrollment\frmPrintEnrolledSubject.Designer.cs">
       <DependentUpon>frmPrintEnrolledSubject.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\ShowEnrollmentDashboard\Form1.cs">
+    <Compile Update="Features\Home\Dashboard\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\ShowEnrollmentDashboard\Form1.Designer.cs">
+    <Compile Update="Features\Home\Dashboard\Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs;Shared\DatabaseConnections.cs;Shared\DevCode.cs" />
   </ItemGroup>
 </Project>

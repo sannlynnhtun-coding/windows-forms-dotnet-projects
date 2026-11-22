@@ -1,38 +1,16 @@
-using InventorySystem.Features.ShowInventoryDashboard;
-using InventorySystem.Features.ShowInventoryReports;
-using InventorySystem.Features.IssueStock;
-using InventorySystem.Features.ReturnStock;
-using InventorySystem.Features.GetItems;
-using InventorySystem.Features.GetItemDetails;
-using InventorySystem.Features.GetCategories;
-using InventorySystem.Features.GetUnits;
-using InventorySystem.Features.GetUsers;
-using InventorySystem.Features.CreateUser;
-using InventorySystem.Features.UpdateUser;
-using InventorySystem.Features.DeleteUser;
-using InventorySystem.Features.CreateUnit;
-using InventorySystem.Features.UpdateUnit;
-using InventorySystem.Features.DeleteUnit;
-using InventorySystem.Features.CreateCategory;
-using InventorySystem.Features.UpdateCategory;
-using InventorySystem.Features.DeleteCategory;
-using InventorySystem.Features.UpdateItem;
-using InventorySystem.Features.DeleteItem;
-using InventorySystem.Features.ReceiveStock;
-using InventorySystem.Features.GetCustomers;
-using InventorySystem.Features.GetCustomerDetails;
-using InventorySystem.Features.GetAvailableStock;
-using InventorySystem.Features.GetReturnTransactions;
-using InventorySystem.Features.GetReturnCustomer;
-using InventorySystem.Features.GetReturnableStock;
-using InventorySystem.Features.GetStockOutHistory;
-using InventorySystem.Features.GetReturnedStockHistory;
-using InventorySystem.Features.GetItemCatalogReport;
-using InventorySystem.Features.GetStockInReport;
-using InventorySystem.Features.GetStockOutReport;
-using InventorySystem.Features.GetReturnedStockReport;
-using InventorySystem.Features.GetInventoryReport;
-using InventorySystem.Features.AuthenticateUser;
+using InventorySystem.Features.Administration.Settings;
+using InventorySystem.Features.Home.Dashboard;
+using InventorySystem.Features.Reports.InventoryReports;
+using InventorySystem.Features.Stock.StockIssues;
+using InventorySystem.Features.Stock.StockReturns;
+using InventorySystem.Features.Catalog.Items;
+using InventorySystem.Shared.CatalogLookups;
+using InventorySystem.Features.Catalog.Units;
+using InventorySystem.Features.Administration.Users;
+using InventorySystem.Features.Catalog.Categories;
+using InventorySystem.Features.Stock.StockIssueHistory;
+using InventorySystem.Features.Stock.StockReturnHistory;
+using InventorySystem.Features.Security.SignIn;
 using System;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -61,6 +39,8 @@ internal static class AppServices
         services.AddGetItemsFeature();
 
         services.AddGetItemDetailsFeature();
+
+        services.AddSettingsScreen();
 
         services.AddGetCategoriesFeature();
 

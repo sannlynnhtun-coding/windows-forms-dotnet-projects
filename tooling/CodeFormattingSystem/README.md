@@ -20,6 +20,6 @@ The check covers maintained C# sources, including checked-in designers and valid
 
 The additional conventions cover object initializers, long parameter and argument lists, fluent chains, property accessors, declaration spacing, guards, switch sections, related setup statements, and region layout. A 120-character line guides wrapping; this is a repository choice for the global rules' qualitative definition of a long declaration or chain. Comments and executable tokens are preserved, and the tool rejects syntax errors or token changes before writing each file.
 
-The checker supplements `dotnet format`; it does not establish architectural compliance or decide whether a business helper should move. The global rules still require review of workflow ownership, names, reusable extensions, await-result handling, and null guards when relevant code changes.
+The checker supplements `dotnet format`. Run `python tooling/audit_architecture.py` for checked workflow ownership, action naming, reusable helper placement, and resource identity rules. Review new ownership decisions, await-result handling, nullable behavior, and business policy when relevant code changes.
 
 `Shared/DevCode.cs` in each project with string validation provides receiver-style checks. `IsNullOrEmpty()` includes whitespace. `IsNullOrZeroLength()` retains the original whitespace-sensitive behavior where existing code used `string.IsNullOrEmpty()`, including passwords. Both preserve nullable flow annotations.

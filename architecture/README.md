@@ -1,41 +1,48 @@
-# Micro-feature architecture
+# Complete menu workflow architecture
 
-The refactor covers all 13 applications. The source specification is [micro-feature-vertical-slice/SKILL.md](micro-feature-vertical-slice/SKILL.md); the repository instructions are [../rules.md](../rules.md). The machine-readable inventory is [migration-status.json](migration-status.json).
+All 13 applications follow the [global and repository rules](../rules.md). The explicit [workflow ownership map](workflow-ownership.json) records each existing action identifier, service type, contract namespace, screen owner, domain policy, and embedded-resource identity. The generated [architecture inventory](migration-status.json) records the checked rules and any remaining violations.
 
-| Application | Feature folders |
-| --- | ---: |
-| PayrollSystem | 19 |
-| InventorySystem | 35 |
-| EnrollmentSystem | 40 |
-| SchoolLibrarySystem | 38 |
-| BakeryInventorySystem | 27 |
-| LeaveManagementSystem | 32 |
-| HumanResourceManagementSystem | 51 |
-| RealEstateManagementSystem | 86 |
-| PizzaOrderingSystem | 3 |
-| LibraryManagementSystem | 38 |
-| BillingSystem | 2 |
-| MemberManagementSystem | 5 |
-| CafePointOfSaleSystem | 11 |
+| Application | Complete workflows | Existing actions |
+| --- | ---: | ---: |
+| PayrollSystem | 6 | 19 |
+| InventorySystem | 12 | 35 |
+| EnrollmentSystem | 10 | 40 |
+| SchoolLibrarySystem | 11 | 38 |
+| BakeryInventorySystem | 7 | 27 |
+| LeaveManagementSystem | 10 | 32 |
+| HumanResourceManagementSystem | 12 | 51 |
+| RealEstateManagementSystem | 27 | 86 |
+| PizzaOrderingSystem | 1 | 3 |
+| LibraryManagementSystem | 11 | 38 |
+| BillingSystem | 1 | 2 |
+| MemberManagementSystem | 1 | 5 |
+| CafePointOfSaleSystem | 4 | 11 |
 
-The folder counts include concrete screen and report-view actions that need no business service. Business actions each have their own sealed request and response records, service, and explicit registration. Multi-action forms use partial entry-point files in the corresponding action folders while retaining one designer and resource file.
+## Structure and ownership
 
-## Structure and dependencies
+- `Features/<Group>/<Workflow>/` owns a complete menu workflow, including its starting screen, related screens, processing, and success/failure handling. Services stay directly in that folder.
+- `<Workflow><Action>Service.cs` exposes the existing action identifier as its public method, returning the established `Result<<Action>Response>` contract. Action names are preserved from the existing action registrations and requests.
+- `<Workflow>Models.cs` holds the workflow's named immutable action requests, responses, and associated contract records.
+- Partial WinForms entry points stay with their owning workflow. Existing CLR form names, event handler names, designer files, and resource identities remain intact. The hosts have no web controllers or Razor layer to introduce.
+- Independent category/unit and department/position workflows remain separate while using their existing maintenance shell and designer. Their handlers and selection state live with the corresponding workflow.
+- `Shared/<Capability>/` owns genuinely reused lookups, calculations, and their contracts once. Generic report preview forms belong to shared presentation. A menu may open another workflow, and a workflow may consume a declared shared capability.
+- Action and screen registrations remain explicit, with the original registration order and lifetimes preserved in `Shared/AppServices.cs`. Applications do not discover workflows through reflection.
 
-- `Features/<Action>/<Action>Models.cs`: dedicated immutable request and response records.
-- `Features/<Action>/<Action>Service.cs`: business validation and database work, returning `Shared.Result<TResponse>`.
-- `Features/<Action>/<Action>Registration.cs`: explicit `Add<Action>Feature()` registration.
-- Feature form/entry-point files: input capture, result messages, binding, navigation, and report presentation.
-- `Shared/`: result contracts, connection factories, domain rules/value objects, focused transaction helpers, and presentation helpers.
-- `Shared/AppServices.cs`: the composition root called by `Program.cs`.
+## Reusable helpers and domain policy
 
-Services do not depend on controls, display dialogs, or inject other feature services. Feature DTOs are not reused by other services. Designer-friendly constructors delegate to injected constructors. Data-backed actions receive connection factories or EF6 context factories, which also support the validation adapters.
+Each project owns its receiver extensions in `Shared/DevCode.cs`, using `namespace Shared` and `public static class DevCode`. Extensions are grouped by string validation, database commands, form presentation, date calculations, numbering, and company paths as applicable. Existing callers use receiver syntax.
 
-The applications retain MySQL, Access/OLE DB, SQLite, SQL Server ADO.NET, and the cafe’s EF6 model. No EF Core provider or Code First migration was added. The separate Database First project/scaffolding requirements in the source specification apply if EF Core is introduced later. Crystal rendering continues in the existing .NET Framework 4.8 helper; the 13 applications remain .NET 10 Windows Forms.
+String checks preserve their original semantics: `IsNullOrEmpty()` includes whitespace, while `IsNullOrZeroLength()` keeps password and sequence checks whitespace sensitive. Nullable flow annotations are retained. Database command extensions retain the owning provider's SQL and parameter order, including Bakery's positional bindings and Real Estate's Jet parameter handling. Grid and input helpers preserve their existing UI behavior.
+
+Payroll calculation, HR payment policy, book-copy rules, borrower photo staging, borrowing due dates, overdue fees, plot-sale policy, and checkout state live with their owning workflow. Shared invoice rules and plot-ledger accounting retain one shared owner because multiple workflows use them. Connection factories, result contracts, composition roots, and the report bridge remain infrastructure. Framework-generated dataset/resource members retain their required contracts.
+
+The runtime validation program is integration tooling for all applications. Its cross-workflow database scenarios use disposable fixtures and resolve declared types through the embedded ownership manifest. Reflection there checks application contracts; it does not dispatch application features. Focused helper regressions cover null/whitespace validation, leap-day birthdays, recursive input clearing, column visibility, and database-null row values.
+
+The original [action-per-folder specification](micro-feature-vertical-slice/SKILL.md) is historical migration material. Current work follows the complete-workflow structure above.
 
 ## Behavior covered by the refactor
 
-- Member initialization, listing, creation, editing, and deletion are separate slices; the SQLite tests use a temporary database.
+- Member listing, creation, editing, and deletion belong to the Members workflow, with database initialization owned by shared setup infrastructure; the SQLite tests use a temporary database.
 - Billing and pizza calculations/payment validation run in services. Billing retains the source’s 0.45% tax and pizza retains 13%. Out-of-range totals return validation results.
 - Cafe catalog, cart, payment, account, and sale actions are independent. Cart state is local to its screen, and sale/header/detail writes are transactional.
 - Payroll employee/work records and payroll/deduction/numbering writes are atomic. Its existing wage policy is retained, including the source’s treatment of bread vale.
@@ -59,7 +66,7 @@ Jet/OLE DB uses its supported default transaction isolation. Related writes rema
 
 ## Verification
 
-Run the commands in [../README.md](../README.md#architecture-verification). The audit fails on legacy SQL/EF form access, missing immutable feature models, missing explicit registrations, presentation dependencies in services, and cross-feature service imports. The runtime harness additionally checks response ownership, model immutability, constructor boundaries, resources, and startup construction.
+Run the commands in [../README.md](../README.md#architecture-verification). The static audit checks flat workflow folders, service and action names, consolidated immutable models, explicit registrations, generic receiver helpers, policy ownership, preserved embedded-resource identities, presentation dependencies, cross-workflow service imports, and detected legacy SQL/EF form access. Its scope is recorded in the inventory; a passing static audit does not establish interactive behavior. The runtime harness checks action/request naming, service boundaries, model ownership, resources, startup construction, and receiver-helper behavior. It reads the ownership manifest only inside the validation tool; application dispatch remains explicitly registered.
 
 Behavior checks cover result states, authentication binding and failure cases, original calculation policies, malformed input, temporary SQLite CRUD, and scripted transaction commit/rollback paths. Real Estate is exercised against a disposable copy of its supplied Jet MDB: catalog creation, item stock, purchase/sale posting, quick receipts/payments, plot schedules, receipt settlement/amendment, overpayment rejection, company publication, and configured trial expiry. Its four populated Crystal reports must export successfully.
 
