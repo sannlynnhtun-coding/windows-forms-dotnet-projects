@@ -1,14 +1,30 @@
 using Microsoft.Extensions.DependencyInjection;
+using BusinessPracticeSystem.Shared.Database;
+using BusinessPracticeSystem.Shared.Catalog;
+using BusinessPracticeSystem.Shared.Stock;
+using BusinessPracticeSystem.Shared.PracticeData;
+using BusinessPracticeSystem.Features.Practice.PracticeSetup;
 
 namespace BusinessPracticeSystem.Shared;
 
 public static class AppServices
 {
-    public static ServiceProvider Build()
+    public static ServiceProvider Build(PracticeContext? context = null)
     {
-        #region Compose explicitly registered application dependencies
+        #region Compose independently owned capabilities and explicit actions
 
         var services = new ServiceCollection();
+        services.AddSingleton(context ?? PracticeDefaults.Context());
+        services.AddSingleton<PracticeDatabase>();
+        services.AddSingleton<PracticeSchema>();
+        services.AddSingleton<PracticeFixtures>();
+        services.AddSingleton<OperationLedger>();
+        services.AddSingleton<StockCapability>();
+        services.AddSingleton<CatalogCapability>();
+        services.AddPracticeSetupScreen();
+        services.AddShowPracticeSetupFeature();
+        services.AddCreatePracticeWorkspaceFeature();
+        services.AddResetPracticeWorkspaceFeature();
 
         return services.BuildServiceProvider();
 
