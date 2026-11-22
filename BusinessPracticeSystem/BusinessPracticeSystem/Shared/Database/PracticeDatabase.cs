@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Microsoft.Data.Sqlite;
 
 namespace BusinessPracticeSystem.Shared.Database;
@@ -20,6 +21,11 @@ public sealed class PracticeDatabase(PracticeContext context)
 
         if (!File.Exists(Paths.MarkerPath))
             throw new IOException("Create a marked practice workspace before using it.");
+
+        var marker = JsonSerializer.Deserialize<PracticeMarker>(File.ReadAllText(Paths.MarkerPath));
+
+        if (marker is null || marker.Host != PracticeContext.Host || marker.Workspace != Context.Workspace)
+            throw new IOException("This directory is not the selected practice workspace.");
 
         var connection = new SqliteConnection(new SqliteConnectionStringBuilder
         {
