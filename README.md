@@ -1,4 +1,4 @@
-# Windows Forms projects â€” .NET 10
+# Windows Forms projects — .NET 10
 
 All 13 applications now target `net10.0-windows` with SDK-style project files. Project files, project directories, solutions, assembly names, and application namespaces use the names below.
 
