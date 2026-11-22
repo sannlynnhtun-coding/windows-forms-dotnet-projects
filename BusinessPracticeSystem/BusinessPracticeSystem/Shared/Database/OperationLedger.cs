@@ -9,8 +9,13 @@ namespace BusinessPracticeSystem.Shared.Database;
 
 public sealed class OperationLedger(PracticeDatabase database)
 {
-    public Result<T> Write<T>(string scope, string operationId, string action, object payload,
-        Func<SqliteConnection, SqliteTransaction, Result<T>> mutation, CancellationToken cancellationToken = default)
+    public Result<T> Write<T>(
+        string scope,
+        string operationId,
+        string action,
+        object payload,
+        Func<SqliteConnection, SqliteTransaction, Result<T>> mutation,
+        CancellationToken cancellationToken = default)
     {
         #region Validate identity and recover an already committed operation
 
@@ -20,18 +25,23 @@ public sealed class OperationLedger(PracticeDatabase database)
         try
         {
             cancellationToken.ThrowIfCancellationRequested();
+
             var hash = Hash(payload);
             using var connection = database.Open();
             using var transaction = connection.BeginTransaction();
-            using (var command = connection.Command(transaction,
+
+            using (var command = connection.Command(
+                transaction,
                 "SELECT Action,RequestHash,ResponseJson,Message FROM Operation WHERE ScopeId=@scope AND OperationId=@id",
-                ("@scope", scope), ("@id", operationId)))
+                ("@scope", scope),
+                ("@id", operationId)))
             using (var reader = command.ExecuteReader())
             {
                 if (reader.Read())
                 {
                     if (reader.GetString(0) != action || reader.GetString(1) != hash)
-                        return Result<T>.InvalidDataError("This operation reference belongs to different input. Refresh and confirm a new operation.");
+                        return Result<T>.InvalidDataError(
+                            "This operation reference belongs to different input. Refresh and confirm a new operation.");
 
                     var saved = JsonSerializer.Deserialize<T>(reader.GetString(2));
 
@@ -42,7 +52,7 @@ public sealed class OperationLedger(PracticeDatabase database)
                 }
             }
 
-            #endregion
+        #endregion
 
             #region Commit business state and its response together
 
@@ -51,13 +61,24 @@ public sealed class OperationLedger(PracticeDatabase database)
             if (result.IsError)
                 return result;
 
-            connection.Apply(transaction,
+            connection.Apply(
+                transaction,
                 "INSERT INTO Operation(ScopeId,OperationId,Action,RequestHash,ResponseJson,Message,CommittedAt) VALUES(@scope,@id,@action,@hash,@json,@message,@time)",
-                ("@scope", scope), ("@id", operationId), ("@action", action), ("@hash", hash),
-                ("@json", JsonSerializer.Serialize(result.Data)), ("@message", result.Message), ("@time", DateTimeOffset.UtcNow.ToString("O")));
+                ("@scope", scope),
+                ("@id", operationId),
+                ("@action", action),
+                ("@hash", hash),
+                ("@json", JsonSerializer.Serialize(result.Data)),
+                ("@message", result.Message),
+                ("@time", DateTimeOffset.UtcNow.ToString(
+                    "O")));
+
             database.Checkpoint?.Invoke("BeforeCommit");
+
             cancellationToken.ThrowIfCancellationRequested();
+
             transaction.Commit();
+
             database.Checkpoint?.Invoke("AfterCommit");
 
             return result;
@@ -66,15 +87,18 @@ public sealed class OperationLedger(PracticeDatabase database)
         }
         catch (OperationCanceledException)
         {
-            return Result<T>.BadRequestError("Operation cancelled before confirmation. Retry with the same reference to recover any committed outcome.");
+            return Result<T>.BadRequestError(
+                "Operation cancelled before confirmation. Retry with the same reference to recover any committed outcome.");
         }
         catch (SqliteException ex) when (ex.SqliteErrorCode == 19)
         {
-            return Result<T>.DuplicateRecordError("A duplicate identity or invalid related record prevented the operation.");
+            return Result<T>.DuplicateRecordError(
+                "A duplicate identity or invalid related record prevented the operation.");
         }
         catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException or JsonException)
         {
-            return Result<T>.SystemError("The practice store is unavailable or the response was interrupted. Retry with the same operation reference.");
+            return Result<T>.SystemError(
+                "The practice store is unavailable or the response was interrupted. Retry with the same operation reference.");
         }
         catch (OverflowException)
         {
@@ -87,6 +111,7 @@ public sealed class OperationLedger(PracticeDatabase database)
         #region Canonicalize semantic JSON values before hashing
 
         using var output = new MemoryStream();
+
         using (var writer = new Utf8JsonWriter(output))
             Canonical(writer, JsonSerializer.SerializeToElement(value));
 
@@ -107,6 +132,7 @@ public sealed class OperationLedger(PracticeDatabase database)
                 foreach (var property in value.EnumerateObject().OrderBy(p => p.Name, StringComparer.Ordinal))
                 {
                     writer.WritePropertyName(property.Name);
+
                     Canonical(writer, property.Value);
                 }
 

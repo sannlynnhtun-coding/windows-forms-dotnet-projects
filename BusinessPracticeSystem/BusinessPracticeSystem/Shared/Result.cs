@@ -54,7 +54,8 @@ public sealed class Result<T>
     };
 
     public static Result<T> FromError<TOther>(Result<TOther> other) => Create(
-        (EnumRespType)(int)other.Type, other.Message);
+        (EnumRespType)(int)other.Type,
+        other.Message);
 
     public static Result<T> Success(T data, string message = "Success") => Create(EnumRespType.Success, message, data);
 

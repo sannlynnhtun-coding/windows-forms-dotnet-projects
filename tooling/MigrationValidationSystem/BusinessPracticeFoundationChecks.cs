@@ -3,6 +3,8 @@ using System.Reflection;
 using practice::BusinessPracticeSystem.Shared;
 using practice::BusinessPracticeSystem.Shared.Database;
 using Microsoft.Data.Sqlite;
+using practice::BusinessPracticeSystem.Shared.Stock;
+using practice::BusinessPracticeSystem.Shared.Catalog;
 using static practice::Shared.DevCode;
 
 internal static class BusinessPracticeFoundationChecks
@@ -96,6 +98,56 @@ internal static class BusinessPracticeFoundationChecks
         database.Checkpoint = null;
         var recovered = ledger.Write("title-01/practice", committedId, "Probe", new { Value = 5 }, (c, t) => Result<FoundationProbe>.Success(new(99)));
         BusinessPracticeFixture.Require(uncertain.IsSystemError && recovered.Data.Value == 5, "Committed response is recovered without repeating mutation");
+
+        #endregion
+
+        #region Exercise real stock and catalog capability boundaries
+
+        var stock = new StockCapability();
+        var received = ledger.Write("title-01/practice", Guid.NewGuid().ToString(), "ReceiveProbe", new { Quantity = 10 },
+            (c, t) => stock.Adjust(c, t, new("title-01/practice", "p"), 10000, "Receive", Guid.Empty.ToString()));
+        BusinessPracticeFixture.Require(received.IsDuplicateRecord, "Foreign operation identity cannot create orphan movements");
+        var stockOperation = Guid.NewGuid().ToString();
+        received = ledger.Write("title-01/practice", stockOperation, "ReceiveProbe", new { Quantity = 10 },
+            (c, t) => stock.Adjust(c, t, new("title-01/practice", "p"), 10000, "Receive", stockOperation));
+        BusinessPracticeFixture.Require(received.IsSuccess && received.Data.QuantityScaled == 10000, "Stock receive and movement commit together");
+        var issueId = Guid.NewGuid().ToString();
+        var shortage = ledger.Write("title-01/practice", issueId, "IssueProbe", new { Quantity = 11 },
+            (c, t) => stock.Adjust(c, t, new("title-01/practice", "p"), -11000, "Sell", issueId));
+        BusinessPracticeFixture.Require(shortage.IsValidationError, "Insufficient stock is a result without mutation");
+        using (var connection = database.Open())
+            BusinessPracticeFixture.Require(stock.Balance(connection, null, new("title-01/practice", "p")) == 10000, "Shortage leaves stock unchanged");
+
+        var catalog = new CatalogCapability();
+        var edit = ledger.Write("title-01/practice", Guid.NewGuid().ToString(), "CatalogProbe", new { Name = "Updated" },
+            (c, t) => catalog.Save(c, t, new("title-01/practice", "p", 1, "A", "Updated", "unit", 2.5m, "Samples", true)));
+        BusinessPracticeFixture.Require(edit.IsSuccess && edit.Data.Revision == 2, "Catalog edits increment revision");
+        var stale = ledger.Write("title-01/practice", Guid.NewGuid().ToString(), "CatalogProbe", new { Name = "Stale" },
+            (c, t) => catalog.Save(c, t, new("title-01/practice", "p", 1, "A", "Stale", "unit", 2.5m, "Samples", true)));
+        BusinessPracticeFixture.Require(stale.IsInvalidData, "Stale catalog edit rejected");
+
+        using (var afterCommitCancellation = new CancellationTokenSource())
+        {
+            database.Checkpoint = point =>
+            {
+                if (point == "AfterCommit")
+                    afterCommitCancellation.Cancel();
+            };
+            var completed = ledger.Write("title-01/practice", Guid.NewGuid().ToString(), "CommittedCancellation", new { Value = 10 },
+                (c, t) => Result<FoundationProbe>.Success(new(10)), afterCommitCancellation.Token);
+            BusinessPracticeFixture.Require(completed.IsSuccess, "Cancellation after commit retains success");
+            database.Checkpoint = null;
+        }
+
+        using (var blocking = database.Open())
+        using (var writeLock = blocking.BeginTransaction())
+        {
+            var started = System.Diagnostics.Stopwatch.StartNew();
+            var busy = ledger.Write("title-01/practice", Guid.NewGuid().ToString(), "LockedProbe", new { Value = 6 },
+                (c, t) => Result<FoundationProbe>.Success(new(6)));
+            BusinessPracticeFixture.Require(busy.IsSystemError && started.Elapsed.TotalSeconds < 15,
+                "Database contention becomes a bounded retryable failure");
+        }
 
         #endregion
 

@@ -24,7 +24,8 @@ public static class DevCode
             var scaled = checked(value * 1000m);
 
             if (value <= 0 || decimal.Truncate(scaled) != scaled || (whole && decimal.Truncate(value) != value))
-                return Result<ScaledValue>.ValidationError("Enter a positive quantity with at most three decimal places; whole items cannot be fractional.");
+                return Result<ScaledValue>.ValidationError(
+                    "Enter a positive quantity with at most three decimal places; whole items cannot be fractional.");
 
             return Result<ScaledValue>.Success(new(checked((long)scaled)));
         }
@@ -41,7 +42,12 @@ public static class DevCode
             if (value < 0)
                 return Result<ScaledValue>.ValidationError("Money cannot be negative.");
 
-            return Result<ScaledValue>.Success(new(checked((long)decimal.Round(checked(value * 100m), 0, MidpointRounding.AwayFromZero))));
+            return Result<ScaledValue>.Success(
+                new(
+                checked((long)decimal.Round(
+                checked(value * 100m),
+                0,
+                MidpointRounding.AwayFromZero))));
         }
         catch (OverflowException)
         {
@@ -56,7 +62,8 @@ public static class DevCode
             var scaled = checked(value * 10000m);
 
             if (value < 0 || scaled != decimal.Truncate(scaled))
-                return Result<ScaledValue>.ValidationError("Enter a nonnegative price with at most four decimal places.");
+                return Result<ScaledValue>.ValidationError(
+                    "Enter a nonnegative price with at most four decimal places.");
 
             return Result<ScaledValue>.Success(new(checked((long)scaled)));
         }
@@ -82,8 +89,11 @@ public static class DevCode
 
     #region Parameterized database commands
 
-    public static SqliteCommand Command(this SqliteConnection connection, SqliteTransaction? transaction,
-        string text, params (string Name, object? Value)[] values)
+    public static SqliteCommand Command(
+        this SqliteConnection connection,
+        SqliteTransaction? transaction,
+        string text,
+        params (string Name, object? Value)[] values)
     {
         var command = connection.CreateCommand();
         command.Transaction = transaction;
@@ -96,16 +106,22 @@ public static class DevCode
         return command;
     }
 
-    public static int Apply(this SqliteConnection connection, SqliteTransaction? transaction,
-        string text, params (string Name, object? Value)[] values)
+    public static int Apply(
+        this SqliteConnection connection,
+        SqliteTransaction? transaction,
+        string text,
+        params (string Name, object? Value)[] values)
     {
         using var command = connection.Command(transaction, text, values);
 
         return command.ExecuteNonQuery();
     }
 
-    public static long Number(this SqliteConnection connection, SqliteTransaction? transaction,
-        string text, params (string Name, object? Value)[] values)
+    public static long Number(
+        this SqliteConnection connection,
+        SqliteTransaction? transaction,
+        string text,
+        params (string Name, object? Value)[] values)
     {
         using var command = connection.Command(transaction, text, values);
         var value = command.ExecuteScalar();

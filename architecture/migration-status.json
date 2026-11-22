@@ -1,5 +1,6 @@
 {
   "fullyMigrated": true,
+  "coverageViolations": [],
   "checkedScope": "Global workflow structure, action contracts, receiver helpers, and detected legacy SQL/EF presentation code. Runtime and interactive validation remain separate.",
   "projects": [
     {
@@ -309,6 +310,18 @@
       ],
       "resultContract": "CafePointOfSaleSystem/CafePointOfSaleSystem/Shared/Result.cs",
       "explicitCompositionRoot": "CafePointOfSaleSystem/CafePointOfSaleSystem/Shared/AppServices.cs",
+      "remainingLegacySqlFiles": [],
+      "remainingLegacyEntityFrameworkForms": [],
+      "architectureViolations": [],
+      "fullyMigrated": true
+    },
+    {
+      "application": "BusinessPracticeSystem",
+      "features": [],
+      "actionCount": 0,
+      "sharedCapabilities": [],
+      "resultContract": "BusinessPracticeSystem/BusinessPracticeSystem/Shared/Result.cs",
+      "explicitCompositionRoot": "BusinessPracticeSystem/BusinessPracticeSystem/Shared/AppServices.cs",
       "remainingLegacySqlFiles": [],
       "remainingLegacyEntityFrameworkForms": [],
       "architectureViolations": [],

@@ -5832,6 +5832,15 @@
           "dependentUpon": null
         }
       ]
+    },
+    {
+      "application": "BusinessPracticeSystem",
+      "project": "BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj",
+      "actions": [],
+      "forms": {},
+      "resourceIdentities": [],
+      "domainPolicyOwners": [],
+      "screenRegistrations": []
     }
   ]
 }

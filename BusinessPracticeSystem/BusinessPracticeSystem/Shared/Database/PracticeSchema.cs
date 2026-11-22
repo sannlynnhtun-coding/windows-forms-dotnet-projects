@@ -12,9 +12,12 @@ public sealed class PracticeSchema(PracticeDatabase database)
 {
     #region Schema resource ownership
 
-    public static string[] Scripts() => typeof(PracticeSchema).Assembly.GetManifestResourceNames()
+    public static string[] Scripts() => typeof(PracticeSchema)
+        .Assembly
+        .GetManifestResourceNames()
         .Where(name => name.Contains(".Shared.Database.Schema.") && name.EndsWith(".sql"))
-        .OrderBy(name => name, StringComparer.Ordinal).ToArray();
+        .OrderBy(name => name, StringComparer.Ordinal)
+        .ToArray();
 
     public static void ValidateConfiguration()
     {
@@ -29,10 +32,12 @@ public sealed class PracticeSchema(PracticeDatabase database)
         #region Validate a fresh target without overwriting data
 
         var paths = database.Paths;
+
         paths.CheckContainedPath();
 
         if (Directory.Exists(paths.DirectoryPath))
-            return Result<SchemaOutcome>.DuplicateRecordError("Workspace already exists. Use a new name or confirmed Reset.");
+            return Result<SchemaOutcome>.DuplicateRecordError(
+                "Workspace already exists. Use a new name or confirmed Reset.");
 
         #endregion
 
@@ -41,37 +46,61 @@ public sealed class PracticeSchema(PracticeDatabase database)
         try
         {
             cancellationToken.ThrowIfCancellationRequested();
+
             ValidateConfiguration();
+
             Directory.CreateDirectory(paths.DirectoryPath);
-            using var connection = new SqliteConnection(new SqliteConnectionStringBuilder
-            {
-                DataSource = paths.DatabasePath,
-                Mode = SqliteOpenMode.ReadWriteCreate,
-                Pooling = false,
-                DefaultTimeout = 5
-            }.ToString());
+
+            using var connection = new SqliteConnection(
+                new SqliteConnectionStringBuilder
+                {
+                    DataSource = paths.DatabasePath,
+                    Mode = SqliteOpenMode.ReadWriteCreate,
+                    Pooling = false,
+                    DefaultTimeout = 5
+                }.ToString());
+
             connection.Open();
+
             connection.Apply(null, "PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;");
+
             using var transaction = connection.BeginTransaction();
+
             ApplyScripts(connection, transaction, 0, cancellationToken);
-            connection.Apply(transaction,
+
+            connection.Apply(
+                transaction,
                 "INSERT INTO PracticeMarker(Host,Workspace,BranchId,FixtureVersion) VALUES(@host,@workspace,@branch,1)",
-                ("@host", PracticeContext.Host), ("@workspace", database.Context.Workspace), ("@branch", database.Context.BranchId));
+                ("@host", PracticeContext.Host),
+                ("@workspace", database.Context.Workspace),
+                ("@branch", database.Context.BranchId));
+
             cancellationToken.ThrowIfCancellationRequested();
+
             database.Checkpoint?.Invoke("BeforeSchemaCommit");
+
             transaction.Commit();
-            var marker = new PracticeMarker(PracticeContext.Host, database.Context.Workspace, database.Context.BranchId, 1);
+
+            var marker = new PracticeMarker(
+                PracticeContext.Host,
+                database.Context.Workspace,
+                database.Context.BranchId,
+                1);
+
             File.WriteAllText(paths.MarkerPath, JsonSerializer.Serialize(marker));
 
             return Result<SchemaOutcome>.Success(new(paths.DirectoryPath, 5), "Practice schema created.");
         }
         catch (OperationCanceledException)
         {
-            return Result<SchemaOutcome>.BadRequestError("Workspace creation cancelled; incomplete data was not marked usable.");
+            return Result<SchemaOutcome>.BadRequestError(
+                "Workspace creation cancelled; incomplete data was not marked usable.");
         }
-        catch (Exception ex) when (ex is IOException or SqliteException or InvalidOperationException or UnauthorizedAccessException)
+        catch (Exception ex)
+        when (ex is IOException or SqliteException or InvalidOperationException or UnauthorizedAccessException)
         {
-            return Result<SchemaOutcome>.SystemError("Could not create practice workspace. Use a new workspace name and check permissions.");
+            return Result<SchemaOutcome>.SystemError(
+                "Could not create practice workspace. Use a new workspace name and check permissions.");
         }
 
         #endregion
@@ -92,17 +121,30 @@ public sealed class PracticeSchema(PracticeDatabase database)
             if (version == Scripts().Length)
                 return Result<SchemaOutcome>.Success(new(database.Paths.DirectoryPath, (int)version));
 
-            var backupPath = Path.Combine(database.Paths.DirectoryPath, "before-upgrade-" + Guid.NewGuid().ToString("N") + ".db");
-            using (var backup = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = backupPath, Pooling = false }.ToString()))
+            var backupPath = Path.Combine(
+                database.Paths.DirectoryPath,
+                "before-upgrade-" + Guid.NewGuid().ToString("N") + ".db");
+
+            using (var backup = new SqliteConnection(
+                new SqliteConnectionStringBuilder
+                {
+                    DataSource = backupPath,
+                    Pooling = false
+                }.ToString()))
             {
                 backup.Open();
+
                 connection.BackupDatabase(backup);
             }
 
             using var transaction = connection.BeginTransaction();
+
             ApplyScripts(connection, transaction, (int)version, cancellationToken);
+
             database.Checkpoint?.Invoke("BeforeSchemaCommit");
+
             cancellationToken.ThrowIfCancellationRequested();
+
             transaction.Commit();
 
             return Result<SchemaOutcome>.Success(new(database.Paths.DirectoryPath, Scripts().Length));
@@ -113,13 +155,17 @@ public sealed class PracticeSchema(PracticeDatabase database)
         }
         catch (Exception ex) when (ex is IOException or SqliteException or UnauthorizedAccessException)
         {
-            return Result<SchemaOutcome>.SystemError("Upgrade failed; the transaction was rolled back and backup retained.");
+            return Result<SchemaOutcome>.SystemError(
+                "Upgrade failed; the transaction was rolled back and backup retained.");
         }
 
         #endregion
     }
 
-    private static void ApplyScripts(SqliteConnection connection, SqliteTransaction transaction, int version,
+    private static void ApplyScripts(
+        SqliteConnection connection,
+        SqliteTransaction transaction,
+        int version,
         CancellationToken cancellationToken)
     {
         #region Apply each new reviewed schema script in order
@@ -129,15 +175,21 @@ public sealed class PracticeSchema(PracticeDatabase database)
         for (var index = version; index < scripts.Length; index++)
         {
             cancellationToken.ThrowIfCancellationRequested();
+
             using var stream = typeof(PracticeSchema).Assembly.GetManifestResourceStream(scripts[index]);
 
             if (stream is null)
                 throw new IOException("Schema resource not found.");
 
             using var reader = new StreamReader(stream);
+
             connection.Apply(transaction, reader.ReadToEnd());
-            connection.Apply(transaction, "INSERT INTO SchemaVersion(Version,AppliedAt) VALUES(@version,@time)",
-                ("@version", index + 1), ("@time", DateTimeOffset.UtcNow.ToString("O")));
+
+            connection.Apply(
+                transaction,
+                "INSERT INTO SchemaVersion(Version,AppliedAt) VALUES(@version,@time)",
+                ("@version", index + 1),
+                ("@time", DateTimeOffset.UtcNow.ToString("O")));
         }
 
         #endregion

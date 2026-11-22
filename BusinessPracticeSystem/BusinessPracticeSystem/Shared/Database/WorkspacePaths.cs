@@ -6,9 +6,18 @@ public sealed class WorkspacePaths
 {
     #region Workspace paths
 
-    public string Root { get; }
-    public string DirectoryPath { get; }
+    public string Root
+    {
+        get;
+    }
+
+    public string DirectoryPath
+    {
+        get;
+    }
+
     public string DatabasePath => Path.Combine(DirectoryPath, "practice.db");
+
     public string MarkerPath => Path.Combine(DirectoryPath, "practice.json");
 
     #endregion
@@ -24,9 +33,12 @@ public sealed class WorkspacePaths
             throw new ArgumentException("Use 1–64 letters, digits, hyphens or underscores for the workspace.");
 
         Root = Path.GetFullPath(root);
+
         DirectoryPath = Path.GetFullPath(Path.Combine(Root, workspace));
 
-        if (!DirectoryPath.StartsWith(Root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+        if (!DirectoryPath.StartsWith(
+            Root.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar,
+            StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException("Workspace must stay inside the practice root.");
 
         CheckContainedPath();
@@ -40,7 +52,8 @@ public sealed class WorkspacePaths
 
         foreach (var path in new[] { Root, DirectoryPath, DatabasePath, MarkerPath })
         {
-            if ((Directory.Exists(path) || File.Exists(path)) && (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
+            if ((Directory.Exists(path) || File.Exists(path))
+                && (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0)
                 throw new IOException("Practice paths cannot be symbolic links or junctions.");
         }
 
