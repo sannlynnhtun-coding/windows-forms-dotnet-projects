@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:Schema xmlns:ns0="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" xmlns:ns1="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" Namespace="Database1Model.Store" Provider="Microsoft.Data.SqlClient" ProviderManifestToken="2012" Alias="Self">
+        <ns0:EntityType Name="tblCategory">
+          <ns0:Key>
+            <ns0:PropertyRef Name="categoryId" />
+          </ns0:Key>
+          <ns0:Property Name="categoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <ns0:Property Name="CategoryName" Type="nvarchar" MaxLength="50" />
+          <ns0:Property Name="categoryImage" Type="image" />
+        </ns0:EntityType>
+        <ns0:EntityType Name="tblProduct">
+          <ns0:Key>
+            <ns0:PropertyRef Name="productId" />
+          </ns0:Key>
+          <ns0:Property Name="productId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <ns0:Property Name="productName" Type="nvarchar" MaxLength="50" />
+          <ns0:Property Name="productPrice" Type="decimal" Precision="18" Scale="2" />
+          <ns0:Property Name="productImage" Type="image" />
+          <ns0:Property Name="categoryId" Type="int" />
+        </ns0:EntityType>
+        <ns0:EntityType Name="tblTransaction">
+          <ns0:Key>
+            <ns0:PropertyRef Name="transactionId" />
+          </ns0:Key>
+          <ns0:Property Name="transactionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <ns0:Property Name="transactionDate" Type="datetime" />
+        </ns0:EntityType>
+        <ns0:EntityType Name="tblTransactionItem">
+          <ns0:Key>
+            <ns0:PropertyRef Name="transactionItemId" />
+          </ns0:Key>
+          <ns0:Property Name="transactionItemId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <ns0:Property Name="transactionId" Type="int" />
+          <ns0:Property Name="productId" Type="int" />
+          <ns0:Property Name="userId" Type="int" />
+        </ns0:EntityType>
+        <ns0:EntityType Name="tblUsers">
+          <ns0:Key>
+            <ns0:PropertyRef Name="userId" />
+          </ns0:Key>
+          <ns0:Property Name="userId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <ns0:Property Name="userName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <ns0:Property Name="password" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <ns0:Property Name="name" Type="nvarchar" MaxLength="50" />
+          <ns0:Property Name="surname" Type="nvarchar" MaxLength="50" />
+          <ns0:Property Name="email" Type="nvarchar" MaxLength="50" />
+        </ns0:EntityType>
+        <ns0:Association Name="FK_tblProduct_tblCategory">
+          <ns0:End Role="tblCategory" Type="Self.tblCategory" Multiplicity="0..1" />
+          <ns0:End Role="tblProduct" Type="Self.tblProduct" Multiplicity="*" />
+          <ns0:ReferentialConstraint>
+            <ns0:Principal Role="tblCategory">
+              <ns0:PropertyRef Name="categoryId" />
+            </ns0:Principal>
+            <ns0:Dependent Role="tblProduct">
+              <ns0:PropertyRef Name="categoryId" />
+            </ns0:Dependent>
+          </ns0:ReferentialConstraint>
+        </ns0:Association>
+        <ns0:Association Name="FK_tblTransactionItem_tblProduct">
+          <ns0:End Role="tblProduct" Type="Self.tblProduct" Multiplicity="0..1" />
+          <ns0:End Role="tblTransactionItem" Type="Self.tblTransactionItem" Multiplicity="*" />
+          <ns0:ReferentialConstraint>
+            <ns0:Principal Role="tblProduct">
+              <ns0:PropertyRef Name="productId" />
+            </ns0:Principal>
+            <ns0:Dependent Role="tblTransactionItem">
+              <ns0:PropertyRef Name="productId" />
+            </ns0:Dependent>
+          </ns0:ReferentialConstraint>
+        </ns0:Association>
+        <ns0:Association Name="FK_tblTransactionItem_tblTransaction">
+          <ns0:End Role="tblTransaction" Type="Self.tblTransaction" Multiplicity="0..1" />
+          <ns0:End Role="tblTransactionItem" Type="Self.tblTransactionItem" Multiplicity="*" />
+          <ns0:ReferentialConstraint>
+            <ns0:Principal Role="tblTransaction">
+              <ns0:PropertyRef Name="transactionId" />
+            </ns0:Principal>
+            <ns0:Dependent Role="tblTransactionItem">
+              <ns0:PropertyRef Name="transactionId" />
+            </ns0:Dependent>
+          </ns0:ReferentialConstraint>
+        </ns0:Association>
+        <ns0:Association Name="FK_tblTransactionItem_tblUsers">
+          <ns0:End Role="tblUsers" Type="Self.tblUsers" Multiplicity="0..1" />
+          <ns0:End Role="tblTransactionItem" Type="Self.tblTransactionItem" Multiplicity="*" />
+          <ns0:ReferentialConstraint>
+            <ns0:Principal Role="tblUsers">
+              <ns0:PropertyRef Name="userId" />
+            </ns0:Principal>
+            <ns0:Dependent Role="tblTransactionItem">
+              <ns0:PropertyRef Name="userId" />
+            </ns0:Dependent>
+          </ns0:ReferentialConstraint>
+        </ns0:Association>
+        <ns0:EntityContainer Name="Database1ModelStoreContainer">
+          <ns0:EntitySet Name="tblCategory" EntityType="Self.tblCategory" Schema="dbo" ns1:Type="Tables" />
+          <ns0:EntitySet Name="tblProduct" EntityType="Self.tblProduct" Schema="dbo" ns1:Type="Tables" />
+          <ns0:EntitySet Name="tblTransaction" EntityType="Self.tblTransaction" Schema="dbo" ns1:Type="Tables" />
+          <ns0:EntitySet Name="tblTransactionItem" EntityType="Self.tblTransactionItem" Schema="dbo" ns1:Type="Tables" />
+          <ns0:EntitySet Name="tblUsers" EntityType="Self.tblUsers" Schema="dbo" ns1:Type="Tables" />
+          <ns0:AssociationSet Name="FK_tblProduct_tblCategory" Association="Self.FK_tblProduct_tblCategory">
+            <ns0:End Role="tblCategory" EntitySet="tblCategory" />
+            <ns0:End Role="tblProduct" EntitySet="tblProduct" />
+          </ns0:AssociationSet>
+          <ns0:AssociationSet Name="FK_tblTransactionItem_tblProduct" Association="Self.FK_tblTransactionItem_tblProduct">
+            <ns0:End Role="tblProduct" EntitySet="tblProduct" />
+            <ns0:End Role="tblTransactionItem" EntitySet="tblTransactionItem" />
+          </ns0:AssociationSet>
+          <ns0:AssociationSet Name="FK_tblTransactionItem_tblTransaction" Association="Self.FK_tblTransactionItem_tblTransaction">
+            <ns0:End Role="tblTransaction" EntitySet="tblTransaction" />
+            <ns0:End Role="tblTransactionItem" EntitySet="tblTransactionItem" />
+          </ns0:AssociationSet>
+          <ns0:AssociationSet Name="FK_tblTransactionItem_tblUsers" Association="Self.FK_tblTransactionItem_tblUsers">
+            <ns0:End Role="tblUsers" EntitySet="tblUsers" />
+            <ns0:End Role="tblTransactionItem" EntitySet="tblTransactionItem" />
+          </ns0:AssociationSet>
+        </ns0:EntityContainer>
+      </ns0:Schema>
+    

@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:Mapping xmlns:ns0="http://schemas.microsoft.com/ado/2009/11/mapping/cs" Space="C-S">
+        <ns0:EntityContainerMapping StorageEntityContainer="Database1ModelStoreContainer" CdmEntityContainer="Database1Entities">
+          <ns0:EntitySetMapping Name="tblCategory">
+            <ns0:EntityTypeMapping TypeName="Database1Model.tblCategory">
+              <ns0:MappingFragment StoreEntitySet="tblCategory">
+                <ns0:ScalarProperty Name="categoryId" ColumnName="categoryId" />
+                <ns0:ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+                <ns0:ScalarProperty Name="categoryImage" ColumnName="categoryImage" />
+              </ns0:MappingFragment>
+            </ns0:EntityTypeMapping>
+          </ns0:EntitySetMapping>
+          <ns0:EntitySetMapping Name="tblProduct">
+            <ns0:EntityTypeMapping TypeName="Database1Model.tblProduct">
+              <ns0:MappingFragment StoreEntitySet="tblProduct">
+                <ns0:ScalarProperty Name="productId" ColumnName="productId" />
+                <ns0:ScalarProperty Name="productName" ColumnName="productName" />
+                <ns0:ScalarProperty Name="productPrice" ColumnName="productPrice" />
+                <ns0:ScalarProperty Name="productImage" ColumnName="productImage" />
+                <ns0:ScalarProperty Name="categoryId" ColumnName="categoryId" />
+              </ns0:MappingFragment>
+            </ns0:EntityTypeMapping>
+          </ns0:EntitySetMapping>
+          <ns0:EntitySetMapping Name="tblTransaction">
+            <ns0:EntityTypeMapping TypeName="Database1Model.tblTransaction">
+              <ns0:MappingFragment StoreEntitySet="tblTransaction">
+                <ns0:ScalarProperty Name="transactionId" ColumnName="transactionId" />
+                <ns0:ScalarProperty Name="transactionDate" ColumnName="transactionDate" />
+              </ns0:MappingFragment>
+            </ns0:EntityTypeMapping>
+          </ns0:EntitySetMapping>
+          <ns0:EntitySetMapping Name="tblTransactionItem">
+            <ns0:EntityTypeMapping TypeName="Database1Model.tblTransactionItem">
+              <ns0:MappingFragment StoreEntitySet="tblTransactionItem">
+                <ns0:ScalarProperty Name="transactionItemId" ColumnName="transactionItemId" />
+                <ns0:ScalarProperty Name="transactionId" ColumnName="transactionId" />
+                <ns0:ScalarProperty Name="productId" ColumnName="productId" />
+                <ns0:ScalarProperty Name="userId" ColumnName="userId" />
+              </ns0:MappingFragment>
+            </ns0:EntityTypeMapping>
+          </ns0:EntitySetMapping>
+          <ns0:EntitySetMapping Name="tblUsers">
+            <ns0:EntityTypeMapping TypeName="Database1Model.tblUsers">
+              <ns0:MappingFragment StoreEntitySet="tblUsers">
+                <ns0:ScalarProperty Name="userId" ColumnName="userId" />
+                <ns0:ScalarProperty Name="userName" ColumnName="userName" />
+                <ns0:ScalarProperty Name="password" ColumnName="password" />
+                <ns0:ScalarProperty Name="name" ColumnName="name" />
+                <ns0:ScalarProperty Name="surname" ColumnName="surname" />
+                <ns0:ScalarProperty Name="email" ColumnName="email" />
+              </ns0:MappingFragment>
+            </ns0:EntityTypeMapping>
+          </ns0:EntitySetMapping>
+        </ns0:EntityContainerMapping>
+      </ns0:Mapping>
+    
