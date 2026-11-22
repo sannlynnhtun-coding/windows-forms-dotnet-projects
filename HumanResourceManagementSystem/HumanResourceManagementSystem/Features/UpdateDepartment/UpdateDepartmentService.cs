@@ -1,0 +1,51 @@
+using Shared;
+using System;
+using System.Data;
+using System.Linq;
+using Microsoft.Data.SqlClient;
+using HumanResourceManagementSystem.Shared;
+
+namespace HumanResourceManagementSystem.Features.UpdateDepartment;
+
+public sealed class UpdateDepartmentService(IDatabaseConnections connections)
+{
+    public Result<UpdateDepartmentResponse> Execute(UpdateDepartmentRequest request)
+    {
+        #region Update Department
+
+        if (request.DEPID.IsNullOrEmpty() || request.DepName.IsNullOrEmpty())
+            return Result<UpdateDepartmentResponse>.ValidationError("Complete the required fields.");
+
+        try
+        {
+            using var connection = connections.CreateConnection();
+
+            connection.Open();
+
+            using var command = Sql.Command(
+                connection,
+                null,
+                "UPDATE Dep_Details SET Dep_Name = @Dep_Name,Dep_Head=@Dep_Head,Dep_Description=@Dep_Description WHERE (Dep_Id = @Dep_Id)",
+                ("@Dep_Id", request.DEPID),
+                ("@Dep_Name", request.DepName),
+                ("@Dep_Head", request.DepHead),
+                ("@Dep_Description", request.DSC));
+            int count = command.ExecuteNonQuery();
+
+            if (count == 0)
+                return Result<UpdateDepartmentResponse>.NotFoundError("Record not found.");
+
+            return Result<UpdateDepartmentResponse>.Success(new(count), "Saved successfully.");
+        }
+        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        {
+            return Result<UpdateDepartmentResponse>.DuplicateRecordError("This record already exists.");
+        }
+        catch (Exception ex)
+        {
+            return Result<UpdateDepartmentResponse>.SystemError(ex.Message);
+        }
+
+        #endregion
+    }
+}

@@ -1,0 +1,26 @@
+using System;
+using System.Data;
+using System.Windows.Forms;
+using Microsoft.Extensions.DependencyInjection;
+using HumanResourceManagementSystem.Shared;
+using HumanResourceManagementSystem.Features.CalculatePayment;
+
+namespace HumanResourceManagementSystem;
+
+public partial class Payment_Details
+{
+    private void Calculate()
+    {
+        #region Calculate
+
+        var result = services.GetRequiredService<CalculatePaymentService>().Execute(
+            new(
+            txtbasic.Text,
+            txtincentive.Text,
+            txtapp.Text));
+
+        txttot.Text = result.IsSuccess ? result.Data.Total.ToString() : "";
+
+        #endregion
+    }
+}

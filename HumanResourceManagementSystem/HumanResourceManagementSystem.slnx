@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="HumanResourceManagementSystem/HumanResourceManagementSystem.csproj">
+    <Platform Project="x86" />
+  </Project>
+</Solution>

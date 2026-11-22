@@ -1,0 +1,266 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>HumanResourceManagementSystem</RootNamespace>
+    <AssemblyName>HumanResourceManagementSystem</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Commoncls.cs" />
+    <Compile Include="HRMS_DBDataSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HRMS_DBDataSet.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="HRMS_DBDataSet1.cs">
+      <DependentUpon>HRMS_DBDataSet1.xsd</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="HRMS_DBDataSet1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>HRMS_DBDataSet1.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="UserControls\Header.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UserControls\Header.Designer.cs">
+      <DependentUpon>Header.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Features\GetAttendance\Attendance_Details.resx">
+      <DependentUpon>Attendance_Details.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.Attendance_Details.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetDepartments\DepartmentDetails.resx">
+      <DependentUpon>DepartmentDetails.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.DepartmentDetails.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetEmployees\Employee_Details.resx">
+      <DependentUpon>Employee_Details.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.Employee_Details.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Emp_Rpt.rdlc" />
+    <EmbeddedResource Include="Features\GetEmployeeReport\Emp_RPT.resx">
+      <DependentUpon>Emp_RPT.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.Emp_RPT.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetJobHistory\JobHistoryDetails.resx">
+      <DependentUpon>JobHistoryDetails.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.JobHistoryDetails.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetLeaves\Leave_Details.resx">
+      <DependentUpon>Leave_Details.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.Leave_Details.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\AuthenticateUser\Login.resx">
+      <DependentUpon>Login.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.Login.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ShowHumanResourceDashboard\MainMenu.resx">
+      <DependentUpon>MainMenu.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.MainMenu.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetPayments\Payment_Details.resx">
+      <DependentUpon>Payment_Details.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.Payment_Details.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PayRpt.rdlc" />
+    <EmbeddedResource Include="Features\GetPaymentReport\Pay_RPT.resx">
+      <DependentUpon>Pay_RPT.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.Pay_RPT.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ShowHumanResourceShortcuts\ShortCutMenu.resx">
+      <DependentUpon>ShortCutMenu.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.ShortCutMenu.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="UserControls\Header.resx">
+      <DependentUpon>Header.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ShowUserEditor\Users.resx">
+      <DependentUpon>Users.cs</DependentUpon>
+      <LogicalName>HumanResourceManagementSystem.Users.resources</LogicalName>
+    </EmbeddedResource>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="HRMS_DBDataSet.xsc">
+      <DependentUpon>HRMS_DBDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="HRMS_DBDataSet.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>HRMS_DBDataSet.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="HRMS_DBDataSet.xss">
+      <DependentUpon>HRMS_DBDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="HRMS_DBDataSet1.xsc">
+      <DependentUpon>HRMS_DBDataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="HRMS_DBDataSet1.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>HRMS_DBDataSet1.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="HRMS_DBDataSet1.xss">
+      <DependentUpon>HRMS_DBDataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Resources\_01.gif" />
+    <None Include="Resources\lmage_04.png" />
+    <None Include="Resources\lmage_05.png" />
+    <None Include="Resources\lmage_041.png" />
+    <None Include="Resources\lmage_051.png" />
+    <Content Include="Resources\Header_Background1.png" />
+    <Content Include="Resources\Header_Main1.png" />
+    <None Include="Resources\HR2-2.png" />
+    <Content Include="Resources\HRc.gif" />
+    <Content Include="Resources\HR2.png" />
+    <None Include="Resources\HRcc.gif" />
+    <Content Include="Resources\menu_09.gif" />
+    <Content Include="Resources\payroll_01.gif" />
+    <None Include="Resources\payroll_03.gif" />
+    <None Include="Resources\payroll_04.png" />
+    <Content Include="Resources\payroll_06.gif" />
+    <Content Include="Resources\payroll_07.gif" />
+    <Content Include="Resources\payroll_09.gif" />
+    <Content Include="Resources\tip.gif" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.33" />
+    <Reference Include="AnalogClockControl">
+      <HintPath>lib\AnalogClockControl.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Errors\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\Result.cs" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\AppServices.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Features\**\*.cs" />
+    <Compile Include="Shared\DatabaseConnections.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\AuthenticateUser\Login.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\AuthenticateUser\Login.Designer.cs">
+      <DependentUpon>Login.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\Sql.cs" />
+    <Compile Include="Shared\FormUi.cs" />
+    <Compile Include="Shared\EmployeeRules.cs" />
+    <Compile Include="Shared\PaymentRules.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\GetEmployees\Employee_Details.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetEmployees\Employee_Details.Designer.cs">
+      <DependentUpon>Employee_Details.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetDepartments\DepartmentDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetDepartments\DepartmentDetails.Designer.cs">
+      <DependentUpon>DepartmentDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetAttendance\Attendance_Details.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetAttendance\Attendance_Details.Designer.cs">
+      <DependentUpon>Attendance_Details.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetJobHistory\JobHistoryDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetJobHistory\JobHistoryDetails.Designer.cs">
+      <DependentUpon>JobHistoryDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetLeaves\Leave_Details.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetLeaves\Leave_Details.Designer.cs">
+      <DependentUpon>Leave_Details.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetPayments\Payment_Details.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetPayments\Payment_Details.Designer.cs">
+      <DependentUpon>Payment_Details.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowUserEditor\Users.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowUserEditor\Users.Designer.cs">
+      <DependentUpon>Users.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetEmployeeReport\Emp_RPT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetEmployeeReport\Emp_RPT.Designer.cs">
+      <DependentUpon>Emp_RPT.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetPaymentReport\Pay_RPT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetPaymentReport\Pay_RPT.Designer.cs">
+      <DependentUpon>Pay_RPT.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowHumanResourceDashboard\MainMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowHumanResourceDashboard\MainMenu.Designer.cs">
+      <DependentUpon>MainMenu.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowHumanResourceShortcuts\ShortCutMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowHumanResourceShortcuts\ShortCutMenu.Designer.cs">
+      <DependentUpon>ShortCutMenu.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+</Project>
