@@ -1,0 +1,52 @@
+{
+  "fixtureVersion": 1,
+  "businessDate": "2026-11-23",
+  "currency": "USD",
+  "timeZone": "UTC",
+  "scopes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "implementedFixtures": {
+    "1": {
+      "products": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "sku": "A",
+          "name": "Sample product A",
+          "unit": "unit",
+          "price": 2.5,
+          "quantity": 10,
+          "barcode": "000123"
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "sku": "B",
+          "name": "Sample product B",
+          "unit": "unit",
+          "price": 3,
+          "quantity": 5
+        }
+      ]
+    }
+  },
+  "laterTitleFixtures": "Added only when their workflows are implemented"
+}
