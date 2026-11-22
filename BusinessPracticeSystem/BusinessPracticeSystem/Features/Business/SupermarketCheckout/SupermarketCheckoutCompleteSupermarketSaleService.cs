@@ -19,8 +19,8 @@ public sealed class SupermarketCheckoutCompleteSupermarketSaleService(PracticeDa
         if (request.Lines is null || request.Lines.Count is < 1 or > 100)
             return Result<CompleteSupermarketSaleResponse>.ValidationError("Add between one and 100 cart lines.");
 
-        if (request.TaxRate < 0 || request.TaxRate > 100 || request.Tender < 0 || request.Tender * 100m != decimal.Truncate(request.Tender * 100m))
-            return Result<CompleteSupermarketSaleResponse>.ValidationError("Use tax 0–100% and nonnegative tender with at most two decimal places.");
+        if (request.TaxRate < 0 || request.TaxRate > 100 || request.Tender < 0 || decimal.Round(request.Tender, 2) != request.Tender)
+            return Result<CompleteSupermarketSaleResponse>.ValidationError("Use tax 0â€“100% and nonnegative tender with at most two decimal places.");
 
         return ledger.Write(request.ScopeId, request.OperationId, nameof(CompleteSupermarketSale), request, (connection, transaction) =>
         {

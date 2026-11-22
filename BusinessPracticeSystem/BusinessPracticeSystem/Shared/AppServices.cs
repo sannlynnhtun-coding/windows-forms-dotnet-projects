@@ -1,3 +1,4 @@
+using BusinessPracticeSystem.Features.Business.SupermarketCheckout;
 using BusinessPracticeSystem.Features.Catalog.CatalogMaintenance;
 using BusinessPracticeSystem.Shared.Presentation;
 using BusinessPracticeSystem.Features.Home.CollectionHome;
@@ -25,6 +26,9 @@ public static class AppServices
         services.AddSingleton<StockCapability>();
         services.AddSingleton<CatalogCapability>();
         services.AddSingleton<PracticeNavigation>();
+        services.AddSupermarketCheckoutScreen();
+        services.AddShowSupermarketCheckoutFeature();
+        services.AddCompleteSupermarketSaleFeature();
         services.AddCatalogMaintenanceScreen();
         services.AddShowCatalogMaintenanceFeature();
         services.AddGetPracticeProductsFeature();
