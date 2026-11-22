@@ -93,5 +93,22 @@ class ArchitectureAuditTests(unittest.TestCase):
         self.assertIn("no declared owner", result.stdout)
 
 
+    def test_build_inventory_cannot_omit_application_ownership(self):
+        (self.root / "migration-projects.json").write_text(json.dumps([
+            {"name": "TestApp", "project": "TestApp/TestApp.csproj"},
+            {"name": "MissingApp", "project": "MissingApp/MissingApp.csproj"}
+        ]))
+        result = self.audit()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("MissingApp", result.stdout)
+
+    def test_optional_cancellation_does_not_change_action_contract(self):
+        self.service.write_text(self.service.read_text().replace(
+            "CreateMemberRequest request)",
+            "CreateMemberRequest request, CancellationToken cancellationToken = default)"))
+        result = self.audit()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

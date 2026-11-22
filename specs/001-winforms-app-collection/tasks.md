@@ -33,7 +33,7 @@
 
 **Purpose**: Complete shared constraints and test/tool coverage before any story implementation. Schema scripts create only the new practice store.
 
-- [ ] T006 [P] Add omitted-app/action and optional CancellationToken signature checks in `tooling/test_architecture_audit.py`, including the explicit compatibility/tooling allowlist; retain existing regression fixtures.
+- [X] T006 [P] Add omitted-app/action and optional CancellationToken signature checks in `tooling/test_architecture_audit.py`, including the explicit compatibility/tooling allowlist; retain existing regression fixtures.
 - [ ] T007 [P] Add legacy-default/practice-profile, fully qualified startup, framework/RID path and not-applicable-mode reporting cases in `tooling/test_runtime_profiles.py`; importing validator helpers must not launch applications.
 - [ ] T008 Extend `tooling/audit_architecture.py` to compare build/solution app coverage and service files with `architecture/workflow-ownership.json`, retain structural checks/status output and require the small explicit non-app allowlist; pass omission/signature tests.
 - [ ] T009 Refactor `validate_runtime.py` behind a guarded main and extend `tooling/MigrationValidationSystem/Program.cs` for explicit practice startup/configuration/profile metadata while preserving legacy fallback modes, x86/report behavior and skip/failure semantics; pass runtime profile regressions.
