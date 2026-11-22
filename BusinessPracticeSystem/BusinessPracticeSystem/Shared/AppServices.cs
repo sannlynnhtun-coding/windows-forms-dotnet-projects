@@ -1,3 +1,4 @@
+using BusinessPracticeSystem.Features.Business.HardwareBilling;
 using BusinessPracticeSystem.Features.Catalog.PartyMaintenance;
 using BusinessPracticeSystem.Features.Business.SupermarketCheckout;
 using BusinessPracticeSystem.Features.Catalog.CatalogMaintenance;
@@ -36,6 +37,10 @@ public static class AppServices
         services.AddSingleton<CatalogCapability>();
 
         services.AddSingleton<PracticeNavigation>();
+
+        services.AddHardwareBillingScreen();
+        services.AddShowHardwareBillingFeature();
+        services.AddCompleteHardwareSaleFeature();
 
         services.AddSupermarketCheckoutScreen();
 
