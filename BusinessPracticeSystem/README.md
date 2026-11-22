@@ -1,9 +1,15 @@
 # Business Practice System
 
-This independent .NET 10 Windows Forms application is implementing M1 titles 1–20. Original apps/databases are preserved. Title delivery status is tracked separately from architectural migration.
+The title 1 MVP is runnable: supermarket catalog, cart/payment, immutable saved receipts, retry/rollback recovery, and marked synthetic workspace creation/reset. It uses an independent SQLite store. Original applications, providers and schemas remain unchanged. Titles 2–20 remain planned until their workflow tasks are implemented.
 
-Prerequisites: Windows x64, .NET 10 SDK/Desktop Runtime, NuGet access on initial restore. New practice data needs no MySQL, SQL Server, ACE or Crystal runtime.
+Requires Windows x64 and .NET 10 SDK/Desktop Runtime; initial NuGet restore needs network access. No MySQL, SQL Server, ACE, Crystal runtime or paid service is needed by the new host.
 
-Planned run: dotnet run --project BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj -- --title 1 --workspace demo
+See [title 1 setup and walkthrough](docs/01-supermarket.md), the [collection index](../collection/README.md), and [recorded MVP evidence](../collection/evidence/01.md).
 
-Workspace creation is explicit, fixtures are synthetic, and payments are tender arithmetic only. Never point reset at a legacy database. No title is Accepted from scaffolding alone.
+```powershell
+dotnet run --project BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj -c Release
+```
+
+No-argument startup opens the category home without creating/resetting data. Choose a simple workspace name, then Create / reset sample data. Creation refuses overwrite; confirmed Reset retains the original as a backup. Payments are simulated cash/tender arithmetic, not bank transactions. Keep the exact pending confirmation until Retry resolves it.
+
+Actual engineering checks and their limits are in the evidence document. No claim of full M1 or production readiness follows from the MVP. Dependencies and notices are in THIRD-PARTY-NOTICES.md.

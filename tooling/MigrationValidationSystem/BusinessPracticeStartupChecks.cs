@@ -1,3 +1,8 @@
+extern alias practice;
+using practice::BusinessPracticeSystem.Shared.Database;
+using practice::BusinessPracticeSystem.Shared.PracticeData;
+using practice::BusinessPracticeSystem.Features.Practice.PracticeSetup;
+using System.Security.Cryptography;
 using System.Reflection;
 
 internal static class BusinessPracticeStartupChecks
@@ -26,6 +31,44 @@ internal static class BusinessPracticeStartupChecks
         BusinessPracticeFixture.Require(
             (bool)empty.GetType().GetProperty("IsSuccess").GetValue(empty),
             "No-argument startup selects home without reset");
+
+        #endregion
+
+        #region Check setup actions preserve existing and cancelled data
+
+        using var fixture = new BusinessPracticeFixture(assembly);
+        var database = new PracticeDatabase((PracticeContext)fixture.Context);
+        var fixtures = new PracticeFixtures(database, new PracticeSchema(database));
+        var create = new PracticeSetupCreatePracticeWorkspaceService(fixtures);
+
+        BusinessPracticeFixture.Require(
+            create.CreatePracticeWorkspace(new()).IsSuccess,
+            "Setup action creates a new marked fixture");
+
+        var before = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(database.Paths.DatabasePath)));
+
+        BusinessPracticeFixture.Require(
+            create.CreatePracticeWorkspace(new()).IsDuplicateRecord,
+            "Setup action refuses an existing workspace");
+
+        var preview = new PracticeSetupShowPracticeSetupService(database).ShowPracticeSetup(new());
+
+        BusinessPracticeFixture.Require(
+            preview.IsSuccess && preview.Data.Exists
+            && preview.Data.ConfirmationToken.Length > 0,
+            "Setup preview identifies the exact marked dataset");
+
+        var reset = new PracticeSetupResetPracticeWorkspaceService(database, fixtures);
+
+        BusinessPracticeFixture.Require(
+            reset
+            .ResetPracticeWorkspace(new(preview.Data.ConfirmationToken, false))
+            .IsBadRequest,
+            "Cancelled reset is an expected result");
+
+        var after = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(database.Paths.DatabasePath)));
+
+        BusinessPracticeFixture.Require(before == after, "Cancelled reset leaves exact database bytes unchanged");
 
         #endregion
     }

@@ -65,5 +65,10 @@
     "name": "CafePointOfSaleSystem",
     "success": true,
     "skippedChecks": []
+  },
+  {
+    "name": "BusinessPracticeSystem",
+    "success": true,
+    "skippedChecks": []
   }
 ]
