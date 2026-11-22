@@ -13,6 +13,31 @@ public sealed class PracticeDatabase(PracticeContext context)
 
     #endregion
 
+    public Result<T> Read<T>(Func<SqliteConnection, Result<T>> query, CancellationToken cancellationToken = default)
+    {
+        #region Read through a bounded dependency boundary
+
+        try
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            using var connection = Open();
+            var result = query(connection);
+            cancellationToken.ThrowIfCancellationRequested();
+
+            return result;
+        }
+        catch (OperationCanceledException)
+        {
+            return Result<T>.BadRequestError("Read cancelled.");
+        }
+        catch (Exception ex) when (ex is IOException or SqliteException or UnauthorizedAccessException or JsonException)
+        {
+            return Result<T>.SystemError("Practice data is unavailable. Check workspace setup and try again.");
+        }
+    }
+
+    #endregion
+
     public SqliteConnection Open()
     {
         #region Open only an existing marked practice database
