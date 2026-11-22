@@ -1,0 +1,59 @@
+using Shared;
+using System;
+using System.Data;
+using System.Linq;
+using MySql.Data.MySqlClient;
+using EnrollmentSystem.Shared;
+
+namespace EnrollmentSystem.Features.CreateAcademicYear;
+
+public sealed class CreateAcademicYearService(IDatabaseConnections connections)
+{
+    public Result<CreateAcademicYearResponse> Execute(CreateAcademicYearRequest request)
+    {
+        #region Create Academic Year
+
+        if (request.Name.IsNullOrEmpty() || request.Name == "Select")
+            return Result<CreateAcademicYearResponse>.ValidationError("Complete all required fields.");
+
+        try
+        {
+            using var connection = connections.CreateConnection();
+
+            connection.Open();
+
+            using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
+
+            using (var duplicate = Sql.Command(
+                connection,
+                transaction,
+                "SELECT COUNT(*) FROM ay WHERE ACADYR=@name",
+                ("@name", request.Name)))
+                if (Convert.ToInt32(duplicate.ExecuteScalar()) > 0)
+                    return Result<CreateAcademicYearResponse>.DuplicateRecordError("This record already exists.");
+
+            using var command = Sql.Command(
+                connection,
+                transaction,
+                "INSERT INTO ay(ACADYR) VALUES(@name)",
+                ("@name", request.Name));
+
+            if (command.ExecuteNonQuery() == 0)
+                return Result<CreateAcademicYearResponse>.NotFoundError("Record not found.");
+
+            transaction.Commit();
+
+            return Result<CreateAcademicYearResponse>.Success(new(), "Saved successfully.");
+        }
+        catch (MySqlException ex) when (ex.Number == 1062)
+        {
+            return Result<CreateAcademicYearResponse>.DuplicateRecordError("This record already exists.");
+        }
+        catch (Exception ex)
+        {
+            return Result<CreateAcademicYearResponse>.SystemError(ex.Message);
+        }
+
+        #endregion
+    }
+}

@@ -1,0 +1,50 @@
+using Shared;
+using System;
+using System.Data;
+using System.Linq;
+using MySql.Data.MySqlClient;
+using EnrollmentSystem.Shared;
+
+namespace EnrollmentSystem.Features.DeleteSection;
+
+public sealed class DeleteSectionService(IDatabaseConnections connections)
+{
+    public Result<DeleteSectionResponse> Execute(DeleteSectionRequest request)
+    {
+        #region Delete Section
+
+        if (request.Id.IsNullOrEmpty() || request.Id == "Select")
+            return Result<DeleteSectionResponse>.ValidationError("Complete all required fields.");
+
+        try
+        {
+            using var connection = connections.CreateConnection();
+
+            connection.Open();
+
+            using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
+            using var command = Sql.Command(
+                connection,
+                transaction,
+                "DELETE FROM tblsection WHERE SECTIONID=@id",
+                ("@id", request.Id));
+
+            if (command.ExecuteNonQuery() == 0)
+                return Result<DeleteSectionResponse>.NotFoundError("Record not found.");
+
+            transaction.Commit();
+
+            return Result<DeleteSectionResponse>.Success(new(), "Saved successfully.");
+        }
+        catch (MySqlException ex) when (ex.Number == 1062)
+        {
+            return Result<DeleteSectionResponse>.DuplicateRecordError("This record already exists.");
+        }
+        catch (Exception ex)
+        {
+            return Result<DeleteSectionResponse>.SystemError(ex.Message);
+        }
+
+        #endregion
+    }
+}

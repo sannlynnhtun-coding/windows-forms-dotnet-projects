@@ -1,0 +1,22 @@
+using System;
+using System.Data;
+using System.Windows.Forms;
+using Microsoft.Extensions.DependencyInjection;
+using EnrollmentSystem.Shared;
+using EnrollmentSystem.Features.CalculateStudentAge;
+
+namespace EnrollmentSystem;
+
+public partial class frmAddStudent
+{
+    private void dtpDbirth_ValueChanged(object sender, EventArgs e)
+    {
+        #region dtp Dbirth Value Changed
+
+        var result = services.GetRequiredService<CalculateStudentAgeService>().Execute(new(dtpDbirth.Value));
+
+        txtAge.Text = result.IsSuccess ? result.Data.Age.ToString() : "";
+
+        #endregion
+    }
+}

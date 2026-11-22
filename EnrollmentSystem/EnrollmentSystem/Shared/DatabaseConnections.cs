@@ -1,0 +1,19 @@
+using System.Data.Common;
+
+
+namespace EnrollmentSystem.Shared;
+
+#region Related declarations
+
+public interface IDatabaseConnections
+{
+    DbConnection CreateConnection(string connectionString = null);
+}
+
+public sealed class DatabaseConnections : IDatabaseConnections
+{
+    public DbConnection CreateConnection(string connectionString = null) => new MySql.Data.MySqlClient.MySqlConnection(
+        connectionString ?? "server=localhost;user id=root;database=dbenrolment;sslMode=Disabled");
+}
+
+#endregion

@@ -1,0 +1,15 @@
+using Microsoft.Extensions.DependencyInjection;
+
+
+namespace EnrollmentSystem.Features.GetUsers;
+
+#region Related declarations
+
+public static class GetUsersRegistration
+{
+    public static IServiceCollection AddGetUsersFeature(this IServiceCollection services) => services
+        .AddTransient<EnrollmentSystem.frmUser>()
+        .AddTransient<GetUsersService>();
+}
+
+#endregion

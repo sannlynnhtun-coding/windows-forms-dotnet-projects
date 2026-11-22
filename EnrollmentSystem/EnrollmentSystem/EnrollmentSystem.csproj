@@ -1,0 +1,263 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>EnrollmentSystem</RootNamespace>
+    <AssemblyName>EnrollmentSystem</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Features\ShowEnrollmentDashboard\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.Form1.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\CreateStudent\frmAddStudent.resx">
+      <DependentUpon>frmAddStudent.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmAddStudent.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\UpdateStudent\frmEditStudent.resx">
+      <DependentUpon>frmEditStudent.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmEditStudent.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\UpdateSubject\frmEditSubject.resx">
+      <DependentUpon>frmEditSubject.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmEditSubject.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetEnrolledStudents\frmEnrolledStudents.resx">
+      <DependentUpon>frmEnrolledStudents.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmEnrolledStudents.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\EnrollStudent\frmEnrollStudents.resx">
+      <DependentUpon>frmEnrollStudents.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmEnrollStudents.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetLevels\frmLevel.resx">
+      <DependentUpon>frmLevel.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmLevel.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetStudents\frmListofStudents.resx">
+      <DependentUpon>frmListofStudents.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmListofStudents.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetSubjects\frmListofSubject.resx">
+      <DependentUpon>frmListofSubject.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmListofSubject.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\AuthenticateUser\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmLogin.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetEnrolledSubjectsReport\frmPrintEnrolledSubject.resx">
+      <DependentUpon>frmPrintEnrolledSubject.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmPrintEnrolledSubject.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ShowEnrollmentReports\frmReports.resx">
+      <DependentUpon>frmReports.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmReports.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetSections\frmSection.resx">
+      <DependentUpon>frmSection.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmSection.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\CreateSubject\frmSubjects.resx">
+      <DependentUpon>frmSubjects.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmSubjects.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetAcademicYears\frmSy.resx">
+      <DependentUpon>frmSy.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmSy.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetUsers\frmUser.resx">
+      <DependentUpon>frmUser.cs</DependentUpon>
+      <LogicalName>EnrollmentSystem.frmUser.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="App.config" />
+    <None Include="Resources\add.jpg" />
+    <None Include="Resources\addsub.png" />
+    <None Include="Resources\edit.png" />
+    <None Include="Resources\list.png" />
+    <None Include="Resources\login.png" />
+    <None Include="Resources\logo.png" />
+    <None Include="Resources\logout.png" />
+    <None Include="Resources\print.png" />
+    <None Include="Resources\refresh.jpg" />
+    <None Include="Resources\save.jpg" />
+    <None Include="Resources\search.jpg" />
+    <None Include="Resources\trash-512.png" />
+    <None Include="Resources\close.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <Content Include="reports\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\compatibility\ReportBridge.cs" Link="Reporting\ReportBridge.cs" />
+    <ProjectReference Include="..\..\compatibility\LegacyReportSystem\LegacyReportSystem.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <Target Name="CopyReportHost" AfterTargets="Build">
+    <ItemGroup>
+      <ReportHostFiles Include="..\..\compatibility\LegacyReportSystem\bin\$(Configuration)\net48\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ReportHostFiles)" DestinationFolder="$(TargetDir)ReportHost" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishReportHost" AfterTargets="Publish">
+    <ItemGroup>
+      <PublishReportHostFiles Include="..\..\compatibility\LegacyReportSystem\bin\$(Configuration)\net48\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PublishReportHostFiles)" DestinationFolder="$(PublishDir)ReportHost" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
+    <Content Include="pic\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\Result.cs" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\AppServices.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Features\**\*.cs" />
+    <Compile Include="Shared\DatabaseConnections.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\AuthenticateUser\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\AuthenticateUser\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Compile Include="Shared\Sql.cs" />
+    <Compile Include="Shared\FormUi.cs" />
+    <Compile Include="Shared\StudentRules.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\CreateStudent\frmAddStudent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\CreateStudent\frmAddStudent.Designer.cs">
+      <DependentUpon>frmAddStudent.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\UpdateStudent\frmEditStudent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\UpdateStudent\frmEditStudent.Designer.cs">
+      <DependentUpon>frmEditStudent.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\CreateSubject\frmSubjects.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\CreateSubject\frmSubjects.Designer.cs">
+      <DependentUpon>frmSubjects.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\UpdateSubject\frmEditSubject.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\UpdateSubject\frmEditSubject.Designer.cs">
+      <DependentUpon>frmEditSubject.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetStudents\frmListofStudents.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetStudents\frmListofStudents.Designer.cs">
+      <DependentUpon>frmListofStudents.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetSubjects\frmListofSubject.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetSubjects\frmListofSubject.Designer.cs">
+      <DependentUpon>frmListofSubject.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetLevels\frmLevel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetLevels\frmLevel.Designer.cs">
+      <DependentUpon>frmLevel.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetSections\frmSection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetSections\frmSection.Designer.cs">
+      <DependentUpon>frmSection.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetAcademicYears\frmSy.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetAcademicYears\frmSy.Designer.cs">
+      <DependentUpon>frmSy.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\EnrollStudent\frmEnrollStudents.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\EnrollStudent\frmEnrollStudents.Designer.cs">
+      <DependentUpon>frmEnrollStudents.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetEnrolledStudents\frmEnrolledStudents.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetEnrolledStudents\frmEnrolledStudents.Designer.cs">
+      <DependentUpon>frmEnrolledStudents.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetUsers\frmUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetUsers\frmUser.Designer.cs">
+      <DependentUpon>frmUser.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowEnrollmentReports\frmReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowEnrollmentReports\frmReports.Designer.cs">
+      <DependentUpon>frmReports.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetEnrolledSubjectsReport\frmPrintEnrolledSubject.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetEnrolledSubjectsReport\frmPrintEnrolledSubject.Designer.cs">
+      <DependentUpon>frmPrintEnrolledSubject.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowEnrollmentDashboard\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowEnrollmentDashboard\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+</Project>
