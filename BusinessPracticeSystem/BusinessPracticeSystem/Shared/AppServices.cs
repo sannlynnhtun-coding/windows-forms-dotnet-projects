@@ -1,3 +1,4 @@
+using BusinessPracticeSystem.Features.Catalog.CatalogMaintenance;
 using BusinessPracticeSystem.Shared.Presentation;
 using BusinessPracticeSystem.Features.Home.CollectionHome;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,6 +25,11 @@ public static class AppServices
         services.AddSingleton<StockCapability>();
         services.AddSingleton<CatalogCapability>();
         services.AddSingleton<PracticeNavigation>();
+        services.AddCatalogMaintenanceScreen();
+        services.AddShowCatalogMaintenanceFeature();
+        services.AddGetPracticeProductsFeature();
+        services.AddSavePracticeProductFeature();
+        services.AddSavePracticeBarcodeFeature();
         services.AddCollectionHomeScreen();
         services.AddShowCollectionHomeFeature();
         services.AddPracticeSetupScreen();
