@@ -29,7 +29,7 @@ public partial class CALLRECORDER : Form
 
     public void Reset()
     {
-        #region Apply operation changes
+        #region Clear
 
         FormUi.Clear(this);
 

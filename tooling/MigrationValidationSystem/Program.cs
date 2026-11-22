@@ -12,14 +12,14 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
-        #region Prepare operation data
+        #region Prepare path
 
         var path = Path.GetFullPath(args[0]);
         var resolver = new AssemblyDependencyResolver(path);
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure assembly load context.default
 
         AssemblyLoadContext.Default.Resolving += (context, name) =>
         {

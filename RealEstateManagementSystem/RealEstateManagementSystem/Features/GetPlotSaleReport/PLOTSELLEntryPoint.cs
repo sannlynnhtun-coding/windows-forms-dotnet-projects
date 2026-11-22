@@ -21,7 +21,7 @@ public partial class PLOTSELL
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetPlotSaleReportService>().Execute(new(lblpath.Text, lastSaved));
 

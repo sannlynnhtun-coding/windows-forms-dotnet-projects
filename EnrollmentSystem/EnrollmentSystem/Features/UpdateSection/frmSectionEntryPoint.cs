@@ -11,14 +11,14 @@ public partial class frmSection
 {
     private void UpdateRecord()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<UpdateSectionService>().Execute(
             new(id, txtSection.Text, cboLevel.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

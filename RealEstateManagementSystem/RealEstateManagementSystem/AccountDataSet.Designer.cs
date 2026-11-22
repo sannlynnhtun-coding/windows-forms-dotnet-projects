@@ -247,7 +247,7 @@ namespace RealEstateManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         protected override void InitializeDerivedDataSet()
         {
-            #region Apply operation changes
+            #region Begin init
 
             this.BeginInit();
 
@@ -262,13 +262,13 @@ namespace RealEstateManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         public override global::System.Data.DataSet Clone()
         {
-            #region Prepare operation data
+            #region Prepare cln
 
             AccountDataSet cln = ((AccountDataSet)(base.Clone()));
 
             #endregion
 
-            #region Apply operation changes
+            #region Init vars
 
             cln.InitVars();
 
@@ -384,13 +384,13 @@ namespace RealEstateManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         protected override global::System.Xml.Schema.XmlSchema GetSchemaSerializable()
         {
-            #region Prepare operation data
+            #region Prepare stream
 
             global::System.IO.MemoryStream stream = new global::System.IO.MemoryStream();
 
             #endregion
 
-            #region Apply operation changes
+            #region Write xml schema
 
             this.WriteXmlSchema(new global::System.Xml.XmlTextWriter(stream, null));
 
@@ -420,7 +420,7 @@ namespace RealEstateManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         internal void InitVars(bool initTable)
         {
-            #region Apply operation changes
+            #region Configure this
 
             this.tablePlotSell = ((PlotSellDataTable)(base.Tables["PlotSell"]));
 
@@ -438,7 +438,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure this
 
             this.tableInstallment = ((InstallmentDataTable)(base.Tables["Installment"]));
 
@@ -456,7 +456,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure this
 
             this.tableCompany = ((CompanyDataTable)(base.Tables["Company"]));
 
@@ -474,7 +474,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure this
 
             this.tableReceipt = ((ReceiptDataTable)(base.Tables["Receipt"]));
 
@@ -492,7 +492,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure this
 
             this.tablePlotdetail = ((PlotdetailDataTable)(base.Tables["Plotdetail"]));
 
@@ -510,7 +510,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure this
 
             this.tableSaleMaster = ((SaleMasterDataTable)(base.Tables["SaleMaster"]));
 
@@ -528,7 +528,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure this
 
             this.tableSaleDetail = ((SaleDetailDataTable)(base.Tables["SaleDetail"]));
 
@@ -546,7 +546,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure this
 
             this.tableLedgerPosting = ((LedgerPostingDataTable)(base.Tables["LedgerPosting"]));
 
@@ -569,7 +569,7 @@ namespace RealEstateManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         private void InitClass()
         {
-            #region Apply operation changes
+            #region Configure this
 
             this.DataSetName = "AccountDataSet";
             this.Prefix = "";
@@ -718,7 +718,7 @@ namespace RealEstateManagementSystem
         public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedDataSetSchema(
             global::System.Xml.Schema.XmlSchemaSet xs)
         {
-            #region Prepare operation data
+            #region Prepare ds
 
             AccountDataSet ds = new AccountDataSet();
             global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
@@ -727,7 +727,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure any
 
             any.Namespace = ds.Namespace;
 
@@ -737,7 +737,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare ds schema
 
             global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -800,7 +800,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Add
 
             xs.Add(dsSchema);
 
@@ -1184,7 +1184,7 @@ namespace RealEstateManagementSystem
                 string PLOTSELLDATE,
                 string PLOTSELLID)
             {
-                #region Prepare operation data
+                #region Prepare row plot sell row
 
                 PlotSellRow rowPlotSellRow = ((PlotSellRow)(this.NewRow()));
                 object[] columnValuesArray = new object[]
@@ -1207,7 +1207,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure row plot sell row
 
                 rowPlotSellRow.ItemArray = columnValuesArray;
 
@@ -1226,13 +1226,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public override global::System.Data.DataTable Clone()
             {
-                #region Prepare operation data
+                #region Prepare cln
 
                 PlotSellDataTable cln = ((PlotSellDataTable)(base.Clone()));
 
                 #endregion
 
-                #region Apply operation changes
+                #region Init vars
 
                 cln.InitVars();
 
@@ -1260,7 +1260,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             internal void InitVars()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnCUSTOMERID = base.Columns["CUSTOMERID"];
                 this.columnCUSTOMERNAME = base.Columns["CUSTOMERNAME"];
@@ -1284,7 +1284,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitClass()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnCUSTOMERID = new global::System.Data.DataColumn(
                     "CUSTOMERID",
@@ -1514,7 +1514,7 @@ namespace RealEstateManagementSystem
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(
                 global::System.Xml.Schema.XmlSchemaSet xs)
             {
-                #region Prepare operation data
+                #region Prepare type
 
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
@@ -1523,7 +1523,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any1
 
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal (0);
@@ -1534,13 +1534,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare any2
 
                 global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any2
 
                 any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
                 any2.MinOccurs = new decimal (1);
@@ -1550,13 +1550,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute1
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute1
 
                 attribute1.Name = "namespace";
                 attribute1.FixedValue = ds.Namespace;
@@ -1565,13 +1565,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute2
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute2
 
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "PlotSellDataTable";
@@ -1582,7 +1582,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare ds schema
 
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -1645,7 +1645,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Add
 
                 xs.Add(dsSchema);
 
@@ -1816,7 +1816,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public InstallmentRow AddInstallmentRow(string INSTALLMENTNO, string INSTALLMENTDATE, string INSTALLMENT)
             {
-                #region Prepare operation data
+                #region Prepare row installment row
 
                 InstallmentRow rowInstallmentRow = ((InstallmentRow)(this.NewRow()));
                 object[] columnValuesArray = new object[]
@@ -1828,7 +1828,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure row installment row
 
                 rowInstallmentRow.ItemArray = columnValuesArray;
 
@@ -1847,13 +1847,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public override global::System.Data.DataTable Clone()
             {
-                #region Prepare operation data
+                #region Prepare cln
 
                 InstallmentDataTable cln = ((InstallmentDataTable)(base.Clone()));
 
                 #endregion
 
-                #region Apply operation changes
+                #region Init vars
 
                 cln.InitVars();
 
@@ -1881,7 +1881,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             internal void InitVars()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnINSTALLMENTNO = base.Columns["INSTALLMENTNO"];
                 this.columnINSTALLMENTDATE = base.Columns["INSTALLMENTDATE"];
@@ -1894,7 +1894,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitClass()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnINSTALLMENTNO = new global::System.Data.DataColumn(
                     "INSTALLMENTNO",
@@ -2042,7 +2042,7 @@ namespace RealEstateManagementSystem
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(
                 global::System.Xml.Schema.XmlSchemaSet xs)
             {
-                #region Prepare operation data
+                #region Prepare type
 
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
@@ -2051,7 +2051,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any1
 
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal (0);
@@ -2062,13 +2062,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare any2
 
                 global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any2
 
                 any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
                 any2.MinOccurs = new decimal (1);
@@ -2078,13 +2078,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute1
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute1
 
                 attribute1.Name = "namespace";
                 attribute1.FixedValue = ds.Namespace;
@@ -2093,13 +2093,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute2
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute2
 
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "InstallmentDataTable";
@@ -2110,7 +2110,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare ds schema
 
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -2173,7 +2173,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Add
 
                 xs.Add(dsSchema);
 
@@ -2449,7 +2449,7 @@ namespace RealEstateManagementSystem
                 string EXTRA1,
                 string EXTRA2)
             {
-                #region Prepare operation data
+                #region Prepare row company row
 
                 CompanyRow rowCompanyRow = ((CompanyRow)(this.NewRow()));
                 object[] columnValuesArray = new object[]
@@ -2467,7 +2467,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure row company row
 
                 rowCompanyRow.ItemArray = columnValuesArray;
 
@@ -2486,13 +2486,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public override global::System.Data.DataTable Clone()
             {
-                #region Prepare operation data
+                #region Prepare cln
 
                 CompanyDataTable cln = ((CompanyDataTable)(base.Clone()));
 
                 #endregion
 
-                #region Apply operation changes
+                #region Init vars
 
                 cln.InitVars();
 
@@ -2520,7 +2520,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             internal void InitVars()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnCOMPANYNAME = base.Columns["COMPANYNAME"];
                 this.columnADDRESS = base.Columns["ADDRESS"];
@@ -2539,7 +2539,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitClass()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnCOMPANYNAME = new global::System.Data.DataColumn(
                     "COMPANYNAME",
@@ -2729,7 +2729,7 @@ namespace RealEstateManagementSystem
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(
                 global::System.Xml.Schema.XmlSchemaSet xs)
             {
-                #region Prepare operation data
+                #region Prepare type
 
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
@@ -2738,7 +2738,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any1
 
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal (0);
@@ -2749,13 +2749,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare any2
 
                 global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any2
 
                 any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
                 any2.MinOccurs = new decimal (1);
@@ -2765,13 +2765,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute1
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute1
 
                 attribute1.Name = "namespace";
                 attribute1.FixedValue = ds.Namespace;
@@ -2780,13 +2780,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute2
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute2
 
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "CompanyDataTable";
@@ -2797,7 +2797,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare ds schema
 
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -2860,7 +2860,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Add
 
                 xs.Add(dsSchema);
 
@@ -3170,7 +3170,7 @@ namespace RealEstateManagementSystem
                 string EXTRADETAIL,
                 string PLOTSELLID)
             {
-                #region Prepare operation data
+                #region Prepare row receipt row
 
                 ReceiptRow rowReceiptRow = ((ReceiptRow)(this.NewRow()));
                 object[] columnValuesArray = new object[]
@@ -3190,7 +3190,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure row receipt row
 
                 rowReceiptRow.ItemArray = columnValuesArray;
 
@@ -3209,13 +3209,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public override global::System.Data.DataTable Clone()
             {
-                #region Prepare operation data
+                #region Prepare cln
 
                 ReceiptDataTable cln = ((ReceiptDataTable)(base.Clone()));
 
                 #endregion
 
-                #region Apply operation changes
+                #region Init vars
 
                 cln.InitVars();
 
@@ -3243,7 +3243,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             internal void InitVars()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnRECEIPTID = base.Columns["RECEIPTID"];
                 this.columnRECEIPTDATE = base.Columns["RECEIPTDATE"];
@@ -3264,7 +3264,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitClass()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnRECEIPTID = new global::System.Data.DataColumn(
                     "RECEIPTID",
@@ -3470,7 +3470,7 @@ namespace RealEstateManagementSystem
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(
                 global::System.Xml.Schema.XmlSchemaSet xs)
             {
-                #region Prepare operation data
+                #region Prepare type
 
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
@@ -3479,7 +3479,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any1
 
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal (0);
@@ -3490,13 +3490,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare any2
 
                 global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any2
 
                 any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
                 any2.MinOccurs = new decimal (1);
@@ -3506,13 +3506,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute1
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute1
 
                 attribute1.Name = "namespace";
                 attribute1.FixedValue = ds.Namespace;
@@ -3521,13 +3521,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute2
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute2
 
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "ReceiptDataTable";
@@ -3538,7 +3538,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare ds schema
 
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -3601,7 +3601,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Add
 
                 xs.Add(dsSchema);
 
@@ -3756,7 +3756,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public PlotdetailRow AddPlotdetailRow(string PLOTNO, string SURVEYNO)
             {
-                #region Prepare operation data
+                #region Prepare row plotdetail row
 
                 PlotdetailRow rowPlotdetailRow = ((PlotdetailRow)(this.NewRow()));
                 object[] columnValuesArray = new object[]
@@ -3767,7 +3767,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure row plotdetail row
 
                 rowPlotdetailRow.ItemArray = columnValuesArray;
 
@@ -3786,13 +3786,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public override global::System.Data.DataTable Clone()
             {
-                #region Prepare operation data
+                #region Prepare cln
 
                 PlotdetailDataTable cln = ((PlotdetailDataTable)(base.Clone()));
 
                 #endregion
 
-                #region Apply operation changes
+                #region Init vars
 
                 cln.InitVars();
 
@@ -3832,7 +3832,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitClass()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnPLOTNO = new global::System.Data.DataColumn(
                     "PLOTNO",
@@ -3966,7 +3966,7 @@ namespace RealEstateManagementSystem
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(
                 global::System.Xml.Schema.XmlSchemaSet xs)
             {
-                #region Prepare operation data
+                #region Prepare type
 
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
@@ -3975,7 +3975,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any1
 
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal (0);
@@ -3986,13 +3986,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare any2
 
                 global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any2
 
                 any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
                 any2.MinOccurs = new decimal (1);
@@ -4002,13 +4002,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute1
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute1
 
                 attribute1.Name = "namespace";
                 attribute1.FixedValue = ds.Namespace;
@@ -4017,13 +4017,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute2
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute2
 
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "PlotdetailDataTable";
@@ -4034,7 +4034,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare ds schema
 
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -4097,7 +4097,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Add
 
                 xs.Add(dsSchema);
 
@@ -4543,7 +4543,7 @@ namespace RealEstateManagementSystem
                 string PAID,
                 string PAYMENTDUE)
             {
-                #region Prepare operation data
+                #region Prepare row sale master row
 
                 SaleMasterRow rowSaleMasterRow = ((SaleMasterRow)(this.NewRow()));
                 object[] columnValuesArray = new object[]
@@ -4571,7 +4571,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure row sale master row
 
                 rowSaleMasterRow.ItemArray = columnValuesArray;
 
@@ -4590,13 +4590,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public override global::System.Data.DataTable Clone()
             {
-                #region Prepare operation data
+                #region Prepare cln
 
                 SaleMasterDataTable cln = ((SaleMasterDataTable)(base.Clone()));
 
                 #endregion
 
-                #region Apply operation changes
+                #region Init vars
 
                 cln.InitVars();
 
@@ -4624,7 +4624,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             internal void InitVars()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnSALEMASTERID = base.Columns["SALEMASTERID"];
                 this.columnSALEDATE = base.Columns["SALEDATE"];
@@ -4653,7 +4653,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitClass()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnSALEMASTERID = new global::System.Data.DataColumn(
                     "SALEMASTERID",
@@ -4923,7 +4923,7 @@ namespace RealEstateManagementSystem
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(
                 global::System.Xml.Schema.XmlSchemaSet xs)
             {
-                #region Prepare operation data
+                #region Prepare type
 
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
@@ -4932,7 +4932,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any1
 
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal (0);
@@ -4943,13 +4943,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare any2
 
                 global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any2
 
                 any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
                 any2.MinOccurs = new decimal (1);
@@ -4959,13 +4959,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute1
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute1
 
                 attribute1.Name = "namespace";
                 attribute1.FixedValue = ds.Namespace;
@@ -4974,13 +4974,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute2
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute2
 
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "SaleMasterDataTable";
@@ -4991,7 +4991,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare ds schema
 
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -5054,7 +5054,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Add
 
                 xs.Add(dsSchema);
 
@@ -5585,7 +5585,7 @@ namespace RealEstateManagementSystem
                 string EXTRA3,
                 string EXTRA4)
             {
-                #region Prepare operation data
+                #region Prepare row sale detail row
 
                 SaleDetailRow rowSaleDetailRow = ((SaleDetailRow)(this.NewRow()));
                 object[] columnValuesArray = new object[]
@@ -5618,7 +5618,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure row sale detail row
 
                 rowSaleDetailRow.ItemArray = columnValuesArray;
 
@@ -5637,13 +5637,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public override global::System.Data.DataTable Clone()
             {
-                #region Prepare operation data
+                #region Prepare cln
 
                 SaleDetailDataTable cln = ((SaleDetailDataTable)(base.Clone()));
 
                 #endregion
 
-                #region Apply operation changes
+                #region Init vars
 
                 cln.InitVars();
 
@@ -5671,7 +5671,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             internal void InitVars()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnSALEDETAILID = base.Columns["SALEDETAILID"];
                 this.columnSALEMASTERID = base.Columns["SALEMASTERID"];
@@ -5705,7 +5705,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitClass()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnSALEDETAILID = new global::System.Data.DataColumn(
                     "SALEDETAILID",
@@ -6015,7 +6015,7 @@ namespace RealEstateManagementSystem
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(
                 global::System.Xml.Schema.XmlSchemaSet xs)
             {
-                #region Prepare operation data
+                #region Prepare type
 
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
@@ -6024,7 +6024,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any1
 
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal (0);
@@ -6035,13 +6035,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare any2
 
                 global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any2
 
                 any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
                 any2.MinOccurs = new decimal (1);
@@ -6051,13 +6051,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute1
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute1
 
                 attribute1.Name = "namespace";
                 attribute1.FixedValue = ds.Namespace;
@@ -6066,13 +6066,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute2
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute2
 
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "SaleDetailDataTable";
@@ -6083,7 +6083,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare ds schema
 
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -6146,7 +6146,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Add
 
                 xs.Add(dsSchema);
 
@@ -6490,7 +6490,7 @@ namespace RealEstateManagementSystem
                 string EXTRA3,
                 string EXTRA4)
             {
-                #region Prepare operation data
+                #region Prepare row ledger posting row
 
                 LedgerPostingRow rowLedgerPostingRow = ((LedgerPostingRow)(this.NewRow()));
                 object[] columnValuesArray = new object[]
@@ -6512,7 +6512,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure row ledger posting row
 
                 rowLedgerPostingRow.ItemArray = columnValuesArray;
 
@@ -6531,13 +6531,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public override global::System.Data.DataTable Clone()
             {
-                #region Prepare operation data
+                #region Prepare cln
 
                 LedgerPostingDataTable cln = ((LedgerPostingDataTable)(base.Clone()));
 
                 #endregion
 
-                #region Apply operation changes
+                #region Init vars
 
                 cln.InitVars();
 
@@ -6565,7 +6565,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             internal void InitVars()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnLEDGERPOSTINGID = base.Columns["LEDGERPOSTINGID"];
                 this.columnLDATE = base.Columns["LDATE"];
@@ -6588,7 +6588,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitClass()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnLEDGERPOSTINGID = new global::System.Data.DataColumn(
                     "LEDGERPOSTINGID",
@@ -6826,7 +6826,7 @@ namespace RealEstateManagementSystem
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(
                 global::System.Xml.Schema.XmlSchemaSet xs)
             {
-                #region Prepare operation data
+                #region Prepare type
 
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
@@ -6835,7 +6835,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any1
 
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal (0);
@@ -6846,13 +6846,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare any2
 
                 global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any2
 
                 any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
                 any2.MinOccurs = new decimal (1);
@@ -6862,13 +6862,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute1
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute1
 
                 attribute1.Name = "namespace";
                 attribute1.FixedValue = ds.Namespace;
@@ -6877,13 +6877,13 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute2
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute2
 
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "LedgerPostingDataTable";
@@ -6894,7 +6894,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare ds schema
 
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -6957,7 +6957,7 @@ namespace RealEstateManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Add
 
                 xs.Add(dsSchema);
 

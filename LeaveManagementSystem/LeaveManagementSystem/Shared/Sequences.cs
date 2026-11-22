@@ -13,7 +13,7 @@ internal static class Sequences
         TimeProvider clock,
         bool locked = false)
     {
-        #region Prepare operation data
+        #region Prepare command
 
         using var command = Sql.Command(
             connection,

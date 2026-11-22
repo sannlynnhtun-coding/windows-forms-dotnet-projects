@@ -13,7 +13,7 @@ public partial class Purchase
 {
     private void RefreshTotals()
     {
-        #region Prepare operation data
+        #region Prepare lines
 
         var lines = draft
             .Select(
@@ -38,7 +38,7 @@ public partial class Purchase
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txt totqty
 
         txtTotqty.Text = result.Data.Quantity.ToString();
 

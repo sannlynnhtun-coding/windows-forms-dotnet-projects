@@ -11,13 +11,13 @@ public partial class frmSy
 {
     private void UpdateRecord()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<UpdateAcademicYearService>().Execute(new(id, txtsy.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

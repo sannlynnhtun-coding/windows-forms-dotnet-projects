@@ -12,7 +12,7 @@ public partial class frmStockin
 {
     private void BTNADD_Click(object sender, EventArgs e)
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<ReceiveStockService>().Execute(
             new(
@@ -22,7 +22,7 @@ public partial class frmStockin
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure lblmsg
 
         LBLMSG.Text = result.Message;
 

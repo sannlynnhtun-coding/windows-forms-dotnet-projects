@@ -6,7 +6,7 @@ public sealed class CalculatePayrollService
 {
     public Result<CalculatePayrollResponse> Execute(CalculatePayrollRequest request)
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = PayrollCalculation.Calculate(
             request.DailyRate,
@@ -30,7 +30,7 @@ public sealed class CalculatePayrollService
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare amounts
 
         var amounts = result.Data;
 

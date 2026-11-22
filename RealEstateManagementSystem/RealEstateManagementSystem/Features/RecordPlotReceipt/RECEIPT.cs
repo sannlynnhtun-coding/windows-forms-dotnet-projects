@@ -68,7 +68,7 @@ public partial class RECEIPT : Form
 
     public void Reset()
     {
-        #region Apply operation changes
+        #region Clear
 
         FormUi.Clear(this);
 
@@ -103,7 +103,7 @@ public partial class RECEIPT : Form
 
     public void installmentbalamount()
     {
-        #region Apply operation changes
+        #region Try parse
 
         int.TryParse(cmbPlotSellId.Text, out int plot);
 
@@ -111,7 +111,7 @@ public partial class RECEIPT : Form
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetPlotInstallmentBalanceService>().Execute(
             new(
@@ -132,7 +132,7 @@ public partial class RECEIPT : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure dtpinstallmentdate
 
         dtpinstallmentdate.Value = result.Data.Date;
 
@@ -195,7 +195,7 @@ public partial class RECEIPT : Form
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetPlotReceiptReportService>().Execute(new(lblpath.Text, lastSaved));
 

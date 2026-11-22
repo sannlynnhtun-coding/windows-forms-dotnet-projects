@@ -6,7 +6,7 @@ internal static partial class FeatureChecks
 {
     private static object NamedRequest(Assembly assembly, string feature, params (string Name, object Value)[] entries)
     {
-        #region Prepare operation data
+        #region Prepare values
 
         var values = entries.ToDictionary(x => x.Name, x => x.Value, StringComparer.OrdinalIgnoreCase);
         var type = assembly.GetType(assembly.GetName().Name + ".Features." + feature + "." + feature + "Request", true);
@@ -34,7 +34,7 @@ internal static partial class FeatureChecks
         string feature,
         params (string Name, object Value)[] entries)
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = Execute(Service(assembly, feature, factory), NamedRequest(assembly, feature, entries));
 
@@ -55,13 +55,13 @@ internal static partial class FeatureChecks
 
     private static Array One(object value)
     {
-        #region Prepare operation data
+        #region Prepare array
 
         var array = Array.CreateInstance(value.GetType(), 1);
 
         #endregion
 
-        #region Apply operation changes
+        #region Set value
 
         array.SetValue(value, 0);
 
@@ -95,13 +95,13 @@ internal static partial class FeatureChecks
 
         DbConnection Open()
         {
-            #region Prepare operation data
+            #region Prepare connection
 
             var connection = (DbConnection)factory.GetType().GetMethod("CreateConnection").Invoke(factory, [cs]);
 
             #endregion
 
-            #region Apply operation changes
+            #region Open connection
 
             connection.Open();
 
@@ -116,14 +116,14 @@ internal static partial class FeatureChecks
 
         object Scalar(string sql)
         {
-            #region Prepare operation data
+            #region Prepare connection
 
             using var connection = Open();
             using var command = connection.CreateCommand();
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure command
 
             command.CommandText = sql;
 
@@ -138,14 +138,14 @@ internal static partial class FeatureChecks
 
         void Command(string sql)
         {
-            #region Prepare operation data
+            #region Prepare connection
 
             using var connection = Open();
             using var command = connection.CreateCommand();
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure command
 
             command.CommandText = sql;
 
@@ -156,20 +156,20 @@ internal static partial class FeatureChecks
 
         void VerifyReport(object response, string template)
         {
-            #region Prepare operation data
+            #region Prepare data
 
             var data = (DataSet)Property(response, "Data");
             string xml = Path.Combine(folder, Path.GetFileNameWithoutExtension(template) + ".xml");
 
             #endregion
 
-            #region Apply operation changes
+            #region Write xml
 
             data.WriteXml(xml, XmlWriteMode.WriteSchema);
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare start
 
             var start = new System.Diagnostics.ProcessStartInfo(
                 Path.Combine(
@@ -200,7 +200,7 @@ internal static partial class FeatureChecks
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare process
 
             using var process = System.Diagnostics.Process.Start(start);
 

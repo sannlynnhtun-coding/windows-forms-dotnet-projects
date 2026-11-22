@@ -42,7 +42,7 @@ public sealed class CreateEstateItemService(IDatabaseConnections connections)
 
             int Lookup(string table, string key, string label, string name)
             {
-                #region Prepare operation data
+                #region Prepare command
 
                 using var command = Sql.Command(
                     connection,

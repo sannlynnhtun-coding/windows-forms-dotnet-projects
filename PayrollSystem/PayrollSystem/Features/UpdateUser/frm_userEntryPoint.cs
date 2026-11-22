@@ -10,13 +10,13 @@ public partial class frm_user
 {
     private bool UpdateCurrentUser()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = updateUser.Execute(new(lbl_id.Text, txtname.Text, txtuser.Text, txtpass.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

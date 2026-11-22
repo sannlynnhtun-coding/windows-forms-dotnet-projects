@@ -12,7 +12,7 @@ public partial class frmSubjects
 {
     private void LoadChoices()
     {
-        #region Prepare operation data
+        #region Prepare resultcbosy
 
         var resultcbosy = services.GetRequiredService<GetAcademicYearsService>().Execute(new(""));
 
@@ -32,7 +32,7 @@ public partial class frmSubjects
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare resultcbo year
 
         var resultcboYear = services.GetRequiredService<GetLevelsService>().Execute(new(""));
 

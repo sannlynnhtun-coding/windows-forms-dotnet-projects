@@ -14,7 +14,7 @@ public partial class frmItems
 {
     private void LoadChoices()
     {
-        #region Prepare operation data
+        #region Prepare categories
 
         var categories = services.GetRequiredService<GetCategoriesService>().Execute(new());
 
@@ -34,7 +34,7 @@ public partial class frmItems
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare units
 
         var units = services.GetRequiredService<GetUnitsService>().Execute(new());
 

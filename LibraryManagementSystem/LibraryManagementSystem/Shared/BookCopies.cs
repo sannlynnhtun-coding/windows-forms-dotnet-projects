@@ -7,7 +7,7 @@ internal static class BookCopies
 {
     internal static void Sync(DbConnection connection, DbTransaction transaction, string title)
     {
-        #region Prepare operation data
+        #region Prepare count
 
         int count;
 
@@ -41,7 +41,7 @@ internal static class BookCopies
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare description and author and publisher
 
         string description, author, publisher;
         DateTime published;
@@ -70,7 +70,7 @@ internal static class BookCopies
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare exists
 
         int exists;
 
@@ -87,7 +87,7 @@ internal static class BookCopies
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare query
 
         string query = exists > 0 ? "UPDATE tblbooknumber SET QTY=@quantity,`Desc`=@description,Author=@author,PublishDate=@published,Publisher=@publisher WHERE BOOKTITLE=@title" : "INSERT INTO tblbooknumber (BOOKTITLE,QTY,`Desc`,Author,PublishDate,Publisher) VALUES (@title,@quantity,@description,@author,@published,@publisher)";
         using var write = Sql.Command(
@@ -103,7 +103,7 @@ internal static class BookCopies
 
         #endregion
 
-        #region Apply operation changes
+        #region Execute non query
 
         write.ExecuteNonQuery();
 

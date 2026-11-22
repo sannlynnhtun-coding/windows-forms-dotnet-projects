@@ -89,7 +89,7 @@ namespace InventorySystem
 
         public void showFrm(Form frm)
         {
-            #region Apply operation changes
+            #region Configure this
 
             this.IsMdiContainer = true;
 

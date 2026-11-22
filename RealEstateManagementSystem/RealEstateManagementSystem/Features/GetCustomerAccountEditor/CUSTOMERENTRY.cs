@@ -33,7 +33,7 @@ namespace RealEstateManagementSystem
 
         public void Reset()
         {
-            #region Prepare operation data
+            #region Prepare result
 
             var result = services.GetRequiredService<GetCustomerAccountEditorService>().Execute(new(lblpath.Text));
 
@@ -50,7 +50,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Clear
 
             FormUi.Clear(this);
 

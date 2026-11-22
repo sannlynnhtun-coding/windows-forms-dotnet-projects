@@ -13,7 +13,7 @@ public partial class Purchase
 {
     private void LoadChoices()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetEstateLookupsService>().Execute(new(lblpath.Text));
 
@@ -30,7 +30,7 @@ public partial class Purchase
 
         #endregion
 
-        #region Apply operation changes
+        #region Choices
 
         FormUi.Choices(cmbSupplier, result.Data.Accounts, "cmbSupplierNAME");
 

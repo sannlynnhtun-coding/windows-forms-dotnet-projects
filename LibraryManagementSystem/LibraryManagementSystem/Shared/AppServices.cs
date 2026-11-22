@@ -49,13 +49,13 @@ internal static class AppServices
 
     private static ServiceProvider CreateProvider()
     {
-        #region Prepare operation data
+        #region Prepare services
 
         var services = new ServiceCollection();
 
         #endregion
 
-        #region Apply operation changes
+        #region Add singleton
 
         services.AddSingleton<TimeProvider>(TimeProvider.System);
 

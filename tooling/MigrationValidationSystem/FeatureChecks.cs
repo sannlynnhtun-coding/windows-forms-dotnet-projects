@@ -8,13 +8,13 @@ internal static partial class FeatureChecks
 {
     internal static void Run(Assembly assembly)
     {
-        #region Apply operation changes
+        #region Configure culture info
 
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare app
 
         string app = assembly.GetName().Name;
         var resultType = assembly.GetType(app + ".Shared.Result`1", true).MakeGenericType(typeof(string));
@@ -169,7 +169,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Apply operation changes
+        #region Write line
 
         Console.WriteLine("PASS feature contracts and behavior " + app);
 
@@ -212,7 +212,7 @@ internal static partial class FeatureChecks
 
     private static void CheckEnrollment(Assembly assembly)
     {
-        #region Prepare operation data
+        #region Prepare connection
 
         var connection = new ScriptedConnection();
         var factory = ConnectionFactoryProxy.Create(
@@ -223,7 +223,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure connection
 
         connection.Respond = (sql, parameters) => sql.StartsWith("SELECT IDNO") ? "7" : sql.StartsWith(
             "SELECT COUNT(*) FROM tblsection") ? 1 : sql.StartsWith(
@@ -232,7 +232,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare enroll
 
         var enroll = Service(assembly, "EnrollStudent", factory);
         var request = Model(assembly, "EnrollStudent", "EnrollStudentRequest", "7", "Grade 1", "A", "2026-2027");
@@ -270,7 +270,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare create
 
         var create = Service(assembly, "CreateStudent", factory, TimeProvider.System);
         var student = Model(
@@ -308,7 +308,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare provider
 
         var provider = (IServiceProvider)assembly
             .GetType("EnrollmentSystem.Shared.AppServices", true)
@@ -350,7 +350,7 @@ internal static partial class FeatureChecks
 
     private static void CheckBakery(Assembly assembly)
     {
-        #region Prepare operation data
+        #region Prepare total
 
         var total = Execute(
             Service(assembly, "CalculateStockTotal"),
@@ -367,7 +367,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare connection
 
         var connection = new ScriptedConnection();
         var factory = ConnectionFactoryProxy.Create(
@@ -378,14 +378,14 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure connection
 
         connection.Respond = (sql, parameters) => sql.StartsWith("SELECT (STARTNUM") ? "1001" : sql.StartsWith(
             "SELECT PROPRICE") ? 2.50m : 1;
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare request
 
         var request = Model(assembly, "IssueStock", "IssueStockRequest", "O'Brien", "3", DateTime.Today, "Piece");
 
@@ -399,7 +399,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare insert
 
         var insert = connection.Calls.Single(c => c.Sql.StartsWith("INSERT INTO tblStockOut"));
 
@@ -430,7 +430,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare report
 
         var report = Execute(
             Service(assembly, "GetStockReceiptReport", factory),
@@ -459,7 +459,7 @@ internal static partial class FeatureChecks
 
     private static void CheckHumanResources(Assembly assembly)
     {
-        #region Prepare operation data
+        #region Prepare total
 
         var total = Execute(
             Service(assembly, "CalculatePayment"),
@@ -481,7 +481,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare connection
 
         var connection = new ScriptedConnection
         {
@@ -520,7 +520,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare provider
 
         var provider = (IServiceProvider)assembly
             .GetType("HumanResourceManagementSystem.Shared.AppServices", true)
@@ -568,13 +568,13 @@ internal static partial class FeatureChecks
 
         DataTable Stock(int quantity)
         {
-            #region Prepare operation data
+            #region Prepare table
 
             var table = new DataTable();
 
             #endregion
 
-            #region Apply operation changes
+            #region Add
 
             table.Columns.Add("PRICE", typeof(decimal));
 
@@ -684,7 +684,7 @@ internal static partial class FeatureChecks
 
     private static void CheckLeave(Assembly assembly)
     {
-        #region Prepare operation data
+        #region Prepare rules
 
         var rules = assembly.GetType("LeaveManagementSystem.Shared.LeaveRules", true);
         var duration = rules.GetMethod("Duration", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
@@ -705,7 +705,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare adult
 
         var adult = rules.GetMethod("Adult", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
 
@@ -719,7 +719,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare provider
 
         var provider = (IServiceProvider)assembly
             .GetType("LeaveManagementSystem.Shared.AppServices", true)
@@ -785,13 +785,13 @@ internal static partial class FeatureChecks
 
     private static void CheckMembers(Assembly assembly)
     {
-        #region Prepare operation data
+        #region Prepare folder
 
         string folder = Path.Combine(Path.GetTempPath(), "MemberFeatureTests-" + Guid.NewGuid().ToString("N"));
 
         #endregion
 
-        #region Apply operation changes
+        #region Create directory
 
         Directory.CreateDirectory(folder);
 
@@ -904,14 +904,14 @@ internal static partial class FeatureChecks
 
     private static void CheckBilling(Assembly assembly)
     {
-        #region Prepare operation data
+        #region Prepare service
 
         var service = Service(assembly, "CalculateBill");
         object[] args = Enumerable.Repeat<object>("0", 17).ToArray();
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure args[0]
 
         args[0] = "1";
 
@@ -921,7 +921,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = Execute(service, Model(assembly, "CalculateBill", "CalculateBillRequest", args));
 
@@ -958,20 +958,20 @@ internal static partial class FeatureChecks
 
     private static void CheckPizza(Assembly assembly)
     {
-        #region Prepare operation data
+        #region Prepare drink
 
         var drink = Model(assembly, "QuotePizzaOrder", "QuotePizzaOrderDrink", "Coke - Can", "2");
         var drinks = Array.CreateInstance(drink.GetType(), 1);
 
         #endregion
 
-        #region Apply operation changes
+        #region Set value
 
         drinks.SetValue(drink, 0);
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare existing type
 
         var existingType = assembly.GetType(
             "PizzaOrderingSystem.Features.QuotePizzaOrder.QuotePizzaOrderExistingLine",
@@ -999,7 +999,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare extreme
 
         var extreme = Model(
             assembly,
@@ -1029,7 +1029,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare payment
 
         var payment = Service(assembly, "TakePizzaPayment");
         var insufficient = Execute(
@@ -1056,7 +1056,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare paid
 
         var paid = Execute(
             payment,
@@ -1083,7 +1083,7 @@ internal static partial class FeatureChecks
 
     private static void CheckAuthentication(Assembly assembly, string app)
     {
-        #region Prepare operation data
+        #region Prepare request type
 
         var requestType = assembly.GetType(app + ".Features.AuthenticateUser.AuthenticateUserRequest", true);
         var emptyArgs = requestType
@@ -1168,7 +1168,7 @@ internal static partial class FeatureChecks
 
     private static void CheckCafe(Assembly assembly)
     {
-        #region Prepare operation data
+        #region Prepare cart
 
         var cart = Activator.CreateInstance(assembly.GetType("CafePointOfSaleSystem.Shared.CafeCart", true));
         var add = Service(assembly, "AddCartItem", cart);
@@ -1199,7 +1199,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare remove
 
         var remove = Service(assembly, "RemoveCartItem", cart);
 
@@ -1218,7 +1218,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare payment
 
         var payment = Service(assembly, "TakeCafePayment");
         var partial = Execute(payment, Model(assembly, "TakeCafePayment", "TakeCafePaymentRequest", 10m, "4"));
@@ -1234,7 +1234,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare settled
 
         var settled = Execute(payment, Model(assembly, "TakeCafePayment", "TakeCafePaymentRequest", 6m, "10"));
 
@@ -1249,7 +1249,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare context type
 
         var contextType = assembly.GetType("CafePointOfSaleSystem.Database1Entities", true);
         var factoryType = typeof(Func<>).MakeGenericType(contextType);
@@ -1287,7 +1287,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare create
 
         var create = Service(assembly, "CreateProduct", factory);
 
@@ -1303,7 +1303,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare item type
 
         var itemType = assembly.GetType("CafePointOfSaleSystem.Features.RecordCafeSale.RecordCafeSaleItem", true);
         var sale = Service(assembly, "RecordCafeSale", factory);
@@ -1331,7 +1331,7 @@ internal static partial class FeatureChecks
 
     private static void CheckPayroll(Assembly assembly)
     {
-        #region Prepare operation data
+        #region Prepare calculator
 
         var calculator = Service(assembly, "CalculatePayroll");
         object[] inputs = ["800", "5", "2", "1", "100", "50", "25", "10", "20", "30", "40"];
@@ -1360,7 +1360,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare provider
 
         var provider = (IServiceProvider)assembly
             .GetType("PayrollSystem.Shared.AppServices", true)
@@ -1401,7 +1401,7 @@ internal static partial class FeatureChecks
 
     private static void CheckLibrary(Assembly assembly)
     {
-        #region Prepare operation data
+        #region Prepare calculator
 
         var calculator = Service(assembly, "CalculateOverdueFee");
         var quoted = Execute(
@@ -1426,7 +1426,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare invalid
 
         var invalid = Execute(
             calculator,
@@ -1447,7 +1447,7 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare provider
 
         var provider = (IServiceProvider)assembly
             .GetType(assembly.GetName().Name + ".Shared.AppServices", true)

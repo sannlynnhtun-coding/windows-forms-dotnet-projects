@@ -32,13 +32,13 @@ namespace RealEstateManagementSystem
 
         private void Login()
         {
-            #region Prepare operation data
+            #region Prepare frm
 
             Login frm = services.GetRequiredService<Login>();
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure frm
 
             frm.MdiParent = this;
 

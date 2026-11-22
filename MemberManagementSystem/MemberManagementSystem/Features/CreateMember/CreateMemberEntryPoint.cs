@@ -7,7 +7,7 @@ public partial class Main
 {
     private void Add(object sender, EventArgs e)
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = createMember.Execute(
             new(
@@ -19,7 +19,7 @@ public partial class Main
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

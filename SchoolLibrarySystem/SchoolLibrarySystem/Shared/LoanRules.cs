@@ -28,7 +28,7 @@ internal static class LoanRules
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare paid
 
         decimal paid = 0;
 

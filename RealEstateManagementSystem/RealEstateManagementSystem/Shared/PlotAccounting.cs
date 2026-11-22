@@ -29,13 +29,13 @@ internal static class PlotAccounting
 
         void Post(DateTime when, string type, int voucher, int debit, int credit)
         {
-            #region Apply operation changes
+            #region Configure balance
 
             balance = checked(balance - credit);
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare entry
 
             using var entry = Sql.Command(
                 connection,
@@ -51,7 +51,7 @@ internal static class PlotAccounting
 
             #endregion
 
-            #region Apply operation changes
+            #region Execute non query
 
             entry.ExecuteNonQuery();
 

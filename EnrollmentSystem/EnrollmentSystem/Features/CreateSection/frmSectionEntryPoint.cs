@@ -11,13 +11,13 @@ public partial class frmSection
 {
     private void Create()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<CreateSectionService>().Execute(new(txtSection.Text, cboLevel.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

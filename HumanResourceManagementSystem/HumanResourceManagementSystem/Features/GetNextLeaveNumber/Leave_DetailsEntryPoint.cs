@@ -11,13 +11,13 @@ public partial class Leave_Details
 {
     private void NewNumber()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetNextLeaveNumberService>().Execute(new());
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txtleaveid
 
         txtleaveid.Text = result.IsSuccess ? result.Data.Id : "";
 

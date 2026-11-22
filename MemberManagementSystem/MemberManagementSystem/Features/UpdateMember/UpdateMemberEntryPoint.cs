@@ -14,7 +14,7 @@ public partial class Main
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = updateMember.Execute(
             new(
@@ -27,7 +27,7 @@ public partial class Main
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

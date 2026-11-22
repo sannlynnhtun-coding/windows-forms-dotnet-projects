@@ -7,7 +7,7 @@ public partial class frmLogin
 {
     private void OK_Click(object sender, EventArgs e)
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = authenticateUser.Execute(new(UsernameTextBox.Text, PasswordTextBox.Text));
 
@@ -24,7 +24,7 @@ public partial class frmLogin
 
         #endregion
 
-        #region Apply operation changes
+        #region Enabled menu
 
         frm.enabled_menu();
 

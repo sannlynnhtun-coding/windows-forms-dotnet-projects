@@ -89,7 +89,7 @@ public partial class frmBorrow : Form
 
     private static void SetAutocomplete(TextBox box, DataTable table)
     {
-        #region Prepare operation data
+        #region Prepare values
 
         var values = new AutoCompleteStringCollection();
 
@@ -102,7 +102,7 @@ public partial class frmBorrow : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure box
 
         box.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
         box.AutoCompleteSource = AutoCompleteSource.CustomSource;

@@ -12,13 +12,13 @@ internal static class Sql
         string text,
         params (string Name, object Value)[] parameters)
     {
-        #region Prepare operation data
+        #region Prepare command
 
         var command = connection.CreateCommand();
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure command
 
         command.Transaction = transaction;
         command.CommandText = text;
@@ -51,7 +51,7 @@ internal static class Sql
         string text,
         params (string Name, object Value)[] parameters)
     {
-        #region Prepare operation data
+        #region Prepare command
 
         using var command = Command(connection, null, text, parameters);
         using var reader = command.ExecuteReader();
@@ -59,7 +59,7 @@ internal static class Sql
 
         #endregion
 
-        #region Apply operation changes
+        #region Load
 
         table.Load(reader);
 

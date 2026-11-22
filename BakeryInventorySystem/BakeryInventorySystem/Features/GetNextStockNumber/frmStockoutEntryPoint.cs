@@ -12,13 +12,13 @@ public partial class frmStockout
 {
     private void LoadNumber()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetNextStockNumberService>().Execute(new());
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure lbltransnum
 
         LBLTRANSNUM.Text = result.IsSuccess ? result.Data.Id : "";
 

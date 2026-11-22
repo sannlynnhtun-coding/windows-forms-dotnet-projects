@@ -15,7 +15,7 @@ namespace RealEstateManagementSystem
         [STAThread]
         static void Main()
         {
-            #region Apply operation changes
+            #region Enable visual styles
 
             Application.EnableVisualStyles();
 
@@ -23,13 +23,13 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare services
 
             using var services = AppServices.Provider;
 
             #endregion
 
-            #region Apply operation changes
+            #region Run
 
             Application.Run(services.GetRequiredService<SELECTCOMPANY>());
 

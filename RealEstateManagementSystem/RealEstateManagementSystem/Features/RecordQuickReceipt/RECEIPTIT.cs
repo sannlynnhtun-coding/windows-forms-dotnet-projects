@@ -32,7 +32,7 @@ public partial class RECEIPTIT : Form
 
     public void Reset()
     {
-        #region Apply operation changes
+        #region Clear
 
         FormUi.Clear(this);
 
@@ -65,7 +65,7 @@ public partial class RECEIPTIT : Form
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetQuickReceiptReportService>().Execute(new(lblpath.Text, postingId));
 

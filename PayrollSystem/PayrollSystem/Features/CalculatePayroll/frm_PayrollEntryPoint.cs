@@ -17,7 +17,7 @@ public partial class frm_Payroll
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = calculate.Execute(
             new(
@@ -42,13 +42,13 @@ public partial class frm_Payroll
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare amount
 
         var amount = result.Data;
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txt prate wage
 
         txtPrateWage.Text = amount.RateWage.ToString();
 

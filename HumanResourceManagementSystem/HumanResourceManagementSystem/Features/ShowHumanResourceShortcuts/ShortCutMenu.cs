@@ -52,7 +52,7 @@ namespace HumanResourceManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Set listview
 
             Commoncls.setListview(lvShortcuts, "Employee Data", 0, i64x64);
 
@@ -84,7 +84,7 @@ namespace HumanResourceManagementSystem
 
         public void setWebTotals()
         {
-            #region Prepare operation data
+            #region Prepare result
 
             var result = services.GetRequiredService<GetDashboardStatisticsService>().Execute(new());
 
@@ -101,13 +101,13 @@ namespace HumanResourceManagementSystem
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare data
 
             var data = result.Data;
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure wb information
 
             wbInformation.DocumentText = $"<html><body style='background:#f4f4f4;font:11px Arial'>Department: {data.Departments} &lt;&lt;&gt;&gt; Total Employees: {data.Employees} &lt;&lt;&gt;&gt; Male: {data.Male} &lt;&lt;&gt;&gt; Female: {data.Female} &lt;&lt;&gt;&gt; Today Active: {data.Active} &lt;&lt;&gt;&gt; Today Leave: {data.OnLeave}</body></html>";
 

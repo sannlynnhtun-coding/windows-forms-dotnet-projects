@@ -59,7 +59,7 @@ namespace PizzaOrderingSystem
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            #region Apply operation changes
+            #region Configure radio button1
 
             radioButton1.Checked = true;
 

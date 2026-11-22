@@ -7,7 +7,7 @@ public partial class Login
 {
     private bool CheckLicense()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = license.Execute(new(lblpath.Text));
 
@@ -22,7 +22,7 @@ public partial class Login
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message, "License");
 

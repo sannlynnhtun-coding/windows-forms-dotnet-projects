@@ -16,7 +16,7 @@ public partial class frmOverdue
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = calculate.Execute(new(txttothours.Text, txthours.Text, txtamount.Text, txttenderedAmount.Text));
 

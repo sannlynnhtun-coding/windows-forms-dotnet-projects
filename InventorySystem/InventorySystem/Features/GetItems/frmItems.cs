@@ -64,7 +64,7 @@ public partial class frmItems : Form
 
     private void Render(DataRow r)
     {
-        #region Apply operation changes
+        #region Configure txtitemid
 
         txtitemid.Text = Convert.ToString(r["ITEMID"]);
 

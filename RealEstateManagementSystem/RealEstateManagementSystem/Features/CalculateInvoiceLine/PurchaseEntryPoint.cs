@@ -21,7 +21,7 @@ public partial class Purchase
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<CalculateInvoiceLineService>().Execute(
             new(
@@ -39,7 +39,7 @@ public partial class Purchase
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure rendering
 
         rendering = true;
 
@@ -60,7 +60,7 @@ public partial class Purchase
 
     private void AddLine()
     {
-        #region Apply operation changes
+        #region Try parse
 
         int.TryParse(txtitemno.Text, out int id);
 
@@ -77,7 +77,7 @@ public partial class Purchase
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<CalculateInvoiceLineService>().Execute(
             new(
@@ -99,13 +99,13 @@ public partial class Purchase
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare amount
 
         var amount = result.Data;
 
         #endregion
 
-        #region Apply operation changes
+        #region Add
 
         draft.Add(
             new(

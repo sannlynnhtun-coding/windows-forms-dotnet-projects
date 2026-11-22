@@ -41,7 +41,7 @@ namespace RealEstateManagementSystem
 
         public void Reset()
         {
-            #region Prepare operation data
+            #region Prepare result
 
             var result = services.GetRequiredService<GetGroupEditorService>().Execute(new(lblpath.Text));
 
@@ -58,7 +58,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Clear
 
             FormUi.Clear(this);
 
@@ -75,7 +75,7 @@ namespace RealEstateManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure btn save
 
             btnSave.Enabled = true;
 

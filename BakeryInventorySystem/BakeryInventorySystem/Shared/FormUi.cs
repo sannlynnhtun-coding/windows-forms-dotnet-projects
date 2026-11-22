@@ -21,7 +21,7 @@ internal static class FormUi
 
     internal static void Bind(DataGridView grid, System.Data.DataTable table)
     {
-        #region Apply operation changes
+        #region Configure grid
 
         grid.ReadOnly = true;
         grid.AllowUserToAddRows = false;

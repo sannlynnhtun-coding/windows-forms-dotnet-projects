@@ -59,7 +59,7 @@ internal static partial class FeatureChecks
 
             object Action(string feature, params (string Name, object Value)[] values)
             {
-                #region Prepare operation data
+                #region Prepare service
 
                 var service = feature == "GetNextProductNumber" ? Service(
                     assembly,

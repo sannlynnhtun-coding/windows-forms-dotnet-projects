@@ -113,7 +113,7 @@ public partial class frmBorrower : Form
 
     private void clearme()
     {
-        #region Apply operation changes
+        #region Clear
 
         txt_fname.Clear();
 
@@ -148,7 +148,7 @@ public partial class frmBorrower : Form
 
     private void PictureBox1_Click(object sender, EventArgs e)
     {
-        #region Apply operation changes
+        #region Configure open file dialog1
 
         OpenFileDialog1.CheckFileExists = true;
         OpenFileDialog1.Multiselect = false;
@@ -163,7 +163,7 @@ public partial class frmBorrower : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txt photo
 
         txtPhoto.Text = OpenFileDialog1.FileName;
 

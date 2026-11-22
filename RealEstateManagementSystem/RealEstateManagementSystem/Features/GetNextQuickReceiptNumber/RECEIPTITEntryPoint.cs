@@ -13,13 +13,13 @@ public partial class RECEIPTIT
 {
     private void LoadNumber()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetNextQuickReceiptNumberService>().Execute(new(lblpath.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txt receipt no
 
         txtReceiptNo.Text = result.IsSuccess ? result.Data.Id.ToString() : "";
 

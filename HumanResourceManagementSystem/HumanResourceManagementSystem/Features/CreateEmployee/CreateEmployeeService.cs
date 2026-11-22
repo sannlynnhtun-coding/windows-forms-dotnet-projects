@@ -19,7 +19,7 @@ public sealed class CreateEmployeeService(IDatabaseConnections connections)
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare age
 
         int age = Shared.EmployeeRules.Age(request.DOB, DateTime.Today);
 

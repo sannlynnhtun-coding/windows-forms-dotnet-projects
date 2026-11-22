@@ -11,7 +11,7 @@ public partial class frmUser
 {
     private void UpdateUser()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<UpdateUserService>().Execute(
             new(
@@ -23,7 +23,7 @@ public partial class frmUser
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

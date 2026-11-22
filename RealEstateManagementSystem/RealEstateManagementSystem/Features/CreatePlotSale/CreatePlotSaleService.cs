@@ -18,7 +18,7 @@ public sealed class CreatePlotSaleService(IDatabaseConnections connections)
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare calculation
 
         var calculation = PlotRules.Calculate(request.Size, request.Rate, request.Booking, request.Agreement);
 
@@ -31,7 +31,7 @@ public sealed class CreatePlotSaleService(IDatabaseConnections connections)
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare amounts
 
         var amounts = calculation.Data;
 

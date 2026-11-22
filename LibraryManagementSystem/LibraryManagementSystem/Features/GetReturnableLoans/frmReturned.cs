@@ -65,7 +65,7 @@ public partial class frmReturned : Form
 
     private void RefreshLoans()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = getLoans.Execute(new(txtSearchPborrower.Text));
 
@@ -82,7 +82,7 @@ public partial class frmReturned : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Bind
 
         FormUi.Bind(dtg_RlistReturn, result.Data.Table);
 

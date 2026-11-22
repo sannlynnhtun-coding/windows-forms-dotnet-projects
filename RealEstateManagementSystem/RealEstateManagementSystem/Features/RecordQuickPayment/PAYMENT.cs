@@ -31,7 +31,7 @@ public partial class PAYMENT : Form
 
     public void Reset()
     {
-        #region Apply operation changes
+        #region Clear
 
         FormUi.Clear(this);
 

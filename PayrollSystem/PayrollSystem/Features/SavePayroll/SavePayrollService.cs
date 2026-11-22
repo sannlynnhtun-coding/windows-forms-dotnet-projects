@@ -20,7 +20,7 @@ public sealed class SavePayrollService(IDatabaseConnections connections)
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare calculation
 
         var calculation = PayrollCalculation.Calculate(
             request.DailyRate,
@@ -44,7 +44,7 @@ public sealed class SavePayrollService(IDatabaseConnections connections)
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare bread
 
         decimal bread = 0;
 

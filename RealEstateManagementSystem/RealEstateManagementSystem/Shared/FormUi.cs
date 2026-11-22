@@ -21,7 +21,7 @@ internal static class FormUi
 
     internal static void Bind(DataGridView grid, System.Data.DataTable table)
     {
-        #region Apply operation changes
+        #region Configure grid
 
         grid.ReadOnly = true;
         grid.AllowUserToAddRows = false;
@@ -44,7 +44,7 @@ internal static class FormUi
 
     internal static void Rows(DataGridView grid, System.Data.DataTable table)
     {
-        #region Apply operation changes
+        #region Configure grid
 
         grid.AllowUserToAddRows = false;
         grid.ReadOnly = true;
@@ -64,13 +64,13 @@ internal static class FormUi
 
     internal static void Choices(ComboBox control, System.Data.DataTable table, string column)
     {
-        #region Prepare operation data
+        #region Prepare selected
 
         string selected = control.Text;
 
         #endregion
 
-        #region Apply operation changes
+        #region Clear
 
         control.Items.Clear();
 
@@ -83,7 +83,7 @@ internal static class FormUi
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure control
 
         control.Text = selected;
 

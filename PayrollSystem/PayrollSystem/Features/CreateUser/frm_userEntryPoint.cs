@@ -10,13 +10,13 @@ public partial class frm_user
 {
     private bool CreateCurrentUser()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = createUser.Execute(new(txtname.Text, txtuser.Text, txtpass.Text, cbotype.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

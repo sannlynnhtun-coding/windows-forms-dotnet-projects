@@ -12,7 +12,7 @@ public partial class frmProduct
 {
     private void Button1_Click(object sender, EventArgs e)
     {
-        #region Apply operation changes
+        #region Clear
 
         FormUi.Clear(this);
 
@@ -20,13 +20,13 @@ public partial class frmProduct
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetNextProductNumberService>().Execute(new());
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txt procode
 
         txtPROCODE.Text = result.IsSuccess ? result.Data.Id : "";
 

@@ -21,7 +21,7 @@ public sealed class SettleOverdueLoanService(IDatabaseConnections connections)
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare input
 
         var input = LoanRules.Fee("0", request.Interval, request.Rate, request.Tendered);
 

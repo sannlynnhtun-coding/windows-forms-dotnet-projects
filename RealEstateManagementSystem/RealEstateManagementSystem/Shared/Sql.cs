@@ -12,25 +12,25 @@ internal static class Sql
         string text,
         params (string Name, object Value)[] parameters)
     {
-        #region Prepare operation data
+        #region Prepare command
 
         var command = connection.CreateCommand();
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure command
 
         command.Transaction = transaction;
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare values
 
         var values = System.Linq.Enumerable.ToDictionary(parameters, p => p.Name, p => p.Value);
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure command
 
         command.CommandText = System.Text.RegularExpressions.Regex.Replace(
             text,
@@ -74,7 +74,7 @@ internal static class Sql
         string text,
         params (string Name, object Value)[] parameters)
     {
-        #region Prepare operation data
+        #region Prepare command
 
         using var command = Command(connection, transaction, text, parameters);
         using var reader = command.ExecuteReader();
@@ -82,7 +82,7 @@ internal static class Sql
 
         #endregion
 
-        #region Apply operation changes
+        #region Load
 
         table.Load(reader);
 

@@ -11,7 +11,7 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
-        #region Apply operation changes
+        #region Enable visual styles
 
         Application.EnableVisualStyles();
 
@@ -135,7 +135,7 @@ internal static class Program
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare request
 
         string request = null;
 

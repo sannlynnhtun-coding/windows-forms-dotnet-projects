@@ -9,13 +9,13 @@ public partial class frmCategories
 {
     private bool UpdateCurrentCategory()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = updateCategory.Execute(new(categoryid, txtCategory.Text, txtDeweyDecimal.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

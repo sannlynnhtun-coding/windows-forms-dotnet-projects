@@ -12,7 +12,7 @@ public partial class frmStockout
 {
     private void LoadProductCodes()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetProductCodesService>().Execute(new());
 
@@ -29,7 +29,7 @@ public partial class frmStockout
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare entries
 
         var entries = new AutoCompleteStringCollection();
 
@@ -42,7 +42,7 @@ public partial class frmStockout
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txt procode
 
         txtPROCODE.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
         txtPROCODE.AutoCompleteSource = AutoCompleteSource.CustomSource;

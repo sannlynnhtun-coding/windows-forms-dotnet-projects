@@ -18,7 +18,7 @@ public sealed class BorrowBookService(IDatabaseConnections connections, TimeProv
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare due
 
         var due = LoanRules.DueDate(request.Purpose, clock.GetLocalNow().DateTime);
 

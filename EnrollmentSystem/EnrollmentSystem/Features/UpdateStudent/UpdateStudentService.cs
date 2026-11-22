@@ -26,7 +26,7 @@ public sealed class UpdateStudentService(IDatabaseConnections connections, TimeP
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare age
 
         int age = StudentRules.Age(request.BirthDate, clock.GetLocalNow().Date);
 

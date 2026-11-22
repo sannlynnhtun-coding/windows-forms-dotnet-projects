@@ -18,7 +18,7 @@ public sealed class CreatePaymentService(IDatabaseConnections connections)
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare salary
 
         var salary = Shared.PaymentRules.Total(request.BASICSAL, request.INCENTIVES, request.APPRISAL);
 
@@ -31,7 +31,7 @@ public sealed class CreatePaymentService(IDatabaseConnections connections)
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare total
 
         decimal total = salary.Data;
 

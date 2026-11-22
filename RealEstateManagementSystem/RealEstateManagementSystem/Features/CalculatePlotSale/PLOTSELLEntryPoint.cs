@@ -13,7 +13,7 @@ public partial class PLOTSELL
 {
     private void Calculate()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<CalculatePlotSaleService>().Execute(
             new(
@@ -39,7 +39,7 @@ public partial class PLOTSELL
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txttotalamount
 
         txttotalamount.Text = result.Data.Total.ToString();
 

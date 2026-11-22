@@ -12,7 +12,7 @@ public partial class frmStockout
 {
     private void TXTQTY_TextChanged(object sender, EventArgs e)
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<CalculateStockTotalService>().Execute(
             new(
@@ -22,7 +22,7 @@ public partial class frmStockout
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txttot
 
         TXTTOT.Text = result.IsSuccess ? result.Data.Total.ToString() : "";
 

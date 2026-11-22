@@ -11,7 +11,7 @@ public partial class frmEmployee
 {
     private void CreateEmployee()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<CreateEmployeeService>().Execute(
             new(
@@ -35,7 +35,7 @@ public partial class frmEmployee
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

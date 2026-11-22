@@ -11,13 +11,13 @@ public partial class frmLevel
 {
     private void UpdateRecord()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<UpdateLevelService>().Execute(new(id, txtLevel.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

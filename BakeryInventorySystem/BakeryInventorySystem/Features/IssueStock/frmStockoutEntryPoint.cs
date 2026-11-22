@@ -12,7 +12,7 @@ public partial class frmStockout
 {
     private void BTNSAVE_Click(object sender, EventArgs e)
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<IssueStockService>().Execute(
             new(
@@ -23,7 +23,7 @@ public partial class frmStockout
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure lblmsg
 
         LBLMSG.Text = result.Message;
 

@@ -11,13 +11,13 @@ public partial class frmLevel
 {
     private void Create()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<CreateLevelService>().Execute(new(txtLevel.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

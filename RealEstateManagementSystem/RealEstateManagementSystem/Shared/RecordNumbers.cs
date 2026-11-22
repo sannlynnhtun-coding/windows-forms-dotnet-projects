@@ -8,7 +8,7 @@ internal static class RecordNumbers
     // Table and column arguments are internal schema constants, never user input.
     internal static int Next(DbConnection connection, DbTransaction transaction, string table, string column)
     {
-        #region Prepare operation data
+        #region Prepare command
 
         using var command = Sql.Command(connection, transaction, "SELECT MAX([" + column + "]) FROM [" + table + "]");
         var value = command.ExecuteScalar();

@@ -11,13 +11,13 @@ public partial class Attendance_Details
 {
     private void NewNumber()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetNextAttendanceNumberService>().Execute(new());
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txtattid
 
         txtattid.Text = result.IsSuccess ? result.Data.Id : "";
 

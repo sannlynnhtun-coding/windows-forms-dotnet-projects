@@ -13,7 +13,7 @@ public partial class Purchase
 {
     private void LoadSelectedItem()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetInvoiceItemService>().Execute(new(lblpath.Text, cmbitemname.Text));
 
@@ -30,13 +30,13 @@ public partial class Purchase
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare row
 
         var row = result.Data.Table.Rows[0];
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txtitemno
 
         txtitemno.Text = Convert.ToString(row["ITEMID"]);
 

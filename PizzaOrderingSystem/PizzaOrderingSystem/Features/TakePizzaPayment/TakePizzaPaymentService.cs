@@ -25,7 +25,7 @@ public sealed class TakePizzaPaymentService
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare response
 
         var response = new TakePizzaPaymentResponse(paid - due);
 

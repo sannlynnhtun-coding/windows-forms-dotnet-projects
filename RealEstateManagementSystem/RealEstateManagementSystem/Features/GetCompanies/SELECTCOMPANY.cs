@@ -73,14 +73,14 @@ public partial class SELECTCOMPANY : Form
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare row
 
         var row = dgvselectcompany.CurrentRow;
         var login = services.GetRequiredService<Login>();
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure login.lblpath
 
         login.lblpath.Text = Convert.ToString(row.Cells[3].Value);
 

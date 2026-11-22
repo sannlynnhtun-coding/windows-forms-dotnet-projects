@@ -6,7 +6,7 @@ internal static class EmployeeRules
 {
     internal static int Age(DateTime birth, DateTime today)
     {
-        #region Prepare operation data
+        #region Prepare age
 
         int age = today.Year - birth.Year;
 

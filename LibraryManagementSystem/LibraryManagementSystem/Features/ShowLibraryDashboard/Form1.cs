@@ -57,7 +57,7 @@ namespace LibraryManagementSystem
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            #region Prepare operation data
+            #region Prepare result
 
             var result = logs.Execute(new());
 
@@ -87,7 +87,7 @@ namespace LibraryManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Start
 
             timer1.Start();
 

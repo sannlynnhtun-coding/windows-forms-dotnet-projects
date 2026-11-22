@@ -49,7 +49,7 @@ public partial class frmListofStudents : Form
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare screen
 
         using var screen = services.GetRequiredService<Func<string, frmEditStudent>>()(
             Convert.ToString(
@@ -57,7 +57,7 @@ public partial class frmListofStudents : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Show dialog
 
         screen.ShowDialog(this);
 

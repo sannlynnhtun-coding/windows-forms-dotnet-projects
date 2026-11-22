@@ -59,7 +59,7 @@ public partial class SALESINVOICEcs : Form
 
     public void Reset()
     {
-        #region Apply operation changes
+        #region Clear
 
         draft.Clear();
 
@@ -95,7 +95,7 @@ public partial class SALESINVOICEcs : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure rendering
 
         rendering = true;
 
@@ -206,7 +206,7 @@ public partial class SALESINVOICEcs : Form
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetSaleInvoiceReportService>().Execute(new(lblpath.Text, lastSaved));
 

@@ -30,7 +30,7 @@ public partial class DepartmentDetails : Form
 
     private void DepartmentDetails_Load(object sender, EventArgs e)
     {
-        #region Apply operation changes
+        #region Configure public postal codes
 
         publicPostalCodes = this;
 

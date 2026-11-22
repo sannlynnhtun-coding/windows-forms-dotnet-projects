@@ -56,7 +56,7 @@ public partial class Purchase : Form
 
     public void Reset()
     {
-        #region Apply operation changes
+        #region Clear
 
         draft.Clear();
 
@@ -92,7 +92,7 @@ public partial class Purchase : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure rendering
 
         rendering = true;
 

@@ -29,7 +29,7 @@ public partial class COMPANY : Form
 
     private void Reset()
     {
-        #region Apply operation changes
+        #region Clear
 
         FormUi.Clear(this);
 

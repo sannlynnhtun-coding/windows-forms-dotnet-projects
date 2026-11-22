@@ -7,13 +7,13 @@ public sealed class MemberDatabase(string filePath)
 {
     public SQLiteConnection OpenConnection()
     {
-        #region Apply operation changes
+        #region Create directory
 
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(filePath)));
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare connection
 
         var connection = new SQLiteConnection(
             new SQLiteConnectionStringBuilder

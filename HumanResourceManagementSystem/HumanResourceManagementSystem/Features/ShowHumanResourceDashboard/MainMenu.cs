@@ -35,13 +35,13 @@ namespace HumanResourceManagementSystem
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            #region Prepare operation data
+            #region Prepare s form
 
             ShortCutMenu sForm = services.GetRequiredService<ShortCutMenu>();
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure s form
 
             sForm.MdiParent = this;
 

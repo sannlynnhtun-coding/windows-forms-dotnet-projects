@@ -35,7 +35,7 @@ public partial class PLOTSELL : Form
 
     public void Reset()
     {
-        #region Apply operation changes
+        #region Clear
 
         FormUi.Clear(this);
 
@@ -74,13 +74,13 @@ public partial class PLOTSELL : Form
 
     private void ShowCustomer()
     {
-        #region Prepare operation data
+        #region Prepare screen
 
         var screen = services.GetRequiredService<CUSTOMER>();
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure screen.lblpath
 
         screen.lblpath.Text = lblpath.Text;
 

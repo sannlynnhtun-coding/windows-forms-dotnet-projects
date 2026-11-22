@@ -8,7 +8,7 @@ public partial class Login
 {
     private void OK_Click(object sender, EventArgs e)
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = authenticateUser.Execute(new(UserID.Text, Password.Text, lblpath.Text));
 
@@ -38,13 +38,13 @@ public partial class Login
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare main
 
         var main = Shared.AppServices.Provider.GetRequiredService<MAINFORM>();
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure main.lblcompanypath
 
         main.lblcompanypath.Text = lblpath.Text;
 

@@ -27,7 +27,7 @@ public partial class frmUser : Form
 
     private void ShowEditor(bool editing)
     {
-        #region Apply operation changes
+        #region Configure panel2
 
         Panel2.Visible = editing;
 

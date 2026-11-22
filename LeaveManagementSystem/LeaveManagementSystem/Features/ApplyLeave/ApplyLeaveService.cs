@@ -24,7 +24,7 @@ public sealed class ApplyLeaveService(IDatabaseConnections connections, TimeProv
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare days
 
         var days = LeaveRules.Duration(request.Start, request.End);
 

@@ -12,7 +12,7 @@ public partial class frmBorrower
 {
     private bool UpdateCurrentBorrower()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = updateBorrower.Execute(
             new(
@@ -29,7 +29,7 @@ public partial class frmBorrower
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

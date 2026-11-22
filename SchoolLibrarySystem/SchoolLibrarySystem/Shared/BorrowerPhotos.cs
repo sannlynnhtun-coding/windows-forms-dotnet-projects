@@ -15,20 +15,20 @@ public sealed class BorrowerPhotos(string directory)
 
         #endregion
 
-        #region Apply operation changes
+        #region Create directory
 
         Directory.CreateDirectory(directory);
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare name
 
         string name = Guid.NewGuid().ToString("N") + Path.GetExtension(source);
         string target = Path.Combine(directory, name);
 
         #endregion
 
-        #region Apply operation changes
+        #region Copy
 
         File.Copy(source, target);
 

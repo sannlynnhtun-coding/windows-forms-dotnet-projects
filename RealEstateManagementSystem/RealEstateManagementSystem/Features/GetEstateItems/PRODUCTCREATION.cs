@@ -29,13 +29,13 @@ public partial class PRODUCTCREATION : Form
 
     private static void Fill(ComboBox control, DataTable table, int column)
     {
-        #region Prepare operation data
+        #region Prepare selected
 
         string selected = control.Text;
 
         #endregion
 
-        #region Apply operation changes
+        #region Clear
 
         control.Items.Clear();
 
@@ -48,7 +48,7 @@ public partial class PRODUCTCREATION : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure control
 
         control.Text = selected;
 
@@ -69,7 +69,7 @@ public partial class PRODUCTCREATION : Form
 
     public void Reset()
     {
-        #region Apply operation changes
+        #region Clear
 
         FormUi.Clear(this);
 

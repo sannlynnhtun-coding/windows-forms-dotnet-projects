@@ -55,7 +55,7 @@ public partial class frmInventoryReports : Form
 
     private void Display(DataTable table, string report)
     {
-        #region Apply operation changes
+        #region Configure displayed
 
         displayed = table;
 
@@ -77,7 +77,7 @@ public partial class frmInventoryReports : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure switching
 
         switching = true;
 
@@ -117,7 +117,7 @@ public partial class frmInventoryReports : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure switching
 
         switching = true;
 

@@ -58,7 +58,7 @@ namespace PayrollSystem
 
         private void showFrm(Form frm)
         {
-            #region Apply operation changes
+            #region Configure this
 
             this.IsMdiContainer = true;
 

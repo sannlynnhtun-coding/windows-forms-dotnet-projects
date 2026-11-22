@@ -6,7 +6,7 @@ public static class AuthenticateUserRegistration
 {
     public static IServiceCollection AddAuthenticateUserFeature(this IServiceCollection services)
     {
-        #region Apply operation changes
+        #region Add transient
 
         services.AddTransient<LibraryManagementSystem.frmLogin>();
 

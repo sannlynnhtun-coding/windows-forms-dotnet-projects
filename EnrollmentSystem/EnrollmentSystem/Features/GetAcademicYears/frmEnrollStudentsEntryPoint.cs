@@ -12,13 +12,13 @@ public partial class frmEnrollStudents
 {
     private void LoadChoices()
     {
-        #region Apply operation changes
+        #region Configure loading
 
         loading = true;
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare resultcbosy
 
         var resultcbosy = services.GetRequiredService<GetAcademicYearsService>().Execute(new(""));
 
@@ -38,7 +38,7 @@ public partial class frmEnrollStudents
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare resultcbo level
 
         var resultcboLevel = services.GetRequiredService<GetLevelsService>().Execute(new(""));
 
@@ -58,7 +58,7 @@ public partial class frmEnrollStudents
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure loading
 
         loading = false;
 

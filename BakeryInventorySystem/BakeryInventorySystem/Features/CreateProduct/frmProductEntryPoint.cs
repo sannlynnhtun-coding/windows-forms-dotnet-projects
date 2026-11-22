@@ -12,7 +12,7 @@ public partial class frmProduct
 {
     private void BTNSAVE_Click(object sender, EventArgs e)
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<CreateProductService>().Execute(
             new(
@@ -24,7 +24,7 @@ public partial class frmProduct
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

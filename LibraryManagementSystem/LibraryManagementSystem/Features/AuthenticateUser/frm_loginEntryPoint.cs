@@ -7,7 +7,7 @@ public partial class frm_login
 {
     private void OK_Click(object sender, EventArgs e)
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = authenticateUser.Execute(new(UsernameTextBox.Text, PasswordTextBox.Text));
 

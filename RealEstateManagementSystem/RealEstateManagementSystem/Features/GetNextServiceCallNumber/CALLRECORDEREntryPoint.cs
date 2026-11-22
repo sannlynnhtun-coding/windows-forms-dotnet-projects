@@ -13,13 +13,13 @@ public partial class CALLRECORDER
 {
     private void LoadNumber()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetNextServiceCallNumberService>().Execute(new(lblpath.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txt call id
 
         txtCallId.Text = result.IsSuccess ? result.Data.Id.ToString() : "";
 

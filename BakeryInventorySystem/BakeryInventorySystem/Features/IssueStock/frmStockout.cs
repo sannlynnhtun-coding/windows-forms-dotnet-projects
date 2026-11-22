@@ -30,7 +30,7 @@ public partial class frmStockout : Form
 
     private void BTNNEW_Click(object sender, EventArgs e)
     {
-        #region Apply operation changes
+        #region Clear
 
         FormUi.Clear(this);
 

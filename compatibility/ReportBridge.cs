@@ -31,7 +31,7 @@ namespace DesktopMigration.Reporting
 
         public void Load(string path)
         {
-            #region Apply operation changes
+            #region Configure path
 
             path = Path.GetFullPath(path);
 
@@ -44,7 +44,7 @@ namespace DesktopMigration.Reporting
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure report path
 
             ReportPath = path;
 
@@ -88,7 +88,7 @@ namespace DesktopMigration.Reporting
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare host
 
             string host = Path.Combine(AppContext.BaseDirectory, "ReportHost", "LegacyReportSystem.exe");
 
@@ -101,13 +101,13 @@ namespace DesktopMigration.Reporting
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare request
 
             string request = Path.Combine(Path.GetTempPath(), "DesktopReport-" + Guid.NewGuid().ToString("N"));
 
             #endregion
 
-            #region Apply operation changes
+            #region Create directory
 
             Directory.CreateDirectory(request);
 
@@ -196,7 +196,7 @@ namespace DesktopMigration.Reporting
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure source
 
                 source = value;
 

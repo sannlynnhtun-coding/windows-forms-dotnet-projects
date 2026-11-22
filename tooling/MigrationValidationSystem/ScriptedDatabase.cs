@@ -12,13 +12,13 @@ public class ConnectionFactoryProxy : DispatchProxy
 
     internal static object Create(Type contract, Func<DbConnection> factory)
     {
-        #region Prepare operation data
+        #region Prepare proxy
 
         var proxy = DispatchProxy.Create(contract, typeof(ConnectionFactoryProxy));
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure ((connection factory proxy)proxy)
 
         ((ConnectionFactoryProxy)proxy).Factory = factory;
 
@@ -70,7 +70,7 @@ internal sealed class ScriptedConnection : DbConnection
 
     internal object Run(ScriptedCommand command)
     {
-        #region Prepare operation data
+        #region Prepare parameters
 
         var parameters = new Dictionary<string, object>();
 
@@ -91,7 +91,7 @@ internal sealed class ScriptedConnection : DbConnection
 
         #endregion
 
-        #region Apply operation changes
+        #region Add
 
         Calls.Add((command.CommandText, parameters));
 

@@ -13,13 +13,13 @@ public partial class PRODUCTCREATION
 {
     private void LoadNumber()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetNextEstateItemNumberService>().Execute(new(lblpath.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure lblitemid
 
         lblitemid.Text = result.IsSuccess ? result.Data.Id.ToString() : "";
 

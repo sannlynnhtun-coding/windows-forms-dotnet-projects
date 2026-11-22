@@ -12,7 +12,7 @@ public partial class frmEmployee
 {
     private void LoadChoices()
     {
-        #region Prepare operation data
+        #region Prepare departments
 
         var departments = services.GetRequiredService<GetDepartmentsService>().Execute(new());
 
@@ -32,7 +32,7 @@ public partial class frmEmployee
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare positions
 
         var positions = services.GetRequiredService<GetPositionsService>().Execute(new());
 

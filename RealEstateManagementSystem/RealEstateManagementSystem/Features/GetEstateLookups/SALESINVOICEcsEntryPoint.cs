@@ -13,7 +13,7 @@ public partial class SALESINVOICEcs
 {
     private void LoadChoices()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetEstateLookupsService>().Execute(new(lblpath.Text));
 
@@ -30,7 +30,7 @@ public partial class SALESINVOICEcs
 
         #endregion
 
-        #region Apply operation changes
+        #region Choices
 
         FormUi.Choices(cmbCustomer, result.Data.Accounts, "cmbCustomerNAME");
 

@@ -8,7 +8,7 @@ internal static class Commoncls
 {
     internal static void setListview(ListView list, string caption, byte icon, ImageList images)
     {
-        #region Apply operation changes
+        #region Configure list
 
         list.Width = 250;
         list.LargeImageList = images;

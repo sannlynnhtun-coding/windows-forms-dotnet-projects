@@ -60,7 +60,7 @@ public partial class Main : Form
 
     private void ReadData()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = getMembers.Execute(new());
 
@@ -77,7 +77,7 @@ public partial class Main : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure data grid view1
 
         dataGridView1.DataSource = result.Data.Members.ToList();
 
@@ -96,7 +96,7 @@ public partial class Main : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure data grid view1
 
         dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
@@ -109,7 +109,7 @@ public partial class Main : Form
 
     private void Edit(object sender, DataGridViewCellEventArgs e)
     {
-        #region Prepare operation data
+        #region Prepare member
 
         var member = SelectedMember();
 
@@ -122,7 +122,7 @@ public partial class Main : Form
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure id
 
         id = member.Id;
 
@@ -143,7 +143,7 @@ public partial class Main : Form
 
     private void GetIdToDelete(object sender, DataGridViewCellEventArgs e)
     {
-        #region Apply operation changes
+        #region Configure id
 
         id = SelectedMember()?.Id ?? 0;
 
@@ -156,7 +156,7 @@ public partial class Main : Form
 
     private void ClearInputs()
     {
-        #region Apply operation changes
+        #region Clear
 
         txt_firstname.Clear();
 
@@ -173,7 +173,7 @@ public partial class Main : Form
 
     private void Clear(object sender, EventArgs e)
     {
-        #region Apply operation changes
+        #region Configure id
 
         id = 0;
 

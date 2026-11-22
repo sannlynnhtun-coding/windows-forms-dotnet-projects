@@ -59,7 +59,7 @@ namespace InventorySystem
 
         private void Button2_Click(object sender, EventArgs e)
         {
-            #region Apply operation changes
+            #region Clear
 
             txtpass.Clear();
 

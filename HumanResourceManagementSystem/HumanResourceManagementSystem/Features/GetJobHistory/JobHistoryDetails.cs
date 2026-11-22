@@ -39,7 +39,7 @@ public partial class JobHistoryDetails : Form
 
     private void LoadChoices()
     {
-        #region Prepare operation data
+        #region Prepare result0
 
         var result0 = services.GetRequiredService<GetEmployeeChoicesService>().Execute(new());
 
@@ -58,7 +58,7 @@ public partial class JobHistoryDetails : Form
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result1
 
         var result1 = services.GetRequiredService<GetEmployeeChoicesService>().Execute(new());
 

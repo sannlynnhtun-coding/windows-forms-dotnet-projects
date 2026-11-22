@@ -15,7 +15,7 @@ internal static class PayrollCalculation
 {
     internal static Result<PayrollAmounts> Calculate(params string[] inputs)
     {
-        #region Prepare operation data
+        #region Prepare values
 
         decimal[] values = new decimal[11];
 

@@ -13,13 +13,13 @@ public partial class Purchase
 {
     private void LoadNumber()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetNextPurchaseInvoiceNumberService>().Execute(new(lblpath.Text));
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txtinvoiceno
 
         txtinvoiceno.Text = result.IsSuccess ? result.Data.Id.ToString() : "";
 

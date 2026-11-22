@@ -13,13 +13,13 @@ public partial class Ledger
 {
     private void LoadPlots()
     {
-        #region Apply operation changes
+        #region Try parse
 
         int.TryParse(lblcustid.Text, out int id);
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetPlotChoicesService>().Execute(new(lblpath.Text, id));
 
@@ -36,7 +36,7 @@ public partial class Ledger
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure plot choices
 
         plotChoices = result.Data.Table;
 

@@ -13,7 +13,7 @@ public partial class SALESINVOICEcs
 {
     private void RefreshTotals()
     {
-        #region Prepare operation data
+        #region Prepare lines
 
         var lines = draft
             .Select(
@@ -41,7 +41,7 @@ public partial class SALESINVOICEcs
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure txt totqty
 
         txtTotqty.Text = result.Data.Quantity.ToString();
 

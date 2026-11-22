@@ -18,13 +18,13 @@ public partial class Main
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare result
 
         var result = deleteMember.Execute(new(id));
 
         #endregion
 
-        #region Apply operation changes
+        #region Show
 
         MessageBox.Show(result.Message);
 

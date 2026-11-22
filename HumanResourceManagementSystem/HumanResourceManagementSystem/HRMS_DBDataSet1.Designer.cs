@@ -139,7 +139,7 @@ namespace HumanResourceManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         protected override void InitializeDerivedDataSet()
         {
-            #region Apply operation changes
+            #region Begin init
 
             this.BeginInit();
 
@@ -154,13 +154,13 @@ namespace HumanResourceManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         public override global::System.Data.DataSet Clone()
         {
-            #region Prepare operation data
+            #region Prepare cln
 
             HRMS_DBDataSet1 cln = ((HRMS_DBDataSet1)(base.Clone()));
 
             #endregion
 
-            #region Apply operation changes
+            #region Init vars
 
             cln.InitVars();
 
@@ -246,13 +246,13 @@ namespace HumanResourceManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         protected override global::System.Xml.Schema.XmlSchema GetSchemaSerializable()
         {
-            #region Prepare operation data
+            #region Prepare stream
 
             global::System.IO.MemoryStream stream = new global::System.IO.MemoryStream();
 
             #endregion
 
-            #region Apply operation changes
+            #region Write xml schema
 
             this.WriteXmlSchema(new global::System.Xml.XmlTextWriter(stream, null));
 
@@ -282,7 +282,7 @@ namespace HumanResourceManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         internal void InitVars(bool initTable)
         {
-            #region Apply operation changes
+            #region Configure this
 
             this.tablePay_Details = ((Pay_DetailsDataTable)(base.Tables["Pay_Details"]));
 
@@ -300,7 +300,7 @@ namespace HumanResourceManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure this
 
             this.tableDataTable1 = ((DataTable1DataTable)(base.Tables["DataTable1"]));
 
@@ -323,7 +323,7 @@ namespace HumanResourceManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         private void InitClass()
         {
-            #region Apply operation changes
+            #region Configure this
 
             this.DataSetName = "HRMS_DBDataSet1";
             this.Prefix = "";
@@ -382,7 +382,7 @@ namespace HumanResourceManagementSystem
         public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedDataSetSchema(
             global::System.Xml.Schema.XmlSchemaSet xs)
         {
-            #region Prepare operation data
+            #region Prepare ds
 
             HRMS_DBDataSet1 ds = new HRMS_DBDataSet1();
             global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
@@ -391,7 +391,7 @@ namespace HumanResourceManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure any
 
             any.Namespace = ds.Namespace;
 
@@ -401,7 +401,7 @@ namespace HumanResourceManagementSystem
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare ds schema
 
             global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -464,7 +464,7 @@ namespace HumanResourceManagementSystem
 
             #endregion
 
-            #region Apply operation changes
+            #region Add
 
             xs.Add(dsSchema);
 
@@ -762,7 +762,7 @@ namespace HumanResourceManagementSystem
                 decimal Expr1,
                 string Designation)
             {
-                #region Prepare operation data
+                #region Prepare row pay details row
 
                 Pay_DetailsRow rowPay_DetailsRow = ((Pay_DetailsRow)(this.NewRow()));
                 object[] columnValuesArray = new object[]
@@ -781,7 +781,7 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure row pay details row
 
                 rowPay_DetailsRow.ItemArray = columnValuesArray;
 
@@ -800,13 +800,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public override global::System.Data.DataTable Clone()
             {
-                #region Prepare operation data
+                #region Prepare cln
 
                 Pay_DetailsDataTable cln = ((Pay_DetailsDataTable)(base.Clone()));
 
                 #endregion
 
-                #region Apply operation changes
+                #region Init vars
 
                 cln.InitVars();
 
@@ -834,7 +834,7 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             internal void InitVars()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnPay_Id = base.Columns["Pay_Id"];
                 this.columnEmp_Id = base.Columns["Emp_Id"];
@@ -854,7 +854,7 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitClass()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnPay_Id = new global::System.Data.DataColumn(
                     "Pay_Id",
@@ -1064,7 +1064,7 @@ namespace HumanResourceManagementSystem
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(
                 global::System.Xml.Schema.XmlSchemaSet xs)
             {
-                #region Prepare operation data
+                #region Prepare type
 
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
@@ -1073,7 +1073,7 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any1
 
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal (0);
@@ -1084,13 +1084,13 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare any2
 
                 global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any2
 
                 any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
                 any2.MinOccurs = new decimal (1);
@@ -1100,13 +1100,13 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute1
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute1
 
                 attribute1.Name = "namespace";
                 attribute1.FixedValue = ds.Namespace;
@@ -1115,13 +1115,13 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute2
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute2
 
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "Pay_DetailsDataTable";
@@ -1132,7 +1132,7 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare ds schema
 
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -1195,7 +1195,7 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Add
 
                 xs.Add(dsSchema);
 
@@ -1350,7 +1350,7 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public DataTable1Row AddDataTable1Row(string DataColumn2, string DataColumn1)
             {
-                #region Prepare operation data
+                #region Prepare row data table1 row
 
                 DataTable1Row rowDataTable1Row = ((DataTable1Row)(this.NewRow()));
                 object[] columnValuesArray = new object[]
@@ -1361,7 +1361,7 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure row data table1 row
 
                 rowDataTable1Row.ItemArray = columnValuesArray;
 
@@ -1380,13 +1380,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             public override global::System.Data.DataTable Clone()
             {
-                #region Prepare operation data
+                #region Prepare cln
 
                 DataTable1DataTable cln = ((DataTable1DataTable)(base.Clone()));
 
                 #endregion
 
-                #region Apply operation changes
+                #region Init vars
 
                 cln.InitVars();
 
@@ -1426,7 +1426,7 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private void InitClass()
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this.columnDataColumn2 = new global::System.Data.DataColumn(
                     "DataColumn2",
@@ -1560,7 +1560,7 @@ namespace HumanResourceManagementSystem
             public static global::System.Xml.Schema.XmlSchemaComplexType GetTypedTableSchema(
                 global::System.Xml.Schema.XmlSchemaSet xs)
             {
-                #region Prepare operation data
+                #region Prepare type
 
                 global::System.Xml.Schema.XmlSchemaComplexType type = new global::System.Xml.Schema.XmlSchemaComplexType();
                 global::System.Xml.Schema.XmlSchemaSequence sequence = new global::System.Xml.Schema.XmlSchemaSequence();
@@ -1569,7 +1569,7 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any1
 
                 any1.Namespace = "http://www.w3.org/2001/XMLSchema";
                 any1.MinOccurs = new decimal (0);
@@ -1580,13 +1580,13 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare any2
 
                 global::System.Xml.Schema.XmlSchemaAny any2 = new global::System.Xml.Schema.XmlSchemaAny();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure any2
 
                 any2.Namespace = "urn:schemas-microsoft-com:xml-diffgram-v1";
                 any2.MinOccurs = new decimal (1);
@@ -1596,13 +1596,13 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute1
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute1 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute1
 
                 attribute1.Name = "namespace";
                 attribute1.FixedValue = ds.Namespace;
@@ -1611,13 +1611,13 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare attribute2
 
                 global::System.Xml.Schema.XmlSchemaAttribute attribute2 = new global::System.Xml.Schema.XmlSchemaAttribute();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure attribute2
 
                 attribute2.Name = "tableTypeName";
                 attribute2.FixedValue = "DataTable1DataTable";
@@ -1628,7 +1628,7 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare ds schema
 
                 global::System.Xml.Schema.XmlSchema dsSchema = ds.GetSchemaSerializable();
 
@@ -1691,7 +1691,7 @@ namespace HumanResourceManagementSystem
 
                 #endregion
 
-                #region Apply operation changes
+                #region Add
 
                 xs.Add(dsSchema);
 
@@ -2554,7 +2554,7 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSet1TableAdapters
             }
             set
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this._connection = value;
 
@@ -2607,7 +2607,7 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSet1TableAdapters
             }
             set
             {
-                #region Apply operation changes
+                #region Configure this
 
                 this._transaction = value;
 
@@ -2688,19 +2688,19 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSet1TableAdapters
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         private void InitAdapter()
         {
-            #region Apply operation changes
+            #region Configure this
 
             this._adapter = new global::Microsoft.Data.SqlClient.SqlDataAdapter();
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare table mapping
 
             global::System.Data.Common.DataTableMapping tableMapping = new global::System.Data.Common.DataTableMapping();
 
             #endregion
 
-            #region Apply operation changes
+            #region Configure table mapping
 
             tableMapping.SourceTable = "Table";
             tableMapping.DataSetTable = "Pay_Details";
@@ -2747,7 +2747,7 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSet1TableAdapters
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         private void InitCommandCollection()
         {
-            #region Apply operation changes
+            #region Configure this
 
             this._commandCollection = new global::Microsoft.Data.SqlClient.SqlCommand[1];
 
@@ -2804,7 +2804,7 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
             string empid,
             global::System.Nullable<global::System.DateTime> saldat)
         {
-            #region Apply operation changes
+            #region Configure this.adapter
 
             this.Adapter.SelectCommand = this.CommandCollection[0];
 
@@ -2837,7 +2837,7 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare return value
 
             int returnValue = this.Adapter.Fill(dataTable);
 
@@ -2858,7 +2858,7 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
             string empid,
             global::System.Nullable<global::System.DateTime> saldat)
         {
-            #region Apply operation changes
+            #region Configure this.adapter
 
             this.Adapter.SelectCommand = this.CommandCollection[0];
 
@@ -2886,13 +2886,13 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare data table
 
             HRMS_DBDataSet1.Pay_DetailsDataTable dataTable = new HRMS_DBDataSet1.Pay_DetailsDataTable();
 
             #endregion
 
-            #region Apply operation changes
+            #region Fill
 
             this.Adapter.Fill(dataTable);
 
@@ -3088,7 +3088,7 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare real updated rows
 
             global::System.Collections.Generic.List<global::System.Data.DataRow> realUpdatedRows = new global::System.Collections.Generic.List<global::System.Data.DataRow>();
 
@@ -3136,7 +3136,7 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare work connection
 
             global::System.Data.IDbConnection workConnection = this.Connection;
 
@@ -3152,7 +3152,7 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare work conn opened
 
             bool workConnOpened = false;
 
@@ -3174,7 +3174,7 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare work transaction
 
             global::System.Data.IDbTransaction workTransaction = workConnection.BeginTransaction();
 
@@ -3190,7 +3190,7 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
 
             #endregion
 
-            #region Prepare operation data
+            #region Prepare all changed rows
 
             global::System.Collections.Generic.List<global::System.Data.DataRow> allChangedRows = new global::System.Collections.Generic.List<global::System.Data.DataRow>();
             global::System.Collections.Generic.List<global::System.Data.DataRow> allAddedRows = new global::System.Collections.Generic.List<global::System.Data.DataRow>();
@@ -3425,37 +3425,37 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             private global::System.Data.DataRow GetRoot(global::System.Data.DataRow row, out int distance)
             {
-                #region Apply operation changes
+                #region Assert
 
                 global::System.Diagnostics.Debug.Assert((row != null));
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare root
 
                 global::System.Data.DataRow root = row;
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure distance
 
                 distance = 0;
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare traversed rows
 
                 global::System.Collections.Generic.IDictionary<global::System.Data.DataRow, global::System.Data.DataRow> traversedRows = new global::System.Collections.Generic.Dictionary<global::System.Data.DataRow, global::System.Data.DataRow>();
 
                 #endregion
 
-                #region Apply operation changes
+                #region Configure traversed rows[row]
 
                 traversedRows[row] = row;
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare parent
 
                 global::System.Data.DataRow parent = row.GetParentRow(
                     this._relation,
@@ -3532,7 +3532,7 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
 
                 #endregion
 
-                #region Prepare operation data
+                #region Prepare distance1
 
                 int distance1 = 0;
                 global::System.Data.DataRow root1 = this.GetRoot(row1, out distance1);

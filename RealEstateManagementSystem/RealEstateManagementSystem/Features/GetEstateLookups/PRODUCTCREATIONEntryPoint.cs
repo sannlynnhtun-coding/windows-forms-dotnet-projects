@@ -13,7 +13,7 @@ public partial class PRODUCTCREATION
 {
     private void LoadLookups()
     {
-        #region Prepare operation data
+        #region Prepare result
 
         var result = services.GetRequiredService<GetEstateLookupsService>().Execute(new(lblpath.Text));
 
@@ -30,7 +30,7 @@ public partial class PRODUCTCREATION
 
         #endregion
 
-        #region Prepare operation data
+        #region Prepare data
 
         var data = result.Data;
 

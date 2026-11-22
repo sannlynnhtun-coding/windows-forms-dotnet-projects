@@ -52,10 +52,41 @@ internal static class Program
 
             if (args.Contains("--explain"))
             {
-                var position = Enumerable.Range(0, Math.Min(source.Length, formatted.Length))
+                var position = Enumerable
+                    .Range(0, Math.Min(source.Length, formatted.Length))
                     .FirstOrDefault(index => source[index] != formatted[index]);
-                Console.WriteLine("Existing: " + source.Substring(Math.Max(0, position - 40), Math.Min(160, source.Length - Math.Max(0, position - 40))).Replace("\r", "").Replace("\n", "\\n"));
-                Console.WriteLine("Expected: " + formatted.Substring(Math.Max(0, position - 40), Math.Min(160, formatted.Length - Math.Max(0, position - 40))).Replace("\r", "").Replace("\n", "\\n"));
+
+                Console.WriteLine(
+                    "Existing: " + source
+                    .Substring(
+                    Math.Max(0, position - 40),
+                    Math.Min(
+                    160,
+                    source.Length - Math.Max(
+                    0,
+                    position - 40)))
+                    .Replace(
+                    "\r",
+                    "")
+                    .Replace(
+                    "\n",
+                    "\\n"));
+
+                Console.WriteLine(
+                    "Expected: " + formatted
+                    .Substring(
+                    Math.Max(0, position - 40),
+                    Math.Min(
+                    160,
+                    formatted.Length - Math.Max(
+                    0,
+                    position - 40)))
+                    .Replace(
+                    "\r",
+                    "")
+                    .Replace(
+                    "\n",
+                    "\\n"));
             }
 
             if (write)
@@ -315,10 +346,11 @@ internal sealed class Layout(string source)
             return;
 
         var span = TextSpan.FromBounds(start, end);
-
         var existing = source.Substring(start, end - start);
 
-        if (existing.Trim().Length == 0 && existing.Count(character => character == '\n') != whitespace.Count(character => character == '\n'))
+        if (existing.Trim().Length == 0
+            && existing.Count(character => character == '\n') != whitespace.Count(
+            character => character == '\n'))
             edits[span] = whitespace;
 
         #endregion
@@ -435,10 +467,64 @@ internal static class Regions
             changes.Add(new TextChange(new TextSpan(last.Span.End, 0), "\r\n\r\n" + indent + "#endregion"));
         }
 
-        return Align(SourceText.From(source).WithChanges(changes).ToString());
+        return Align(DescribeSteps(SourceText.From(source).WithChanges(changes).ToString()));
 
         #endregion
     }
+
+    private static string DescribeSteps(string source)
+    {
+        #region Name regions after their concrete operation
+
+        var root = CSharpSyntaxTree.ParseText(source).GetRoot();
+        var changes = new List<TextChange>();
+
+        foreach (var region in root
+            .DescendantTrivia()
+            .Select(trivia => trivia.GetStructure())
+            .OfType<RegionDirectiveTriviaSyntax>())
+        {
+            var old = region.ToString()["#region".Length..].Trim();
+            var block = region.ParentTrivia.Token.Parent?.AncestorsAndSelf().OfType<BlockSyntax>().FirstOrDefault();
+            var statement = block?.Statements.FirstOrDefault(item => item.SpanStart > region.Span.End);
+            string? title = null;
+
+            if (old == "Prepare operation data" && statement is LocalDeclarationStatementSyntax local)
+            {
+                var names = local.Declaration.Variables.Select(variable => Words(variable.Identifier.ValueText));
+
+                title = "Prepare " + string.Join(" and ", names);
+            }
+            else if (old == "Apply operation changes" && statement is ExpressionStatementSyntax expression)
+            {
+                if (expression.Expression is InvocationExpressionSyntax { Expression: MemberAccessExpressionSyntax member })
+                {
+                    title = Words(member.Name.Identifier.ValueText);
+
+                    if (member.Name.Identifier.ValueText is "Open" or "Close" or "Dispose" or "Commit" or "Rollback")
+                        title += " " + Words(member.Expression.ToString());
+                }
+                else if (expression.Expression is AssignmentExpressionSyntax assignment)
+                {
+                    title = "Configure " + Words(
+                        assignment.Left is MemberAccessExpressionSyntax property
+                        ? property.Expression.ToString() : assignment.Left.ToString());
+                }
+            }
+
+            if (title is not null && title.Length > 0)
+                changes.Add(new TextChange(region.Span, "#region " + char.ToUpperInvariant(title[0]) + title[1..]));
+        }
+
+        return SourceText.From(source).WithChanges(changes).ToString();
+
+        #endregion
+    }
+
+    private static string Words(string name) => Regex
+        .Replace(name, "(?<=[a-z0-9])(?=[A-Z])", " ")
+        .Replace('_', ' ')
+        .ToLowerInvariant();
 
     private static string Phase(StatementSyntax statement) => statement switch
     {
