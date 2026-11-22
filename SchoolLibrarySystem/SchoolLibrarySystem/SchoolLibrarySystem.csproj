@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>SchoolLibrarySystem</RootNamespace>
+    <AssemblyName>SchoolLibrarySystem</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Features\ShowLibraryDashboard\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.Form1.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetBooks\frmBooks.resx">
+      <DependentUpon>frmBooks.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.frmBooks.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetBookLoans\frmBorrow.resx">
+      <DependentUpon>frmBorrow.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.frmBorrow.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetBorrowers\frmBorrower.resx">
+      <DependentUpon>frmBorrower.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.frmBorrower.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetCategories\frmCategories.resx">
+      <DependentUpon>frmCategories.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.frmCategories.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\AuthenticateUser\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.frmLogin.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetActivityLogsReport\frmLogs.resx">
+      <DependentUpon>frmLogs.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.frmLogs.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetOverdueLoans\frmOverdue.resx">
+      <DependentUpon>frmOverdue.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.frmOverdue.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ShowLibraryReports\frmReport.resx">
+      <DependentUpon>frmReport.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.frmReport.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetReturnableLoans\frmReturned.resx">
+      <DependentUpon>frmReturned.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.frmReturned.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetLibraryUsers\frmUser.resx">
+      <DependentUpon>frmUser.cs</DependentUpon>
+      <LogicalName>SchoolLibrarySystem.frmUser.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="App.config" />
+    <None Include="bin\Debug\Logo\lock.jpg" />
+    <None Include="bin\Debug\Logo\unlock.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <Content Include="report\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\compatibility\ReportBridge.cs" Link="Reporting\ReportBridge.cs" />
+    <ProjectReference Include="..\..\compatibility\LegacyReportSystem\LegacyReportSystem.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <Target Name="CopyReportHost" AfterTargets="Build">
+    <ItemGroup>
+      <ReportHostFiles Include="..\..\compatibility\LegacyReportSystem\bin\$(Configuration)\net48\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ReportHostFiles)" DestinationFolder="$(TargetDir)ReportHost" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishReportHost" AfterTargets="Publish">
+    <ItemGroup>
+      <PublishReportHostFiles Include="..\..\compatibility\LegacyReportSystem\bin\$(Configuration)\net48\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PublishReportHostFiles)" DestinationFolder="$(PublishDir)ReportHost" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
+    <Content Include="BorrowerPhoto\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Logo\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\Result.cs" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\AppServices.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Features\**\*.cs" />
+    <Compile Include="Shared\DatabaseConnections.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\AuthenticateUser\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\AuthenticateUser\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Compile Include="Shared\Sql.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\LoanRules.cs" />
+    <Compile Include="Shared\BookCopies.cs" />
+    <Compile Include="Shared\BorrowerPhotos.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\FormUi.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\ShowLibraryDashboard\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowLibraryDashboard\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetBooks\frmBooks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetBooks\frmBooks.Designer.cs">
+      <DependentUpon>frmBooks.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetBorrowers\frmBorrower.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetBorrowers\frmBorrower.Designer.cs">
+      <DependentUpon>frmBorrower.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetCategories\frmCategories.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetCategories\frmCategories.Designer.cs">
+      <DependentUpon>frmCategories.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetBookLoans\frmBorrow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetBookLoans\frmBorrow.Designer.cs">
+      <DependentUpon>frmBorrow.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetReturnableLoans\frmReturned.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetReturnableLoans\frmReturned.Designer.cs">
+      <DependentUpon>frmReturned.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetOverdueLoans\frmOverdue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetOverdueLoans\frmOverdue.Designer.cs">
+      <DependentUpon>frmOverdue.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowLibraryReports\frmReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowLibraryReports\frmReport.Designer.cs">
+      <DependentUpon>frmReport.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetActivityLogsReport\frmLogs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetActivityLogsReport\frmLogs.Designer.cs">
+      <DependentUpon>frmLogs.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetLibraryUsers\frmUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetLibraryUsers\frmUser.Designer.cs">
+      <DependentUpon>frmUser.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+</Project>

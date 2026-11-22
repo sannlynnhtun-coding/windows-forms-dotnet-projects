@@ -1,0 +1,30 @@
+using System;
+using System.Windows.Forms;
+using Microsoft.Extensions.DependencyInjection;
+using SchoolLibrarySystem.Shared;
+
+namespace SchoolLibrarySystem;
+
+public partial class frmCategories
+{
+    private bool CreateCurrentCategory()
+    {
+        #region Prepare operation data
+
+        var result = createCategory.Execute(new(txtCategory.Text, txtDeweyDecimal.Text));
+
+        #endregion
+
+        #region Apply operation changes
+
+        MessageBox.Show(result.Message);
+
+        #endregion
+
+        #region Return operation result
+
+        return result.IsSuccess;
+
+        #endregion
+    }
+}
