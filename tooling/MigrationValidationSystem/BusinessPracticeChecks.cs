@@ -7,7 +7,7 @@ internal static class BusinessPracticeChecks
         #region Run explicitly named suites without false skips
 
         var names = workflow == "All"
-            ? new[] { "Foundation", "Startup", "SupermarketCheckout" }
+            ? new[] { "Foundation", "Startup", "SupermarketCheckout", "Party" }
             : new[] { workflow };
 
         foreach (var name in names)

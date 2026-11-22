@@ -5904,6 +5904,28 @@
           "registration": "AddShowCatalogMaintenanceFeature"
         },
         {
+          "action": "GetPracticeParties",
+          "group": "Catalog",
+          "workflow": "PartyMaintenance",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Catalog.PartyMaintenance",
+          "directory": "Features/Catalog/PartyMaintenance",
+          "serviceType": "BusinessPracticeSystem.Features.Catalog.PartyMaintenance.PartyMaintenanceGetPracticePartiesService",
+          "entryMethod": "GetPracticeParties",
+          "registration": "AddGetPracticePartiesFeature"
+        },
+        {
+          "action": "SavePracticeParty",
+          "group": "Catalog",
+          "workflow": "PartyMaintenance",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Catalog.PartyMaintenance",
+          "directory": "Features/Catalog/PartyMaintenance",
+          "serviceType": "BusinessPracticeSystem.Features.Catalog.PartyMaintenance.PartyMaintenanceSavePracticePartyService",
+          "entryMethod": "SavePracticeParty",
+          "registration": "AddSavePracticePartyFeature"
+        },
+        {
           "action": "ShowCollectionHome",
           "group": "Home",
           "workflow": "CollectionHome",
@@ -5957,6 +5979,10 @@
           "directory": "Features/Catalog/CatalogMaintenance",
           "namespace": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance"
         },
+        "PartyMaintenanceForm": {
+          "directory": "Features/Catalog/PartyMaintenance",
+          "namespace": "BusinessPracticeSystem.Features.Catalog.PartyMaintenance"
+        },
         "CollectionHomeForm": {
           "directory": "Features/Home/CollectionHome",
           "namespace": "BusinessPracticeSystem.Features.Home.CollectionHome"
@@ -5982,6 +6008,12 @@
           "beforeAction": "ShowCatalogMaintenance"
         },
         {
+          "form": "PartyMaintenanceForm",
+          "file": "Features/Catalog/PartyMaintenance/PartyMaintenanceScreenRegistration.cs",
+          "method": "AddPartyMaintenanceScreen",
+          "beforeAction": "GetPracticeParties"
+        },
+        {
           "form": "CollectionHomeForm",
           "file": "Features/Home/CollectionHome/CollectionHomeScreenRegistration.cs",
           "method": "AddCollectionHomeScreen",
@@ -5992,6 +6024,63 @@
           "file": "Features/Practice/PracticeSetup/PracticeSetupScreenRegistration.cs",
           "method": "AddPracticeSetupScreen",
           "beforeAction": "ShowPracticeSetup"
+        }
+      ],
+      "sharedCapabilityOwners": [
+        {
+          "directory": "Shared/Database",
+          "types": [
+            "PracticeDatabase",
+            "PracticeSchema",
+            "OperationLedger"
+          ],
+          "contracts": [
+            "PracticeContext.cs"
+          ]
+        },
+        {
+          "directory": "Shared/Catalog",
+          "types": [
+            "CatalogCapability"
+          ],
+          "contracts": [
+            "CatalogModels.cs",
+            "TitleModels.cs"
+          ]
+        },
+        {
+          "directory": "Shared/Stock",
+          "types": [
+            "StockCapability"
+          ],
+          "contracts": [
+            "StockModels.cs"
+          ]
+        },
+        {
+          "directory": "Shared/Money",
+          "types": [],
+          "contracts": [
+            "MoneyModels.cs"
+          ]
+        },
+        {
+          "directory": "Shared/PracticeData",
+          "types": [
+            "PracticeFixtures"
+          ],
+          "contracts": [
+            "PracticeDataModels.cs"
+          ]
+        },
+        {
+          "directory": "Shared/Presentation",
+          "types": [
+            "PracticeNavigation"
+          ],
+          "contracts": [
+            "PracticeNavigation.cs"
+          ]
         }
       ]
     }

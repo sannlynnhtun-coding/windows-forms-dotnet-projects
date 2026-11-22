@@ -1,3 +1,4 @@
+using BusinessPracticeSystem.Features.Catalog.PartyMaintenance;
 using BusinessPracticeSystem.Features.Business.SupermarketCheckout;
 using BusinessPracticeSystem.Features.Catalog.CatalogMaintenance;
 using BusinessPracticeSystem.Shared.Presentation;
@@ -41,6 +42,9 @@ public static class AppServices
 
         services.AddCompleteSupermarketSaleFeature();
 
+        services.AddPartyMaintenanceScreen();
+        services.AddGetPracticePartiesFeature();
+        services.AddSavePracticePartyFeature();
         services.AddCatalogMaintenanceScreen();
 
         services.AddShowCatalogMaintenanceFeature();

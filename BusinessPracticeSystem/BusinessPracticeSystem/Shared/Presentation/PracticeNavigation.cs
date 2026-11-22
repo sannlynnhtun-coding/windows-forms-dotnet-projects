@@ -1,3 +1,4 @@
+using BusinessPracticeSystem.Features.Catalog.PartyMaintenance;
 using BusinessPracticeSystem.Features.Catalog.CatalogMaintenance;
 using Microsoft.Extensions.DependencyInjection;
 using BusinessPracticeSystem.Shared.Database;
@@ -49,6 +50,13 @@ public sealed class PracticeNavigation(PracticeContext context, IEnumerable<Titl
         using var provider = AppServices.Build(ForWorkspace(workspace));
         using var form = new CatalogMaintenanceForm(provider, scope);
 
+        form.ShowDialog(owner);
+    }
+
+    public void ShowParties(string workspace, string scope, string type, IWin32Window? owner)
+    {
+        using var provider = AppServices.Build(ForWorkspace(workspace));
+        using var form = new PartyMaintenanceForm(provider, scope, type);
         form.ShowDialog(owner);
     }
 
