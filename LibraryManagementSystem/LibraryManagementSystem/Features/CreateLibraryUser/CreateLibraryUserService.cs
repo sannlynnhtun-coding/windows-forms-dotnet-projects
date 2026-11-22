@@ -1,0 +1,51 @@
+using Shared;
+using System;
+using System.Data;
+using System.Linq;
+using MySql.Data.MySqlClient;
+using LibraryManagementSystem.Shared;
+
+namespace LibraryManagementSystem.Features.CreateLibraryUser;
+
+public sealed class CreateLibraryUserService(IDatabaseConnections connections)
+{
+    public Result<CreateLibraryUserResponse> Execute(CreateLibraryUserRequest request)
+    {
+        #region Create Library User
+
+        if (request.Name.IsNullOrEmpty() || request.Username.IsNullOrEmpty()
+            || request.Password.IsNullOrZeroLength())
+            return Result<CreateLibraryUserResponse>.ValidationError("Name, username, and password are required.");
+
+        try
+        {
+            using var connection = connections.CreateConnection();
+
+            connection.Open();
+
+            using var command = Sql.Command(
+                connection,
+                null,
+                "INSERT INTO tbluser (Fullname,User_name,Pass,UserRole,Status) VALUES (@name,@username,SHA1(@password),@role,'Active')",
+                ("@name", request.Name),
+                ("@username", request.Username),
+                ("@password", request.Password),
+                ("@role", request.Role));
+            int count = command.ExecuteNonQuery();
+
+            return Result<CreateLibraryUserResponse>.Success(
+                new(request.Username),
+                "User has been saved in the database.");
+        }
+        catch (MySqlException ex) when (ex.Number == 1062)
+        {
+            return Result<CreateLibraryUserResponse>.DuplicateRecordError("This record already exists.");
+        }
+        catch (Exception ex)
+        {
+            return Result<CreateLibraryUserResponse>.SystemError(ex.Message);
+        }
+
+        #endregion
+    }
+}
