@@ -20,13 +20,17 @@ public sealed class PracticeNavigation(PracticeContext context, IEnumerable<Titl
 
         if (route is null)
         {
-            MessageBox.Show(owner, "This title is Planned and has no implemented starting screen yet.", "Practice collection");
+            MessageBox.Show(
+                owner,
+                "This title is Planned and has no implemented starting screen yet.",
+                "Practice collection");
 
             return false;
         }
 
         using var provider = AppServices.Build(ForWorkspace(workspace));
         using var form = route.Create(provider);
+
         form.ShowDialog(owner);
 
         return true;
@@ -36,6 +40,7 @@ public sealed class PracticeNavigation(PracticeContext context, IEnumerable<Titl
     {
         using var provider = AppServices.Build(ForWorkspace(workspace));
         using var form = provider.GetRequiredService<PracticeSetupForm>();
+
         form.ShowDialog(owner);
     }
 
@@ -43,6 +48,7 @@ public sealed class PracticeNavigation(PracticeContext context, IEnumerable<Titl
     {
         using var provider = AppServices.Build(ForWorkspace(workspace));
         using var form = new CatalogMaintenanceForm(provider, scope);
+
         form.ShowDialog(owner);
     }
 
@@ -50,7 +56,11 @@ public sealed class PracticeNavigation(PracticeContext context, IEnumerable<Titl
     {
         _ = new WorkspacePaths(context.Root, workspace);
 
-        return context with { Workspace = workspace, BranchId = PracticeFixtures.BranchIdentity(workspace) };
+        return context with
+        {
+            Workspace = workspace,
+            BranchId = PracticeFixtures.BranchIdentity(workspace)
+        };
     }
 
     #endregion

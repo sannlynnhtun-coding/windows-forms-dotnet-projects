@@ -9,14 +9,18 @@ namespace BusinessPracticeSystem.Features.Practice.PracticeSetup;
 
 public sealed class PracticeSetupCreatePracticeWorkspaceService(PracticeFixtures fixtures)
 {
-    public Result<CreatePracticeWorkspaceResponse> CreatePracticeWorkspace(CreatePracticeWorkspaceRequest request, CancellationToken cancellationToken = default)
+    public Result<CreatePracticeWorkspaceResponse> CreatePracticeWorkspace(
+        CreatePracticeWorkspaceRequest request,
+        CancellationToken cancellationToken = default)
     {
         #region Complete the CreatePracticeWorkspace action
 
         var result = fixtures.Create(request.FixtureVersion, cancellationToken);
 
         return result.IsSuccess
-            ? Result<CreatePracticeWorkspaceResponse>.Success(new(result.Data.Path, result.Data.FixtureVersion), result.Message)
+            ? Result<CreatePracticeWorkspaceResponse>.Success(
+                new(result.Data.Path, result.Data.FixtureVersion),
+                result.Message)
             : Result<CreatePracticeWorkspaceResponse>.FromError(result);
 
         #endregion

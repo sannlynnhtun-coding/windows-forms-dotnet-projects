@@ -18,27 +18,49 @@ public static class AppServices
         #region Compose independently owned capabilities and explicit actions
 
         var services = new ServiceCollection();
+
         services.AddSingleton(context ?? PracticeDefaults.Context());
+
         services.AddSingleton<PracticeDatabase>();
+
         services.AddSingleton<PracticeSchema>();
+
         services.AddSingleton<PracticeFixtures>();
+
         services.AddSingleton<OperationLedger>();
+
         services.AddSingleton<StockCapability>();
+
         services.AddSingleton<CatalogCapability>();
+
         services.AddSingleton<PracticeNavigation>();
+
         services.AddSupermarketCheckoutScreen();
+
         services.AddShowSupermarketCheckoutFeature();
+
         services.AddCompleteSupermarketSaleFeature();
+
         services.AddCatalogMaintenanceScreen();
+
         services.AddShowCatalogMaintenanceFeature();
+
         services.AddGetPracticeProductsFeature();
+
         services.AddSavePracticeProductFeature();
+
         services.AddSavePracticeBarcodeFeature();
+
         services.AddCollectionHomeScreen();
+
         services.AddShowCollectionHomeFeature();
+
         services.AddPracticeSetupScreen();
+
         services.AddShowPracticeSetupFeature();
+
         services.AddCreatePracticeWorkspaceFeature();
+
         services.AddResetPracticeWorkspaceFeature();
 
         return services.BuildServiceProvider();

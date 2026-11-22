@@ -11,14 +11,18 @@ internal static class PracticeSetupPolicy
         #region Hash the exact marked data selected by the reset preview
 
         database.Paths.CheckContainedPath();
+
         var marker = JsonSerializer.Deserialize<PracticeMarker>(File.ReadAllText(database.Paths.MarkerPath));
 
         if (marker is null || marker.Host != PracticeContext.Host || marker.Workspace != database.Context.Workspace)
             throw new IOException("Unmarked practice workspace.");
 
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+
         hash.AppendData(File.ReadAllBytes(database.Paths.MarkerPath));
+
         hash.AppendData(File.ReadAllBytes(database.Paths.DatabasePath));
+
         var wal = database.Paths.DatabasePath + "-wal";
 
         if (File.Exists(wal))
@@ -36,7 +40,12 @@ internal static class PracticeSetupPolicy
         database.Paths.CheckContainedPath();
 
         if (Directory.Exists(database.Paths.DirectoryPath))
-            Directory.Move(database.Paths.DirectoryPath, database.Paths.DirectoryPath + "-failed-" + Guid.NewGuid().ToString("N"));
+            Directory.Move(
+                database.Paths.DirectoryPath,
+                database.Paths.DirectoryPath + "-failed-" + Guid
+                .NewGuid()
+                .ToString(
+                "N"));
 
         Directory.Move(backup, database.Paths.DirectoryPath);
 

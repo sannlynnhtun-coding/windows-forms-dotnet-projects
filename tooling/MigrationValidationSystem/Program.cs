@@ -65,7 +65,9 @@ internal static class Program
             if (args.Length > 1 && args[1] == "--practice-config")
             {
                 var type = assembly.GetType("BusinessPracticeSystem.Shared.Database.PracticeSchema", true);
+
                 type.GetMethod("ValidateConfiguration").Invoke(null, null);
+
                 Console.WriteLine("PASS practice schema configuration");
 
                 return 0;

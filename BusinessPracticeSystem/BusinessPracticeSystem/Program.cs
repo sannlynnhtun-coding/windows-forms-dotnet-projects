@@ -34,7 +34,9 @@ internal static class Program
             using var services = AppServices.Build(context);
 
             if (parsed.Data.Create)
-                return CreatePracticeWorkspaceStartupEntryPoint.CreatePracticeWorkspace(services, parsed.Data.FixtureVersion);
+                return CreatePracticeWorkspaceStartupEntryPoint.CreatePracticeWorkspace(
+                    services,
+                    parsed.Data.FixtureVersion);
 
             ApplicationConfiguration.Initialize();
 
@@ -72,11 +74,14 @@ internal static class Program
                     return Result<StartupChoice>.ValidationError("Duplicate create option.");
 
                 create = true;
+
                 continue;
             }
 
-            if (option is not ("--workspace" or "--title" or "--fixture-version") || values.ContainsKey(option) || index + 1 >= args.Length)
-                return Result<StartupChoice>.ValidationError("Use unique --workspace, --title and --fixture-version options with values.");
+            if (option is not ("--workspace" or "--title" or "--fixture-version") || values.ContainsKey(option)
+                || index + 1 >= args.Length)
+                return Result<StartupChoice>.ValidationError(
+                    "Use unique --workspace, --title and --fixture-version options with values.");
 
             values.Add(option, args[++index]);
         }
@@ -90,13 +95,20 @@ internal static class Program
 
         if (values.TryGetValue("--title", out var titleText))
         {
-            if (!int.TryParse(titleText, out var number) || number < 1 || number > 20 || !values.ContainsKey("--workspace") || create)
-                return Result<StartupChoice>.ValidationError("Select title 1–20 with --workspace; creation is a separate command.");
+            if (!int.TryParse(titleText, out var number) || number < 1 || number > 20
+                || !values.ContainsKey(
+                "--workspace")
+                || create)
+                return Result<StartupChoice>.ValidationError(
+                    "Select title 1–20 with --workspace; creation is a separate command.");
 
             title = number;
         }
 
-        if ((create && (!values.ContainsKey("--workspace") || values.GetValueOrDefault("--fixture-version") != "1")) || (!create && values.ContainsKey("--fixture-version")))
+        if ((create && (!values.ContainsKey("--workspace") || values.GetValueOrDefault("--fixture-version") != "1"))
+            || (!create
+            && values.ContainsKey(
+            "--fixture-version")))
             return Result<StartupChoice>.ValidationError("Create requires --workspace <name> --fixture-version 1.");
 
         return Result<StartupChoice>.Success(new(create, workspace, title, 1));

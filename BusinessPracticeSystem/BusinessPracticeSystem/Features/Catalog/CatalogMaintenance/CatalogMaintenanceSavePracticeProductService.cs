@@ -9,19 +9,40 @@ namespace BusinessPracticeSystem.Features.Catalog.CatalogMaintenance;
 
 public sealed class CatalogMaintenanceSavePracticeProductService(OperationLedger ledger, CatalogCapability catalog)
 {
-    public Result<SavePracticeProductResponse> SavePracticeProduct(SavePracticeProductRequest request, CancellationToken cancellationToken = default)
+    public Result<SavePracticeProductResponse> SavePracticeProduct(
+        SavePracticeProductRequest request,
+        CancellationToken cancellationToken = default)
     {
         #region Complete the SavePracticeProduct action
 
-        return ledger.Write(request.ScopeId, request.OperationId, nameof(SavePracticeProduct), request, (connection, transaction) =>
+        return ledger.Write(
+            request.ScopeId,
+            request.OperationId,
+            nameof(SavePracticeProduct),
+            request,
+            (
+            connection,
+            transaction) =>
         {
-            var result = catalog.Save(connection, transaction, new(request.ScopeId, request.ProductId, request.ExpectedRevision,
-                request.Sku, request.Name, request.Unit, request.Price, request.Category, request.Active));
+            var result = catalog.Save(
+                connection,
+                transaction,
+                new(
+                request.ScopeId,
+                request.ProductId,
+                request.ExpectedRevision,
+                request.Sku,
+                request.Name,
+                request.Unit,
+                request.Price,
+                request.Category,
+                request.Active));
 
             return result.IsSuccess
                 ? Result<SavePracticeProductResponse>.Success(new(result.Data.Id, result.Data.Revision), result.Message)
                 : Result<SavePracticeProductResponse>.FromError(result);
-        }, cancellationToken);
+        },
+            cancellationToken);
 
         #endregion
     }

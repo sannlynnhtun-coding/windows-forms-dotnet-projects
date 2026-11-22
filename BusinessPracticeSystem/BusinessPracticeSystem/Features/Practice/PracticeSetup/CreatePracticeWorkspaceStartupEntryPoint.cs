@@ -8,7 +8,10 @@ public static class CreatePracticeWorkspaceStartupEntryPoint
     {
         #region Invoke the owning setup action and report its result
 
-        var result = services.GetRequiredService<PracticeSetupCreatePracticeWorkspaceService>().CreatePracticeWorkspace(new(version));
+        var result = services.GetRequiredService<PracticeSetupCreatePracticeWorkspaceService>().CreatePracticeWorkspace(
+            new(
+            version));
+
         Console.WriteLine(result.Message);
 
         if (result.IsSuccess)

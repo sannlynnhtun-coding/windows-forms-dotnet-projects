@@ -4,7 +4,11 @@ public static class PracticeTitles
 {
     #region Exact supplied business title identities
 
-    public static IReadOnlyList<PracticeTitle> All { get; } = Array.AsReadOnly(new PracticeTitle[]
+    public static IReadOnlyList<PracticeTitle> All
+    {
+        get;
+    } = Array.AsReadOnly(
+        new PracticeTitle[]
     {
         new(1, "Supermarket Billing & POS System"),
         new(2, "Pharmacy & Medical Store Management"),

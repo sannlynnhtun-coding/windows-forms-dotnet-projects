@@ -183,6 +183,10 @@ internal static partial class FeatureChecks
 
             CheckCafe(assembly);
         }
+        else if (app == "BusinessPracticeSystem")
+            Require(
+                !WorkflowOwnership.Actions.ContainsKey((app, "AuthenticateUser")),
+                "Local practice profile has no invented authentication workflow");
         else
             CheckAuthentication(assembly, app);
 

@@ -4,9 +4,26 @@ internal sealed class BusinessPracticeFixture : IDisposable
 {
     #region Fixture state
 
-    internal Assembly App { get; }
-    internal string Root { get; } = Path.Combine(Path.GetTempPath(), "WindowsFormsPracticeChecks", Guid.NewGuid().ToString("N"));
-    internal object Context { get; }
+    internal Assembly App
+    {
+        get;
+    }
+
+    internal string Root
+    {
+        get;
+    } = Path.Combine(
+        Path.GetTempPath(),
+        "WindowsFormsPracticeChecks",
+        Guid
+        .NewGuid()
+        .ToString(
+        "N"));
+
+    internal object Context
+    {
+        get;
+    }
 
     #endregion
 
@@ -15,7 +32,9 @@ internal sealed class BusinessPracticeFixture : IDisposable
         #region Create an isolated fixture context
 
         App = app;
+
         Directory.CreateDirectory(Root);
+
         Context = New("Shared.Database.PracticeContext", Root, "review", new DateOnly(2026, 11, 23), "branch-a");
 
         #endregion

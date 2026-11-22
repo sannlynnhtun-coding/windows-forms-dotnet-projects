@@ -9,7 +9,9 @@ namespace BusinessPracticeSystem.Features.Practice.PracticeSetup;
 
 public sealed class PracticeSetupResetPracticeWorkspaceService(PracticeDatabase database, PracticeFixtures fixtures)
 {
-    public Result<ResetPracticeWorkspaceResponse> ResetPracticeWorkspace(ResetPracticeWorkspaceRequest request, CancellationToken cancellationToken = default)
+    public Result<ResetPracticeWorkspaceResponse> ResetPracticeWorkspace(
+        ResetPracticeWorkspaceRequest request,
+        CancellationToken cancellationToken = default)
     {
         #region Complete the ResetPracticeWorkspace action
 
@@ -21,13 +23,19 @@ public sealed class PracticeSetupResetPracticeWorkspaceService(PracticeDatabase 
         try
         {
             database.Paths.CheckContainedPath();
+
             cancellationToken.ThrowIfCancellationRequested();
 
-            if (request.ConfirmationToken.IsNullOrEmpty() || request.ConfirmationToken != PracticeSetupPolicy.Token(database))
-                return Result<ResetPracticeWorkspaceResponse>.InvalidDataError("Workspace changed or is not marked practice data. Refresh the reset preview.");
+            if (request.ConfirmationToken.IsNullOrEmpty()
+                || request.ConfirmationToken != PracticeSetupPolicy.Token(
+                database))
+                return Result<ResetPracticeWorkspaceResponse>.InvalidDataError(
+                    "Workspace changed or is not marked practice data. Refresh the reset preview.");
 
             backup = database.Paths.DirectoryPath + "-backup-" + Guid.NewGuid().ToString("N");
+
             Directory.Move(database.Paths.DirectoryPath, backup);
+
             var result = fixtures.Create(1, cancellationToken);
 
             if (result.IsError)
@@ -37,7 +45,9 @@ public sealed class PracticeSetupResetPracticeWorkspaceService(PracticeDatabase 
                 return Result<ResetPracticeWorkspaceResponse>.FromError(result);
             }
 
-            return Result<ResetPracticeWorkspaceResponse>.Success(new(result.Data.Path, backup), "Practice data reset. Original workspace retained as a backup.");
+            return Result<ResetPracticeWorkspaceResponse>.Success(
+                new(result.Data.Path, backup),
+                "Practice data reset. Original workspace retained as a backup.");
         }
         catch (OperationCanceledException)
         {
@@ -51,7 +61,8 @@ public sealed class PracticeSetupResetPracticeWorkspaceService(PracticeDatabase 
             if (backup is not null && !Directory.Exists(database.Paths.DirectoryPath))
                 PracticeSetupPolicy.Restore(database, backup);
 
-            return Result<ResetPracticeWorkspaceResponse>.SystemError("Reset could not finish. Original data remains in its workspace or the retained backup.");
+            return Result<ResetPracticeWorkspaceResponse>.SystemError(
+                "Reset could not finish. Original data remains in its workspace or the retained backup.");
         }
 
         #endregion

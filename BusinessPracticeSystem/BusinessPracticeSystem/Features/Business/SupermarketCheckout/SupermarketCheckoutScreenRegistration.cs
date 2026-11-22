@@ -10,7 +10,11 @@ public static class SupermarketCheckoutScreenRegistration
         #region Register this workflow starting screen
 
         services.AddTransient<SupermarketCheckoutForm>();
-        services.AddSingleton(new TitleScreenRoute(1, provider => provider.GetRequiredService<SupermarketCheckoutForm>()));
+
+        services.AddSingleton(
+            new TitleScreenRoute(
+            1,
+            provider => provider.GetRequiredService<SupermarketCheckoutForm>()));
 
         return services;
 
