@@ -1,0 +1,46 @@
+using Shared;
+using System;
+using System.Data;
+using System.Linq;
+using MySql.Data.MySqlClient;
+using LeaveManagementSystem.Shared;
+
+namespace LeaveManagementSystem.Features.GetUserDetails;
+
+public sealed class GetUserDetailsService(IDatabaseConnections connections)
+{
+    public Result<GetUserDetailsResponse> Execute(GetUserDetailsRequest request)
+    {
+        #region Get User Details
+
+        if (request.Id.IsNullOrEmpty())
+            return Result<GetUserDetailsResponse>.NotFoundError("Record not found.");
+
+        try
+        {
+            using var connection = connections.CreateConnection();
+
+            connection.Open();
+
+            var table = Sql.Read(
+                connection,
+                "SELECT user_id,name,username,type FROM tbluser WHERE user_id=@id",
+                ("@id", request.Id));
+
+            if (table.Rows.Count == 0)
+                return Result<GetUserDetailsResponse>.NotFoundError("Record not found.");
+
+            return Result<GetUserDetailsResponse>.Success(new(table));
+        }
+        catch (MySqlException ex) when (ex.Number == 1062)
+        {
+            return Result<GetUserDetailsResponse>.DuplicateRecordError("This record already exists.");
+        }
+        catch (Exception ex)
+        {
+            return Result<GetUserDetailsResponse>.SystemError(ex.Message);
+        }
+
+        #endregion
+    }
+}

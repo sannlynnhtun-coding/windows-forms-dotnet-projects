@@ -1,0 +1,192 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RootNamespace>LeaveManagementSystem</RootNamespace>
+    <AssemblyName>LeaveManagementSystem</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Features\ShowLeaveDashboard\Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+      <LogicalName>LeaveManagementSystem.Form1.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ApplyLeave\frmApplyLeave.resx">
+      <DependentUpon>frmApplyLeave.cs</DependentUpon>
+      <LogicalName>LeaveManagementSystem.frmApplyLeave.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\CreateEmployee\frmEmployee.resx">
+      <DependentUpon>frmEmployee.cs</DependentUpon>
+      <LogicalName>LeaveManagementSystem.frmEmployee.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetLeaveHistory\frmHistory.resx">
+      <DependentUpon>frmHistory.cs</DependentUpon>
+      <LogicalName>LeaveManagementSystem.frmHistory.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetEmployees\frmListofEmployee.resx">
+      <DependentUpon>frmListofEmployee.cs</DependentUpon>
+      <LogicalName>LeaveManagementSystem.frmListofEmployee.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\AuthenticateUser\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+      <LogicalName>LeaveManagementSystem.frmLogin.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetPositions\frmMaintenance.resx">
+      <DependentUpon>frmMaintenance.cs</DependentUpon>
+      <LogicalName>LeaveManagementSystem.frmMaintenance.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\ShowLeaveReportPreview\frmPreview.resx">
+      <DependentUpon>frmPreview.cs</DependentUpon>
+      <LogicalName>LeaveManagementSystem.frmPreview.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\FindReportEmployees\frmReports.resx">
+      <DependentUpon>frmReports.cs</DependentUpon>
+      <LogicalName>LeaveManagementSystem.frmReports.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Features\GetUsers\frmUser.resx">
+      <DependentUpon>frmUser.cs</DependentUpon>
+      <LogicalName>LeaveManagementSystem.frmUser.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="App.config" />
+    <None Include="Resources\logout.jpg" />
+    <None Include="Resources\login.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <Content Include="reports\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\compatibility\ReportBridge.cs" Link="Reporting\ReportBridge.cs" />
+    <ProjectReference Include="..\..\compatibility\LegacyReportSystem\LegacyReportSystem.csproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+  </ItemGroup>
+  <Target Name="CopyReportHost" AfterTargets="Build">
+    <ItemGroup>
+      <ReportHostFiles Include="..\..\compatibility\LegacyReportSystem\bin\$(Configuration)\net48\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ReportHostFiles)" DestinationFolder="$(TargetDir)ReportHost" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="PublishReportHost" AfterTargets="Publish">
+    <ItemGroup>
+      <PublishReportHostFiles Include="..\..\compatibility\LegacyReportSystem\bin\$(Configuration)\net48\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(PublishReportHostFiles)" DestinationFolder="$(PublishDir)ReportHost" SkipUnchangedFiles="true" />
+  </Target>
+  <ItemGroup>
+    <Compile Include="Shared\Result.cs" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\AppServices.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Features\**\*.cs" />
+    <Compile Include="Shared\DatabaseConnections.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\AuthenticateUser\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\AuthenticateUser\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Compile Include="Shared\Sql.cs" />
+    <Compile Include="Shared\FormUi.cs" />
+    <Compile Include="Shared\LeaveRules.cs" />
+    <Compile Include="Shared\Sequences.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\GetPositions\frmMaintenance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetPositions\frmMaintenance.Designer.cs">
+      <DependentUpon>frmMaintenance.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetLeaveHistory\frmHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetLeaveHistory\frmHistory.Designer.cs">
+      <DependentUpon>frmHistory.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\ApplyLeave\frmApplyLeave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ApplyLeave\frmApplyLeave.Designer.cs">
+      <DependentUpon>frmApplyLeave.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\CreateEmployee\frmEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\CreateEmployee\frmEmployee.Designer.cs">
+      <DependentUpon>frmEmployee.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Features\GetEmployees\frmListofEmployee.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetEmployees\frmListofEmployee.Designer.cs">
+      <DependentUpon>frmListofEmployee.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowLeaveReportPreview\frmPreview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowLeaveReportPreview\frmPreview.Designer.cs">
+      <DependentUpon>frmPreview.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\FindReportEmployees\frmReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\FindReportEmployees\frmReports.Designer.cs">
+      <DependentUpon>frmReports.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\GetUsers\frmUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\GetUsers\frmUser.Designer.cs">
+      <DependentUpon>frmUser.cs</DependentUpon>
+    </Compile>
+    <Compile Update="Features\ShowLeaveDashboard\Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Features\ShowLeaveDashboard\Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Shared\DevCode.cs" />
+  </ItemGroup>
+</Project>

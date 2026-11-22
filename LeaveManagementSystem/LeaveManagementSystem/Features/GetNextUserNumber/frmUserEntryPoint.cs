@@ -1,0 +1,33 @@
+using System;
+using System.Data;
+using System.Windows.Forms;
+using Microsoft.Extensions.DependencyInjection;
+using LeaveManagementSystem.Shared;
+using LeaveManagementSystem.Features.GetNextUserNumber;
+
+namespace LeaveManagementSystem;
+
+public partial class frmUser
+{
+    private void tstripAdd_Click(object sender, EventArgs e)
+    {
+        #region tstrip Add Click
+
+        FormUi.Clear(GroupBox1);
+
+        lblTitle.Text = "Add New User";
+
+        txtId.Enabled = false;
+
+        var result = services.GetRequiredService<GetNextUserNumberService>().Execute(new());
+
+        txtId.Text = result.IsSuccess ? result.Data.Id : "";
+
+        if (result.IsError)
+            MessageBox.Show(result.Message);
+
+        ShowEditor(true);
+
+        #endregion
+    }
+}

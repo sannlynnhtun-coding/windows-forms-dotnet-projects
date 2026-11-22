@@ -1,0 +1,45 @@
+using Shared;
+using System;
+using System.Data;
+using System.Linq;
+using MySql.Data.MySqlClient;
+using LeaveManagementSystem.Shared;
+
+namespace LeaveManagementSystem.Features.CreatePosition;
+
+public sealed class CreatePositionService(IDatabaseConnections connections)
+{
+    public Result<CreatePositionResponse> Execute(CreatePositionRequest request)
+    {
+        #region Create Position
+
+        if (request.Name.IsNullOrEmpty())
+            return Result<CreatePositionResponse>.ValidationError("Enter a position.");
+
+        try
+        {
+            using var connection = connections.CreateConnection();
+
+            connection.Open();
+
+            using var command = Sql.Command(
+                connection,
+                null,
+                "INSERT INTO tblsettings (DESCRIPTION,FORTHE) VALUES (@name,'Position')",
+                ("@name", request.Name));
+            int affected = command.ExecuteNonQuery();
+
+            return Result<CreatePositionResponse>.Success(new(), "Position has been saved in the database.");
+        }
+        catch (MySqlException ex) when (ex.Number == 1062)
+        {
+            return Result<CreatePositionResponse>.DuplicateRecordError("This record already exists.");
+        }
+        catch (Exception ex)
+        {
+            return Result<CreatePositionResponse>.SystemError(ex.Message);
+        }
+
+        #endregion
+    }
+}
