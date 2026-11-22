@@ -9,6 +9,7 @@ public sealed class PendingConfirmation<T> where T : class
     #region Independent presentation state ownership
 
     private readonly PracticeDatabase database;
+
     private readonly string name;
 
     public PendingConfirmation(PracticeDatabase database, string titleTag)
@@ -17,6 +18,7 @@ public sealed class PendingConfirmation<T> where T : class
             throw new ArgumentException("Use an explicit title tag for confirmation state.");
 
         this.database = database;
+
         name = titleTag + "-pending.json";
     }
 
@@ -41,13 +43,15 @@ public sealed class PendingConfirmation<T> where T : class
             var input = JsonSerializer.Deserialize<T>(File.ReadAllText(PathName));
 
             if (input is null || !validate(input))
-                return Result<T?>.InvalidDataError("Pending confirmation is invalid. Inspect saved records before resetting the practice workspace.");
+                return Result<T?>.InvalidDataError(
+                    "Pending confirmation is invalid. Inspect saved records before resetting the practice workspace.");
 
             return Result<T?>.Success(input);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            return Result<T?>.SystemError("Pending confirmation cannot be read. Inspect the retained practice data before starting another payment.");
+            return Result<T?>.SystemError(
+                "Pending confirmation cannot be read. Inspect the retained practice data before starting another payment.");
         }
 
         #endregion
@@ -60,15 +64,19 @@ public sealed class PendingConfirmation<T> where T : class
         try
         {
             database.Paths.CheckContainedPath();
+
             var temporary = PathName + "." + Guid.NewGuid().ToString("N") + ".tmp";
+
             File.WriteAllText(temporary, JsonSerializer.Serialize(input));
+
             File.Move(temporary, PathName, true);
 
             return Result<bool>.Success(true);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return Result<bool>.SystemError("Payment was not started because its pending confirmation could not be retained.");
+            return Result<bool>.SystemError(
+                "Payment was not started because its pending confirmation could not be retained.");
         }
 
         #endregion
@@ -79,6 +87,7 @@ public sealed class PendingConfirmation<T> where T : class
         #region Clear only the owned state file after a known outcome
 
         database.Paths.CheckContainedPath();
+
         File.Delete(PathName);
 
         #endregion

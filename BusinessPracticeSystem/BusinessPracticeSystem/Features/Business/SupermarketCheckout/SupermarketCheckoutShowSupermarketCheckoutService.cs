@@ -9,7 +9,8 @@ namespace BusinessPracticeSystem.Features.Business.SupermarketCheckout;
 
 public sealed class SupermarketCheckoutShowSupermarketCheckoutService(
     PracticeDatabase database,
-    CatalogCapability catalog, SalePosting posting)
+    CatalogCapability catalog,
+    SalePosting posting)
 {
     public Result<ShowSupermarketCheckoutResponse> ShowSupermarketCheckout(
         ShowSupermarketCheckoutRequest request,

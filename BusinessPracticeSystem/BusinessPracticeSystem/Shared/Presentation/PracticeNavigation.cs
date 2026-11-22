@@ -57,6 +57,7 @@ public sealed class PracticeNavigation(PracticeContext context, IEnumerable<Titl
     {
         using var provider = AppServices.Build(ForWorkspace(workspace));
         using var form = new PartyMaintenanceForm(provider, scope, type);
+
         form.ShowDialog(owner);
     }
 

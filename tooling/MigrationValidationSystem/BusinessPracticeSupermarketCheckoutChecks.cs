@@ -23,8 +23,19 @@ internal static class BusinessPracticeSupermarketCheckoutChecks
         var ledger = new OperationLedger(database);
         var catalog = new CatalogCapability();
         var stock = new StockCapability();
-        var checkout = new SupermarketCheckoutCompleteSupermarketSaleService(database, ledger, catalog, new SalePosting(catalog, stock));
-        var view = new SupermarketCheckoutShowSupermarketCheckoutService(database, catalog, new SalePosting(catalog, stock));
+        var checkout = new SupermarketCheckoutCompleteSupermarketSaleService(
+            database,
+            ledger,
+            catalog,
+            new SalePosting(
+            catalog,
+            stock));
+        var view = new SupermarketCheckoutShowSupermarketCheckoutService(
+            database,
+            catalog,
+            new SalePosting(
+            catalog,
+            stock));
         var scope = context.Scope(1);
         var lines = new[] { new SupermarketSaleLine(PracticeFixtures.ProductA, 1, 2), new SupermarketSaleLine(
             PracticeFixtures.ProductB,
@@ -105,7 +116,12 @@ internal static class BusinessPracticeSupermarketCheckoutChecks
 
         BusinessPracticeFixture.Require(edited.IsSuccess, "Catalog price change is saved");
 
-        var old = new SupermarketCheckoutShowSupermarketCheckoutService(new PracticeDatabase(context), catalog, new SalePosting(catalog, stock)).ShowSupermarketCheckout(
+        var old = new SupermarketCheckoutShowSupermarketCheckoutService(
+            new PracticeDatabase(context),
+            catalog,
+            new SalePosting(
+            catalog,
+            stock)).ShowSupermarketCheckout(
             new(
             scope));
 

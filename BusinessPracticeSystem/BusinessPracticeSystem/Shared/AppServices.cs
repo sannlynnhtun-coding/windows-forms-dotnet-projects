@@ -32,6 +32,7 @@ public static class AppServices
         services.AddSingleton<OperationLedger>();
 
         services.AddSingleton<StockCapability>();
+
         services.AddSingleton<SalePosting>();
 
         services.AddSingleton<CatalogCapability>();
@@ -39,7 +40,9 @@ public static class AppServices
         services.AddSingleton<PracticeNavigation>();
 
         services.AddHardwareBillingScreen();
+
         services.AddShowHardwareBillingFeature();
+
         services.AddCompleteHardwareSaleFeature();
 
         services.AddSupermarketCheckoutScreen();
@@ -49,8 +52,11 @@ public static class AppServices
         services.AddCompleteSupermarketSaleFeature();
 
         services.AddPartyMaintenanceScreen();
+
         services.AddGetPracticePartiesFeature();
+
         services.AddSavePracticePartyFeature();
+
         services.AddCatalogMaintenanceScreen();
 
         services.AddShowCatalogMaintenanceFeature();

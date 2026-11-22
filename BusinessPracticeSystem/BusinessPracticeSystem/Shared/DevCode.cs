@@ -132,19 +132,25 @@ public static class DevCode
     }
 
     #endregion
+
     #region Receipt presentation
 
     public static string ReceiptText(this SaleReceipt receipt, string heading = "RECEIPT")
     {
         var text = new StringBuilder();
+
         text.AppendLine(heading);
+
         text.AppendLine(receipt.SaleId);
+
         text.AppendLine(receipt.BusinessDate.ToString("yyyy-MM-dd") + "  " + receipt.Currency);
+
         text.AppendLine(new string('-', 38));
 
         foreach (var line in receipt.Lines)
         {
             text.AppendLine(line.Name);
+
             text.AppendLine($"  {line.Quantity:0.###} {line.Unit} x {line.UnitPrice:0.00##} = {line.Total:0.00}");
 
             if (line.Charges != 0)
@@ -152,10 +158,15 @@ public static class DevCode
         }
 
         text.AppendLine(new string('-', 38));
+
         text.AppendLine($"Subtotal  {receipt.Subtotal:0.00}");
+
         text.AppendLine($"Tax       {receipt.Tax:0.00}");
+
         text.AppendLine($"TOTAL     {receipt.Total:0.00}");
+
         text.AppendLine($"Tender    {receipt.Tender:0.00}");
+
         text.AppendLine($"Change    {receipt.Change:0.00}");
 
         return text.ToString();
