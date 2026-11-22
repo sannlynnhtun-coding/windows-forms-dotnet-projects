@@ -1,0 +1,49 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/PayrollSystem/">
+    <Project Path="PayrollSystem/PayrollSystem/PayrollSystem.csproj" />
+  </Folder>
+  <Folder Name="/InventorySystem/">
+    <Project Path="InventorySystem/InventorySystem/InventorySystem.csproj" />
+  </Folder>
+  <Folder Name="/EnrollmentSystem/">
+    <Project Path="EnrollmentSystem/EnrollmentSystem/EnrollmentSystem.csproj" />
+  </Folder>
+  <Folder Name="/SchoolLibrarySystem/">
+    <Project Path="SchoolLibrarySystem/SchoolLibrarySystem/SchoolLibrarySystem.csproj" />
+  </Folder>
+  <Folder Name="/BakeryInventorySystem/">
+    <Project Path="BakeryInventorySystem/BakeryInventorySystem/BakeryInventorySystem.csproj" />
+  </Folder>
+  <Folder Name="/LeaveManagementSystem/">
+    <Project Path="LeaveManagementSystem/LeaveManagementSystem/LeaveManagementSystem.csproj" />
+  </Folder>
+  <Folder Name="/HumanResourceManagementSystem/">
+    <Project Path="HumanResourceManagementSystem/HumanResourceManagementSystem/HumanResourceManagementSystem.csproj" />
+  </Folder>
+  <Folder Name="/RealEstateManagementSystem/">
+    <Project Path="RealEstateManagementSystem/RealEstateManagementSystem/RealEstateManagementSystem.csproj" />
+  </Folder>
+  <Folder Name="/PizzaOrderingSystem/">
+    <Project Path="PizzaOrderingSystem/PizzaOrderingSystem/PizzaOrderingSystem.csproj" />
+  </Folder>
+  <Folder Name="/LibraryManagementSystem/">
+    <Project Path="LibraryManagementSystem/LibraryManagementSystem/LibraryManagementSystem.csproj" />
+  </Folder>
+  <Folder Name="/BillingSystem/">
+    <Project Path="BillingSystem/BillingSystem/BillingSystem.csproj" />
+  </Folder>
+  <Folder Name="/MemberManagementSystem/">
+    <Project Path="MemberManagementSystem/MemberManagementSystem/MemberManagementSystem.csproj" />
+  </Folder>
+  <Folder Name="/CafePointOfSaleSystem/">
+    <Project Path="CafePointOfSaleSystem/CafePointOfSaleSystem/CafePointOfSaleSystem.csproj" />
+  </Folder>
+  <Folder Name="/compatibility/">
+    <Project Path="compatibility/LegacyReportSystem/LegacyReportSystem.csproj" />
+  </Folder>
+</Solution>

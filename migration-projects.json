@@ -1,0 +1,93 @@
+[
+  {
+    "name": "PayrollSystem",
+    "project": "PayrollSystem\\PayrollSystem\\PayrollSystem.csproj",
+    "originalNamespace": "PayrollSytem",
+    "folder": "PayrollSystem",
+    "solution": "PayrollSystem/PayrollSystem.slnx"
+  },
+  {
+    "name": "InventorySystem",
+    "project": "InventorySystem\\InventorySystem\\InventorySystem.csproj",
+    "originalNamespace": "InventorySystem1._0",
+    "folder": "InventorySystem",
+    "solution": "InventorySystem/InventorySystem.slnx"
+  },
+  {
+    "name": "EnrollmentSystem",
+    "project": "EnrollmentSystem\\EnrollmentSystem\\EnrollmentSystem.csproj",
+    "originalNamespace": "EnrollmentSystem",
+    "folder": "EnrollmentSystem",
+    "solution": "EnrollmentSystem/EnrollmentSystem.slnx"
+  },
+  {
+    "name": "SchoolLibrarySystem",
+    "project": "SchoolLibrarySystem\\SchoolLibrarySystem\\SchoolLibrarySystem.csproj",
+    "originalNamespace": "LibrarySystem",
+    "folder": "SchoolLibrarySystem",
+    "solution": "SchoolLibrarySystem/SchoolLibrarySystem.slnx"
+  },
+  {
+    "name": "BakeryInventorySystem",
+    "project": "BakeryInventorySystem\\BakeryInventorySystem\\BakeryInventorySystem.csproj",
+    "originalNamespace": "BakeryInventorySystem",
+    "folder": "BakeryInventorySystem",
+    "solution": "BakeryInventorySystem/BakeryInventorySystem.slnx"
+  },
+  {
+    "name": "LeaveManagementSystem",
+    "project": "LeaveManagementSystem\\LeaveManagementSystem\\LeaveManagementSystem.csproj",
+    "originalNamespace": "LeaveManagementSystem1._1",
+    "folder": "LeaveManagementSystem",
+    "solution": "LeaveManagementSystem/LeaveManagementSystem.slnx"
+  },
+  {
+    "name": "HumanResourceManagementSystem",
+    "project": "HumanResourceManagementSystem\\HumanResourceManagementSystem\\HumanResourceManagementSystem.csproj",
+    "originalNamespace": "Test",
+    "folder": "HumanResourceManagementSystem",
+    "solution": "HumanResourceManagementSystem/HumanResourceManagementSystem.slnx"
+  },
+  {
+    "name": "RealEstateManagementSystem",
+    "project": "RealEstateManagementSystem\\RealEstateManagementSystem\\RealEstateManagementSystem.csproj",
+    "originalNamespace": "ACCOUNTMANAGEMENT",
+    "folder": "RealEstateManagementSystem",
+    "solution": "RealEstateManagementSystem/RealEstateManagementSystem.slnx"
+  },
+  {
+    "name": "PizzaOrderingSystem",
+    "project": "PizzaOrderingSystem\\PizzaOrderingSystem\\PizzaOrderingSystem.csproj",
+    "originalNamespace": "WindowsFormsApplication3",
+    "folder": "PizzaOrderingSystem",
+    "solution": "PizzaOrderingSystem/PizzaOrderingSystem.slnx"
+  },
+  {
+    "name": "LibraryManagementSystem",
+    "project": "LibraryManagementSystem\\LibraryManagementSystem\\LibraryManagementSystem.csproj",
+    "originalNamespace": "LibrarySystem",
+    "folder": "LibraryManagementSystem",
+    "solution": "LibraryManagementSystem/LibraryManagementSystem.slnx"
+  },
+  {
+    "name": "BillingSystem",
+    "project": "BillingSystem\\BillingSystem\\BillingSystem.csproj",
+    "originalNamespace": "BillingSystem",
+    "folder": "BillingSystem",
+    "solution": "BillingSystem/BillingSystem.slnx"
+  },
+  {
+    "name": "MemberManagementSystem",
+    "project": "MemberManagementSystem\\MemberManagementSystem\\MemberManagementSystem.csproj",
+    "originalNamespace": "Simple_Member_Management_System",
+    "folder": "MemberManagementSystem",
+    "solution": "MemberManagementSystem/MemberManagementSystem.slnx"
+  },
+  {
+    "name": "CafePointOfSaleSystem",
+    "project": "CafePointOfSaleSystem\\CafePointOfSaleSystem\\CafePointOfSaleSystem.csproj",
+    "originalNamespace": "NewPOS",
+    "folder": "CafePointOfSaleSystem",
+    "solution": "CafePointOfSaleSystem/CafePointOfSaleSystem.slnx"
+  }
+]
