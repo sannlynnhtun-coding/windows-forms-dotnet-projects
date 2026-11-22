@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -219,9 +223,7 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(1009, 518);
 
             this.Controls.Add(this.lblcompanyname);
-
             this.Controls.Add(this.lblcompanypath);
-
             this.Controls.Add(this.menuStrip1);
 
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));

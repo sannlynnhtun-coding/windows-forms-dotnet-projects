@@ -12,9 +12,13 @@ public partial class frmUser
 {
     private void RefreshUsers()
     {
-        #region Refresh Users
+        #region Prepare result
 
         var result = services.GetRequiredService<GetUsersService>().Execute(new(txtsearch.Text));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             FormUi.Bind(dtglist, result.Data.Table);

@@ -33,13 +33,17 @@ internal static class Sequences
 
     internal static void Advance(DbConnection connection, DbTransaction transaction, string name)
     {
-        #region Advance
+        #region Prepare command
 
         using var command = Sql.Command(
             connection,
             transaction,
             "UPDATE tblautonumber SET `END`=`END`+`INCREMENT` WHERE DESCRIPTION=@name",
             ("@name", name));
+
+        #endregion
+
+        #region Execute non query
 
         command.ExecuteNonQuery();
 

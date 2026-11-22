@@ -10,10 +10,14 @@ public sealed class DeleteProductService(IDatabaseConnections connections)
 {
     public Result<DeleteProductResponse> Execute(DeleteProductRequest request)
     {
-        #region Delete Product
+        #region Validate input
 
         if (request.Code.IsNullOrEmpty())
             return Result<DeleteProductResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

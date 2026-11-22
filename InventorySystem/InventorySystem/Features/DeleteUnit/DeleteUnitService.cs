@@ -11,10 +11,14 @@ public sealed class DeleteUnitService(IDatabaseConnections connections)
 {
     public Result<DeleteUnitResponse> Execute(DeleteUnitRequest request)
     {
-        #region Delete Unit
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty())
             return Result<DeleteUnitResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

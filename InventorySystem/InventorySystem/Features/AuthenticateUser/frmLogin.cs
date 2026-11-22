@@ -39,7 +39,7 @@ namespace InventorySystem
 
         private void Timer1_Tick(object sender, EventArgs e)
         {
-            #region Timer1 Tick
+            #region Configure lbltime
 
             lbltime.Text = DateTime.Now.ToShortTimeString();
 

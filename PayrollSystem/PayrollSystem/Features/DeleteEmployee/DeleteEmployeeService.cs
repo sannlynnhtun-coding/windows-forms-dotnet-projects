@@ -11,10 +11,14 @@ public sealed class DeleteEmployeeService(IDatabaseConnections connections)
 {
     public Result<DeleteEmployeeResponse> Execute(DeleteEmployeeRequest request)
     {
-        #region Delete Employee
+        #region Validate input
 
         if (request.Code.IsNullOrEmpty())
             return Result<DeleteEmployeeResponse>.InvalidDataError("Select an employee.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

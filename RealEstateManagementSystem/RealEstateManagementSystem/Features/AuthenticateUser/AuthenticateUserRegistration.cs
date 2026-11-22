@@ -6,9 +6,13 @@ public static class AuthenticateUserRegistration
 {
     public static IServiceCollection AddAuthenticateUserFeature(this IServiceCollection services)
     {
-        #region Add Authenticate User Feature
+        #region Add transient
 
         services.AddTransient<RealEstateManagementSystem.Login>();
+
+        #endregion
+
+        #region Return operation result
 
         return services.AddTransient<AuthenticateUserService>();
 

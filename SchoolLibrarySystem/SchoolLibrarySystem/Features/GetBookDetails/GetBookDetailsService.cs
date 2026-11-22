@@ -11,10 +11,14 @@ public sealed class GetBookDetailsService(IDatabaseConnections connections)
 {
     public Result<GetBookDetailsResponse> Execute(GetBookDetailsRequest request)
     {
-        #region Get Book Details
+        #region Validate input
 
         if (request.AccessionNo.IsNullOrEmpty())
             return Result<GetBookDetailsResponse>.NotFoundError("Record not found.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

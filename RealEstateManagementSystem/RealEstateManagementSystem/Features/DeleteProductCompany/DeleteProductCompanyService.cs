@@ -9,10 +9,14 @@ public sealed class DeleteProductCompanyService(IDatabaseConnections connections
 {
     public Result<DeleteProductCompanyResponse> Execute(DeleteProductCompanyRequest request)
     {
-        #region Delete Product Company
+        #region Validate input
 
         if (!int.TryParse(request.PRODUCTCOMPANYID, out var valuePRODUCTCOMPANYID))
             return Result<DeleteProductCompanyResponse>.ValidationError("Enter a valid productcompanyid.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

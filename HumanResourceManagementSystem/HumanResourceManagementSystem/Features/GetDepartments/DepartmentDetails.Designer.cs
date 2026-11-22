@@ -11,12 +11,16 @@ namespace HumanResourceManagementSystem
 
         public static DepartmentDetails Instance()
         {
-            #region Instance
+            #region Process conditional steps
 
             if (sForm == null)
             {
                 sForm = new DepartmentDetails();
             }
+
+            #endregion
+
+            #region Return operation result
 
             return sForm;
 
@@ -29,12 +33,16 @@ namespace HumanResourceManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -146,21 +154,13 @@ namespace HumanResourceManagementSystem
             this.groupBox1.BackColor = System.Drawing.Color.White;
 
             this.groupBox1.Controls.Add(this.groupBox2);
-
             this.groupBox1.Controls.Add(this.label4);
-
             this.groupBox1.Controls.Add(this.label3);
-
             this.groupBox1.Controls.Add(this.txtdepdsc);
-
             this.groupBox1.Controls.Add(this.label2);
-
             this.groupBox1.Controls.Add(this.txtdephead);
-
             this.groupBox1.Controls.Add(this.label1);
-
             this.groupBox1.Controls.Add(this.txtdepname);
-
             this.groupBox1.Controls.Add(this.txtdepid);
 
             this.groupBox1.Font = new System.Drawing.Font(
@@ -181,7 +181,6 @@ namespace HumanResourceManagementSystem
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.label5);
-
             this.groupBox2.Controls.Add(this.cmbfind);
 
             this.groupBox2.ForeColor = System.Drawing.Color.SteelBlue;
@@ -350,23 +349,14 @@ namespace HumanResourceManagementSystem
             this.ClientSize = new System.Drawing.Size(677, 447);
 
             this.Controls.Add(this.btnclear);
-
             this.Controls.Add(this.GridView1);
-
             this.Controls.Add(this.btndelete);
-
             this.Controls.Add(this.btnupdate);
-
             this.Controls.Add(this.btnfind);
-
             this.Controls.Add(this.header1);
-
             this.Controls.Add(this.btnclose);
-
             this.Controls.Add(this.btnadd);
-
             this.Controls.Add(this.groupBox3);
-
             this.Controls.Add(this.groupBox1);
 
             this.DoubleBuffered = true;

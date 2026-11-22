@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -147,13 +151,9 @@ namespace RealEstateManagementSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.btn_new);
-
             this.GroupBox2.Controls.Add(this.btn_delete);
-
             this.GroupBox2.Controls.Add(this.btn_save);
-
             this.GroupBox2.Controls.Add(this.btn_close);
-
             this.GroupBox2.Controls.Add(this.btn_update);
 
             this.GroupBox2.Location = new System.Drawing.Point(144, 235);
@@ -427,43 +427,24 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(925, 338);
 
             this.Controls.Add(this.btnAd);
-
             this.Controls.Add(this.cmbCustomer);
-
             this.Controls.Add(this.lblpath);
-
             this.Controls.Add(this.txtReceiptNo);
-
             this.Controls.Add(this.label6);
-
             this.Controls.Add(this.lblcustid);
-
             this.Controls.Add(this.GroupBox2);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.cmbpaymentmode);
-
             this.Controls.Add(this.txttotalamount);
-
             this.Controls.Add(this.label5);
-
             this.Controls.Add(this.txtChequeno);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.lblCompanyName);
-
             this.Controls.Add(this.dtpReceiptDate);
-
             this.Controls.Add(this.label4);
-
             this.Controls.Add(this.txt_extra1);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.dtpChequeDate);
-
             this.Controls.Add(this.label11);
 
             this.Name = "RECEIPTIT";

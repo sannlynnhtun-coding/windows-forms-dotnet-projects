@@ -11,11 +11,15 @@ public sealed class CreateLibraryUserService(IDatabaseConnections connections)
 {
     public Result<CreateLibraryUserResponse> Execute(CreateLibraryUserRequest request)
     {
-        #region Create Library User
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty() || request.Username.IsNullOrEmpty()
             || request.Password.IsNullOrZeroLength())
             return Result<CreateLibraryUserResponse>.ValidationError("Name, username, and password are required.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

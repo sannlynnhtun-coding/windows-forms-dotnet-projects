@@ -13,12 +13,16 @@ namespace PayrollSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -142,13 +146,9 @@ namespace PayrollSystem
             // TabPage7
             // 
             this.TabPage7.Controls.Add(this.btn_edit);
-
             this.TabPage7.Controls.Add(this.btndelete);
-
             this.TabPage7.Controls.Add(this.Label46);
-
             this.TabPage7.Controls.Add(this.txtempsearch);
-
             this.TabPage7.Controls.Add(this.dtgemplist);
 
             this.TabPage7.Location = new System.Drawing.Point(4, 22);
@@ -252,49 +252,27 @@ namespace PayrollSystem
             this.GroupBox9.BackColor = System.Drawing.SystemColors.ControlLightLight;
 
             this.GroupBox9.Controls.Add(this.txtbplace);
-
             this.GroupBox9.Controls.Add(this.txtaddress);
-
             this.GroupBox9.Controls.Add(this.Label21);
-
             this.GroupBox9.Controls.Add(this.dtpdbirth);
-
             this.GroupBox9.Controls.Add(this.Label22);
-
             this.GroupBox9.Controls.Add(this.txtlname);
-
             this.GroupBox9.Controls.Add(this.Label23);
-
             this.GroupBox9.Controls.Add(this.txtcontact);
-
             this.GroupBox9.Controls.Add(this.txtage);
-
             this.GroupBox9.Controls.Add(this.txtfname);
-
             this.GroupBox9.Controls.Add(this.Label24);
-
             this.GroupBox9.Controls.Add(this.txtmname);
-
             this.GroupBox9.Controls.Add(this.rdofemale);
-
             this.GroupBox9.Controls.Add(this.txtemerg);
-
             this.GroupBox9.Controls.Add(this.rdomale);
-
             this.GroupBox9.Controls.Add(this.Label25);
-
             this.GroupBox9.Controls.Add(this.Label26);
-
             this.GroupBox9.Controls.Add(this.Label27);
-
             this.GroupBox9.Controls.Add(this.txtstatus);
-
             this.GroupBox9.Controls.Add(this.Label28);
-
             this.GroupBox9.Controls.Add(this.Label29);
-
             this.GroupBox9.Controls.Add(this.Label30);
-
             this.GroupBox9.Controls.Add(this.Label31);
 
             this.GroupBox9.Location = new System.Drawing.Point(31, 47);
@@ -491,7 +469,6 @@ namespace PayrollSystem
             // TabControl2
             // 
             this.TabControl2.Controls.Add(this.TabPage6);
-
             this.TabControl2.Controls.Add(this.TabPage7);
 
             this.TabControl2.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -505,17 +482,11 @@ namespace PayrollSystem
             // TabPage6
             // 
             this.TabPage6.Controls.Add(this.btnempupdate);
-
             this.TabPage6.Controls.Add(this.txtcode);
-
             this.TabPage6.Controls.Add(this.Label20);
-
             this.TabPage6.Controls.Add(this.GroupBox10);
-
             this.TabPage6.Controls.Add(this.GroupBox9);
-
             this.TabPage6.Controls.Add(this.btnempnew);
-
             this.TabPage6.Controls.Add(this.btnempsave);
 
             this.TabPage6.Location = new System.Drawing.Point(4, 22);
@@ -560,23 +531,14 @@ namespace PayrollSystem
             // GroupBox10
             // 
             this.GroupBox10.Controls.Add(this.txtworkstatus);
-
             this.GroupBox10.Controls.Add(this.Label37);
-
             this.GroupBox10.Controls.Add(this.Label36);
-
             this.GroupBox10.Controls.Add(this.Label35);
-
             this.GroupBox10.Controls.Add(this.Label34);
-
             this.GroupBox10.Controls.Add(this.Label33);
-
             this.GroupBox10.Controls.Add(this.txtposition);
-
             this.GroupBox10.Controls.Add(this.txtdrate);
-
             this.GroupBox10.Controls.Add(this.dtpdhired);
-
             this.GroupBox10.Controls.Add(this.txtpmethod);
 
             this.GroupBox10.Location = new System.Drawing.Point(31, 242);

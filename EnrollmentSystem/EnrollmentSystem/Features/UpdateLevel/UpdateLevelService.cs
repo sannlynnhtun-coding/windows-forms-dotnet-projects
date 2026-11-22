@@ -11,11 +11,15 @@ public sealed class UpdateLevelService(IDatabaseConnections connections)
 {
     public Result<UpdateLevelResponse> Execute(UpdateLevelRequest request)
     {
-        #region Update Level
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select" || request.Name.IsNullOrEmpty()
             || request.Name == "Select")
             return Result<UpdateLevelResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

@@ -9,10 +9,14 @@ public sealed class GetStockIssueReportService(IDatabaseConnections connections)
 {
     public Result<GetStockIssueReportResponse> Execute(GetStockIssueReportRequest request)
     {
-        #region Get Stock Issue Report
+        #region Validate input
 
         if (request.Period == "Range" && request.To.Date < request.From.Date)
             return Result<GetStockIssueReportResponse>.ValidationError("End date must follow start date.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

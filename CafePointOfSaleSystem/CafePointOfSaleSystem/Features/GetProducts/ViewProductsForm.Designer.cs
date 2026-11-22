@@ -13,12 +13,16 @@ namespace CafePointOfSaleSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -88,23 +92,14 @@ namespace CafePointOfSaleSystem
             this.gbAddProducts.BackColor = System.Drawing.SystemColors.ControlDark;
 
             this.gbAddProducts.Controls.Add(this.btnAddProduct);
-
             this.gbAddProducts.Controls.Add(this.btnUploadProductImage);
-
             this.gbAddProducts.Controls.Add(this.pbProductImage);
-
             this.gbAddProducts.Controls.Add(this.cmbSelectCategoryAddProduct);
-
             this.gbAddProducts.Controls.Add(this.lblUploadProductImage);
-
             this.gbAddProducts.Controls.Add(this.lblSelectCategory);
-
             this.gbAddProducts.Controls.Add(this.txtProductPrice);
-
             this.gbAddProducts.Controls.Add(this.lblProductPrice);
-
             this.gbAddProducts.Controls.Add(this.txtProductName);
-
             this.gbAddProducts.Controls.Add(this.lblProductName);
 
             this.gbAddProducts.Font = new System.Drawing.Font(
@@ -231,15 +226,10 @@ namespace CafePointOfSaleSystem
             this.gbAddCategory.BackColor = System.Drawing.SystemColors.ControlDark;
 
             this.gbAddCategory.Controls.Add(this.btnAddCategory);
-
             this.gbAddCategory.Controls.Add(this.btnUIploadCategoryImage);
-
             this.gbAddCategory.Controls.Add(this.pbCategoryImage);
-
             this.gbAddCategory.Controls.Add(this.lblUploadCategoryImage);
-
             this.gbAddCategory.Controls.Add(this.txtCategoryName);
-
             this.gbAddCategory.Controls.Add(this.lblCategoryName);
 
             this.gbAddCategory.Font = new System.Drawing.Font(
@@ -391,15 +381,10 @@ namespace CafePointOfSaleSystem
             this.ClientSize = new System.Drawing.Size(951, 595);
 
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.btnViewAllProducts);
-
             this.Controls.Add(this.cmbFilterCategory);
-
             this.Controls.Add(this.gbAddCategory);
-
             this.Controls.Add(this.gbAddProducts);
-
             this.Controls.Add(this.dataGridView1);
 
             this.Name = "ViewProductsForm";

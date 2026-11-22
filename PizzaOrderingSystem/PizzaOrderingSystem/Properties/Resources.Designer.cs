@@ -40,7 +40,7 @@ namespace PizzaOrderingSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if (object.ReferenceEquals(resourceMan, null))
                 {
@@ -50,6 +50,10 @@ namespace PizzaOrderingSystem.Properties
 
                     resourceMan = temp;
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return resourceMan;
 
@@ -89,9 +93,13 @@ namespace PizzaOrderingSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("pizz logo", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -106,9 +114,13 @@ namespace PizzaOrderingSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("pizz2", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 

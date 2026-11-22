@@ -11,10 +11,14 @@ public sealed class UpdateDepartmentService(IDatabaseConnections connections)
 {
     public Result<UpdateDepartmentResponse> Execute(UpdateDepartmentRequest request)
     {
-        #region Update Department
+        #region Validate input
 
         if (request.DEPID.IsNullOrEmpty() || request.DepName.IsNullOrEmpty())
             return Result<UpdateDepartmentResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

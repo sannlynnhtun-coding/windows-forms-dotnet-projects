@@ -227,7 +227,7 @@ namespace HumanResourceManagementSystem.UserControls
         /// <param name = "description">The description text (lower text) of the control</param>
         public void setText(string title, string description)
         {
-            #region Set Text
+            #region Configure this.lbl title
 
             this.lblTitle.Text = title;
 

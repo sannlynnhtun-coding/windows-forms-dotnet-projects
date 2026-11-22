@@ -10,10 +10,14 @@ public sealed class GetLoanOverdueDurationService(IDatabaseConnections connectio
 {
     public Result<GetLoanOverdueDurationResponse> Execute(GetLoanOverdueDurationRequest request)
     {
-        #region Get Loan Overdue Duration
+        #region Validate input
 
         if (!int.TryParse(request.LoanId, out int id) || id <= 0)
             return Result<GetLoanOverdueDurationResponse>.InvalidDataError("Select a loan.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

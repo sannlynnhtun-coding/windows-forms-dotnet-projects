@@ -10,10 +10,14 @@ public sealed class AuthenticateUserService(Func<CafePointOfSaleSystem.Database1
 {
     public Result<AuthenticateUserResponse> Execute(AuthenticateUserRequest request)
     {
-        #region Authenticate User
+        #region Validate input
 
         if (request.Username.IsNullOrEmpty() || request.Password.IsNullOrZeroLength())
             return Result<AuthenticateUserResponse>.ValidationError("Please enter username and password.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

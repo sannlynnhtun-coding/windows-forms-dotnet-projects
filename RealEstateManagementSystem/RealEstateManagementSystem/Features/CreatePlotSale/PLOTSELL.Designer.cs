@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -474,13 +478,9 @@ namespace RealEstateManagementSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.btn_new);
-
             this.GroupBox2.Controls.Add(this.btn_delete);
-
             this.GroupBox2.Controls.Add(this.btn_save);
-
             this.GroupBox2.Controls.Add(this.btn_close);
-
             this.GroupBox2.Controls.Add(this.btn_update);
 
             this.GroupBox2.Location = new System.Drawing.Point(675, 284);
@@ -615,27 +615,16 @@ namespace RealEstateManagementSystem
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.txtremainingamount);
-
             this.groupBox1.Controls.Add(this.label16);
-
             this.groupBox1.Controls.Add(this.txttotalinstallmentamount);
-
             this.groupBox1.Controls.Add(this.label15);
-
             this.groupBox1.Controls.Add(this.dgvinstallment);
-
             this.groupBox1.Controls.Add(this.txtinstallmentno);
-
             this.groupBox1.Controls.Add(this.txtinstallment);
-
             this.groupBox1.Controls.Add(this.label10);
-
             this.groupBox1.Controls.Add(this.label11);
-
             this.groupBox1.Controls.Add(this.btnDelete);
-
             this.groupBox1.Controls.Add(this.label12);
-
             this.groupBox1.Controls.Add(this.btnAdd);
 
             this.groupBox1.Location = new System.Drawing.Point(3, 245);
@@ -784,67 +773,36 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(846, 536);
 
             this.Controls.Add(this.label17);
-
             this.Controls.Add(this.dtpDate);
-
             this.Controls.Add(this.btnAd);
-
             this.Controls.Add(this.cmbCustomer);
-
             this.Controls.Add(this.label14);
-
             this.Controls.Add(this.txtextradetail);
-
             this.Controls.Add(this.lblpath);
-
             this.Controls.Add(this.label13);
-
             this.Controls.Add(this.dtpInvoiceDate);
-
             this.Controls.Add(this.txtbalanceamount);
-
             this.Controls.Add(this.GroupBox2);
-
             this.Controls.Add(this.label9);
-
             this.Controls.Add(this.txttotalpaidamount);
-
             this.Controls.Add(this.label8);
-
             this.Controls.Add(this.txtagreementamount);
-
             this.Controls.Add(this.label7);
-
             this.Controls.Add(this.txtbookingamout);
-
             this.Controls.Add(this.label6);
-
             this.Controls.Add(this.txttotalamount);
-
             this.Controls.Add(this.label5);
-
             this.Controls.Add(this.txtrate);
-
             this.Controls.Add(this.label4);
-
             this.Controls.Add(this.txtplotsize);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.txtsurveyno);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.txtplotno);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.lblplotsell);
-
             this.Controls.Add(this.lblcustid);
-
             this.Controls.Add(this.lblCompanyName);
-
             this.Controls.Add(this.groupBox1);
 
             this.Name = "PLOTSELL";

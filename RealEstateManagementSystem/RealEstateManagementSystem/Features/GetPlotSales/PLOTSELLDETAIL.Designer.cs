@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -175,13 +179,9 @@ namespace RealEstateManagementSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.dtpDateTo);
-
             this.GroupBox2.Controls.Add(this.dtpDateFrom);
-
             this.GroupBox2.Controls.Add(this.btnSearch);
-
             this.GroupBox2.Controls.Add(this.Label4);
-
             this.GroupBox2.Controls.Add(this.Label2);
 
             this.GroupBox2.Location = new System.Drawing.Point(12, 12);
@@ -262,9 +262,7 @@ namespace RealEstateManagementSystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.btnView);
-
             this.GroupBox1.Controls.Add(this.btnReset);
-
             this.GroupBox1.Controls.Add(this.btnExportExcel);
 
             this.GroupBox1.Location = new System.Drawing.Point(810, 12);
@@ -343,11 +341,8 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(1245, 550);
 
             this.Controls.Add(this.GroupBox1);
-
             this.Controls.Add(this.GroupBox2);
-
             this.Controls.Add(this.lblpath);
-
             this.Controls.Add(this.dgvinstallment);
 
             this.Name = "PLOTSELLDETAIL";

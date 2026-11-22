@@ -9,10 +9,14 @@ public sealed class UpdateCompanyService(IDatabaseConnections connections, Compa
 {
     public Result<UpdateCompanyResponse> Execute(UpdateCompanyRequest request)
     {
-        #region Update Company
+        #region Validate input
 
         if (request.Id <= 0 || !CompanyFiles.ValidName(request.Name) || request.YearTo < request.YearFrom)
             return Result<UpdateCompanyResponse>.ValidationError("Enter a valid company and financial year.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

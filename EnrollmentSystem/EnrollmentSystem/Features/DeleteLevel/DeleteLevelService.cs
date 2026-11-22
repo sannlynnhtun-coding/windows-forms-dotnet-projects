@@ -11,10 +11,14 @@ public sealed class DeleteLevelService(IDatabaseConnections connections)
 {
     public Result<DeleteLevelResponse> Execute(DeleteLevelRequest request)
     {
-        #region Delete Level
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select")
             return Result<DeleteLevelResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

@@ -99,7 +99,7 @@ namespace LeaveManagementSystem
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            #region Form1 Load
+            #region Start
 
             timer1.Start();
 

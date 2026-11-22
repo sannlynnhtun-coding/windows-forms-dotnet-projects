@@ -11,9 +11,13 @@ public partial class Payment_Details
 {
     private void RefreshList()
     {
-        #region Refresh List
+        #region Prepare result
 
         var result = services.GetRequiredService<GetPaymentsService>().Execute(new());
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             FormUi.Bind(dataGridView1, result.Data.Table);

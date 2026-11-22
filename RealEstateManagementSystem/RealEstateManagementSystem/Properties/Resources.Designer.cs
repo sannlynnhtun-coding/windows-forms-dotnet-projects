@@ -40,7 +40,7 @@ namespace RealEstateManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if (object.ReferenceEquals(resourceMan, null))
                 {
@@ -50,6 +50,10 @@ namespace RealEstateManagementSystem.Properties
 
                     resourceMan = temp;
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return resourceMan;
 
@@ -89,9 +93,13 @@ namespace RealEstateManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("exit", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -106,9 +114,13 @@ namespace RealEstateManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("images (5)", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -123,9 +135,13 @@ namespace RealEstateManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("images (5)1", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -140,9 +156,13 @@ namespace RealEstateManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("login_icon (1)", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -157,9 +177,13 @@ namespace RealEstateManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("text", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -174,9 +198,13 @@ namespace RealEstateManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("Untitled", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -191,9 +219,13 @@ namespace RealEstateManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("Untitled1", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 

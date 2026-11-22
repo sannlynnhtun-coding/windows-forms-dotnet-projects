@@ -11,10 +11,14 @@ public sealed class CreateLevelService(IDatabaseConnections connections)
 {
     public Result<CreateLevelResponse> Execute(CreateLevelRequest request)
     {
-        #region Create Level
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty() || request.Name == "Select")
             return Result<CreateLevelResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

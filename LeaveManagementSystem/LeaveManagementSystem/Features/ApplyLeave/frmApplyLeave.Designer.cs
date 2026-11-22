@@ -13,12 +13,16 @@ namespace LeaveManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -340,17 +344,11 @@ namespace LeaveManagementSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.rdoAcidentOnDuty);
-
             this.GroupBox2.Controls.Add(this.rdoFuneral);
-
             this.GroupBox2.Controls.Add(this.rdoMaternity);
-
             this.GroupBox2.Controls.Add(this.rdoPaternity);
-
             this.GroupBox2.Controls.Add(this.rdoVacation);
-
             this.GroupBox2.Controls.Add(this.rdoSick);
-
             this.GroupBox2.Controls.Add(this.GroupBox3);
 
             this.GroupBox2.Font = new System.Drawing.Font(
@@ -464,7 +462,6 @@ namespace LeaveManagementSystem
             // GroupBox3
             // 
             this.GroupBox3.Controls.Add(this.rdoWithoutPay);
-
             this.GroupBox3.Controls.Add(this.rdowithPay);
 
             this.GroupBox3.Font = new System.Drawing.Font(
@@ -500,27 +497,16 @@ namespace LeaveManagementSystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.txtsalary);
-
             this.GroupBox1.Controls.Add(this.Label5);
-
             this.GroupBox1.Controls.Add(this.lblcode);
-
             this.GroupBox1.Controls.Add(this.txtdepartment);
-
             this.GroupBox1.Controls.Add(this.Label3);
-
             this.GroupBox1.Controls.Add(this.Label6);
-
             this.GroupBox1.Controls.Add(this.txtEmployeeId);
-
             this.GroupBox1.Controls.Add(this.txtposition);
-
             this.GroupBox1.Controls.Add(this.Label4);
-
             this.GroupBox1.Controls.Add(this.btnsearch);
-
             this.GroupBox1.Controls.Add(this.Label2);
-
             this.GroupBox1.Controls.Add(this.txtemid);
 
             this.GroupBox1.Font = new System.Drawing.Font(
@@ -542,19 +528,12 @@ namespace LeaveManagementSystem
             // GroupBox5
             // 
             this.GroupBox5.Controls.Add(this.dtpenddate);
-
             this.GroupBox5.Controls.Add(this.Label13);
-
             this.GroupBox5.Controls.Add(this.dtpdatestart);
-
             this.GroupBox5.Controls.Add(this.dtpTimeTo);
-
             this.GroupBox5.Controls.Add(this.Label8);
-
             this.GroupBox5.Controls.Add(this.Label9);
-
             this.GroupBox5.Controls.Add(this.dtpTimeFrom);
-
             this.GroupBox5.Controls.Add(this.Label10);
 
             this.GroupBox5.Font = new System.Drawing.Font(
@@ -719,13 +698,9 @@ namespace LeaveManagementSystem
             // GroupBox4
             // 
             this.GroupBox4.Controls.Add(this.txtreasons);
-
             this.GroupBox4.Controls.Add(this.btnNew);
-
             this.GroupBox4.Controls.Add(this.Label7);
-
             this.GroupBox4.Controls.Add(this.dtpNotfallWeekened);
-
             this.GroupBox4.Controls.Add(this.txtnoDays);
 
             this.GroupBox4.Font = new System.Drawing.Font(
@@ -818,23 +793,14 @@ namespace LeaveManagementSystem
             this.ClientSize = new System.Drawing.Size(785, 514);
 
             this.Controls.Add(this.btnHistory);
-
             this.Controls.Add(this.btn_new);
-
             this.Controls.Add(this.button1);
-
             this.Controls.Add(this.GroupBox2);
-
             this.Controls.Add(this.GroupBox1);
-
             this.Controls.Add(this.GroupBox5);
-
             this.Controls.Add(this.GroupBox4);
-
             this.Controls.Add(this.Label12);
-
             this.Controls.Add(this.Label1);
-
             this.Controls.Add(this.dtpApplied);
 
             this.Name = "frmApplyLeave";

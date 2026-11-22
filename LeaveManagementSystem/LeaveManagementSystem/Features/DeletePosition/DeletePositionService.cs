@@ -10,10 +10,14 @@ public sealed class DeletePositionService(IDatabaseConnections connections)
 {
     public Result<DeletePositionResponse> Execute(DeletePositionRequest request)
     {
-        #region Delete Position
+        #region Validate input
 
         if (!int.TryParse(request.Id, out int id) || id <= 0)
             return Result<DeletePositionResponse>.InvalidDataError("Select a position.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

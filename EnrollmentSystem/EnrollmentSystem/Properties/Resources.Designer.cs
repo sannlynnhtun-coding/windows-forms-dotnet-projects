@@ -40,7 +40,7 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if (object.ReferenceEquals(resourceMan, null))
                 {
@@ -50,6 +50,10 @@ namespace EnrollmentSystem.Properties
 
                     resourceMan = temp;
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return resourceMan;
 
@@ -89,9 +93,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("add", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -106,9 +114,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("addsub", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -123,9 +135,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("close", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -140,9 +156,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("edit", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -157,9 +177,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("list", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -174,9 +198,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("login", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -191,9 +219,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("logo", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -208,9 +240,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("logout", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -225,9 +261,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("print", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -242,9 +282,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("refresh", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -259,9 +303,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("save", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -276,9 +324,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("search", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -293,9 +345,13 @@ namespace EnrollmentSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("trash_512", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 

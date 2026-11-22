@@ -13,12 +13,16 @@ namespace SchoolLibrarySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -199,17 +203,11 @@ namespace SchoolLibrarySystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.btnTotalbooks);
-
             this.GroupBox1.Controls.Add(this.btnListBooks);
-
             this.GroupBox1.Controls.Add(this.rdoMonthly);
-
             this.GroupBox1.Controls.Add(this.rdoWeekly);
-
             this.GroupBox1.Controls.Add(this.rdoDaily);
-
             this.GroupBox1.Controls.Add(this.Label1);
-
             this.GroupBox1.Controls.Add(this.cboStatus);
 
             this.GroupBox1.Location = new System.Drawing.Point(3, 3);
@@ -223,7 +221,6 @@ namespace SchoolLibrarySystem
             // FlowLayoutPanel1
             // 
             this.FlowLayoutPanel1.Controls.Add(this.GroupBox1);
-
             this.FlowLayoutPanel1.Controls.Add(this.GroupBox2);
 
             this.FlowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Left;
@@ -236,13 +233,9 @@ namespace SchoolLibrarySystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.dtp_strtDate);
-
             this.GroupBox2.Controls.Add(this.Label2);
-
             this.GroupBox2.Controls.Add(this.Label3);
-
             this.GroupBox2.Controls.Add(this.dtp_endDate);
-
             this.GroupBox2.Controls.Add(this.btn_preview);
 
             this.GroupBox2.Location = new System.Drawing.Point(3, 238);
@@ -271,7 +264,6 @@ namespace SchoolLibrarySystem
             this.ClientSize = new System.Drawing.Size(888, 551);
 
             this.Controls.Add(this.crystalReportViewer1);
-
             this.Controls.Add(this.FlowLayoutPanel1);
 
             this.Name = "frmReport";

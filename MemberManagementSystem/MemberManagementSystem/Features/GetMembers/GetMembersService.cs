@@ -15,7 +15,6 @@ public sealed class GetMembersService(MemberDatabase database)
         {
             using var connection = database.OpenConnection();
             using var command = connection.CreateCommand();
-
             command.CommandText = "SELECT ID, firstname, lastname, address, age, gender FROM member ORDER BY ID";
 
             using var reader = command.ExecuteReader();

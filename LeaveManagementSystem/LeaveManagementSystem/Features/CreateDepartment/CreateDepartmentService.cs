@@ -11,10 +11,14 @@ public sealed class CreateDepartmentService(IDatabaseConnections connections)
 {
     public Result<CreateDepartmentResponse> Execute(CreateDepartmentRequest request)
     {
-        #region Create Department
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty())
             return Result<CreateDepartmentResponse>.ValidationError("Enter a department.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

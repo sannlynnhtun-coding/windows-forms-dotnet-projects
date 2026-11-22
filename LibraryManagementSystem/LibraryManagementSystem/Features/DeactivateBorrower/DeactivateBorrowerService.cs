@@ -11,10 +11,14 @@ public sealed class DeactivateBorrowerService(IDatabaseConnections connections)
 {
     public Result<DeactivateBorrowerResponse> Execute(DeactivateBorrowerRequest request)
     {
-        #region Deactivate Borrower
+        #region Validate input
 
         if (request.BorrowerId.IsNullOrEmpty())
             return Result<DeactivateBorrowerResponse>.InvalidDataError("Select a borrower.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

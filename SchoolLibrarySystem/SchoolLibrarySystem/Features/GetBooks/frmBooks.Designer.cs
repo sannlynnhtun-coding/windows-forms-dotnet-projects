@@ -13,12 +13,16 @@ namespace SchoolLibrarySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -473,55 +477,30 @@ namespace SchoolLibrarySystem
             this.ClientSize = new System.Drawing.Size(834, 490);
 
             this.Controls.Add(this.btnDelete);
-
             this.Controls.Add(this.btnUpdate);
-
             this.Controls.Add(this.cboType);
-
             this.Controls.Add(this.Label9);
-
             this.Controls.Add(this.txtDeweyDecimal);
-
             this.Controls.Add(this.Label12);
-
             this.Controls.Add(this.Label11);
-
             this.Controls.Add(this.txtSearch);
-
             this.Controls.Add(this.btnSave);
-
             this.Controls.Add(this.btnClose);
-
             this.Controls.Add(this.btnNew);
-
             this.Controls.Add(this.dtgList);
-
             this.Controls.Add(this.cboCategory);
-
             this.Controls.Add(this.Label6);
-
             this.Controls.Add(this.dtpDatePublish);
-
             this.Controls.Add(this.txtPublisher);
-
             this.Controls.Add(this.txtAuthor);
-
             this.Controls.Add(this.Label10);
-
             this.Controls.Add(this.txtDesc);
-
             this.Controls.Add(this.Label7);
-
             this.Controls.Add(this.Label5);
-
             this.Controls.Add(this.txtTitle);
-
             this.Controls.Add(this.Label4);
-
             this.Controls.Add(this.Label2);
-
             this.Controls.Add(this.txtAccessionNo);
-
             this.Controls.Add(this.Label1);
 
             this.Name = "frmBooks";

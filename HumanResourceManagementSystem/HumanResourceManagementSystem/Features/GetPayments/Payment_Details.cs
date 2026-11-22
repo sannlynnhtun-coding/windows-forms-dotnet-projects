@@ -28,7 +28,7 @@ public partial class Payment_Details : Form
 
     private void Payment_Details_Load(object sender, EventArgs e)
     {
-        #region Payment Details Load
+        #region Apply operation changes
 
         LoadChoices();
 
@@ -39,9 +39,13 @@ public partial class Payment_Details : Form
 
     private void LoadChoices()
     {
-        #region Load Choices
+        #region Prepare result0
 
         var result0 = services.GetRequiredService<GetEmployeeChoicesService>().Execute(new());
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result0.IsSuccess)
         {

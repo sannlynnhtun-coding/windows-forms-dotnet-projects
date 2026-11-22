@@ -11,11 +11,15 @@ public sealed class UpdateAcademicYearService(IDatabaseConnections connections)
 {
     public Result<UpdateAcademicYearResponse> Execute(UpdateAcademicYearRequest request)
     {
-        #region Update Academic Year
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select" || request.Name.IsNullOrEmpty()
             || request.Name == "Select")
             return Result<UpdateAcademicYearResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

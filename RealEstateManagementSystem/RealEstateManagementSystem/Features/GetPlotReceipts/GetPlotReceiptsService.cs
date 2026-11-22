@@ -9,10 +9,14 @@ public sealed class GetPlotReceiptsService(IDatabaseConnections connections)
 {
     public Result<GetPlotReceiptsResponse> Execute(GetPlotReceiptsRequest request)
     {
-        #region Get Plot Receipts
+        #region Validate input
 
         if (request.UseDateRange && request.To.Date < request.From.Date)
             return Result<GetPlotReceiptsResponse>.ValidationError("End date must follow start date.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

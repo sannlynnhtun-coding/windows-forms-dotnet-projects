@@ -9,10 +9,14 @@ public sealed class DeleteCustomerAccountService(IDatabaseConnections connection
 {
     public Result<DeleteCustomerAccountResponse> Execute(DeleteCustomerAccountRequest request)
     {
-        #region Delete Customer Account
+        #region Validate input
 
         if (!int.TryParse(request.ACCOUNTID, out var valueACCOUNTID))
             return Result<DeleteCustomerAccountResponse>.ValidationError("Enter a valid accountid.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

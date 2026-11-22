@@ -11,9 +11,13 @@ public partial class frmEnrollStudents
 {
     private void LoadSections()
     {
-        #region Load Sections
+        #region Prepare resultcbosection
 
         var resultcbosection = services.GetRequiredService<GetLevelSectionsService>().Execute(new(cboLevel.Text));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (resultcbosection.IsSuccess)
         {

@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -231,23 +235,14 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(253, 289);
 
             this.Controls.Add(this.lblcompanyname);
-
             this.Controls.Add(this.lblpath);
-
             this.Controls.Add(this.checkBox5);
-
             this.Controls.Add(this.checkBox4);
-
             this.Controls.Add(this.checkBox3);
-
             this.Controls.Add(this.checkBox2);
-
             this.Controls.Add(this.checkBox1);
-
             this.Controls.Add(this.btnExit);
-
             this.Controls.Add(this.btnBackup);
-
             this.Controls.Add(this.groupBox1);
 
             this.Name = "frmBackup";

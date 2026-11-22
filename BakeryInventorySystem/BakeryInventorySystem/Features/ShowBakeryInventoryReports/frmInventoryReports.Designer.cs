@@ -13,12 +13,16 @@ namespace BakeryInventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -155,7 +159,6 @@ namespace BakeryInventorySystem
             // Panel3
             // 
             this.Panel3.Controls.Add(this.dtglist);
-
             this.Panel3.Controls.Add(this.LBLLIST);
 
             this.Panel3.Location = new System.Drawing.Point(199, 124);
@@ -418,19 +421,12 @@ namespace BakeryInventorySystem
             this.GroupBox2.BackColor = System.Drawing.SystemColors.ButtonHighlight;
 
             this.GroupBox2.Controls.Add(this.btnSearch);
-
             this.GroupBox2.Controls.Add(this.rdoWeekly);
-
             this.GroupBox2.Controls.Add(this.Label2);
-
             this.GroupBox2.Controls.Add(this.rdoMonthly);
-
             this.GroupBox2.Controls.Add(this.Label3);
-
             this.GroupBox2.Controls.Add(this.dtpFrom);
-
             this.GroupBox2.Controls.Add(this.rdoToday);
-
             this.GroupBox2.Controls.Add(this.dtpTo);
 
             this.GroupBox2.Font = new System.Drawing.Font(
@@ -452,7 +448,6 @@ namespace BakeryInventorySystem
             this.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel2.Controls.Add(this.GroupBox2);
-
             this.Panel2.Controls.Add(this.GroupBox1);
 
             this.Panel2.Dock = System.Windows.Forms.DockStyle.Left;
@@ -467,9 +462,7 @@ namespace BakeryInventorySystem
             this.GroupBox1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
 
             this.GroupBox1.Controls.Add(this.rdoProduct);
-
             this.GroupBox1.Controls.Add(this.rdoStockIn);
-
             this.GroupBox1.Controls.Add(this.rdoStockOut);
 
             this.GroupBox1.Font = new System.Drawing.Font(
@@ -551,23 +544,14 @@ namespace BakeryInventorySystem
             this.ClientSize = new System.Drawing.Size(1001, 492);
 
             this.Controls.Add(this.Label5);
-
             this.Controls.Add(this.Label1);
-
             this.Controls.Add(this.btnClose);
-
             this.Controls.Add(this.Panel3);
-
             this.Controls.Add(this.btnpreview);
-
             this.Controls.Add(this.BTNSEARCHGRID);
-
             this.Controls.Add(this.txtSearch);
-
             this.Controls.Add(this.Label4);
-
             this.Controls.Add(this.Panel1);
-
             this.Controls.Add(this.Panel2);
 
             this.Name = "frmInventoryReports";

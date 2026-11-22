@@ -11,10 +11,14 @@ public sealed class GetUserDetailsService(IDatabaseConnections connections)
 {
     public Result<GetUserDetailsResponse> Execute(GetUserDetailsRequest request)
     {
-        #region Get User Details
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty())
             return Result<GetUserDetailsResponse>.NotFoundError("Record not found.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

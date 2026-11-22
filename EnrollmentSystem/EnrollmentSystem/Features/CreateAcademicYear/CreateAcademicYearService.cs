@@ -11,10 +11,14 @@ public sealed class CreateAcademicYearService(IDatabaseConnections connections)
 {
     public Result<CreateAcademicYearResponse> Execute(CreateAcademicYearRequest request)
     {
-        #region Create Academic Year
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty() || request.Name == "Select")
             return Result<CreateAcademicYearResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

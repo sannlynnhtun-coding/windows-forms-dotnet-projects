@@ -20,9 +20,13 @@ public sealed class GetDashboardStatisticsService(IDatabaseConnections connectio
 
             int Count(string query)
             {
-                #region Count
+                #region Prepare command
 
                 using var command = Sql.Command(connection, null, query);
+
+                #endregion
+
+                #region Return operation result
 
                 return Convert.ToInt32(command.ExecuteScalar());
 

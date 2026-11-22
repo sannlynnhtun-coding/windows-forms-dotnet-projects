@@ -10,10 +10,14 @@ public sealed class CancelStockIssueService(IDatabaseConnections connections)
 {
     public Result<CancelStockIssueResponse> Execute(CancelStockIssueRequest request)
     {
-        #region Cancel Stock Issue
+        #region Validate input
 
         if (request.TransactionId.IsNullOrEmpty())
             return Result<CancelStockIssueResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

@@ -13,12 +13,16 @@ namespace PizzaOrderingSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -172,9 +176,7 @@ namespace PizzaOrderingSystem
             // tabControl1
             // 
             this.tabControl1.Controls.Add(this.tabPage1);
-
             this.tabControl1.Controls.Add(this.tabPage2);
-
             this.tabControl1.Controls.Add(this.tabPage3);
 
             this.tabControl1.Font = new System.Drawing.Font(
@@ -198,19 +200,12 @@ namespace PizzaOrderingSystem
                 ((int)(((byte)(0)))));
 
             this.tabPage1.Controls.Add(this.label20);
-
             this.tabPage1.Controls.Add(this.button5);
-
             this.tabPage1.Controls.Add(this.groupBox5);
-
             this.tabPage1.Controls.Add(this.groupBox4);
-
             this.tabPage1.Controls.Add(this.groupBox3);
-
             this.tabPage1.Controls.Add(this.button1);
-
             this.tabPage1.Controls.Add(this.groupBox2);
-
             this.tabPage1.Controls.Add(this.groupBox1);
 
             this.tabPage1.Location = new System.Drawing.Point(4, 35);
@@ -257,9 +252,7 @@ namespace PizzaOrderingSystem
                 ((int)(((byte)(192)))));
 
             this.groupBox5.Controls.Add(this.radioButton7);
-
             this.groupBox5.Controls.Add(this.radioButton6);
-
             this.groupBox5.Controls.Add(this.radioButton5);
 
             this.groupBox5.Font = new System.Drawing.Font(
@@ -338,17 +331,11 @@ namespace PizzaOrderingSystem
                 ((int)(((byte)(192)))));
 
             this.groupBox4.Controls.Add(this.checkBox28);
-
             this.groupBox4.Controls.Add(this.checkBox27);
-
             this.groupBox4.Controls.Add(this.checkBox26);
-
             this.groupBox4.Controls.Add(this.checkBox25);
-
             this.groupBox4.Controls.Add(this.checkBox24);
-
             this.groupBox4.Controls.Add(this.checkBox23);
-
             this.groupBox4.Controls.Add(this.checkBox22);
 
             this.groupBox4.Font = new System.Drawing.Font(
@@ -492,33 +479,19 @@ namespace PizzaOrderingSystem
                 ((int)(((byte)(192)))));
 
             this.groupBox3.Controls.Add(this.textBox7);
-
             this.groupBox3.Controls.Add(this.textBox6);
-
             this.groupBox3.Controls.Add(this.textBox5);
-
             this.groupBox3.Controls.Add(this.textBox4);
-
             this.groupBox3.Controls.Add(this.textBox3);
-
             this.groupBox3.Controls.Add(this.textBox2);
-
             this.groupBox3.Controls.Add(this.textBox1);
-
             this.groupBox3.Controls.Add(this.label1);
-
             this.groupBox3.Controls.Add(this.checkBox21);
-
             this.groupBox3.Controls.Add(this.checkBox20);
-
             this.groupBox3.Controls.Add(this.checkBox19);
-
             this.groupBox3.Controls.Add(this.checkBox18);
-
             this.groupBox3.Controls.Add(this.checkBox17);
-
             this.groupBox3.Controls.Add(this.checkBox16);
-
             this.groupBox3.Controls.Add(this.checkBox15);
 
             this.groupBox3.Font = new System.Drawing.Font(
@@ -788,31 +761,18 @@ namespace PizzaOrderingSystem
                 ((int)(((byte)(192)))));
 
             this.groupBox2.Controls.Add(this.checkBox14);
-
             this.groupBox2.Controls.Add(this.checkBox13);
-
             this.groupBox2.Controls.Add(this.checkBox12);
-
             this.groupBox2.Controls.Add(this.checkBox11);
-
             this.groupBox2.Controls.Add(this.checkBox10);
-
             this.groupBox2.Controls.Add(this.checkBox9);
-
             this.groupBox2.Controls.Add(this.checkBox8);
-
             this.groupBox2.Controls.Add(this.checkBox7);
-
             this.groupBox2.Controls.Add(this.checkBox6);
-
             this.groupBox2.Controls.Add(this.checkBox5);
-
             this.groupBox2.Controls.Add(this.checkBox4);
-
             this.groupBox2.Controls.Add(this.checkBox3);
-
             this.groupBox2.Controls.Add(this.checkBox2);
-
             this.groupBox2.Controls.Add(this.checkBox1);
 
             this.groupBox2.Font = new System.Drawing.Font(
@@ -1076,11 +1036,8 @@ namespace PizzaOrderingSystem
                 ((int)(((byte)(192)))));
 
             this.groupBox1.Controls.Add(this.radioButton4);
-
             this.groupBox1.Controls.Add(this.radioButton3);
-
             this.groupBox1.Controls.Add(this.radioButton2);
-
             this.groupBox1.Controls.Add(this.radioButton1);
 
             this.groupBox1.Font = new System.Drawing.Font(
@@ -1177,27 +1134,16 @@ namespace PizzaOrderingSystem
                 ((int)(((byte)(0)))));
 
             this.tabPage2.Controls.Add(this.pictureBox2);
-
             this.tabPage2.Controls.Add(this.button4);
-
             this.tabPage2.Controls.Add(this.label5);
-
             this.tabPage2.Controls.Add(this.textBox10);
-
             this.tabPage2.Controls.Add(this.label4);
-
             this.tabPage2.Controls.Add(this.textBox9);
-
             this.tabPage2.Controls.Add(this.label3);
-
             this.tabPage2.Controls.Add(this.textBox8);
-
             this.tabPage2.Controls.Add(this.button3);
-
             this.tabPage2.Controls.Add(this.button2);
-
             this.tabPage2.Controls.Add(this.listView1);
-
             this.tabPage2.Controls.Add(this.label2);
 
             this.tabPage2.ForeColor = System.Drawing.Color.Black;
@@ -1364,13 +1310,9 @@ namespace PizzaOrderingSystem
                 ((int)(((byte)(0)))));
 
             this.tabPage3.Controls.Add(this.button8);
-
             this.tabPage3.Controls.Add(this.button7);
-
             this.tabPage3.Controls.Add(this.button6);
-
             this.tabPage3.Controls.Add(this.groupBox7);
-
             this.tabPage3.Controls.Add(this.groupBox6);
 
             this.tabPage3.Location = new System.Drawing.Point(4, 35);
@@ -1422,23 +1364,14 @@ namespace PizzaOrderingSystem
                 ((int)(((byte)(192)))));
 
             this.groupBox7.Controls.Add(this.textBox21);
-
             this.groupBox7.Controls.Add(this.label18);
-
             this.groupBox7.Controls.Add(this.textBox20);
-
             this.groupBox7.Controls.Add(this.label17);
-
             this.groupBox7.Controls.Add(this.textBox19);
-
             this.groupBox7.Controls.Add(this.label16);
-
             this.groupBox7.Controls.Add(this.textBox18);
-
             this.groupBox7.Controls.Add(this.label15);
-
             this.groupBox7.Controls.Add(this.comboBox2);
-
             this.groupBox7.Controls.Add(this.label14);
 
             this.groupBox7.Location = new System.Drawing.Point(18, 411);
@@ -1610,37 +1543,21 @@ namespace PizzaOrderingSystem
                 ((int)(((byte)(192)))));
 
             this.groupBox6.Controls.Add(this.label19);
-
             this.groupBox6.Controls.Add(this.textBox17);
-
             this.groupBox6.Controls.Add(this.label13);
-
             this.groupBox6.Controls.Add(this.textBox16);
-
             this.groupBox6.Controls.Add(this.label12);
-
             this.groupBox6.Controls.Add(this.textBox15);
-
             this.groupBox6.Controls.Add(this.label11);
-
             this.groupBox6.Controls.Add(this.textBox14);
-
             this.groupBox6.Controls.Add(this.label10);
-
             this.groupBox6.Controls.Add(this.comboBox1);
-
             this.groupBox6.Controls.Add(this.label9);
-
             this.groupBox6.Controls.Add(this.textBox13);
-
             this.groupBox6.Controls.Add(this.label8);
-
             this.groupBox6.Controls.Add(this.textBox12);
-
             this.groupBox6.Controls.Add(this.label7);
-
             this.groupBox6.Controls.Add(this.textBox11);
-
             this.groupBox6.Controls.Add(this.label6);
 
             this.groupBox6.Location = new System.Drawing.Point(18, 21);
@@ -1949,9 +1866,7 @@ namespace PizzaOrderingSystem
             this.ClientSize = new System.Drawing.Size(768, 694);
 
             this.Controls.Add(this.label21);
-
             this.Controls.Add(this.pictureBox1);
-
             this.Controls.Add(this.tabControl1);
 
             this.ForeColor = System.Drawing.Color.Black;

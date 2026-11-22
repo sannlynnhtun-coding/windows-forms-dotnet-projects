@@ -13,12 +13,16 @@ namespace EnrollmentSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -91,11 +95,8 @@ namespace EnrollmentSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.chkReportCard);
-
             this.GroupBox2.Controls.Add(this.chkCertification);
-
             this.GroupBox2.Controls.Add(this.chkBirthCert);
-
             this.GroupBox2.Controls.Add(this.chkPic);
 
             this.GroupBox2.Location = new System.Drawing.Point(749, 19);
@@ -393,67 +394,36 @@ namespace EnrollmentSystem
             this.GroupBox1.BackColor = System.Drawing.Color.Transparent;
 
             this.GroupBox1.Controls.Add(this.GroupBox2);
-
             this.GroupBox1.Controls.Add(this.txtguardianadd);
-
             this.GroupBox1.Controls.Add(this.Label61);
-
             this.GroupBox1.Controls.Add(this.txtguardiantel);
-
             this.GroupBox1.Controls.Add(this.Label60);
-
             this.GroupBox1.Controls.Add(this.txtguardian);
-
             this.GroupBox1.Controls.Add(this.Label59);
-
             this.GroupBox1.Controls.Add(this.cboAddSy);
-
             this.GroupBox1.Controls.Add(this.txtLastSchoolAttend);
-
             this.GroupBox1.Controls.Add(this.txtPBirth);
-
             this.GroupBox1.Controls.Add(this.txtAddress);
-
             this.GroupBox1.Controls.Add(this.Label29);
-
             this.GroupBox1.Controls.Add(this.Label51);
-
             this.GroupBox1.Controls.Add(this.rdoFemale);
-
             this.GroupBox1.Controls.Add(this.rdoMale);
-
             this.GroupBox1.Controls.Add(this.dtpDbirth);
-
             this.GroupBox1.Controls.Add(this.txtHeight);
-
             this.GroupBox1.Controls.Add(this.Label10);
-
             this.GroupBox1.Controls.Add(this.txtWeigth);
-
             this.GroupBox1.Controls.Add(this.Label9);
-
             this.GroupBox1.Controls.Add(this.Label8);
-
             this.GroupBox1.Controls.Add(this.txtAge);
-
             this.GroupBox1.Controls.Add(this.Label7);
-
             this.GroupBox1.Controls.Add(this.Label6);
-
             this.GroupBox1.Controls.Add(this.Label5);
-
             this.GroupBox1.Controls.Add(this.Label4);
-
             this.GroupBox1.Controls.Add(this.txtMName);
-
             this.GroupBox1.Controls.Add(this.Label3);
-
             this.GroupBox1.Controls.Add(this.txtFName);
-
             this.GroupBox1.Controls.Add(this.Label2);
-
             this.GroupBox1.Controls.Add(this.txtLName);
-
             this.GroupBox1.Controls.Add(this.Label1);
 
             this.GroupBox1.Font = new System.Drawing.Font(
@@ -615,11 +585,8 @@ namespace EnrollmentSystem
             this.ClientSize = new System.Drawing.Size(993, 476);
 
             this.Controls.Add(this.ToolStrip1);
-
             this.Controls.Add(this.txtStudentId);
-
             this.Controls.Add(this.Label27);
-
             this.Controls.Add(this.GroupBox1);
 
             this.Name = "frmAddStudent";

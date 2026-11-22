@@ -30,7 +30,6 @@ internal static class Sql
         foreach (var entry in parameters)
         {
             var parameter = command.CreateParameter();
-
             parameter.ParameterName = entry.Name;
             parameter.Value = entry.Value ?? DBNull.Value;
 

@@ -10,10 +10,14 @@ public sealed class RegisterUserService(Func<Database1Entities> createContext)
 {
     public Result<RegisterUserResponse> Execute(RegisterUserRequest request)
     {
-        #region Register User
+        #region Validate input
 
         if (request.Username.IsNullOrEmpty() || request.Password.IsNullOrZeroLength())
             return Result<RegisterUserResponse>.ValidationError("Username and password must be filled out.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

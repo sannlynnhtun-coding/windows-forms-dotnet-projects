@@ -11,10 +11,14 @@ public sealed class DeleteJobHistoryService(IDatabaseConnections connections)
 {
     public Result<DeleteJobHistoryResponse> Execute(DeleteJobHistoryRequest request)
     {
-        #region Delete Job History
+        #region Validate input
 
         if (request.JBEMPID.IsNullOrEmpty())
             return Result<DeleteJobHistoryResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

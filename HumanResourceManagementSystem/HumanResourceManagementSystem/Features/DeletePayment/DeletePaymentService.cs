@@ -11,10 +11,14 @@ public sealed class DeletePaymentService(IDatabaseConnections connections)
 {
     public Result<DeletePaymentResponse> Execute(DeletePaymentRequest request)
     {
-        #region Delete Payment
+        #region Validate input
 
         if (request.PAYID.IsNullOrEmpty())
             return Result<DeletePaymentResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

@@ -11,10 +11,14 @@ public sealed class DeleteEmployeeService(IDatabaseConnections connections)
 {
     public Result<DeleteEmployeeResponse> Execute(DeleteEmployeeRequest request)
     {
-        #region Delete Employee
+        #region Validate input
 
         if (request.NIC.IsNullOrEmpty())
             return Result<DeleteEmployeeResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

@@ -11,10 +11,14 @@ public sealed class CreateDepartmentService(IDatabaseConnections connections)
 {
     public Result<CreateDepartmentResponse> Execute(CreateDepartmentRequest request)
     {
-        #region Create Department
+        #region Validate input
 
         if (request.DEPID.IsNullOrEmpty() || request.DepName.IsNullOrEmpty())
             return Result<CreateDepartmentResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

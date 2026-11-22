@@ -11,10 +11,14 @@ public sealed class UpdateJobHistoryService(IDatabaseConnections connections)
 {
     public Result<UpdateJobHistoryResponse> Execute(UpdateJobHistoryRequest request)
     {
-        #region Update Job History
+        #region Validate input
 
         if (request.JBHID.IsNullOrEmpty() || request.JBEMPID.IsNullOrEmpty())
             return Result<UpdateJobHistoryResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

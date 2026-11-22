@@ -11,10 +11,14 @@ public sealed class BackupDatabaseService(IDatabaseConnections connections, Time
 {
     public Result<BackupDatabaseResponse> Execute(BackupDatabaseRequest request)
     {
-        #region Backup Database
+        #region Validate input
 
         if (request.Folder.IsNullOrEmpty())
             return Result<BackupDatabaseResponse>.ValidationError("Select a backup folder.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {
@@ -32,7 +36,6 @@ public sealed class BackupDatabaseService(IDatabaseConnections connections, Time
                 null,
                 "BACKUP DATABASE [HRMS_DB] TO DISK=@path",
                 ("@path", path));
-
             command.CommandTimeout = 120;
 
             command.ExecuteNonQuery();

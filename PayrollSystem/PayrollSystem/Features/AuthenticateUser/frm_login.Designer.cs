@@ -13,12 +13,16 @@ namespace PayrollSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -141,17 +145,11 @@ namespace PayrollSystem
             this.ClientSize = new System.Drawing.Size(508, 220);
 
             this.Controls.Add(this.pictureBox1);
-
             this.Controls.Add(this.btn_cancel);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.txt_password);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.txt_username);
-
             this.Controls.Add(this.btn_login);
 
             this.Name = "frm_login";

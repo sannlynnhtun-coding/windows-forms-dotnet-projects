@@ -13,12 +13,16 @@ namespace EnrollmentSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -244,15 +248,10 @@ namespace EnrollmentSystem
             // GroupBox3
             // 
             this.GroupBox3.Controls.Add(this.cbosy);
-
             this.GroupBox3.Controls.Add(this.Label9);
-
             this.GroupBox3.Controls.Add(this.cbosection);
-
             this.GroupBox3.Controls.Add(this.Label8);
-
             this.GroupBox3.Controls.Add(this.cboLevel);
-
             this.GroupBox3.Controls.Add(this.Label3);
 
             this.GroupBox3.Font = new System.Drawing.Font(
@@ -365,11 +364,8 @@ namespace EnrollmentSystem
             // GroupBox4
             // 
             this.GroupBox4.Controls.Add(this.txtSection);
-
             this.GroupBox4.Controls.Add(this.Label5);
-
             this.GroupBox4.Controls.Add(this.txtLevel);
-
             this.GroupBox4.Controls.Add(this.Label4);
 
             this.GroupBox4.Location = new System.Drawing.Point(19, 48);
@@ -383,9 +379,7 @@ namespace EnrollmentSystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.GroupBox4);
-
             this.GroupBox1.Controls.Add(this.txtFullname);
-
             this.GroupBox1.Controls.Add(this.Label2);
 
             this.GroupBox1.Font = new System.Drawing.Font(
@@ -475,9 +469,7 @@ namespace EnrollmentSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.dtgList);
-
             this.GroupBox2.Controls.Add(this.Label7);
-
             this.GroupBox2.Controls.Add(this.txtsearch);
 
             this.GroupBox2.Dock = System.Windows.Forms.DockStyle.Left;
@@ -502,19 +494,12 @@ namespace EnrollmentSystem
             this.ClientSize = new System.Drawing.Size(882, 509);
 
             this.Controls.Add(this.btnSave);
-
             this.Controls.Add(this.btnClose);
-
             this.Controls.Add(this.GroupBox5);
-
             this.Controls.Add(this.btnClear);
-
             this.Controls.Add(this.GroupBox3);
-
             this.Controls.Add(this.Label1);
-
             this.Controls.Add(this.GroupBox1);
-
             this.Controls.Add(this.GroupBox2);
 
             this.Name = "frmEnrollStudents";

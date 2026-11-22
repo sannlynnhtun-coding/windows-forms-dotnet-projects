@@ -11,13 +11,17 @@ public partial class Payment_Details
 {
     private void Calculate()
     {
-        #region Calculate
+        #region Prepare result
 
         var result = services.GetRequiredService<CalculatePaymentService>().Execute(
             new(
             txtbasic.Text,
             txtincentive.Text,
             txtapp.Text));
+
+        #endregion
+
+        #region Configure txttot
 
         txttot.Text = result.IsSuccess ? result.Data.Total.ToString() : "";
 

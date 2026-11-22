@@ -13,12 +13,16 @@ namespace LibraryManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -258,13 +262,9 @@ namespace LibraryManagementSystem
             // GroupBox10
             // 
             this.GroupBox10.Controls.Add(this.txthours);
-
             this.GroupBox10.Controls.Add(this.txtamount);
-
             this.GroupBox10.Controls.Add(this.Label29);
-
             this.GroupBox10.Controls.Add(this.Label2);
-
             this.GroupBox10.Controls.Add(this.Label30);
 
             this.GroupBox10.Location = new System.Drawing.Point(6, 89);
@@ -367,19 +367,12 @@ namespace LibraryManagementSystem
             // GroupBox9
             // 
             this.GroupBox9.Controls.Add(this.Label34);
-
             this.GroupBox9.Controls.Add(this.Label35);
-
             this.GroupBox9.Controls.Add(this.Label36);
-
             this.GroupBox9.Controls.Add(this.Label37);
-
             this.GroupBox9.Controls.Add(this.Label38);
-
             this.GroupBox9.Controls.Add(this.TextBox7);
-
             this.GroupBox9.Controls.Add(this.Label39);
-
             this.GroupBox9.Controls.Add(this.Label40);
 
             this.GroupBox9.Location = new System.Drawing.Point(506, 144);
@@ -425,29 +418,17 @@ namespace LibraryManagementSystem
             // GroupBox7
             // 
             this.GroupBox7.Controls.Add(this.Label4);
-
             this.GroupBox7.Controls.Add(this.txttothours);
-
             this.GroupBox7.Controls.Add(this.Label3);
-
             this.GroupBox7.Controls.Add(this.GroupBox10);
-
             this.GroupBox7.Controls.Add(this.txtChange);
-
             this.GroupBox7.Controls.Add(this.Label33);
-
             this.GroupBox7.Controls.Add(this.txttenderedAmount);
-
             this.GroupBox7.Controls.Add(this.Label32);
-
             this.GroupBox7.Controls.Add(this.txtTotPay);
-
             this.GroupBox7.Controls.Add(this.Label31);
-
             this.GroupBox7.Controls.Add(this.txtOverdueTime);
-
             this.GroupBox7.Controls.Add(this.Label28);
-
             this.GroupBox7.Controls.Add(this.GroupBox9);
 
             this.GroupBox7.Font = new System.Drawing.Font(
@@ -477,9 +458,7 @@ namespace LibraryManagementSystem
             // GroupBox4
             // 
             this.GroupBox4.Controls.Add(this.txtSearchPborrower);
-
             this.GroupBox4.Controls.Add(this.dtgPenalties);
-
             this.GroupBox4.Controls.Add(this.Label27);
 
             this.GroupBox4.Font = new System.Drawing.Font(
@@ -513,13 +492,9 @@ namespace LibraryManagementSystem
             this.ClientSize = new System.Drawing.Size(819, 495);
 
             this.Controls.Add(this.btnPenClose);
-
             this.Controls.Add(this.btnPenNew);
-
             this.Controls.Add(this.btnPSave);
-
             this.Controls.Add(this.GroupBox7);
-
             this.Controls.Add(this.GroupBox4);
 
             this.Name = "frmOverdue";

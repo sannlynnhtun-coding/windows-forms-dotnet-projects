@@ -13,12 +13,16 @@ namespace HumanResourceManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -83,41 +87,23 @@ namespace HumanResourceManagementSystem
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.label10);
-
             this.groupBox1.Controls.Add(this.txtdesig);
-
             this.groupBox1.Controls.Add(this.btncheck);
-
             this.groupBox1.Controls.Add(this.txtempname);
-
             this.groupBox1.Controls.Add(this.label9);
-
             this.groupBox1.Controls.Add(this.label8);
-
             this.groupBox1.Controls.Add(this.txtapp);
-
             this.groupBox1.Controls.Add(this.label6);
-
             this.groupBox1.Controls.Add(this.label5);
-
             this.groupBox1.Controls.Add(this.label4);
-
             this.groupBox1.Controls.Add(this.label3);
-
             this.groupBox1.Controls.Add(this.label2);
-
             this.groupBox1.Controls.Add(this.txttot);
-
             this.groupBox1.Controls.Add(this.txtincentive);
-
             this.groupBox1.Controls.Add(this.txtbasic);
-
             this.groupBox1.Controls.Add(this.dateTimePicker1);
-
             this.groupBox1.Controls.Add(this.cmemp);
-
             this.groupBox1.Controls.Add(this.txtpayid);
-
             this.groupBox1.Controls.Add(this.label1);
 
             this.groupBox1.Font = new System.Drawing.Font(
@@ -358,9 +344,7 @@ namespace HumanResourceManagementSystem
             // groupBox3
             // 
             this.groupBox3.Controls.Add(this.label7);
-
             this.groupBox3.Controls.Add(this.txtfind);
-
             this.groupBox3.Controls.Add(this.dataGridView1);
 
             this.groupBox3.Location = new System.Drawing.Point(12, 287);
@@ -480,23 +464,14 @@ namespace HumanResourceManagementSystem
             this.ClientSize = new System.Drawing.Size(697, 466);
 
             this.Controls.Add(this.groupBox3);
-
             this.Controls.Add(this.btnclose);
-
             this.Controls.Add(this.btnclear);
-
             this.Controls.Add(this.btndelete);
-
             this.Controls.Add(this.btnupdate);
-
             this.Controls.Add(this.btnfind);
-
             this.Controls.Add(this.groupBox1);
-
             this.Controls.Add(this.header1);
-
             this.Controls.Add(this.btnadd);
-
             this.Controls.Add(this.groupBox2);
 
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;

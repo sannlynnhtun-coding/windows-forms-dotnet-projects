@@ -11,7 +11,7 @@ public sealed class EnrollStudentService(IDatabaseConnections connections)
 {
     public Result<EnrollStudentResponse> Execute(EnrollStudentRequest request)
     {
-        #region Enroll Student
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select" || request.Level.IsNullOrEmpty()
             || request.Level == "Select"
@@ -20,6 +20,10 @@ public sealed class EnrollStudentService(IDatabaseConnections connections)
             || request.AcademicYear.IsNullOrEmpty()
             || request.AcademicYear == "Select")
             return Result<EnrollStudentResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

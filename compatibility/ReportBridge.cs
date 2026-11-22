@@ -142,7 +142,7 @@ namespace DesktopMigration.Reporting
 
         public void Dispose()
         {
-            #region Dispose
+            #region Apply operation changes
 
             Data?.Dispose();
 
@@ -215,9 +215,13 @@ namespace DesktopMigration.Reporting
 
         protected override void OnVisibleChanged(EventArgs e)
         {
-            #region On Visible Changed
+            #region On visible changed
 
             base.OnVisibleChanged(e);
+
+            #endregion
+
+            #region Process conditional steps
 
             if (Visible && source != null && !opened)
                 OpenReport();
@@ -245,10 +249,14 @@ namespace DesktopMigration.Reporting
 
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing)
                 source?.Dispose();
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 

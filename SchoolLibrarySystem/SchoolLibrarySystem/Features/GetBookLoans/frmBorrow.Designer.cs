@@ -13,12 +13,16 @@ namespace SchoolLibrarySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -91,7 +95,6 @@ namespace SchoolLibrarySystem
             // TabControl2
             // 
             this.TabControl2.Controls.Add(this.TabPage3);
-
             this.TabControl2.Controls.Add(this.TabPage4);
 
             this.TabControl2.Location = new System.Drawing.Point(12, 12);
@@ -104,13 +107,9 @@ namespace SchoolLibrarySystem
             // TabPage3
             // 
             this.TabPage3.Controls.Add(this.btnClose);
-
             this.TabPage3.Controls.Add(this.btnNew);
-
             this.TabPage3.Controls.Add(this.btn_Bsave);
-
             this.TabPage3.Controls.Add(this.GroupBox1);
-
             this.TabPage3.Controls.Add(this.grp_Bgroup);
 
             this.TabPage3.Location = new System.Drawing.Point(4, 22);
@@ -176,27 +175,16 @@ namespace SchoolLibrarySystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.txtAccesionNumBorrow);
-
             this.GroupBox1.Controls.Add(this.lblAccessionNumBorrow);
-
             this.GroupBox1.Controls.Add(this.txtbooktype);
-
             this.GroupBox1.Controls.Add(this.txtpublisher);
-
             this.GroupBox1.Controls.Add(this.txtDatePublish);
-
             this.GroupBox1.Controls.Add(this.txtTitle);
-
             this.GroupBox1.Controls.Add(this.Label6);
-
             this.GroupBox1.Controls.Add(this.txtAuthor);
-
             this.GroupBox1.Controls.Add(this.Label3);
-
             this.GroupBox1.Controls.Add(this.Label12);
-
             this.GroupBox1.Controls.Add(this.Label1);
-
             this.GroupBox1.Controls.Add(this.Label5);
 
             this.GroupBox1.Font = new System.Drawing.Font(
@@ -362,21 +350,13 @@ namespace SchoolLibrarySystem
             // grp_Bgroup
             // 
             this.grp_Bgroup.Controls.Add(this.txtBorrowerId);
-
             this.grp_Bgroup.Controls.Add(this.cboPurpose);
-
             this.grp_Bgroup.Controls.Add(this.txtdue);
-
             this.grp_Bgroup.Controls.Add(this.txtCourse);
-
             this.grp_Bgroup.Controls.Add(this.txtName);
-
             this.grp_Bgroup.Controls.Add(this.Label15);
-
             this.grp_Bgroup.Controls.Add(this.Label13);
-
             this.grp_Bgroup.Controls.Add(this.Label7);
-
             this.grp_Bgroup.Controls.Add(this.Label17);
 
             this.grp_Bgroup.Font = new System.Drawing.Font(
@@ -523,9 +503,7 @@ namespace SchoolLibrarySystem
             // GroupBox6
             // 
             this.GroupBox6.Controls.Add(this.Label2);
-
             this.GroupBox6.Controls.Add(this.txt_Search);
-
             this.GroupBox6.Controls.Add(this.dtg_BlistOfBooks);
 
             this.GroupBox6.Font = new System.Drawing.Font(

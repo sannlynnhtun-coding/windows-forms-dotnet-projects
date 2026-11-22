@@ -11,11 +11,15 @@ public sealed class CreateAttendanceService(IDatabaseConnections connections)
 {
     public Result<CreateAttendanceResponse> Execute(CreateAttendanceRequest request)
     {
-        #region Create Attendance
+        #region Validate input
 
         if (request.ATTID.IsNullOrEmpty() || request.EMPID.IsNullOrEmpty()
             || request.STATUS.IsNullOrEmpty())
             return Result<CreateAttendanceResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

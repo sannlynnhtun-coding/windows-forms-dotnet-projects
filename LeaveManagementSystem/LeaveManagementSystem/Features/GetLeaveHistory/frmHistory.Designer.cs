@@ -13,12 +13,16 @@ namespace LeaveManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -280,21 +284,13 @@ namespace LeaveManagementSystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.txtbalanceleave);
-
             this.GroupBox1.Controls.Add(this.Label5);
-
             this.GroupBox1.Controls.Add(this.txtnodaysapplied);
-
             this.GroupBox1.Controls.Add(this.Label4);
-
             this.GroupBox1.Controls.Add(this.txtempname);
-
             this.GroupBox1.Controls.Add(this.Label3);
-
             this.GroupBox1.Controls.Add(this.txtremainingdays);
-
             this.GroupBox1.Controls.Add(this.Label2);
-
             this.GroupBox1.Controls.Add(this.Label46);
 
             this.GroupBox1.Location = new System.Drawing.Point(464, 72);
@@ -410,31 +406,18 @@ namespace LeaveManagementSystem
             this.ClientSize = new System.Drawing.Size(905, 501);
 
             this.Controls.Add(this.Label7);
-
             this.Controls.Add(this.txtapprovesearch);
-
             this.Controls.Add(this.Label6);
-
             this.Controls.Add(this.dtgapprovedlist);
-
             this.Controls.Add(this.btnApprove);
-
             this.Controls.Add(this.btnCancel);
-
             this.Controls.Add(this.GroupBox1);
-
             this.Controls.Add(this.Button2);
-
             this.Controls.Add(this.txtempsearch);
-
             this.Controls.Add(this.dtgemplist);
-
             this.Controls.Add(this.btnview);
-
             this.Controls.Add(this.btnadd);
-
             this.Controls.Add(this.Button1);
-
             this.Controls.Add(this.Label1);
 
             this.Name = "frmHistory";

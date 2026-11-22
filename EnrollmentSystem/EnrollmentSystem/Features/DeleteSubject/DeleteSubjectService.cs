@@ -11,10 +11,14 @@ public sealed class DeleteSubjectService(IDatabaseConnections connections)
 {
     public Result<DeleteSubjectResponse> Execute(DeleteSubjectRequest request)
     {
-        #region Delete Subject
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select")
             return Result<DeleteSubjectResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

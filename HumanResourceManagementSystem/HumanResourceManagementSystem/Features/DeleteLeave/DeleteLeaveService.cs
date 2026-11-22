@@ -11,10 +11,14 @@ public sealed class DeleteLeaveService(IDatabaseConnections connections)
 {
     public Result<DeleteLeaveResponse> Execute(DeleteLeaveRequest request)
     {
-        #region Delete Leave
+        #region Validate input
 
         if (request.LEAVEID.IsNullOrEmpty())
             return Result<DeleteLeaveResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

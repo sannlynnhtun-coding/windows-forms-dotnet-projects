@@ -13,12 +13,16 @@ namespace PayrollSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -64,29 +68,17 @@ namespace PayrollSystem
             // GroupBox11
             // 
             this.GroupBox11.Controls.Add(this.btnMUdel);
-
             this.GroupBox11.Controls.Add(this.cbotype);
-
             this.GroupBox11.Controls.Add(this.Label38);
-
             this.GroupBox11.Controls.Add(this.txtname);
-
             this.GroupBox11.Controls.Add(this.btn_update);
-
             this.GroupBox11.Controls.Add(this.Button6);
-
             this.GroupBox11.Controls.Add(this.Label39);
-
             this.GroupBox11.Controls.Add(this.Label40);
-
             this.GroupBox11.Controls.Add(this.Label41);
-
             this.GroupBox11.Controls.Add(this.txtpass);
-
             this.GroupBox11.Controls.Add(this.txtuser);
-
             this.GroupBox11.Controls.Add(this.btnsave);
-
             this.GroupBox11.Controls.Add(this.lbl_id);
 
             this.GroupBox11.Location = new System.Drawing.Point(83, 23);
@@ -274,7 +266,6 @@ namespace PayrollSystem
             this.ClientSize = new System.Drawing.Size(681, 443);
 
             this.Controls.Add(this.GroupBox11);
-
             this.Controls.Add(this.GroupBox12);
 
             this.Name = "frm_user";

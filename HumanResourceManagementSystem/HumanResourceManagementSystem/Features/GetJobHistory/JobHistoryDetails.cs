@@ -28,7 +28,7 @@ public partial class JobHistoryDetails : Form
 
     private void JobHistoryDetails_Load(object sender, EventArgs e)
     {
-        #region Job History Details Load
+        #region Apply operation changes
 
         LoadChoices();
 

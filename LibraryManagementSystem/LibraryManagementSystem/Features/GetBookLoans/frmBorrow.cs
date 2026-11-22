@@ -113,9 +113,13 @@ public partial class frmBorrow : Form
 
     private void RefreshLoans()
     {
-        #region Refresh Loans
+        #region Prepare result
 
         var result = getLoans.Execute(new(txt_Search.Text));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             FormUi.Bind(dtg_BlistOfBooks, result.Data.Table);

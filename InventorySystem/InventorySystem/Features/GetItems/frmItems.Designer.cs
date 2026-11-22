@@ -13,12 +13,16 @@ namespace InventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -448,7 +452,6 @@ namespace InventorySystem
             this.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel2.Controls.Add(this.dtglist);
-
             this.Panel2.Controls.Add(this.btnadd);
 
             this.Panel2.Location = new System.Drawing.Point(6, 265);
@@ -504,29 +507,17 @@ namespace InventorySystem
             this.pnl_stockmaster.BackColor = System.Drawing.Color.White;
 
             this.pnl_stockmaster.Controls.Add(this.txtitemid);
-
             this.pnl_stockmaster.Controls.Add(this.Label8);
-
             this.pnl_stockmaster.Controls.Add(this.cbounit);
-
             this.pnl_stockmaster.Controls.Add(this.Label7);
-
             this.pnl_stockmaster.Controls.Add(this.txtqty);
-
             this.pnl_stockmaster.Controls.Add(this.txtdescription);
-
             this.pnl_stockmaster.Controls.Add(this.cbotype);
-
             this.pnl_stockmaster.Controls.Add(this.txtname);
-
             this.pnl_stockmaster.Controls.Add(this.Label4);
-
             this.pnl_stockmaster.Controls.Add(this.Label3);
-
             this.pnl_stockmaster.Controls.Add(this.txtprice);
-
             this.pnl_stockmaster.Controls.Add(this.Label2);
-
             this.pnl_stockmaster.Controls.Add(this.Label1);
 
             this.pnl_stockmaster.Dock = System.Windows.Forms.DockStyle.Top;
@@ -549,35 +540,20 @@ namespace InventorySystem
             this.ClientSize = new System.Drawing.Size(748, 590);
 
             this.Controls.Add(this.Button1);
-
             this.Controls.Add(this.Label6);
-
             this.Controls.Add(this.lblinc);
-
             this.Controls.Add(this.txtsearch);
-
             this.Controls.Add(this.btnnew);
-
             this.Controls.Add(this.Label9);
-
             this.Controls.Add(this.btnlast);
-
             this.Controls.Add(this.btndelete);
-
             this.Controls.Add(this.btnnext);
-
             this.Controls.Add(this.btnprev);
-
             this.Controls.Add(this.btnupdate);
-
             this.Controls.Add(this.btnfirst);
-
             this.Controls.Add(this.btnsave);
-
             this.Controls.Add(this.lblmax);
-
             this.Controls.Add(this.Panel2);
-
             this.Controls.Add(this.pnl_stockmaster);
 
             this.Name = "frmItems";

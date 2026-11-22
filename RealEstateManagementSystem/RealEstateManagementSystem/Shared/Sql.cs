@@ -38,7 +38,6 @@ internal static class Sql
             match =>
         {
             var parameter = command.CreateParameter();
-
             parameter.ParameterName = match.Value;
             parameter.Value = values[match.Value] ?? DBNull.Value;
 

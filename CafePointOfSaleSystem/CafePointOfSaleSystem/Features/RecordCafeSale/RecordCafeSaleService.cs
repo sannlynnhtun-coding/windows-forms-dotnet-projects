@@ -9,10 +9,14 @@ public sealed class RecordCafeSaleService(Func<Database1Entities> createContext)
 {
     public Result<RecordCafeSaleResponse> Execute(RecordCafeSaleRequest request)
     {
-        #region Record Cafe Sale
+        #region Validate input
 
         if (request.Items == null || request.Items.Count == 0 || request.Items.Any(item => item.ProductId <= 0))
             return Result<RecordCafeSaleResponse>.InvalidDataError("Nothing to pay!");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

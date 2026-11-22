@@ -11,9 +11,13 @@ public partial class frmReport
 {
     private void ShowOverdueReport(string period)
     {
-        #region Show Overdue Report
+        #region Prepare result
 
         var result = overdue.Execute(new(period, dtp_strtDate.Value.Date, dtp_endDate.Value.Date));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             Render(result.Data.Table, result.Data.TemplateName);

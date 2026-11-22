@@ -91,9 +91,13 @@ namespace RealEstateManagementSystem
 
         private void SUPPLIER_FormClosed(object sender, FormClosedEventArgs e)
         {
-            #region SUPPLIER Form Closed
+            #region Prepare fc
 
             Form fc = Application.OpenForms["Purchase"];
+
+            #endregion
+
+            #region Process conditional steps
 
             if (fc != null)
             {

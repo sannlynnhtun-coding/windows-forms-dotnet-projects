@@ -13,12 +13,16 @@ namespace SchoolLibrarySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -554,63 +558,34 @@ namespace SchoolLibrarySystem
             this.ClientSize = new System.Drawing.Size(847, 534);
 
             this.Controls.Add(this.btnClose);
-
             this.Controls.Add(this.btn_last);
-
             this.Controls.Add(this.btn_next);
-
             this.Controls.Add(this.btn_New);
-
             this.Controls.Add(this.btn_first);
-
             this.Controls.Add(this.btn_delete);
-
             this.Controls.Add(this.btn_save);
-
             this.Controls.Add(this.btn_prev);
-
             this.Controls.Add(this.txtContact);
-
             this.Controls.Add(this.Label7);
-
             this.Controls.Add(this.txtCourse);
-
             this.Controls.Add(this.Label6);
-
             this.Controls.Add(this.dtg_ABorrowLists);
-
             this.Controls.Add(this.txt_bid);
-
             this.Controls.Add(this.txt_fname);
-
             this.Controls.Add(this.rdio_female);
-
             this.Controls.Add(this.txt_mname);
-
             this.Controls.Add(this.Label1);
-
             this.Controls.Add(this.txt_lname);
-
             this.Controls.Add(this.Label2);
-
             this.Controls.Add(this.rch_address);
-
             this.Controls.Add(this.Label3);
-
             this.Controls.Add(this.rdio_male);
-
             this.Controls.Add(this.Label4);
-
             this.Controls.Add(this.Label5);
-
             this.Controls.Add(this.Label9);
-
             this.Controls.Add(this.btn_edit);
-
             this.Controls.Add(this.PictureBox1);
-
             this.Controls.Add(this.txtPhoto);
-
             this.Controls.Add(this.btnDisable);
 
             this.Name = "frmBorrower";

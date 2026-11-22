@@ -11,10 +11,14 @@ public sealed class DeleteAcademicYearService(IDatabaseConnections connections)
 {
     public Result<DeleteAcademicYearResponse> Execute(DeleteAcademicYearRequest request)
     {
-        #region Delete Academic Year
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select")
             return Result<DeleteAcademicYearResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

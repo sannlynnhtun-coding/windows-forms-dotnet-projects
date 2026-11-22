@@ -40,7 +40,7 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if (object.ReferenceEquals(resourceMan, null))
                 {
@@ -50,6 +50,10 @@ namespace HumanResourceManagementSystem.Properties
 
                     resourceMan = temp;
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return resourceMan;
 
@@ -86,9 +90,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("Header_Background1", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -100,9 +108,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("Header_Main1", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -114,9 +126,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("HR1", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -128,9 +144,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("HR2-2", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -142,9 +162,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("HRcc", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -156,9 +180,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("lmage_04", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -170,9 +198,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("lmage_041", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -184,9 +216,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("lmage_05", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -198,9 +234,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("lmage_051", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -212,9 +252,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("payroll_03", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 
@@ -226,9 +270,13 @@ namespace HumanResourceManagementSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Prepare obj
 
                 object obj = ResourceManager.GetObject("payroll_04", resourceCulture);
+
+                #endregion
+
+                #region Return operation result
 
                 return ((System.Drawing.Bitmap)(obj));
 

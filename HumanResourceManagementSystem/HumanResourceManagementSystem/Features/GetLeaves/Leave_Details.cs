@@ -41,9 +41,13 @@ public partial class Leave_Details : Form
 
     private void LoadChoices()
     {
-        #region Load Choices
+        #region Prepare result0
 
         var result0 = services.GetRequiredService<GetEmployeeChoicesService>().Execute(new());
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result0.IsSuccess)
         {

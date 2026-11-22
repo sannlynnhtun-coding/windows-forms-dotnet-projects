@@ -13,12 +13,16 @@ namespace InventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -170,11 +174,8 @@ namespace InventorySystem
             this.Panel6.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel6.Controls.Add(this.dtgCus_itemlist);
-
             this.Panel6.Controls.Add(this.Label26);
-
             this.Panel6.Controls.Add(this.txttransactionid);
-
             this.Panel6.Controls.Add(this.GroupBox3);
 
             this.Panel6.Location = new System.Drawing.Point(12, 12);
@@ -205,11 +206,8 @@ namespace InventorySystem
             // GroupBox3
             // 
             this.GroupBox3.Controls.Add(this.Label25);
-
             this.GroupBox3.Controls.Add(this.Label24);
-
             this.GroupBox3.Controls.Add(this.txtreturn_address);
-
             this.GroupBox3.Controls.Add(this.txtreturn_name);
 
             this.GroupBox3.Location = new System.Drawing.Point(13, 51);
@@ -350,19 +348,12 @@ namespace InventorySystem
             this.ClientSize = new System.Drawing.Size(639, 539);
 
             this.Controls.Add(this.Button1);
-
             this.Controls.Add(this.btnvewlreturn);
-
             this.Controls.Add(this.btnreturn_clear);
-
             this.Controls.Add(this.btnreturn_remove);
-
             this.Controls.Add(this.btnreturn_save);
-
             this.Controls.Add(this.btnreturnadd);
-
             this.Controls.Add(this.Panel7);
-
             this.Controls.Add(this.Panel6);
 
             this.Name = "frmReturn";

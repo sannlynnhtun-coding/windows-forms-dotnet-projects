@@ -9,7 +9,7 @@ internal static class PlotRules
 {
     internal static Result<PlotAmounts> Calculate(string size, string rate, string booking, string agreement)
     {
-        #region Calculate
+        #region Validate input
 
         if (!int.TryParse(size, out int area) || area <= 0 || !int.TryParse(rate, out int price) || price < 0
             || !int.TryParse(booking.IsNullOrEmpty() ? "0" : booking, out int deposit)
@@ -17,6 +17,10 @@ internal static class PlotRules
             || !int.TryParse(agreement.IsNullOrEmpty() ? "0" : agreement, out int agreed)
             || agreed < 0)
             return Result<PlotAmounts>.ValidationError("Enter a positive plot size and valid whole amounts.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

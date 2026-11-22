@@ -30,7 +30,7 @@ public partial class SELECTCOMPANY : Form
 
     protected override void OnShown(EventArgs e)
     {
-        #region On Shown
+        #region On shown
 
         base.OnShown(e);
 
@@ -41,9 +41,13 @@ public partial class SELECTCOMPANY : Form
 
     public void load()
     {
-        #region Load
+        #region Prepare result
 
         var result = services.GetRequiredService<GetCompaniesService>().Execute(new());
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             FormUi.Rows(dgvselectcompany, result.Data.Table);

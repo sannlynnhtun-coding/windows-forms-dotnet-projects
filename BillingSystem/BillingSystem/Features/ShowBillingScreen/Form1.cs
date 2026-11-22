@@ -833,7 +833,6 @@ namespace BillingSystem
 
             //this code will open text files
             OpenFileDialog openFile = new OpenFileDialog();
-
             openFile.Filter = "Text Files (*.txt)|*.txt|All files (*.*)|*.*";
 
             if (openFile.ShowDialog() == System.Windows.Forms.DialogResult.OK)
@@ -850,7 +849,6 @@ namespace BillingSystem
 
             //this code will save text files
             SaveFileDialog saveFile = new SaveFileDialog();
-
             saveFile.FileName = "Notepad Text";
             saveFile.Filter = "Text Files (*.txt)|*.txt|All files (*.*)|*.*";
 

@@ -11,11 +11,15 @@ public sealed class UpdateUserService(IDatabaseConnections connections)
 {
     public Result<UpdateUserResponse> Execute(UpdateUserRequest request)
     {
-        #region Update User
+        #region Validate input
 
         if (request.UID.IsNullOrEmpty() || request.USERNAME.IsNullOrEmpty()
             || request.PASSWORD.IsNullOrEmpty())
             return Result<UpdateUserResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

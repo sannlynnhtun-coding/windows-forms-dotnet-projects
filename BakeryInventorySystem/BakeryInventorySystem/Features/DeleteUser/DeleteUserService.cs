@@ -10,10 +10,14 @@ public sealed class DeleteUserService(IDatabaseConnections connections)
 {
     public Result<DeleteUserResponse> Execute(DeleteUserRequest request)
     {
-        #region Delete User
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty())
             return Result<DeleteUserResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

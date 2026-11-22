@@ -11,10 +11,14 @@ public sealed class CreatePositionService(IDatabaseConnections connections)
 {
     public Result<CreatePositionResponse> Execute(CreatePositionRequest request)
     {
-        #region Create Position
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty())
             return Result<CreatePositionResponse>.ValidationError("Enter a position.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

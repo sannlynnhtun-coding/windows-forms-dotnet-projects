@@ -13,12 +13,16 @@ namespace InventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -160,7 +164,6 @@ namespace InventorySystem
             this.ClientSize = new System.Drawing.Size(988, 556);
 
             this.Controls.Add(this.statusStrip1);
-
             this.Controls.Add(this.toolStrip1);
 
             this.IsMdiContainer = true;

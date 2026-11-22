@@ -130,9 +130,13 @@ namespace RealEstateManagementSystem
 
         private void GROUP_FormClosed(object sender, FormClosedEventArgs e)
         {
-            #region GROUP Form Closed
+            #region Prepare fc
 
             Form fc = Application.OpenForms["PRODUCTCREATION"];
+
+            #endregion
+
+            #region Process conditional steps
 
             if (fc != null)
             {

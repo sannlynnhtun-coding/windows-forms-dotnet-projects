@@ -21,7 +21,6 @@ public sealed class GetPlotSaleReportService(IDatabaseConnections connections)
 
             {
                 var table = Sql.Read(connection, "SELECT * FROM PlotSell WHERE PLOTSELLID=@id", ("@id", request.Id));
-
                 table.TableName = "PlotSell";
 
                 data.Tables.Add(table);
@@ -29,7 +28,6 @@ public sealed class GetPlotSaleReportService(IDatabaseConnections connections)
 
             {
                 var table = Sql.Read(connection, "SELECT * FROM Company", ("@id", request.Id));
-
                 table.TableName = "Company";
 
                 data.Tables.Add(table);
@@ -40,7 +38,6 @@ public sealed class GetPlotSaleReportService(IDatabaseConnections connections)
                     connection,
                     "SELECT INSTALLMENTNO,INSTALLMENTDATE,INSTALLMENT FROM Installment WHERE PLOTSELLID=@id",
                     ("@id", request.Id));
-
                 table.TableName = "Installment";
 
                 data.Tables.Add(table);

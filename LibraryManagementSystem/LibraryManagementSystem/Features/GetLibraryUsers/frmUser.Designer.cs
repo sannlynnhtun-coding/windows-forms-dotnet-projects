@@ -13,12 +13,16 @@ namespace LibraryManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -333,33 +337,19 @@ namespace LibraryManagementSystem
             this.ClientSize = new System.Drawing.Size(620, 484);
 
             this.Controls.Add(this.dtg_listUser);
-
             this.Controls.Add(this.btn_saveuser);
-
             this.Controls.Add(this.btn_update);
-
             this.Controls.Add(this.Button1);
-
             this.Controls.Add(this.btn_New);
-
             this.Controls.Add(this.Label4);
-
             this.Controls.Add(this.txt_name);
-
             this.Controls.Add(this.Label3);
-
             this.Controls.Add(this.txt_username);
-
             this.Controls.Add(this.Label2);
-
             this.Controls.Add(this.txt_pass);
-
             this.Controls.Add(this.Label1);
-
             this.Controls.Add(this.cbo_type);
-
             this.Controls.Add(this.lbl_id);
-
             this.Controls.Add(this.btn_delete);
 
             this.Name = "frmUser";

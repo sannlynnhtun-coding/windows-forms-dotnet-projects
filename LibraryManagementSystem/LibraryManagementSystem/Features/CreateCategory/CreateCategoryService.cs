@@ -11,10 +11,14 @@ public sealed class CreateCategoryService(IDatabaseConnections connections)
 {
     public Result<CreateCategoryResponse> Execute(CreateCategoryRequest request)
     {
-        #region Create Category
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty())
             return Result<CreateCategoryResponse>.ValidationError("Enter a category.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

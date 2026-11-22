@@ -54,7 +54,6 @@ namespace RealEstateManagementSystem
             #region customer Tool Strip Menu Item Click
 
             CUSTOMER frm = services.GetRequiredService<CUSTOMER>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -69,7 +68,6 @@ namespace RealEstateManagementSystem
             #region company Tool Strip Menu Item Click
 
             COMPANY frm = services.GetRequiredService<COMPANY>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -84,7 +82,6 @@ namespace RealEstateManagementSystem
             #region plot Sell Tool Strip Menu Item Click
 
             PLOTSELL frm = services.GetRequiredService<PLOTSELL>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -101,7 +98,6 @@ namespace RealEstateManagementSystem
             #region receipt Tool Strip Menu Item Click
 
             RECEIPT frm = services.GetRequiredService<RECEIPT>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -118,7 +114,6 @@ namespace RealEstateManagementSystem
             #region plot Sell Detail Tool Strip Menu Item Click
 
             PLOTSELLDETAIL frm = services.GetRequiredService<PLOTSELLDETAIL>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -135,7 +130,6 @@ namespace RealEstateManagementSystem
             #region receipt Detail Tool Strip Menu Item Click
 
             RECEIPTDETAIL frm = services.GetRequiredService<RECEIPTDETAIL>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -152,7 +146,6 @@ namespace RealEstateManagementSystem
             #region ledger Tool Strip Menu Item Click
 
             Ledger frm = services.GetRequiredService<Ledger>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -181,7 +174,6 @@ namespace RealEstateManagementSystem
             if (result1 == DialogResult.Yes)
             {
                 frmBackup FRM = services.GetRequiredService<frmBackup>();
-
                 FRM.MdiParent = this;
 
                 FRM.lblpath.Text = lblcompanypath.Text;
@@ -203,7 +195,6 @@ namespace RealEstateManagementSystem
             #region item Master Tool Strip Menu Item Click
 
             var screen = services.GetRequiredService<PRODUCTCREATION>();
-
             screen.MdiParent = this;
 
             screen.lblpath.Text = lblcompanypath.Text;
@@ -220,7 +211,6 @@ namespace RealEstateManagementSystem
             #region sales Invoice Tool Strip Menu Item Click
 
             SALESINVOICEcs frm = services.GetRequiredService<SALESINVOICEcs>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -237,7 +227,6 @@ namespace RealEstateManagementSystem
             #region quick Receipt Tool Strip Menu Item Click
 
             RECEIPTIT frm = services.GetRequiredService<RECEIPTIT>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -254,7 +243,6 @@ namespace RealEstateManagementSystem
             #region purchase Invoice Tool Strip Menu Item Click
 
             Purchase frm = services.GetRequiredService<Purchase>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -271,7 +259,6 @@ namespace RealEstateManagementSystem
             #region quick Payment Tool Strip Menu Item Click
 
             PAYMENT frm = services.GetRequiredService<PAYMENT>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -288,7 +275,6 @@ namespace RealEstateManagementSystem
             #region stock Report Tool Strip Menu Item Click
 
             STOCKcs frm = services.GetRequiredService<STOCKcs>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -305,7 +291,6 @@ namespace RealEstateManagementSystem
             #region customer Ledger Tool Strip Menu Item Click
 
             LEDGERAM frm = services.GetRequiredService<LEDGERAM>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -320,7 +305,6 @@ namespace RealEstateManagementSystem
             #region call Recorder Tool Strip Menu Item Click
 
             CALLRECORDER frm = services.GetRequiredService<CALLRECORDER>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;
@@ -337,7 +321,6 @@ namespace RealEstateManagementSystem
             #region call Recorder Tool Strip Menu Item1 Click
 
             CallRecorderReport frm = services.GetRequiredService<CallRecorderReport>();
-
             frm.MdiParent = this;
 
             frm.lblpath.Text = lblcompanypath.Text;

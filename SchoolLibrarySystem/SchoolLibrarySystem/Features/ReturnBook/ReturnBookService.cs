@@ -10,10 +10,14 @@ public sealed class ReturnBookService(IDatabaseConnections connections)
 {
     public Result<ReturnBookResponse> Execute(ReturnBookRequest request)
     {
-        #region Return Book
+        #region Validate input
 
         if (!int.TryParse(request.LoanId, out int id) || id <= 0)
             return Result<ReturnBookResponse>.InvalidDataError("Select a loan.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

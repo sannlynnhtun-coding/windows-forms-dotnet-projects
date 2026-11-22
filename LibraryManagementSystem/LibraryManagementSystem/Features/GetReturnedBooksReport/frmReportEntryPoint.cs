@@ -11,9 +11,13 @@ public partial class frmReport
 {
     private void ShowReturnedReport(string period)
     {
-        #region Show Returned Report
+        #region Prepare result
 
         var result = returned.Execute(new(period, dtp_strtDate.Value.Date, dtp_endDate.Value.Date));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             Render(result.Data.Table, result.Data.TemplateName);

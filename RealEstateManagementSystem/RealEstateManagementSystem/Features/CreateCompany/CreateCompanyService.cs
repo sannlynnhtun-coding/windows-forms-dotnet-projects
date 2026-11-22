@@ -9,10 +9,14 @@ public sealed class CreateCompanyService(IDatabaseConnections connections, Compa
 {
     public Result<CreateCompanyResponse> Execute(CreateCompanyRequest request)
     {
-        #region Create Company
+        #region Validate input
 
         if (!CompanyFiles.ValidName(request.Name) || request.YearTo.Date < request.YearFrom.Date)
             return Result<CreateCompanyResponse>.ValidationError("Enter a valid company name and financial-year dates.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

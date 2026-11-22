@@ -9,10 +9,14 @@ public sealed class DeleteServiceCallService(IDatabaseConnections connections)
 {
     public Result<DeleteServiceCallResponse> Execute(DeleteServiceCallRequest request)
     {
-        #region Delete Call
+        #region Validate input
 
         if (request.Id <= 0)
             return Result<DeleteServiceCallResponse>.InvalidDataError("Select a call.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

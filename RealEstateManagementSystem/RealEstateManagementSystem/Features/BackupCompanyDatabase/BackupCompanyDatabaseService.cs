@@ -9,10 +9,14 @@ public sealed class BackupCompanyDatabaseService(TimeProvider clock)
 {
     public Result<BackupCompanyDatabaseResponse> Execute(BackupCompanyDatabaseRequest request)
     {
-        #region Backup Company Database
+        #region Validate input
 
         if (!CompanyFiles.ValidName(request.CompanyName) || request.Drives is null || request.Drives.Count == 0)
             return Result<BackupCompanyDatabaseResponse>.ValidationError("Choose a company and backup drive.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -675,13 +679,9 @@ namespace RealEstateManagementSystem
             // GroupBox3
             // 
             this.GroupBox3.Controls.Add(this.btnDelete);
-
             this.GroupBox3.Controls.Add(this.btnUpdate);
-
             this.GroupBox3.Controls.Add(this.btnNew);
-
             this.GroupBox3.Controls.Add(this.btnSave);
-
             this.GroupBox3.Controls.Add(this.btnClose);
 
             this.GroupBox3.Location = new System.Drawing.Point(134, 415);
@@ -989,129 +989,67 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(1179, 492);
 
             this.Controls.Add(this.label28);
-
             this.Controls.Add(this.txtPaidAmount);
-
             this.Controls.Add(this.label30);
-
             this.Controls.Add(this.txtBillAmount);
-
             this.Controls.Add(this.label29);
-
             this.Controls.Add(this.txtAgainstBillNo);
-
             this.Controls.Add(this.lblEmployeeid);
-
             this.Controls.Add(this.label27);
-
             this.Controls.Add(this.txtApproExpences);
-
             this.Controls.Add(this.label26);
-
             this.Controls.Add(this.lblpath);
-
             this.Controls.Add(this.label25);
-
             this.Controls.Add(this.txtRepairDetail);
-
             this.Controls.Add(this.label24);
-
             this.Controls.Add(this.txtMobileNo1);
-
             this.Controls.Add(this.label23);
-
             this.Controls.Add(this.GroupBox3);
-
             this.Controls.Add(this.label22);
-
             this.Controls.Add(this.txtCharges);
-
             this.Controls.Add(this.label20);
-
             this.Controls.Add(this.txtConcernPerson);
-
             this.Controls.Add(this.label19);
-
             this.Controls.Add(this.txtSite);
-
             this.Controls.Add(this.cmbCallOf);
-
             this.Controls.Add(this.label18);
-
             this.Controls.Add(this.cmbWarantyStatus);
-
             this.Controls.Add(this.label15);
-
             this.Controls.Add(this.label14);
-
             this.Controls.Add(this.dtpVisitTime);
-
             this.Controls.Add(this.label13);
-
             this.Controls.Add(this.txtAddress);
-
             this.Controls.Add(this.label12);
-
             this.Controls.Add(this.txtMobileNo);
-
             this.Controls.Add(this.label11);
-
             this.Controls.Add(this.txtRemarks);
-
             this.Controls.Add(this.label10);
-
             this.Controls.Add(this.cmbCallStatus);
-
             this.Controls.Add(this.label9);
-
             this.Controls.Add(this.label8);
-
             this.Controls.Add(this.dtpVisitDate);
-
             this.Controls.Add(this.cmbEmployeeName);
-
             this.Controls.Add(this.label7);
-
             this.Controls.Add(this.txtProblemFound);
-
             this.Controls.Add(this.label5);
-
             this.Controls.Add(this.txtProblem);
-
             this.Controls.Add(this.label4);
-
             this.Controls.Add(this.txtOtherDetail);
-
             this.Controls.Add(this.label21);
-
             this.Controls.Add(this.txtModelNo);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.txtSerialNo);
-
             this.Controls.Add(this.cmbItemName);
-
             this.Controls.Add(this.label6);
-
             this.Controls.Add(this.txtitemno);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.label16);
-
             this.Controls.Add(this.txtCallId);
-
             this.Controls.Add(this.cmbcalltype);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.label17);
-
             this.Controls.Add(this.dtpDate);
-
             this.Controls.Add(this.lblcustid);
-
             this.Controls.Add(this.cmbCustomer);
 
             this.Name = "CALLRECORDER";

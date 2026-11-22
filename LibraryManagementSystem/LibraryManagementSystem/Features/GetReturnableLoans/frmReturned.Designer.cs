@@ -13,12 +13,16 @@ namespace LibraryManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -103,7 +107,6 @@ namespace LibraryManagementSystem
             // TabControl3
             // 
             this.TabControl3.Controls.Add(this.TabPage5);
-
             this.TabControl3.Controls.Add(this.TabPage6);
 
             this.TabControl3.Location = new System.Drawing.Point(12, 12);
@@ -116,13 +119,9 @@ namespace LibraryManagementSystem
             // TabPage5
             // 
             this.TabPage5.Controls.Add(this.GroupBox3);
-
             this.TabPage5.Controls.Add(this.grp_Rgroup);
-
             this.TabPage5.Controls.Add(this.btnClose);
-
             this.TabPage5.Controls.Add(this.btnNew);
-
             this.TabPage5.Controls.Add(this.btn_Rsave);
 
             this.TabPage5.Location = new System.Drawing.Point(4, 22);
@@ -137,9 +136,7 @@ namespace LibraryManagementSystem
             // GroupBox3
             // 
             this.GroupBox3.Controls.Add(this.txtSearchPborrower);
-
             this.GroupBox3.Controls.Add(this.Label27);
-
             this.GroupBox3.Controls.Add(this.dtg_RlistReturn);
 
             this.GroupBox3.Font = new System.Drawing.Font(
@@ -198,35 +195,20 @@ namespace LibraryManagementSystem
             // grp_Rgroup
             // 
             this.grp_Rgroup.Controls.Add(this.txtRname);
-
             this.grp_Rgroup.Controls.Add(this.cboRborrowerId);
-
             this.grp_Rgroup.Controls.Add(this.txtRbookTitle);
-
             this.grp_Rgroup.Controls.Add(this.txtRauthor);
-
             this.grp_Rgroup.Controls.Add(this.txtRdescription);
-
             this.grp_Rgroup.Controls.Add(this.GroupBox2);
-
             this.grp_Rgroup.Controls.Add(this.Label18);
-
             this.grp_Rgroup.Controls.Add(this.Label9);
-
             this.grp_Rgroup.Controls.Add(this.Label3);
-
             this.grp_Rgroup.Controls.Add(this.Label8);
-
             this.grp_Rgroup.Controls.Add(this.GroupBox5);
-
             this.grp_Rgroup.Controls.Add(this.Label25);
-
             this.grp_Rgroup.Controls.Add(this.txtRCopyBorrowed);
-
             this.grp_Rgroup.Controls.Add(this.Label14);
-
             this.grp_Rgroup.Controls.Add(this.Label11);
-
             this.grp_Rgroup.Controls.Add(this.txtRRqty);
 
             this.grp_Rgroup.Font = new System.Drawing.Font(
@@ -292,9 +274,7 @@ namespace LibraryManagementSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.lbl_accessionNo);
-
             this.GroupBox2.Controls.Add(this.lbl_transid);
-
             this.GroupBox2.Controls.Add(this.lbl_borrowerId);
 
             this.GroupBox2.Location = new System.Drawing.Point(515, 116);
@@ -378,19 +358,12 @@ namespace LibraryManagementSystem
             // GroupBox5
             // 
             this.GroupBox5.Controls.Add(this.lbl_Rduedate);
-
             this.GroupBox5.Controls.Add(this.lbl_rpayments);
-
             this.GroupBox5.Controls.Add(this.lbl_Rchange);
-
             this.GroupBox5.Controls.Add(this.Label24);
-
             this.GroupBox5.Controls.Add(this.Label23);
-
             this.GroupBox5.Controls.Add(this.txt_RtenAmount);
-
             this.GroupBox5.Controls.Add(this.Label22);
-
             this.GroupBox5.Controls.Add(this.Label21);
 
             this.GroupBox5.Location = new System.Drawing.Point(506, 144);
@@ -583,9 +556,7 @@ namespace LibraryManagementSystem
             // TabPage6
             // 
             this.TabPage6.Controls.Add(this.Label4);
-
             this.TabPage6.Controls.Add(this.txtrbooksSearch);
-
             this.TabPage6.Controls.Add(this.dtgListreturned);
 
             this.TabPage6.Location = new System.Drawing.Point(4, 22);

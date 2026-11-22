@@ -984,9 +984,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.Pay_DetailsRowChanged != null))
                 {
@@ -1000,9 +1004,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.Pay_DetailsRowChanging != null))
                 {
@@ -1018,9 +1026,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.Pay_DetailsRowDeleted != null))
                 {
@@ -1034,9 +1046,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.Pay_DetailsRowDeleting != null))
                 {
@@ -1414,7 +1430,7 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             internal void InitVars()
             {
-                #region Init Vars
+                #region Configure this
 
                 this.columnDataColumn2 = base.Columns["DataColumn2"];
                 this.columnDataColumn1 = base.Columns["DataColumn1"];
@@ -1484,9 +1500,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.DataTable1RowChanged != null))
                 {
@@ -1500,9 +1520,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.DataTable1RowChanging != null))
                 {
@@ -1516,9 +1540,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.DataTable1RowDeleted != null))
                 {
@@ -1532,9 +1560,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.DataTable1RowDeleting != null))
                 {
@@ -2522,12 +2554,16 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSet1TableAdapters
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if ((this._adapter == null))
                 {
                     this.InitAdapter();
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return this._adapter;
 
@@ -2541,12 +2577,16 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSet1TableAdapters
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if ((this._connection == null))
                 {
                     this.InitConnection();
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return this._connection;
 
@@ -2649,12 +2689,16 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSet1TableAdapters
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if ((this._commandCollection == null))
                 {
                     this.InitCommandCollection();
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return this._commandCollection;
 
@@ -2706,23 +2750,14 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSet1TableAdapters
             tableMapping.DataSetTable = "Pay_Details";
 
             tableMapping.ColumnMappings.Add("Pay_Id", "Pay_Id");
-
             tableMapping.ColumnMappings.Add("Emp_Id", "Emp_Id");
-
             tableMapping.ColumnMappings.Add("Sal_Date", "Sal_Date");
-
             tableMapping.ColumnMappings.Add("Basic_Sal", "Basic_Sal");
-
             tableMapping.ColumnMappings.Add("Incentives", "Incentives");
-
             tableMapping.ColumnMappings.Add("Apprisal", "Apprisal");
-
             tableMapping.ColumnMappings.Add("Tot_Sal", "Tot_Sal");
-
             tableMapping.ColumnMappings.Add("Full_Name", "Full_Name");
-
             tableMapping.ColumnMappings.Add("Expr1", "Expr1");
-
             tableMapping.ColumnMappings.Add("Designation", "Designation");
 
             this._adapter.TableMappings.Add(tableMapping);
@@ -2734,7 +2769,7 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSet1TableAdapters
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         private void InitConnection()
         {
-            #region Init Connection
+            #region Configure this
 
             this._connection = new global::Microsoft.Data.SqlClient.SqlConnection();
 
@@ -2775,7 +2810,6 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
                 "",
                 "",
                 ""));
-
             this._commandCollection[0].Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@saldat",
@@ -2972,12 +3006,16 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if ((this._connection != null))
                 {
                     return this._connection;
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return null;
 
@@ -3000,9 +3038,13 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
         {
             get
             {
-                #region Get value
+                #region Prepare count
 
                 int count = 0;
+
+                #endregion
+
+                #region Return operation result
 
                 return count;
 
@@ -3020,9 +3062,13 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
             global::System.Collections.Generic.List<global::System.Data.DataRow> allChangedRows,
             global::System.Collections.Generic.List<global::System.Data.DataRow> allAddedRows)
         {
-            #region Update Updated Rows
+            #region Prepare result
 
             int result = 0;
+
+            #endregion
+
+            #region Return operation result
 
             return result;
 
@@ -3038,9 +3084,13 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
             HRMS_DBDataSet1 dataSet,
             global::System.Collections.Generic.List<global::System.Data.DataRow> allAddedRows)
         {
-            #region Update Inserted Rows
+            #region Prepare result
 
             int result = 0;
+
+            #endregion
+
+            #region Return operation result
 
             return result;
 
@@ -3056,9 +3106,13 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
             HRMS_DBDataSet1 dataSet,
             global::System.Collections.Generic.List<global::System.Data.DataRow> allChangedRows)
         {
-            #region Update Deleted Rows
+            #region Prepare result
 
             int result = 0;
+
+            #endregion
+
+            #region Return operation result
 
             return result;
 
@@ -3317,7 +3371,6 @@ WHERE        (Pay_Details.Emp_Id = @empid) AND (Pay_Details.Sal_Date = @saldat)"
                     for (int i = 0; (i < adapters.Length); i = (i + 1))
                     {
                         global::System.Data.Common.DataAdapter adapter = adapters[i];
-
                         adapter.AcceptChangesDuringUpdate = true;
                     }
                 }

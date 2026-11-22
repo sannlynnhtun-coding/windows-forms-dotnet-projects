@@ -11,12 +11,16 @@ public sealed class CreateUserService(IDatabaseConnections connections)
 {
     public Result<CreateUserResponse> Execute(CreateUserRequest request)
     {
-        #region Create User
+        #region Validate input
 
         if (request.UID.IsNullOrEmpty() || request.UEID.IsNullOrEmpty()
             || request.USERNAME.IsNullOrEmpty()
             || request.PASSWORD.IsNullOrEmpty())
             return Result<CreateUserResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

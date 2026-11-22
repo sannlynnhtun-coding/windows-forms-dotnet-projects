@@ -13,12 +13,16 @@ namespace LeaveManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -85,17 +89,11 @@ namespace LeaveManagementSystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.btnpositionload);
-
             this.GroupBox1.Controls.Add(this.dtglistposition);
-
             this.GroupBox1.Controls.Add(this.npositiondelete);
-
             this.GroupBox1.Controls.Add(this.npositionupdate);
-
             this.GroupBox1.Controls.Add(this.npositionsave);
-
             this.GroupBox1.Controls.Add(this.Label1);
-
             this.GroupBox1.Controls.Add(this.txtposition);
 
             this.GroupBox1.Font = new System.Drawing.Font(
@@ -244,17 +242,11 @@ namespace LeaveManagementSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.btndeptLoad);
-
             this.GroupBox2.Controls.Add(this.dtgdeptlist);
-
             this.GroupBox2.Controls.Add(this.txtdepartment);
-
             this.GroupBox2.Controls.Add(this.Label2);
-
             this.GroupBox2.Controls.Add(this.btndeptDelete);
-
             this.GroupBox2.Controls.Add(this.btndeptUpdate);
-
             this.GroupBox2.Controls.Add(this.btndeptSave);
 
             this.GroupBox2.Font = new System.Drawing.Font(
@@ -388,7 +380,6 @@ namespace LeaveManagementSystem
             this.ClientSize = new System.Drawing.Size(696, 386);
 
             this.Controls.Add(this.GroupBox1);
-
             this.Controls.Add(this.GroupBox2);
 
             this.Name = "frmMaintenance";

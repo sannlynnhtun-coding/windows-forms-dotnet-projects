@@ -13,12 +13,16 @@ namespace InventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -74,21 +78,13 @@ namespace InventorySystem
             this.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel1.Controls.Add(this.txt_name);
-
             this.Panel1.Controls.Add(this.lbl_id);
-
             this.Panel1.Controls.Add(this.cbo_type);
-
             this.Panel1.Controls.Add(this.Label1);
-
             this.Panel1.Controls.Add(this.txt_pass);
-
             this.Panel1.Controls.Add(this.Label2);
-
             this.Panel1.Controls.Add(this.Label4);
-
             this.Panel1.Controls.Add(this.txt_username);
-
             this.Panel1.Controls.Add(this.Label3);
 
             this.Panel1.Dock = System.Windows.Forms.DockStyle.Top;
@@ -407,17 +403,11 @@ namespace InventorySystem
             this.ClientSize = new System.Drawing.Size(753, 519);
 
             this.Controls.Add(this.Panel1);
-
             this.Controls.Add(this.GroupBox1);
-
             this.Controls.Add(this.Button1);
-
             this.Controls.Add(this.btn_saveuser);
-
             this.Controls.Add(this.btn_update);
-
             this.Controls.Add(this.btn_delete);
-
             this.Controls.Add(this.btn_New);
 
             this.Name = "frmUsers";

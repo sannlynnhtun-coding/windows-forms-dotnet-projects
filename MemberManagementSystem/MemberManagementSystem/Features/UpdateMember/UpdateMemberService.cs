@@ -28,19 +28,13 @@ public sealed class UpdateMemberService(MemberDatabase database)
         {
             using var connection = database.OpenConnection();
             using var command = connection.CreateCommand();
-
             command.CommandText = "UPDATE member SET firstname=@firstname, lastname=@lastname, address=@address, age=@age, gender=@gender WHERE ID=@id";
 
             command.Parameters.AddWithValue("@id", request.Id);
-
             command.Parameters.AddWithValue("@firstname", request.Firstname);
-
             command.Parameters.AddWithValue("@lastname", request.Lastname);
-
             command.Parameters.AddWithValue("@address", request.Address);
-
             command.Parameters.AddWithValue("@age", request.Age);
-
             command.Parameters.AddWithValue("@gender", request.Gender);
 
             return command.ExecuteNonQuery() == 0 ? Result<UpdateMemberResponse>.NotFoundError("Member not found.") : Result<UpdateMemberResponse>.Success(

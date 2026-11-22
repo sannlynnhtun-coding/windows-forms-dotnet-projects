@@ -13,12 +13,16 @@ namespace BakeryInventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -138,7 +142,6 @@ namespace BakeryInventorySystem
             this.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel1.Controls.Add(this.DTGLIST);
-
             this.Panel1.Controls.Add(this.Label2);
 
             this.Panel1.Location = new System.Drawing.Point(12, 92);
@@ -163,9 +166,7 @@ namespace BakeryInventorySystem
             this.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel2.Controls.Add(this.TXTSEARCH);
-
             this.Panel2.Controls.Add(this.Label3);
-
             this.Panel2.Controls.Add(this.Label1);
 
             this.Panel2.Location = new System.Drawing.Point(222, 12);
@@ -244,17 +245,11 @@ namespace BakeryInventorySystem
             this.ClientSize = new System.Drawing.Size(888, 524);
 
             this.Controls.Add(this.Panel1);
-
             this.Controls.Add(this.btnRefresh);
-
             this.Controls.Add(this.Panel2);
-
             this.Controls.Add(this.Button1);
-
             this.Controls.Add(this.btnNew);
-
             this.Controls.Add(this.btnEdit);
-
             this.Controls.Add(this.btnDelete);
 
             this.Name = "frmListofProducts";

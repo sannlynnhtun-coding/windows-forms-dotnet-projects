@@ -30,9 +30,13 @@ public partial class STOCKcs : Form
 
     public void loadgrid()
     {
-        #region Loadgrid
+        #region Prepare result
 
         var result = services.GetRequiredService<GetEstateStockService>().Execute(new(lblpath.Text));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             FormUi.Rows(dgvinstallment, result.Data.Table);

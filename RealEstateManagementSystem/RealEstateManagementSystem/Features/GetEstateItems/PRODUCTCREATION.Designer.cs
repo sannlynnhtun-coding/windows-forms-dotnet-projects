@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -287,17 +291,11 @@ namespace RealEstateManagementSystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.cmbSearchCompanyName);
-
             this.GroupBox1.Controls.Add(this.cmbSearchGroupName);
-
             this.GroupBox1.Controls.Add(this.cmbSearchItemName);
-
             this.GroupBox1.Controls.Add(this.btnSearch);
-
             this.GroupBox1.Controls.Add(this.label15);
-
             this.GroupBox1.Controls.Add(this.label13);
-
             this.GroupBox1.Controls.Add(this.label14);
 
             this.GroupBox1.Location = new System.Drawing.Point(27, 255);
@@ -389,71 +387,38 @@ namespace RealEstateManagementSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.cmbAltUnit);
-
             this.GroupBox2.Controls.Add(this.cmbUnit);
-
             this.GroupBox2.Controls.Add(this.cmbTax);
-
             this.GroupBox2.Controls.Add(this.cmbCompany);
-
             this.GroupBox2.Controls.Add(this.cmbGroup);
-
             this.GroupBox2.Controls.Add(this.lbUnit);
-
             this.GroupBox2.Controls.Add(this.lblaltunit);
-
             this.GroupBox2.Controls.Add(this.button3);
-
             this.GroupBox2.Controls.Add(this.button2);
-
             this.GroupBox2.Controls.Add(this.button1);
-
             this.GroupBox2.Controls.Add(this.btnAd);
-
             this.GroupBox2.Controls.Add(this.txtConversionFactor);
-
             this.GroupBox2.Controls.Add(this.txtMinimumQty);
-
             this.GroupBox2.Controls.Add(this.label11);
-
             this.GroupBox2.Controls.Add(this.label16);
-
             this.GroupBox2.Controls.Add(this.label10);
-
             this.GroupBox2.Controls.Add(this.checkBox1);
-
             this.GroupBox2.Controls.Add(this.btnAu);
-
             this.GroupBox2.Controls.Add(this.txtOpStockValue);
-
             this.GroupBox2.Controls.Add(this.label12);
-
             this.GroupBox2.Controls.Add(this.label9);
-
             this.GroupBox2.Controls.Add(this.txtMrp);
-
             this.GroupBox2.Controls.Add(this.label8);
-
             this.GroupBox2.Controls.Add(this.label7);
-
             this.GroupBox2.Controls.Add(this.label5);
-
             this.GroupBox2.Controls.Add(this.Label3);
-
             this.GroupBox2.Controls.Add(this.txtSaleRate);
-
             this.GroupBox2.Controls.Add(this.Label2);
-
             this.GroupBox2.Controls.Add(this.txtItemName);
-
             this.GroupBox2.Controls.Add(this.txtOpStock);
-
             this.GroupBox2.Controls.Add(this.Label4);
-
             this.GroupBox2.Controls.Add(this.lblUser);
-
             this.GroupBox2.Controls.Add(this.txtPurchaseRate);
-
             this.GroupBox2.Controls.Add(this.Label6);
 
             this.GroupBox2.Location = new System.Drawing.Point(24, 29);
@@ -910,13 +875,9 @@ namespace RealEstateManagementSystem
             // GroupBox3
             // 
             this.GroupBox3.Controls.Add(this.btnDelete);
-
             this.GroupBox3.Controls.Add(this.btnUpdate);
-
             this.GroupBox3.Controls.Add(this.btnNew);
-
             this.GroupBox3.Controls.Add(this.btnSave);
-
             this.GroupBox3.Controls.Add(this.btnClose);
 
             this.GroupBox3.Location = new System.Drawing.Point(847, 18);
@@ -1100,25 +1061,15 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(1325, 591);
 
             this.Controls.Add(this.lblrefresh);
-
             this.Controls.Add(this.lblpath);
-
             this.Controls.Add(this.lbltaxid);
-
             this.Controls.Add(this.lblcompanyid);
-
             this.Controls.Add(this.lblgroupid);
-
             this.Controls.Add(this.lblitemid);
-
             this.Controls.Add(this.GroupBox3);
-
             this.Controls.Add(this.Label1);
-
             this.Controls.Add(this.GroupBox1);
-
             this.Controls.Add(this.dgwItem);
-
             this.Controls.Add(this.GroupBox2);
 
             this.KeyPreview = true;

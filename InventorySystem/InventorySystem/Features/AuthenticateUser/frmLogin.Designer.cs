@@ -13,12 +13,16 @@ namespace InventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -259,27 +263,16 @@ namespace InventorySystem
             this.ClientSize = new System.Drawing.Size(466, 216);
 
             this.Controls.Add(this.lbldate);
-
             this.Controls.Add(this.lbltime);
-
             this.Controls.Add(this.Label4);
-
             this.Controls.Add(this.Label3);
-
             this.Controls.Add(this.Button3);
-
             this.Controls.Add(this.Button2);
-
             this.Controls.Add(this.Label2);
-
             this.Controls.Add(this.Label1);
-
             this.Controls.Add(this.txtpass);
-
             this.Controls.Add(this.txtusername);
-
             this.Controls.Add(this.Button1);
-
             this.Controls.Add(this.PictureBox1);
 
             this.Name = "frmLogin";

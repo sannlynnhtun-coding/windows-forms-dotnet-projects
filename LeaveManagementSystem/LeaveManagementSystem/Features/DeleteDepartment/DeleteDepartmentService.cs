@@ -10,10 +10,14 @@ public sealed class DeleteDepartmentService(IDatabaseConnections connections)
 {
     public Result<DeleteDepartmentResponse> Execute(DeleteDepartmentRequest request)
     {
-        #region Delete Department
+        #region Validate input
 
         if (!int.TryParse(request.Id, out int id) || id <= 0)
             return Result<DeleteDepartmentResponse>.InvalidDataError("Select a department.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

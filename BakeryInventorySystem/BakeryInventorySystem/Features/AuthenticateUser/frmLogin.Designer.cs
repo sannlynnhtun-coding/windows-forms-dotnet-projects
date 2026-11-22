@@ -13,12 +13,16 @@ namespace BakeryInventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -58,19 +62,12 @@ namespace BakeryInventorySystem
             this.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel1.Controls.Add(this.Label1);
-
             this.Panel1.Controls.Add(this.LogoPictureBox);
-
             this.Panel1.Controls.Add(this.Cancel);
-
             this.Panel1.Controls.Add(this.UsernameLabel);
-
             this.Panel1.Controls.Add(this.OK);
-
             this.Panel1.Controls.Add(this.PasswordLabel);
-
             this.Panel1.Controls.Add(this.PasswordTextBox);
-
             this.Panel1.Controls.Add(this.UsernameTextBox);
 
             this.Panel1.Dock = System.Windows.Forms.DockStyle.Fill;

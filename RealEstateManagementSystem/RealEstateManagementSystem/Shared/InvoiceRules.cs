@@ -21,7 +21,7 @@ internal static class InvoiceRules
         string taxPercent,
         string discountPercent)
     {
-        #region Calculate
+        #region Validate input
 
         if (!int.TryParse(quantity, out int qty) || qty <= 0 || !decimal.TryParse(rate, out decimal price) || price < 0
             || !decimal.TryParse(taxPercent, out decimal tax)
@@ -32,6 +32,10 @@ internal static class InvoiceRules
             || discount > 100)
             return Result<InvoiceAmounts>.ValidationError(
                 "Enter a positive whole quantity, valid price and percentages from 0 to 100.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

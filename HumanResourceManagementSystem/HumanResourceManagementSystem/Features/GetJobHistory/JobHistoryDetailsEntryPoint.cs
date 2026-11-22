@@ -11,9 +11,13 @@ public partial class JobHistoryDetails
 {
     private void RefreshList()
     {
-        #region Refresh List
+        #region Prepare result
 
         var result = services.GetRequiredService<GetJobHistoryService>().Execute(new());
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             FormUi.Bind(GridView1, result.Data.Table);

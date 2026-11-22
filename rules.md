@@ -36,3 +36,4 @@ The source specification is preserved in `architecture/micro-feature-vertical-sl
 - Follow the language-specific code formatting rules in `C:/Users/Sann Lynn Htun/.codex/rules.md` throughout this repository, including C# regions, blank lines, awaited results, declarations, initializers, and control flow.
 - Use the repository `.editorconfig` for automatic C# whitespace formatting. Apply the remaining global formatting conventions during edits and review.
 - Run `dotnet format whitespace WindowsFormsSystem.slnx --no-restore` after C# formatting changes; include `tooling/MigrationValidationSystem/MigrationValidationSystem.csproj` separately.
+- Check the additional global formatting conventions with `dotnet run --project tooling/CodeFormattingSystem -- .`. Use `--write` to apply them, then run the native whitespace formatter for the solution and both tooling projects. See `tooling/CodeFormattingSystem/README.md` for the complete commands and scope.

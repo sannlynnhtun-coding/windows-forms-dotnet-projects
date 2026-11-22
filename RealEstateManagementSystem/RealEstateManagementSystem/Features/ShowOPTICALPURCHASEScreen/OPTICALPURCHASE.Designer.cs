@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -244,37 +248,21 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(1053, 591);
 
             this.Controls.Add(this.dgvInvoice);
-
             this.Controls.Add(this.comboBox1);
-
             this.Controls.Add(this.comboBox2);
-
             this.Controls.Add(this.dateTimePicker1);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.textBox1);
-
             this.Controls.Add(this.label4);
-
             this.Controls.Add(this.label5);
-
             this.Controls.Add(this.cmbOrderNo);
-
             this.Controls.Add(this.cmbCustomer);
-
             this.Controls.Add(this.dtpinvoice);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.lblCustomer);
-
             this.Controls.Add(this.txtInvoiceNo);
-
             this.Controls.Add(this.lblInvoiceNo);
-
             this.Controls.Add(this.lblDate);
 
             this.Name = "OPTICALPURCHASE";

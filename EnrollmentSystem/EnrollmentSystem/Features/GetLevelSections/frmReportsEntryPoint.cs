@@ -11,9 +11,13 @@ public partial class frmReports
 {
     private void LoadSections()
     {
-        #region Load Sections
+        #region Prepare resultcbo section
 
         var resultcbo_section = services.GetRequiredService<GetLevelSectionsService>().Execute(new(cboLevel.Text));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (resultcbo_section.IsSuccess)
         {

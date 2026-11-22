@@ -10,11 +10,15 @@ public sealed class CreateCategoryService(Func<Database1Entities> createContext)
 {
     public Result<CreateCategoryResponse> Execute(CreateCategoryRequest request)
     {
-        #region Create Category
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty() || request.Image == null)
             return Result<CreateCategoryResponse>.ValidationError(
                 "Please fill out all category fields and select an image.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

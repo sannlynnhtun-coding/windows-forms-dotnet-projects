@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -204,43 +208,24 @@ namespace RealEstateManagementSystem
             this.panel2.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
 
             this.panel2.Controls.Add(this.label23);
-
             this.panel2.Controls.Add(this.label6);
-
             this.panel2.Controls.Add(this.label4);
-
             this.panel2.Controls.Add(this.txtbal);
-
             this.panel2.Controls.Add(this.txtadv);
-
             this.panel2.Controls.Add(this.txttotal);
-
             this.panel2.Controls.Add(this.btnClose);
-
             this.panel2.Controls.Add(this.panel1);
-
             this.panel2.Controls.Add(this.btnDelete);
-
             this.panel2.Controls.Add(this.lbllefteye);
-
             this.panel2.Controls.Add(this.btnReset);
-
             this.panel2.Controls.Add(this.panel4);
-
             this.panel2.Controls.Add(this.btnSave);
-
             this.panel2.Controls.Add(this.label12);
-
             this.panel2.Controls.Add(this.label11);
-
             this.panel2.Controls.Add(this.label10);
-
             this.panel2.Controls.Add(this.lblrighteye);
-
             this.panel2.Controls.Add(this.label8);
-
             this.panel2.Controls.Add(this.label7);
-
             this.panel2.Controls.Add(this.panel3);
 
             this.panel2.Location = new System.Drawing.Point(23, 122);
@@ -288,25 +273,15 @@ namespace RealEstateManagementSystem
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
 
             this.panel1.Controls.Add(this.txtpurticulars);
-
             this.panel1.Controls.Add(this.lblopticalid);
-
             this.panel1.Controls.Add(this.label24);
-
             this.panel1.Controls.Add(this.label1);
-
             this.panel1.Controls.Add(this.lblno);
-
             this.panel1.Controls.Add(this.txtRate);
-
             this.panel1.Controls.Add(this.label5);
-
             this.panel1.Controls.Add(this.label3);
-
             this.panel1.Controls.Add(this.label2);
-
             this.panel1.Controls.Add(this.txtAmount);
-
             this.panel1.Controls.Add(this.txtQty);
 
             this.panel1.Location = new System.Drawing.Point(15, 194);
@@ -555,31 +530,18 @@ namespace RealEstateManagementSystem
             this.panel4.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
 
             this.panel4.Controls.Add(this.lblglassidleft);
-
             this.panel4.Controls.Add(this.label20);
-
             this.panel4.Controls.Add(this.label21);
-
             this.panel4.Controls.Add(this.label17);
-
             this.panel4.Controls.Add(this.label18);
-
             this.panel4.Controls.Add(this.label19);
-
             this.panel4.Controls.Add(this.txtldva);
-
             this.panel4.Controls.Add(this.label16);
-
             this.panel4.Controls.Add(this.txtlnaxis);
-
             this.panel4.Controls.Add(this.txtldaxis);
-
             this.panel4.Controls.Add(this.txtlncyl);
-
             this.panel4.Controls.Add(this.txtldcyl);
-
             this.panel4.Controls.Add(this.txtlnsph);
-
             this.panel4.Controls.Add(this.txtldsph);
 
             this.panel4.Location = new System.Drawing.Point(626, 35);
@@ -956,21 +918,13 @@ namespace RealEstateManagementSystem
             this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
 
             this.panel3.Controls.Add(this.lblglassidright);
-
             this.panel3.Controls.Add(this.txtrdva);
-
             this.panel3.Controls.Add(this.label13);
-
             this.panel3.Controls.Add(this.txtrnaxis);
-
             this.panel3.Controls.Add(this.txtrdaxis);
-
             this.panel3.Controls.Add(this.txtrncyl);
-
             this.panel3.Controls.Add(this.txtrdcyl);
-
             this.panel3.Controls.Add(this.txtrnsph);
-
             this.panel3.Controls.Add(this.txtrdsph);
 
             this.panel3.Location = new System.Drawing.Point(19, 35);
@@ -1317,27 +1271,16 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(1327, 581);
 
             this.Controls.Add(this.panel2);
-
             this.Controls.Add(this.label22);
-
             this.Controls.Add(this.lbltempid);
-
             this.Controls.Add(this.label9);
-
             this.Controls.Add(this.txtmo);
-
             this.Controls.Add(this.txtaddress);
-
             this.Controls.Add(this.txtcustomer);
-
             this.Controls.Add(this.dtpinvoice);
-
             this.Controls.Add(this.lblCustomer);
-
             this.Controls.Add(this.txtInvoiceNo);
-
             this.Controls.Add(this.lblInvoiceNo);
-
             this.Controls.Add(this.lblDate);
 
             this.Name = "OPTICALSALE";

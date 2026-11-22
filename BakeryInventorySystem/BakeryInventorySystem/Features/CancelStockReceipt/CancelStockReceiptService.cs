@@ -10,10 +10,14 @@ public sealed class CancelStockReceiptService(IDatabaseConnections connections)
 {
     public Result<CancelStockReceiptResponse> Execute(CancelStockReceiptRequest request)
     {
-        #region Cancel Stock Receipt
+        #region Validate input
 
         if (request.TransactionId.IsNullOrEmpty())
             return Result<CancelStockReceiptResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

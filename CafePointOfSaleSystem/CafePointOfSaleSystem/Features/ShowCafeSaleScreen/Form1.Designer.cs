@@ -13,12 +13,16 @@ namespace CafePointOfSaleSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -213,23 +217,14 @@ namespace CafePointOfSaleSystem
             this.ClientSize = new System.Drawing.Size(1295, 666);
 
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.btnPay);
-
             this.Controls.Add(this.lblHello);
-
             this.Controls.Add(this.btnViewProducts);
-
             this.Controls.Add(this.btnDelete);
-
             this.Controls.Add(this.txtTotal);
-
             this.Controls.Add(this.txtDisplay);
-
             this.Controls.Add(this.lbProductsToBuy);
-
             this.Controls.Add(this.flpCategories);
-
             this.Controls.Add(this.flpProducts);
 
             this.Font = new System.Drawing.Font(

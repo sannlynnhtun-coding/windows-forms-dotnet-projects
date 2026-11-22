@@ -137,7 +137,6 @@ public partial class Form1
             var item = new ListViewItem(line.Description);
 
             item.SubItems.Add(line.Quantity);
-
             item.SubItems.Add(line.Price.ToString(CultureInfo.CurrentCulture));
 
             listView1.Items.Add(item);

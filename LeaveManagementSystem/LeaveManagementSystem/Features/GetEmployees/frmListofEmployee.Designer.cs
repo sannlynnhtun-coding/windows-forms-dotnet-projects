@@ -13,12 +13,16 @@ namespace LeaveManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -197,21 +201,13 @@ namespace LeaveManagementSystem
             this.ClientSize = new System.Drawing.Size(837, 495);
 
             this.Controls.Add(this.btnPrintAll);
-
             this.Controls.Add(this.btnPrintStud);
-
             this.Controls.Add(this.btnDelete);
-
             this.Controls.Add(this.btnEdit);
-
             this.Controls.Add(this.Label7);
-
             this.Controls.Add(this.txtempsearch);
-
             this.Controls.Add(this.Label6);
-
             this.Controls.Add(this.dtgemplist);
-
             this.Controls.Add(this.dtgremain_List);
 
             this.Name = "frmListofEmployee";

@@ -13,12 +13,16 @@ namespace HumanResourceManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -485,35 +489,20 @@ namespace HumanResourceManagementSystem
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.txtdesig);
-
             this.groupBox1.Controls.Add(this.label18);
-
             this.groupBox1.Controls.Add(this.txtnote);
-
             this.groupBox1.Controls.Add(this.label17);
-
             this.groupBox1.Controls.Add(this.cmbconf);
-
             this.groupBox1.Controls.Add(this.label16);
-
             this.groupBox1.Controls.Add(this.cmbsta);
-
             this.groupBox1.Controls.Add(this.label15);
-
             this.groupBox1.Controls.Add(this.groupBox2);
-
             this.groupBox1.Controls.Add(this.label13);
-
             this.groupBox1.Controls.Add(this.txtfullname);
-
             this.groupBox1.Controls.Add(this.txtnic);
-
             this.groupBox1.Controls.Add(this.dateTimePicker1);
-
             this.groupBox1.Controls.Add(this.label6);
-
             this.groupBox1.Controls.Add(this.label7);
-
             this.groupBox1.Controls.Add(this.label5);
 
             this.groupBox1.Font = new System.Drawing.Font(
@@ -618,7 +607,6 @@ namespace HumanResourceManagementSystem
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.label14);
-
             this.groupBox2.Controls.Add(this.txtfind);
 
             this.groupBox2.Font = new System.Drawing.Font(
@@ -848,59 +836,32 @@ namespace HumanResourceManagementSystem
             this.ClientSize = new System.Drawing.Size(722, 493);
 
             this.Controls.Add(this.button1);
-
             this.Controls.Add(this.btnfind);
-
             this.Controls.Add(this.btndelete);
-
             this.Controls.Add(this.GridView1);
-
             this.Controls.Add(this.btncloase);
-
             this.Controls.Add(this.btnclear);
-
             this.Controls.Add(this.label12);
-
             this.Controls.Add(this.label11);
-
             this.Controls.Add(this.label10);
-
             this.Controls.Add(this.txthomenum);
-
             this.Controls.Add(this.txtbisnum);
-
             this.Controls.Add(this.txtcountry);
-
             this.Controls.Add(this.label9);
-
             this.Controls.Add(this.txtcity);
-
             this.Controls.Add(this.label8);
-
             this.Controls.Add(this.txtaddress);
-
             this.Controls.Add(this.cbgender);
-
             this.Controls.Add(this.label4);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.txtlname);
-
             this.Controls.Add(this.txtfname);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.txtempid);
-
             this.Controls.Add(this.btnadd);
-
             this.Controls.Add(this.cmb1);
-
             this.Controls.Add(this.header1);
-
             this.Controls.Add(this.groupBox1);
 
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;

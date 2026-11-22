@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -814,13 +818,9 @@ namespace RealEstateManagementSystem
             // GroupBox3
             // 
             this.GroupBox3.Controls.Add(this.btnDelete);
-
             this.GroupBox3.Controls.Add(this.btnUpdate);
-
             this.GroupBox3.Controls.Add(this.btnNew);
-
             this.GroupBox3.Controls.Add(this.btnSave);
-
             this.GroupBox3.Controls.Add(this.btnClose);
 
             this.GroupBox3.Location = new System.Drawing.Point(12, 526);
@@ -1164,129 +1164,67 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(1185, 597);
 
             this.Controls.Add(this.label26);
-
             this.Controls.Add(this.txttransport);
-
             this.Controls.Add(this.label25);
-
             this.Controls.Add(this.txtlrno);
-
             this.Controls.Add(this.txtNetAmount);
-
             this.Controls.Add(this.label24);
-
             this.Controls.Add(this.lblTaxid);
-
             this.Controls.Add(this.lblunitid);
-
             this.Controls.Add(this.label23);
-
             this.Controls.Add(this.lblSlNo);
-
             this.Controls.Add(this.txtBasicAmount);
-
             this.Controls.Add(this.label22);
-
             this.Controls.Add(this.label21);
-
             this.Controls.Add(this.txtModelNo);
-
             this.Controls.Add(this.label16);
-
             this.Controls.Add(this.txtSerialNo);
-
             this.Controls.Add(this.dtpCreditDate);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.lblpath);
-
             this.Controls.Add(this.GroupBox3);
-
             this.Controls.Add(this.txttotaltax);
-
             this.Controls.Add(this.txtTotqty);
-
             this.Controls.Add(this.txtPaymentDue);
-
             this.Controls.Add(this.txtTotalPayment);
-
             this.Controls.Add(this.Label19);
-
             this.Controls.Add(this.payment);
-
             this.Controls.Add(this.txtGrandTotal);
-
             this.Controls.Add(this.label20);
-
             this.Controls.Add(this.label18);
-
             this.Controls.Add(this.label15);
-
             this.Controls.Add(this.txttotdiscount);
-
             this.Controls.Add(this.label14);
-
             this.Controls.Add(this.dgwSales);
-
             this.Controls.Add(this.txtamount);
-
             this.Controls.Add(this.txttax);
-
             this.Controls.Add(this.txttaxname);
-
             this.Controls.Add(this.txtdiscount);
-
             this.Controls.Add(this.txtdiscper);
-
             this.Controls.Add(this.txtmrp);
-
             this.Controls.Add(this.txtunit);
-
             this.Controls.Add(this.label13);
-
             this.Controls.Add(this.label12);
-
             this.Controls.Add(this.label11);
-
             this.Controls.Add(this.label10);
-
             this.Controls.Add(this.label9);
-
             this.Controls.Add(this.label8);
-
             this.Controls.Add(this.label7);
-
             this.Controls.Add(this.cmbitemname);
-
             this.Controls.Add(this.label6);
-
             this.Controls.Add(this.txtitemno);
-
             this.Controls.Add(this.label5);
-
             this.Controls.Add(this.txtprice);
-
             this.Controls.Add(this.label4);
-
             this.Controls.Add(this.txtqty);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.txtinvoiceno);
-
             this.Controls.Add(this.label17);
-
             this.Controls.Add(this.dtpDate);
-
             this.Controls.Add(this.btnAd);
-
             this.Controls.Add(this.cmbCustomer);
-
             this.Controls.Add(this.lblcustid);
-
             this.Controls.Add(this.lblCompanyName);
 
             this.Font = new System.Drawing.Font("Palatino Linotype", 9F, System.Drawing.FontStyle.Bold);

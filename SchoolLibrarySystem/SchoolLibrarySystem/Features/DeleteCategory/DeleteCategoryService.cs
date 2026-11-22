@@ -10,10 +10,14 @@ public sealed class DeleteCategoryService(IDatabaseConnections connections)
 {
     public Result<DeleteCategoryResponse> Execute(DeleteCategoryRequest request)
     {
-        #region Delete Category
+        #region Validate input
 
         if (!int.TryParse(request.Id, out int id) || id <= 0)
             return Result<DeleteCategoryResponse>.InvalidDataError("Select a category.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

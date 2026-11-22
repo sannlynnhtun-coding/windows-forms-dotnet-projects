@@ -11,10 +11,14 @@ public sealed class DeleteItemService(IDatabaseConnections connections)
 {
     public Result<DeleteItemResponse> Execute(DeleteItemRequest request)
     {
-        #region Delete Item
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty())
             return Result<DeleteItemResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

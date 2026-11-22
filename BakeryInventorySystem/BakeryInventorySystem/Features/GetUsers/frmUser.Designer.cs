@@ -13,12 +13,16 @@ namespace BakeryInventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -70,23 +74,14 @@ namespace BakeryInventorySystem
             this.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel2.Controls.Add(this.Label7);
-
             this.Panel2.Controls.Add(this.Label8);
-
             this.Panel2.Controls.Add(this.txtname);
-
             this.Panel2.Controls.Add(this.Label6);
-
             this.Panel2.Controls.Add(this.LBLUSERID);
-
             this.Panel2.Controls.Add(this.txtusername);
-
             this.Panel2.Controls.Add(this.Label5);
-
             this.Panel2.Controls.Add(this.txtpass);
-
             this.Panel2.Controls.Add(this.cbotype);
-
             this.Panel2.Controls.Add(this.Label4);
 
             this.Panel2.Location = new System.Drawing.Point(12, 12);
@@ -298,7 +293,6 @@ namespace BakeryInventorySystem
             this.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel1.Controls.Add(this.dtglist);
-
             this.Panel1.Controls.Add(this.Label2);
 
             this.Panel1.Location = new System.Drawing.Point(13, 233);
@@ -388,19 +382,12 @@ namespace BakeryInventorySystem
             this.ClientSize = new System.Drawing.Size(621, 519);
 
             this.Controls.Add(this.Panel2);
-
             this.Controls.Add(this.btndelete);
-
             this.Controls.Add(this.btnclose);
-
             this.Controls.Add(this.Panel1);
-
             this.Controls.Add(this.btnsave);
-
             this.Controls.Add(this.btnnew);
-
             this.Controls.Add(this.Label3);
-
             this.Controls.Add(this.txtsearch);
 
             this.Name = "frmUser";

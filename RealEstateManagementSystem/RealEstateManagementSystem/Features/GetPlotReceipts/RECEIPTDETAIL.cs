@@ -36,7 +36,7 @@ public partial class RECEIPTDETAIL : Form
 
     private void LoadRows(bool dates)
     {
-        #region Load Rows
+        #region Prepare result
 
         var result = services.GetRequiredService<GetPlotReceiptsService>().Execute(
             new(
@@ -44,6 +44,10 @@ public partial class RECEIPTDETAIL : Form
             dates,
             dtpDateFrom.Value,
             dtpDateTo.Value));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             FormUi.Rows(dgvinstallment, result.Data.Table);

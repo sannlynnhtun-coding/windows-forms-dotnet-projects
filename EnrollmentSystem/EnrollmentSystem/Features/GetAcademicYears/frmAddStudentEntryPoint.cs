@@ -11,9 +11,13 @@ public partial class frmAddStudent
 {
     private void LoadAcademicYears()
     {
-        #region Load Academic Years
+        #region Prepare resultcbo add sy
 
         var resultcboAddSy = services.GetRequiredService<GetAcademicYearsService>().Execute(new(""));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (resultcboAddSy.IsSuccess)
         {

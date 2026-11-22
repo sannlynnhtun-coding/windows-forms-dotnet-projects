@@ -259,9 +259,13 @@ namespace HumanResourceManagementSystem
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         internal void InitVars(bool initTable)
         {
-            #region Init Vars
+            #region Configure this
 
             this.tableEmp_Details = ((Emp_DetailsDataTable)(base.Tables["Emp_Details"]));
+
+            #endregion
+
+            #region Process conditional steps
 
             if ((initTable == true))
             {
@@ -1178,9 +1182,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.Emp_DetailsRowChanged != null))
                 {
@@ -1194,9 +1202,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.Emp_DetailsRowChanging != null))
                 {
@@ -1212,9 +1224,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.Emp_DetailsRowDeleted != null))
                 {
@@ -1228,9 +1244,13 @@ namespace HumanResourceManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.Emp_DetailsRowDeleting != null))
                 {
@@ -2437,12 +2457,16 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if ((this._adapter == null))
                 {
                     this.InitAdapter();
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return this._adapter;
 
@@ -2456,12 +2480,16 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if ((this._connection == null))
                 {
                     this.InitConnection();
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return this._connection;
 
@@ -2564,12 +2592,16 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if ((this._commandCollection == null))
                 {
                     this.InitCommandCollection();
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return this._commandCollection;
 
@@ -2621,39 +2653,22 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
             tableMapping.DataSetTable = "Emp_Details";
 
             tableMapping.ColumnMappings.Add("Emp_Id", "Emp_Id");
-
             tableMapping.ColumnMappings.Add("Dep_Id", "Dep_Id");
-
             tableMapping.ColumnMappings.Add("NIC", "NIC");
-
             tableMapping.ColumnMappings.Add("Confirmation", "Confirmation");
-
             tableMapping.ColumnMappings.Add("First_Name", "First_Name");
-
             tableMapping.ColumnMappings.Add("Last_Name", "Last_Name");
-
             tableMapping.ColumnMappings.Add("Full_Name", "Full_Name");
-
             tableMapping.ColumnMappings.Add("Sex", "Sex");
-
             tableMapping.ColumnMappings.Add("M_Sta", "M_Sta");
-
             tableMapping.ColumnMappings.Add("Age", "Age");
-
             tableMapping.ColumnMappings.Add("D_O_Birth", "D_O_Birth");
-
             tableMapping.ColumnMappings.Add("Address", "Address");
-
             tableMapping.ColumnMappings.Add("City", "City");
-
             tableMapping.ColumnMappings.Add("Country", "Country");
-
             tableMapping.ColumnMappings.Add("Business_Number", "Business_Number");
-
             tableMapping.ColumnMappings.Add("Home_Number", "Home_Number");
-
             tableMapping.ColumnMappings.Add("Basic_sal", "Basic_sal");
-
             tableMapping.ColumnMappings.Add("Designation", "Designation");
 
             this._adapter.TableMappings.Add(tableMapping);
@@ -2679,7 +2694,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Dep_Id",
@@ -2695,7 +2709,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Dep_Id",
@@ -2711,7 +2724,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_NIC",
@@ -2727,7 +2739,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_NIC",
@@ -2743,7 +2754,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Confirmation",
@@ -2759,7 +2769,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Confirmation",
@@ -2775,7 +2784,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_First_Name",
@@ -2791,7 +2799,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_First_Name",
@@ -2807,7 +2814,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Last_Name",
@@ -2823,7 +2829,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Last_Name",
@@ -2839,7 +2844,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Full_Name",
@@ -2855,7 +2859,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Full_Name",
@@ -2871,7 +2874,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Sex",
@@ -2887,7 +2889,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Sex",
@@ -2903,7 +2904,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_M_Sta",
@@ -2919,7 +2919,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_M_Sta",
@@ -2935,7 +2934,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Age",
@@ -2951,7 +2949,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Age",
@@ -2967,7 +2964,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_D_O_Birth",
@@ -2983,7 +2979,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_D_O_Birth",
@@ -2999,7 +2994,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Address",
@@ -3015,7 +3009,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Address",
@@ -3031,7 +3024,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_City",
@@ -3047,7 +3039,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_City",
@@ -3063,7 +3054,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Country",
@@ -3079,7 +3069,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Country",
@@ -3095,7 +3084,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Business_Number",
@@ -3111,7 +3099,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Business_Number",
@@ -3127,7 +3114,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Home_Number",
@@ -3143,7 +3129,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Home_Number",
@@ -3159,7 +3144,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Basic_sal",
@@ -3175,7 +3159,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Basic_sal",
@@ -3191,7 +3174,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Designation",
@@ -3207,7 +3189,6 @@ namespace HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters
                 "",
                 "",
                 ""));
-
             this._adapter.DeleteCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Designation",
@@ -3246,7 +3227,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Dep_Id",
@@ -3262,7 +3242,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@NIC",
@@ -3278,7 +3257,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Confirmation",
@@ -3294,7 +3272,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@First_Name",
@@ -3310,7 +3287,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Last_Name",
@@ -3326,7 +3302,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Full_Name",
@@ -3342,7 +3317,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Sex",
@@ -3358,7 +3332,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@M_Sta",
@@ -3374,7 +3347,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Age",
@@ -3390,7 +3362,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@D_O_Birth",
@@ -3406,7 +3377,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Address",
@@ -3422,7 +3392,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@City",
@@ -3438,7 +3407,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Country",
@@ -3454,7 +3422,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Business_Number",
@@ -3470,7 +3437,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Home_Number",
@@ -3486,7 +3452,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Basic_sal",
@@ -3502,7 +3467,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.InsertCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Designation",
@@ -3540,7 +3504,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Dep_Id",
@@ -3556,7 +3519,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@NIC",
@@ -3572,7 +3534,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Confirmation",
@@ -3588,7 +3549,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@First_Name",
@@ -3604,7 +3564,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Last_Name",
@@ -3620,7 +3579,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Full_Name",
@@ -3636,7 +3594,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Sex",
@@ -3652,7 +3609,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@M_Sta",
@@ -3668,7 +3624,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Age",
@@ -3684,7 +3639,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@D_O_Birth",
@@ -3700,7 +3654,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Address",
@@ -3716,7 +3669,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@City",
@@ -3732,7 +3684,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Country",
@@ -3748,7 +3699,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Business_Number",
@@ -3764,7 +3714,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Home_Number",
@@ -3780,7 +3729,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Basic_sal",
@@ -3796,7 +3744,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Designation",
@@ -3812,7 +3759,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Emp_Id",
@@ -3828,7 +3774,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Dep_Id",
@@ -3844,7 +3789,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Dep_Id",
@@ -3860,7 +3804,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_NIC",
@@ -3876,7 +3819,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_NIC",
@@ -3892,7 +3834,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Confirmation",
@@ -3908,7 +3849,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Confirmation",
@@ -3924,7 +3864,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_First_Name",
@@ -3940,7 +3879,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_First_Name",
@@ -3956,7 +3894,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Last_Name",
@@ -3972,7 +3909,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Last_Name",
@@ -3988,7 +3924,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Full_Name",
@@ -4004,7 +3939,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Full_Name",
@@ -4020,7 +3954,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Sex",
@@ -4036,7 +3969,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Sex",
@@ -4052,7 +3984,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_M_Sta",
@@ -4068,7 +3999,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_M_Sta",
@@ -4084,7 +4014,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Age",
@@ -4100,7 +4029,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Age",
@@ -4116,7 +4044,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_D_O_Birth",
@@ -4132,7 +4059,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_D_O_Birth",
@@ -4148,7 +4074,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Address",
@@ -4164,7 +4089,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Address",
@@ -4180,7 +4104,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_City",
@@ -4196,7 +4119,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_City",
@@ -4212,7 +4134,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Country",
@@ -4228,7 +4149,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Country",
@@ -4244,7 +4164,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Business_Number",
@@ -4260,7 +4179,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Business_Number",
@@ -4276,7 +4194,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Home_Number",
@@ -4292,7 +4209,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Home_Number",
@@ -4308,7 +4224,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Basic_sal",
@@ -4324,7 +4239,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Basic_sal",
@@ -4340,7 +4254,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@IsNull_Designation",
@@ -4356,7 +4269,6 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
                 "",
                 "",
                 ""));
-
             this._adapter.UpdateCommand.Parameters.Add(
                 new global::Microsoft.Data.SqlClient.SqlParameter(
                 "@Original_Designation",
@@ -4380,7 +4292,7 @@ SELECT Emp_Id, Dep_Id, NIC, Confirmation, First_Name, Last_Name, Full_Name, Sex,
         [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
         private void InitConnection()
         {
-            #region Init Connection
+            #region Configure this
 
             this._connection = new global::Microsoft.Data.SqlClient.SqlConnection();
 
@@ -5807,7 +5719,6 @@ WHERE        (Emp_Id = @empid)";
                     null,
                     null,
                     global::System.Data.DataViewRowState.ModifiedCurrent);
-
                 updatedRows = this.GetRealUpdatedRows(updatedRows, allAddedRows);
 
                 if (((updatedRows != null) && (0 < updatedRows.Length)))
@@ -6189,7 +6100,6 @@ WHERE        (Emp_Id = @empid)";
                     for (int i = 0; (i < adapters.Length); i = (i + 1))
                     {
                         global::System.Data.Common.DataAdapter adapter = adapters[i];
-
                         adapter.AcceptChangesDuringUpdate = true;
                     }
                 }

@@ -11,9 +11,13 @@ public partial class frmReports
 {
     private void Button2_Click(object sender, EventArgs e)
     {
-        #region Button2 Click
+        #region Prepare result
 
         var result = services.GetRequiredService<GetEnrollmentChartReportService>().Execute(new());
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             Render(result.Data.Table, "chart");

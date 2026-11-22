@@ -41,7 +41,6 @@ public partial class Form1
         foreach (var category in result.Data.Categories)
         {
             var button = MakeButton(category.Name, category.Image);
-
             button.Tag = category.Id;
             button.Click += btn_Click;
 

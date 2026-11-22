@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -199,13 +203,9 @@ namespace RealEstateManagementSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.btn_new);
-
             this.GroupBox2.Controls.Add(this.btn_delete);
-
             this.GroupBox2.Controls.Add(this.btn_save);
-
             this.GroupBox2.Controls.Add(this.btn_close);
-
             this.GroupBox2.Controls.Add(this.btn_update);
 
             this.GroupBox2.Location = new System.Drawing.Point(381, 124);
@@ -382,39 +382,22 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(698, 360);
 
             this.Controls.Add(this.txtcustid);
-
             this.Controls.Add(this.label4);
-
             this.Controls.Add(this.lblpath);
-
             this.Controls.Add(this.txt_extradetail1);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.GroupBox2);
-
             this.Controls.Add(this.txt_Mobile);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.txt_extra1);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.lblEmail);
-
             this.Controls.Add(this.txtEmail);
-
             this.Controls.Add(this.txtPhoneNo);
-
             this.Controls.Add(this.lblPhoneNo);
-
             this.Controls.Add(this.txtAddress);
-
             this.Controls.Add(this.txtCustomerName);
-
             this.Controls.Add(this.lblAddress);
-
             this.Controls.Add(this.lblCompanyName);
 
             this.Name = "CUSTOMER";

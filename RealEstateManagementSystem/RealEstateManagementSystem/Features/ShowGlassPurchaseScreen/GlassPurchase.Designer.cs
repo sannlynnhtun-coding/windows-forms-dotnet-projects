@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -626,31 +630,18 @@ namespace RealEstateManagementSystem
             this.panel3.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
 
             this.panel3.Controls.Add(this.label13);
-
             this.panel3.Controls.Add(this.comboBox2);
-
             this.panel3.Controls.Add(this.comboBox1);
-
             this.panel3.Controls.Add(this.label4);
-
             this.panel3.Controls.Add(this.label5);
-
             this.panel3.Controls.Add(this.label11);
-
             this.panel3.Controls.Add(this.label9);
-
             this.panel3.Controls.Add(this.lblglassidright);
-
             this.panel3.Controls.Add(this.txtrnaxis);
-
             this.panel3.Controls.Add(this.txtrdaxis);
-
             this.panel3.Controls.Add(this.txtrncyl);
-
             this.panel3.Controls.Add(this.txtrdcyl);
-
             this.panel3.Controls.Add(this.txtrnsph);
-
             this.panel3.Controls.Add(this.txtrdsph);
 
             this.panel3.Location = new System.Drawing.Point(14, 178);
@@ -866,59 +857,32 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(1370, 632);
 
             this.Controls.Add(this.dataGridView1);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.label12);
-
             this.Controls.Add(this.txtAmount);
-
             this.Controls.Add(this.label10);
-
             this.Controls.Add(this.label14);
-
             this.Controls.Add(this.label7);
-
             this.Controls.Add(this.txtQty);
-
             this.Controls.Add(this.label8);
-
             this.Controls.Add(this.panel3);
-
             this.Controls.Add(this.lbltempid);
-
             this.Controls.Add(this.label6);
-
             this.Controls.Add(this.txttotal);
-
             this.Controls.Add(this.txtrrate);
-
             this.Controls.Add(this.btnClose);
-
             this.Controls.Add(this.btnDelete);
-
             this.Controls.Add(this.btnReset);
-
             this.Controls.Add(this.btnSave);
-
             this.Controls.Add(this.lblrighteye);
-
             this.Controls.Add(this.txtvouno);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.cmbSupplier);
-
             this.Controls.Add(this.dtpinvoice);
-
             this.Controls.Add(this.lblCustomer);
-
             this.Controls.Add(this.txtInvoiceNo);
-
             this.Controls.Add(this.lblInvoiceNo);
-
             this.Controls.Add(this.lblDate);
 
             this.Name = "GlassPurchase";

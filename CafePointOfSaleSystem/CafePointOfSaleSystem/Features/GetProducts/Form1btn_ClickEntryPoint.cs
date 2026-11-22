@@ -29,7 +29,6 @@ public partial class Form1
         foreach (var product in result.Data.Products)
         {
             var button = MakeButton(product.Name, product.Image);
-
             button.Tag = new CatalogProduct(product.Id, product.Name, product.Price);
             button.Click += btn_Click2;
 

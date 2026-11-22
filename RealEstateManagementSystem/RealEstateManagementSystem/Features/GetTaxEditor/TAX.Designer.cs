@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -192,13 +196,9 @@ namespace RealEstateManagementSystem
             // GroupBox3
             // 
             this.GroupBox3.Controls.Add(this.btnDelete);
-
             this.GroupBox3.Controls.Add(this.btnUpdate);
-
             this.GroupBox3.Controls.Add(this.btnNew);
-
             this.GroupBox3.Controls.Add(this.btnSave);
-
             this.GroupBox3.Controls.Add(this.btnClose);
 
             this.GroupBox3.Location = new System.Drawing.Point(462, 112);
@@ -404,23 +404,14 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(578, 395);
 
             this.Controls.Add(this.cmbTaxType);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.txttaxper);
-
             this.Controls.Add(this.lbltaxid);
-
             this.Controls.Add(this.dgwTax);
-
             this.Controls.Add(this.GroupBox3);
-
             this.Controls.Add(this.Label2);
-
             this.Controls.Add(this.txtTaxName);
-
             this.Controls.Add(this.lblpath);
 
             this.Name = "TAX";

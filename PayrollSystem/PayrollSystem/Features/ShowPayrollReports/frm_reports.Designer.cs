@@ -13,12 +13,16 @@ namespace PayrollSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -48,7 +52,6 @@ namespace PayrollSystem
             // Panel1
             // 
             this.Panel1.Controls.Add(this.btnPayslip);
-
             this.Panel1.Controls.Add(this.btnweeklypayroll);
 
             this.Panel1.Dock = System.Windows.Forms.DockStyle.Left;
@@ -100,7 +103,6 @@ namespace PayrollSystem
             this.ClientSize = new System.Drawing.Size(831, 464);
 
             this.Controls.Add(this.crystalReportViewer1);
-
             this.Controls.Add(this.Panel1);
 
             this.Name = "frm_reports";

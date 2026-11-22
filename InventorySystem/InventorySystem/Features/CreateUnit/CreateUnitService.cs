@@ -11,10 +11,14 @@ public sealed class CreateUnitService(IDatabaseConnections connections)
 {
     public Result<CreateUnitResponse> Execute(CreateUnitRequest request)
     {
-        #region Create Unit
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty())
             return Result<CreateUnitResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

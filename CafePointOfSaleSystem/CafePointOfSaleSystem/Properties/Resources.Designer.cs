@@ -38,7 +38,7 @@ namespace CafePointOfSaleSystem.Properties
         {
             get
             {
-                #region Get value
+                #region Process conditional steps
 
                 if ((resourceMan == null))
                 {
@@ -48,6 +48,10 @@ namespace CafePointOfSaleSystem.Properties
 
                     resourceMan = temp;
                 }
+
+                #endregion
+
+                #region Return operation result
 
                 return resourceMan;
 

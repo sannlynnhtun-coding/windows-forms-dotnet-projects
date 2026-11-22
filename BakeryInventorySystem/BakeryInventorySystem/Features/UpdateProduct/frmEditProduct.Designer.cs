@@ -13,12 +13,16 @@ namespace BakeryInventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -283,31 +287,18 @@ namespace BakeryInventorySystem
             this.ClientSize = new System.Drawing.Size(583, 448);
 
             this.Controls.Add(this.cboCateg);
-
             this.Controls.Add(this.Label1);
-
             this.Controls.Add(this.txtPROCODE);
-
             this.Controls.Add(this.TXTDESC);
-
             this.Controls.Add(this.TXTPRICE);
-
             this.Controls.Add(this.Label2);
-
             this.Controls.Add(this.TXTPRONAME);
-
             this.Controls.Add(this.Label3);
-
             this.Controls.Add(this.Label7);
-
             this.Controls.Add(this.Label4);
-
             this.Controls.Add(this.Label6);
-
             this.Controls.Add(this.Button2);
-
             this.Controls.Add(this.btnList);
-
             this.Controls.Add(this.BTNSAVE);
 
             this.Name = "frmEditProduct";

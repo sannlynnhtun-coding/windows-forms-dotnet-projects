@@ -38,10 +38,14 @@ public partial class frmInventoryReports : Form
 
     private void RefreshDisplay()
     {
-        #region Refresh Display
+        #region Validate input
 
         if (switching)
             return;
+
+        #endregion
+
+        #region Process conditional steps
 
         if (rdoProduct.Checked)
             LoadProducts();

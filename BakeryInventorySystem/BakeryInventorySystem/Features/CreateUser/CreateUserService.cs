@@ -10,12 +10,16 @@ public sealed class CreateUserService(IDatabaseConnections connections)
 {
     public Result<CreateUserResponse> Execute(CreateUserRequest request)
     {
-        #region Create User
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty() || request.Username.IsNullOrEmpty()
             || request.Password.IsNullOrEmpty()
             || request.Role.IsNullOrEmpty())
             return Result<CreateUserResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

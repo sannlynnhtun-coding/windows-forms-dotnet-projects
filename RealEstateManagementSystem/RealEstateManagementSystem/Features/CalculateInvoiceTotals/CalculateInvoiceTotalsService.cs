@@ -10,10 +10,14 @@ public sealed class CalculateInvoiceTotalsService()
 {
     public Result<CalculateInvoiceTotalsResponse> Execute(CalculateInvoiceTotalsRequest request)
     {
-        #region Calculate Invoice Totals
+        #region Validate input
 
         if (request.Lines is null)
             return Result<CalculateInvoiceTotalsResponse>.ValidationError("Invoice lines are missing.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

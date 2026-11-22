@@ -13,12 +13,16 @@ namespace LeaveManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -147,17 +151,11 @@ namespace LeaveManagementSystem
             this.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel1.Controls.Add(this.Button2);
-
             this.Panel1.Controls.Add(this.Label9);
-
             this.Panel1.Controls.Add(this.Label1);
-
             this.Panel1.Controls.Add(this.txtsearch);
-
             this.Panel1.Controls.Add(this.btnUpdate);
-
             this.Panel1.Controls.Add(this.btndelete);
-
             this.Panel1.Controls.Add(this.dtglist);
 
             this.Panel1.Location = new System.Drawing.Point(12, 210);
@@ -295,11 +293,8 @@ namespace LeaveManagementSystem
             this.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel2.Controls.Add(this.Button1);
-
             this.Panel2.Controls.Add(this.lblTitle);
-
             this.Panel2.Controls.Add(this.GroupBox1);
-
             this.Panel2.Controls.Add(this.btnsave);
 
             this.Panel2.Location = new System.Drawing.Point(12, 67);
@@ -347,29 +342,17 @@ namespace LeaveManagementSystem
             this.GroupBox1.BackColor = System.Drawing.SystemColors.ButtonFace;
 
             this.GroupBox1.Controls.Add(this.Label4);
-
             this.GroupBox1.Controls.Add(this.chkShowpass);
-
             this.GroupBox1.Controls.Add(this.txtrpass);
-
             this.GroupBox1.Controls.Add(this.Label6);
-
             this.GroupBox1.Controls.Add(this.txtpass);
-
             this.GroupBox1.Controls.Add(this.Label5);
-
             this.GroupBox1.Controls.Add(this.txtusername);
-
             this.GroupBox1.Controls.Add(this.Label3);
-
             this.GroupBox1.Controls.Add(this.txtname);
-
             this.GroupBox1.Controls.Add(this.Label2);
-
             this.GroupBox1.Controls.Add(this.txtId);
-
             this.GroupBox1.Controls.Add(this.Label7);
-
             this.GroupBox1.Controls.Add(this.cboType);
 
             this.GroupBox1.Font = new System.Drawing.Font(
@@ -615,9 +598,7 @@ namespace LeaveManagementSystem
             this.ClientSize = new System.Drawing.Size(625, 425);
 
             this.Controls.Add(this.ToolStrip1);
-
             this.Controls.Add(this.Panel1);
-
             this.Controls.Add(this.Panel2);
 
             this.Name = "frmUser";

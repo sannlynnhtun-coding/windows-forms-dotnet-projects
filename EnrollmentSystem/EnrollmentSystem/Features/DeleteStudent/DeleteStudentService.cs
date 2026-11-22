@@ -11,10 +11,14 @@ public sealed class DeleteStudentService(IDatabaseConnections connections)
 {
     public Result<DeleteStudentResponse> Execute(DeleteStudentRequest request)
     {
-        #region Delete Student
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select")
             return Result<DeleteStudentResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

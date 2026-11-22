@@ -11,10 +11,14 @@ public sealed class DeleteCategoryService(IDatabaseConnections connections)
 {
     public Result<DeleteCategoryResponse> Execute(DeleteCategoryRequest request)
     {
-        #region Delete Category
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty())
             return Result<DeleteCategoryResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

@@ -13,12 +13,16 @@ namespace InventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -235,17 +239,11 @@ namespace InventorySystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.btnunit);
-
             this.GroupBox2.Controls.Add(this.btnuupdate);
-
             this.GroupBox2.Controls.Add(this.btnuload);
-
             this.GroupBox2.Controls.Add(this.dtgulist);
-
             this.GroupBox2.Controls.Add(this.txtunit);
-
             this.GroupBox2.Controls.Add(this.Label2);
-
             this.GroupBox2.Controls.Add(this.btnusave);
 
             this.GroupBox2.Font = new System.Drawing.Font(
@@ -296,17 +294,11 @@ namespace InventorySystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.btncdel);
-
             this.GroupBox1.Controls.Add(this.btntypeupdate);
-
             this.GroupBox1.Controls.Add(this.btntypeLoad);
-
             this.GroupBox1.Controls.Add(this.dtgtypelist);
-
             this.GroupBox1.Controls.Add(this.txtCategory);
-
             this.GroupBox1.Controls.Add(this.Label1);
-
             this.GroupBox1.Controls.Add(this.btnTypesave);
 
             this.GroupBox1.Font = new System.Drawing.Font(
@@ -331,7 +323,6 @@ namespace InventorySystem
             this.ClientSize = new System.Drawing.Size(777, 395);
 
             this.Controls.Add(this.GroupBox2);
-
             this.Controls.Add(this.GroupBox1);
 
             this.Name = "frmSettings";

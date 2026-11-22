@@ -76,7 +76,6 @@ internal static class Program
                 foreach (var type in assembly.GetTypes().Where(t => t.IsSubclassOf(typeof(DataSet))))
                 {
                     using var data = (DataSet)Activator.CreateInstance(type);
-
                     data.EnforceConstraints = false;
 
                     foreach (DataTable table in data.Tables)
@@ -116,7 +115,6 @@ internal static class Program
                     xml.Position = 0;
 
                     using var restored = (DataSet)Activator.CreateInstance(type);
-
                     restored.EnforceConstraints = false;
 
                     restored.ReadXml(xml, XmlReadMode.ReadSchema);

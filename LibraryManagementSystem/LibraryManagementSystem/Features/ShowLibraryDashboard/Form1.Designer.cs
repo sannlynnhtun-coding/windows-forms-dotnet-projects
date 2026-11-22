@@ -13,12 +13,16 @@ namespace LibraryManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -342,29 +346,17 @@ namespace LibraryManagementSystem
             this.ClientSize = new System.Drawing.Size(914, 689);
 
             this.Controls.Add(this.crystalReportViewer1);
-
             this.Controls.Add(this.lblUSer);
-
             this.Controls.Add(this.lblDate);
-
             this.Controls.Add(this.lblTIme);
-
             this.Controls.Add(this.pictureBox4);
-
             this.Controls.Add(this.pictureBox3);
-
             this.Controls.Add(this.pictureBox2);
-
             this.Controls.Add(this.pictureBox1);
-
             this.Controls.Add(this.button4);
-
             this.Controls.Add(this.button3);
-
             this.Controls.Add(this.button2);
-
             this.Controls.Add(this.btnBorrow);
-
             this.Controls.Add(this.menuStrip1);
 
             this.MainMenuStrip = this.menuStrip1;

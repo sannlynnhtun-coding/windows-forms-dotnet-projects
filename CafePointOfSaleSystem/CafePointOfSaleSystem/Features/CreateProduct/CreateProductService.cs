@@ -10,13 +10,17 @@ public sealed class CreateProductService(Func<Database1Entities> createContext)
 {
     public Result<CreateProductResponse> Execute(CreateProductRequest request)
     {
-        #region Create Product
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty() || !decimal.TryParse(request.Price, out var price) || price < 0
             || !request.CategoryId.HasValue
             || request.Image == null)
             return Result<CreateProductResponse>.ValidationError(
                 "Please fill out all product fields with a valid price and image.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

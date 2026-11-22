@@ -11,10 +11,14 @@ public sealed class GetPayrollEmployeeService(IDatabaseConnections connections)
 {
     public Result<GetPayrollEmployeeResponse> Execute(GetPayrollEmployeeRequest request)
     {
-        #region Get Payroll Employee
+        #region Validate input
 
         if (request.Code.IsNullOrZeroLength())
             return Result<GetPayrollEmployeeResponse>.NotFoundError("Employee not found.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

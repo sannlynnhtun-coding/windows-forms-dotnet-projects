@@ -13,12 +13,16 @@ namespace HumanResourceManagementSystem.UserControls
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -87,7 +91,6 @@ namespace HumanResourceManagementSystem.UserControls
             this.panMain.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
 
             this.panMain.Controls.Add(this.lblDescription);
-
             this.panMain.Controls.Add(this.lblTitle);
 
             this.panMain.Dock = System.Windows.Forms.DockStyle.Left;

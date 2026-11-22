@@ -13,12 +13,16 @@ namespace EnrollmentSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -131,17 +135,11 @@ namespace EnrollmentSystem
             this.ClientSize = new System.Drawing.Size(496, 403);
 
             this.Controls.Add(this.btnDelete);
-
             this.Controls.Add(this.txtSearch);
-
             this.Controls.Add(this.Label3);
-
             this.Controls.Add(this.dtgList);
-
             this.Controls.Add(this.btnsave);
-
             this.Controls.Add(this.txtLevel);
-
             this.Controls.Add(this.Label2);
 
             this.Name = "frmLevel";

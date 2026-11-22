@@ -128,9 +128,13 @@ namespace RealEstateManagementSystem
 
         private void PRODUCTCOMPANY_FormClosed(object sender, FormClosedEventArgs e)
         {
-            #region PRODUCTCOMPANY Form Closed
+            #region Prepare fc
 
             Form fc = Application.OpenForms["PRODUCTCREATION"];
+
+            #endregion
+
+            #region Process conditional steps
 
             if (fc != null)
             {

@@ -13,12 +13,16 @@ namespace HumanResourceManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -84,19 +88,12 @@ namespace HumanResourceManagementSystem
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.label5);
-
             this.groupBox1.Controls.Add(this.txtempid);
-
             this.groupBox1.Controls.Add(this.label3);
-
             this.groupBox1.Controls.Add(this.label2);
-
             this.groupBox1.Controls.Add(this.label1);
-
             this.groupBox1.Controls.Add(this.txtpassword);
-
             this.groupBox1.Controls.Add(this.txtusername);
-
             this.groupBox1.Controls.Add(this.txtuid);
 
             this.groupBox1.Font = new System.Drawing.Font(
@@ -234,7 +231,6 @@ namespace HumanResourceManagementSystem
             // groupBox2
             // 
             this.groupBox2.Controls.Add(this.label4);
-
             this.groupBox2.Controls.Add(this.txtfind);
 
             this.groupBox2.ForeColor = System.Drawing.Color.DodgerBlue;
@@ -265,13 +261,9 @@ namespace HumanResourceManagementSystem
             // groupBox3
             // 
             this.groupBox3.Controls.Add(this.btnadd);
-
             this.groupBox3.Controls.Add(this.btnfind);
-
             this.groupBox3.Controls.Add(this.btnclose);
-
             this.groupBox3.Controls.Add(this.btnupdate);
-
             this.groupBox3.Controls.Add(this.btnclear);
 
             this.groupBox3.Font = new System.Drawing.Font(
@@ -328,11 +320,8 @@ namespace HumanResourceManagementSystem
             this.ClientSize = new System.Drawing.Size(512, 359);
 
             this.Controls.Add(this.groupBox2);
-
             this.Controls.Add(this.groupBox1);
-
             this.Controls.Add(this.header1);
-
             this.Controls.Add(this.groupBox3);
 
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;

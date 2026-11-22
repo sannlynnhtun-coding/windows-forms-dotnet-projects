@@ -10,11 +10,15 @@ public sealed class CreatePurchaseInvoiceService(IDatabaseConnections connection
 {
     public Result<CreatePurchaseInvoiceResponse> Execute(CreatePurchaseInvoiceRequest request)
     {
-        #region Create Purchase Invoice
+        #region Validate input
 
         if (request.AccountName.IsNullOrEmpty() || request.Lines is null || request.Lines.Count == 0)
             return Result<CreatePurchaseInvoiceResponse>.ValidationError(
                 "Choose an account and add at least one invoice line.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

@@ -11,10 +11,14 @@ public sealed class UpdateUnitService(IDatabaseConnections connections)
 {
     public Result<UpdateUnitResponse> Execute(UpdateUnitRequest request)
     {
-        #region Update Unit
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Name.IsNullOrEmpty())
             return Result<UpdateUnitResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

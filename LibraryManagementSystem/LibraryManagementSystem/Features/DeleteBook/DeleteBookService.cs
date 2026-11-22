@@ -11,10 +11,14 @@ public sealed class DeleteBookService(IDatabaseConnections connections)
 {
     public Result<DeleteBookResponse> Execute(DeleteBookRequest request)
     {
-        #region Delete Book
+        #region Validate input
 
         if (request.AccessionNo.IsNullOrEmpty())
             return Result<DeleteBookResponse>.InvalidDataError("Select a book.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

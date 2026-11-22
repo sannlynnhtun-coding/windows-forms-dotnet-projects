@@ -13,12 +13,16 @@ namespace InventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -66,7 +70,6 @@ namespace InventorySystem
             this.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel1.Controls.Add(this.GroupBox2);
-
             this.Panel1.Controls.Add(this.GroupBox1);
 
             this.Panel1.Dock = System.Windows.Forms.DockStyle.Left;
@@ -79,13 +82,9 @@ namespace InventorySystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.btnitemlisat);
-
             this.GroupBox2.Controls.Add(this.cbooption);
-
             this.GroupBox2.Controls.Add(this.btnListStockin);
-
             this.GroupBox2.Controls.Add(this.btnStockOut);
-
             this.GroupBox2.Controls.Add(this.btnStockReturn);
 
             this.GroupBox2.Location = new System.Drawing.Point(5, 24);
@@ -164,13 +163,9 @@ namespace InventorySystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.button1);
-
             this.GroupBox1.Controls.Add(this.Label2);
-
             this.GroupBox1.Controls.Add(this.Label1);
-
             this.GroupBox1.Controls.Add(this.dtpto);
-
             this.GroupBox1.Controls.Add(this.dptfrom);
 
             this.GroupBox1.Location = new System.Drawing.Point(5, 254);
@@ -263,9 +258,7 @@ namespace InventorySystem
             this.ClientSize = new System.Drawing.Size(907, 607);
 
             this.Controls.Add(this.crystalReportViewer1);
-
             this.Controls.Add(this.Panel1);
-
             this.Controls.Add(this.ComboBox1);
 
             this.Name = "frmReport";

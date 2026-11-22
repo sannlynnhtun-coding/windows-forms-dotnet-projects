@@ -8,16 +8,19 @@ public sealed class DeleteMemberService(MemberDatabase database)
 {
     public Result<DeleteMemberResponse> Execute(DeleteMemberRequest request)
     {
-        #region Delete Member
+        #region Validate input
 
         if (request.Id <= 0)
             return Result<DeleteMemberResponse>.InvalidDataError("Select a member to delete.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {
             using var connection = database.OpenConnection();
             using var command = connection.CreateCommand();
-
             command.CommandText = "DELETE FROM member WHERE ID=@id";
 
             command.Parameters.AddWithValue("@id", request.Id);

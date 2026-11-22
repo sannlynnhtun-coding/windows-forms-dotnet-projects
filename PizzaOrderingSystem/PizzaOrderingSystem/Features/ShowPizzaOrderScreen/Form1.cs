@@ -76,29 +76,18 @@ namespace PizzaOrderingSystem
             textBox21.Enabled = false;
 
             comboBox1.Items.Add("Alberta");
-
             comboBox1.Items.Add("British Columbia");
-
             comboBox1.Items.Add("Manitoba");
-
             comboBox1.Items.Add("New Brunswick");
-
             comboBox1.Items.Add("Newfoundland and Labrador");
-
             comboBox1.Items.Add("Ontario");
-
             comboBox1.Items.Add("Prince Edward Island");
-
             comboBox1.Items.Add("Quebec");
-
             comboBox1.Items.Add("Saskatchewan");
 
             comboBox2.Items.Add("Cash");
-
             comboBox2.Items.Add("Credit Card");
-
             comboBox2.Items.Add("Debit Card");
-
             comboBox2.Items.Add("Promo Card");
 
             button8.Enabled = false;

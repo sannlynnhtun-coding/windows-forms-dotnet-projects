@@ -9,10 +9,14 @@ public sealed class DeleteEstateItemService(IDatabaseConnections connections)
 {
     public Result<DeleteEstateItemResponse> Execute(DeleteEstateItemRequest request)
     {
-        #region Delete Estate Item
+        #region Validate input
 
         if (request.Id <= 0)
             return Result<DeleteEstateItemResponse>.InvalidDataError("Select an item.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

@@ -9,10 +9,14 @@ public sealed class GetProductCatalogReportService(IDatabaseConnections connecti
 {
     public Result<GetProductCatalogReportResponse> Execute(GetProductCatalogReportRequest request)
     {
-        #region Get Product Catalog Report
+        #region Validate input
 
         if (request.Period == "Range" && request.To.Date < request.From.Date)
             return Result<GetProductCatalogReportResponse>.ValidationError("End date must follow start date.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

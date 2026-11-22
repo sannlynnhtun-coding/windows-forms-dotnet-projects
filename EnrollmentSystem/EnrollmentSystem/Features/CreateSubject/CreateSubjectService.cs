@@ -11,7 +11,7 @@ public sealed class CreateSubjectService(IDatabaseConnections connections)
 {
     public Result<CreateSubjectResponse> Execute(CreateSubjectRequest request)
     {
-        #region Create Subject
+        #region Validate input
 
         if (request.Code.IsNullOrEmpty() || request.Code == "Select"
             || request.Description.IsNullOrEmpty()
@@ -19,6 +19,10 @@ public sealed class CreateSubjectService(IDatabaseConnections connections)
             || request.Level.IsNullOrEmpty()
             || request.Level == "Select")
             return Result<CreateSubjectResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

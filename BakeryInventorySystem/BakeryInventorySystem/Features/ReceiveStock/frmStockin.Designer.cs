@@ -13,12 +13,16 @@ namespace BakeryInventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -312,21 +316,13 @@ namespace BakeryInventorySystem
             // GroupBox3
             // 
             this.GroupBox3.Controls.Add(this.LBLUNIT);
-
             this.GroupBox3.Controls.Add(this.Label12);
-
             this.GroupBox3.Controls.Add(this.Label11);
-
             this.GroupBox3.Controls.Add(this.Label4);
-
             this.GroupBox3.Controls.Add(this.TXTTOT);
-
             this.GroupBox3.Controls.Add(this.Label3);
-
             this.GroupBox3.Controls.Add(this.TXTQTY);
-
             this.GroupBox3.Controls.Add(this.Label2);
-
             this.GroupBox3.Controls.Add(this.TXTPRICE);
 
             this.GroupBox3.Font = new System.Drawing.Font(
@@ -482,21 +478,13 @@ namespace BakeryInventorySystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.Label1);
-
             this.GroupBox1.Controls.Add(this.txtPROCODE);
-
             this.GroupBox1.Controls.Add(this.Label8);
-
             this.GroupBox1.Controls.Add(this.GroupBox4);
-
             this.GroupBox1.Controls.Add(this.Label5);
-
             this.GroupBox1.Controls.Add(this.TXTPRODUCT);
-
             this.GroupBox1.Controls.Add(this.GroupBox3);
-
             this.GroupBox1.Controls.Add(this.TXTDESC);
-
             this.GroupBox1.Controls.Add(this.CBOUNIT);
 
             this.GroupBox1.Font = new System.Drawing.Font(
@@ -586,23 +574,14 @@ namespace BakeryInventorySystem
             this.ClientSize = new System.Drawing.Size(810, 539);
 
             this.Controls.Add(this.btnList);
-
             this.Controls.Add(this.Label15);
-
             this.Controls.Add(this.BTNNEW);
-
             this.Controls.Add(this.BTNADD);
-
             this.Controls.Add(this.DTPTRANSDATE);
-
             this.Controls.Add(this.Label14);
-
             this.Controls.Add(this.BTNCLOSE);
-
             this.Controls.Add(this.LBLTRANSNUM);
-
             this.Controls.Add(this.LBLMSG);
-
             this.Controls.Add(this.GroupBox1);
 
             this.Name = "frmStockin";

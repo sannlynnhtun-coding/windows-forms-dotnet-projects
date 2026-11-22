@@ -10,10 +10,14 @@ public sealed class CreateCustomerService(IDatabaseConnections connections)
 {
     public Result<CreateCustomerResponse> Execute(CreateCustomerRequest request)
     {
-        #region Create Customer
+        #region Validate input
 
         if (request.CUSTOMERNAME.IsNullOrEmpty())
             return Result<CreateCustomerResponse>.ValidationError("Enter a name.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

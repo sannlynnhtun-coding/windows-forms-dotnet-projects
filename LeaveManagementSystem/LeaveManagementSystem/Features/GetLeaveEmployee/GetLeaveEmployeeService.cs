@@ -11,10 +11,14 @@ public sealed class GetLeaveEmployeeService(IDatabaseConnections connections)
 {
     public Result<GetLeaveEmployeeResponse> Execute(GetLeaveEmployeeRequest request)
     {
-        #region Get Leave Employee
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty())
             return Result<GetLeaveEmployeeResponse>.NotFoundError("Record not found.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

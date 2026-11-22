@@ -13,12 +13,16 @@ namespace SchoolLibrarySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -236,25 +240,15 @@ namespace SchoolLibrarySystem
             this.ClientSize = new System.Drawing.Size(619, 479);
 
             this.Controls.Add(this.btndelete);
-
             this.Controls.Add(this.txtSearch);
-
             this.Controls.Add(this.Label3);
-
             this.Controls.Add(this.btnclose);
-
             this.Controls.Add(this.btnnew);
-
             this.Controls.Add(this.btnsave);
-
             this.Controls.Add(this.dtglist);
-
             this.Controls.Add(this.txtDeweyDecimal);
-
             this.Controls.Add(this.Label4);
-
             this.Controls.Add(this.txtCategory);
-
             this.Controls.Add(this.Label2);
 
             this.Name = "frmCategories";

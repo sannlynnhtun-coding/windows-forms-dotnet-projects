@@ -45,9 +45,13 @@ public partial class frmSection : Form
 
     private void LoadLevels()
     {
-        #region Load Levels
+        #region Prepare resultcbo level
 
         var resultcboLevel = services.GetRequiredService<GetLevelsService>().Execute(new(""));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (resultcboLevel.IsSuccess)
         {

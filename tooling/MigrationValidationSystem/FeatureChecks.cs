@@ -577,7 +577,6 @@ internal static partial class FeatureChecks
             #region Add
 
             table.Columns.Add("PRICE", typeof(decimal));
-
             table.Columns.Add("QTY", typeof(int));
 
             table.Rows.Add(12.50m, quantity);
@@ -652,11 +651,8 @@ internal static partial class FeatureChecks
                 var table = new DataTable();
 
                 table.Columns.Add("ITEMID");
-
                 table.Columns.Add("QTY", typeof(int));
-
                 table.Columns.Add("TOTALPRICE", typeof(decimal));
-
                 table.Columns.Add("SUPLIERCUSTOMERID");
 
                 table.Rows.Add("I-1", 4, 50m, "O'Brien");
@@ -1126,7 +1122,6 @@ internal static partial class FeatureChecks
             DataTable users = new();
 
             users.Columns.Add("Username");
-
             users.Columns.Add("Password");
 
             users.Rows.Add("O'Brien", app == "HumanResourceManagementSystem" ? "CaseSensitivePassword" : "Role");

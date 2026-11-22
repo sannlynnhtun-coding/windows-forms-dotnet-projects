@@ -12,7 +12,7 @@ public partial class frmInventoryReports
 {
     private void LoadIssues()
     {
-        #region Load Issues
+        #region Prepare result
 
         var result = services.GetRequiredService<GetStockIssueReportService>().Execute(
             new(
@@ -21,6 +21,10 @@ public partial class frmInventoryReports
             txtSearch.Text,
             dtpFrom.Value,
             dtpTo.Value));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             Display(result.Data.Table, result.Data.Template);

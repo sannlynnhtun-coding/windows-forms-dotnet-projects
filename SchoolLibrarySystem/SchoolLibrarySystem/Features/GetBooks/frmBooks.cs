@@ -100,9 +100,13 @@ public partial class frmBooks : Form
 
     private void RefreshBooks()
     {
-        #region Refresh Books
+        #region Prepare result
 
         var result = getBooks.Execute(new(txtSearch.Text));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             FormUi.Bind(dtgList, result.Data.Table);

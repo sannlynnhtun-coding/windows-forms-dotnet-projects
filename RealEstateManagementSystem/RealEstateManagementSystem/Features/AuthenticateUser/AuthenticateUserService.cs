@@ -9,32 +9,32 @@ public sealed class AuthenticateUserService(IDatabaseConnections connections)
 {
     public Result<AuthenticateUserResponse> Execute(AuthenticateUserRequest request)
     {
-        #region Authenticate User
+        #region Validate input
 
         if (request.Username.IsNullOrEmpty() || request.Password.IsNullOrZeroLength())
             return Result<AuthenticateUserResponse>.ValidationError("Please enter username and password.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {
             using var connection = connections.CreateConnection(request.CompanyConnectionString);
             using var command = connection.CreateCommand();
-
             command.CommandText = "SELECT USERNAME FROM LOGIN WHERE USERNAME=? AND PASSWORD=?";
 
             var username = command.CreateParameter();
-
             username.ParameterName = "@username";
             username.DbType = System.Data.DbType.String;
             username.Value = request.Username;
 
             var password = command.CreateParameter();
-
             password.ParameterName = "@password";
             password.DbType = System.Data.DbType.String;
             password.Value = request.Password;
 
             command.Parameters.Add(username);
-
             command.Parameters.Add(password);
 
             connection.Open();

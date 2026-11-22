@@ -14,7 +14,6 @@ public sealed class InitializeMemberDatabaseService(MemberDatabase database)
         {
             using var connection = database.OpenConnection();
             using var command = connection.CreateCommand();
-
             command.CommandText = "CREATE TABLE IF NOT EXISTS member (ID INTEGER PRIMARY KEY AUTOINCREMENT, firstname TEXT, lastname TEXT, address TEXT, age TEXT, gender TEXT)";
 
             command.ExecuteNonQuery();

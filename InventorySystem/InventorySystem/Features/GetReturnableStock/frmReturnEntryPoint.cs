@@ -13,9 +13,13 @@ public partial class frmReturn
 {
     private void LoadReturnableStock()
     {
-        #region Load Returnable Stock
+        #region Prepare result
 
         var result = services.GetRequiredService<GetReturnableStockService>().Execute(new(txttransactionid.Text));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
         {

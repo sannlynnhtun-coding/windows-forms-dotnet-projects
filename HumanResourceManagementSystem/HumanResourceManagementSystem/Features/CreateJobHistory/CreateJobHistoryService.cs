@@ -11,10 +11,14 @@ public sealed class CreateJobHistoryService(IDatabaseConnections connections)
 {
     public Result<CreateJobHistoryResponse> Execute(CreateJobHistoryRequest request)
     {
-        #region Create Job History
+        #region Validate input
 
         if (request.JBHID.IsNullOrEmpty() || request.JBEMPID.IsNullOrEmpty())
             return Result<CreateJobHistoryResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

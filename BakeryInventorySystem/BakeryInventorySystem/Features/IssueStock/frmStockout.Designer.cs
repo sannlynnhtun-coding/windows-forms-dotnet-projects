@@ -13,12 +13,16 @@ namespace BakeryInventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -338,21 +342,13 @@ namespace BakeryInventorySystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.LBLUNIT2);
-
             this.GroupBox2.Controls.Add(this.LBLUNIT1);
-
             this.GroupBox2.Controls.Add(this.Label13);
-
             this.GroupBox2.Controls.Add(this.Label11);
-
             this.GroupBox2.Controls.Add(this.TXTREMAINQTY);
-
             this.GroupBox2.Controls.Add(this.Label8);
-
             this.GroupBox2.Controls.Add(this.TXTTOT);
-
             this.GroupBox2.Controls.Add(this.Label9);
-
             this.GroupBox2.Controls.Add(this.TXTQTY);
 
             this.GroupBox2.Location = new System.Drawing.Point(314, 164);
@@ -444,29 +440,17 @@ namespace BakeryInventorySystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.Label4);
-
             this.GroupBox1.Controls.Add(this.txtPROCODE);
-
             this.GroupBox1.Controls.Add(this.Label12);
-
             this.GroupBox1.Controls.Add(this.Label10);
-
             this.GroupBox1.Controls.Add(this.TXTPRICE);
-
             this.GroupBox1.Controls.Add(this.LBLUNIT);
-
             this.GroupBox1.Controls.Add(this.Label7);
-
             this.GroupBox1.Controls.Add(this.TXTAVAILQTY);
-
             this.GroupBox1.Controls.Add(this.GroupBox2);
-
             this.GroupBox1.Controls.Add(this.TXTPRODUCT);
-
             this.GroupBox1.Controls.Add(this.TXTDESC);
-
             this.GroupBox1.Controls.Add(this.Label3);
-
             this.GroupBox1.Controls.Add(this.Label5);
 
             this.GroupBox1.Font = new System.Drawing.Font(
@@ -585,23 +569,14 @@ namespace BakeryInventorySystem
             this.ClientSize = new System.Drawing.Size(813, 436);
 
             this.Controls.Add(this.btnList);
-
             this.Controls.Add(this.BTNNEW);
-
             this.Controls.Add(this.LBLTRANSNUM);
-
             this.Controls.Add(this.BTNSAVE);
-
             this.Controls.Add(this.Label2);
-
             this.Controls.Add(this.DTPTRANSDATE);
-
             this.Controls.Add(this.BTNCLOSE);
-
             this.Controls.Add(this.Label6);
-
             this.Controls.Add(this.GroupBox1);
-
             this.Controls.Add(this.LBLMSG);
 
             this.Name = "frmStockout";

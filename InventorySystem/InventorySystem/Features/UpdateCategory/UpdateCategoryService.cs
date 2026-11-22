@@ -11,10 +11,14 @@ public sealed class UpdateCategoryService(IDatabaseConnections connections)
 {
     public Result<UpdateCategoryResponse> Execute(UpdateCategoryRequest request)
     {
-        #region Update Category
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Name.IsNullOrEmpty())
             return Result<UpdateCategoryResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

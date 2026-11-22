@@ -11,10 +11,14 @@ public sealed class DeleteAttendanceService(IDatabaseConnections connections)
 {
     public Result<DeleteAttendanceResponse> Execute(DeleteAttendanceRequest request)
     {
-        #region Delete Attendance
+        #region Validate input
 
         if (request.ATTID.IsNullOrEmpty())
             return Result<DeleteAttendanceResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

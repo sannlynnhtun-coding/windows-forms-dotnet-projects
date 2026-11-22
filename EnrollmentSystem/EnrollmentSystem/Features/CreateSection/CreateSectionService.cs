@@ -11,12 +11,16 @@ public sealed class CreateSectionService(IDatabaseConnections connections)
 {
     public Result<CreateSectionResponse> Execute(CreateSectionRequest request)
     {
-        #region Create Section
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty() || request.Name == "Select"
             || request.Level.IsNullOrEmpty()
             || request.Level == "Select")
             return Result<CreateSectionResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

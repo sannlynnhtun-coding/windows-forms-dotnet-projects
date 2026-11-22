@@ -43,9 +43,13 @@ public partial class DepartmentDetails : Form
 
     private void LoadChoices()
     {
-        #region Load Choices
+        #region Prepare result0
 
         var result0 = services.GetRequiredService<GetDepartmentChoicesService>().Execute(new());
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result0.IsSuccess)
         {

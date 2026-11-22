@@ -11,7 +11,7 @@ public sealed class CreateEmployeeService(IDatabaseConnections connections)
 {
     public Result<CreateEmployeeResponse> Execute(CreateEmployeeRequest request)
     {
-        #region Create Employee
+        #region Validate input
 
         if (request.Code.IsNullOrEmpty() || request.Firstname.IsNullOrEmpty()
             || request.Lastname.IsNullOrEmpty()
@@ -25,6 +25,10 @@ public sealed class CreateEmployeeService(IDatabaseConnections connections)
             || request.DailyRate.IsNullOrEmpty()
             || request.Position.IsNullOrEmpty())
             return Result<CreateEmployeeResponse>.ValidationError("One of the box is empty. Data is required.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

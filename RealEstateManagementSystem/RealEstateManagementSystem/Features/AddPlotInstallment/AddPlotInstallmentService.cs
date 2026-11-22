@@ -9,10 +9,14 @@ public sealed class AddPlotInstallmentService()
 {
     public Result<AddPlotInstallmentResponse> Execute(AddPlotInstallmentRequest request)
     {
-        #region Add Plot Installment
+        #region Validate input
 
         if (request.Existing is null)
             return Result<AddPlotInstallmentResponse>.ValidationError("Installment schedule is missing.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

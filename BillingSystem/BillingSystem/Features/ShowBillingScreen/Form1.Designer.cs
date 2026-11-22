@@ -13,12 +13,16 @@ namespace BillingSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -138,9 +142,7 @@ namespace BillingSystem
             this.panel1.BackColor = System.Drawing.SystemColors.ActiveCaption;
 
             this.panel1.Controls.Add(this.lblDate);
-
             this.panel1.Controls.Add(this.lblTimer);
-
             this.panel1.Controls.Add(this.label1);
 
             this.panel1.Location = new System.Drawing.Point(8, 1);
@@ -209,35 +211,20 @@ namespace BillingSystem
             this.panel2.BackColor = System.Drawing.SystemColors.ActiveCaption;
 
             this.panel2.Controls.Add(this.txtChineseTea);
-
             this.panel2.Controls.Add(this.txtMilkTea);
-
             this.panel2.Controls.Add(this.txtAfricanCoffee);
-
             this.panel2.Controls.Add(this.txtCappu);
-
             this.panel2.Controls.Add(this.txtValeCoffee);
-
             this.panel2.Controls.Add(this.txtMocha);
-
             this.panel2.Controls.Add(this.txtEspresso);
-
             this.panel2.Controls.Add(this.txtLatte);
-
             this.panel2.Controls.Add(this.chkChineseTea);
-
             this.panel2.Controls.Add(this.chkMilkTea);
-
             this.panel2.Controls.Add(this.chkAfricanCoffe);
-
             this.panel2.Controls.Add(this.chkCappucino);
-
             this.panel2.Controls.Add(this.chkValeCoffee);
-
             this.panel2.Controls.Add(this.chkMocha);
-
             this.panel2.Controls.Add(this.chkEspresso);
-
             this.panel2.Controls.Add(this.chkLatte);
 
             this.panel2.Location = new System.Drawing.Point(8, 80);
@@ -556,15 +543,10 @@ namespace BillingSystem
             this.panel3.BackColor = System.Drawing.SystemColors.ActiveCaption;
 
             this.panel3.Controls.Add(this.lblSvcCharge);
-
             this.panel3.Controls.Add(this.label5);
-
             this.panel3.Controls.Add(this.lblCakeCost);
-
             this.panel3.Controls.Add(this.label4);
-
             this.panel3.Controls.Add(this.lblDrinkCost);
-
             this.panel3.Controls.Add(this.label3);
 
             this.panel3.Location = new System.Drawing.Point(8, 288);
@@ -693,35 +675,20 @@ namespace BillingSystem
             this.panel4.BackColor = System.Drawing.SystemColors.ActiveCaption;
 
             this.panel4.Controls.Add(this.txtRainbowCake);
-
             this.panel4.Controls.Add(this.chkRainbowCake);
-
             this.panel4.Controls.Add(this.txtCheeseCake);
-
             this.panel4.Controls.Add(this.chkCoffe);
-
             this.panel4.Controls.Add(this.txtKillburnChoco);
-
             this.panel4.Controls.Add(this.chkCheese);
-
             this.panel4.Controls.Add(this.txtLagosChoco);
-
             this.panel4.Controls.Add(this.chkRedValvet);
-
             this.panel4.Controls.Add(this.txtBostonCream);
-
             this.panel4.Controls.Add(this.txtBlackForestCake);
-
             this.panel4.Controls.Add(this.chkKilburnChoco);
-
             this.panel4.Controls.Add(this.txtRedValvetCake);
-
             this.panel4.Controls.Add(this.chkBlackForest);
-
             this.panel4.Controls.Add(this.txtCoffeCake);
-
             this.panel4.Controls.Add(this.checkBox13);
-
             this.panel4.Controls.Add(this.chkBostonCream);
 
             this.panel4.Location = new System.Drawing.Point(345, 80);
@@ -1040,15 +1007,10 @@ namespace BillingSystem
             this.panel5.BackColor = System.Drawing.SystemColors.ActiveCaption;
 
             this.panel5.Controls.Add(this.lblTotal);
-
             this.panel5.Controls.Add(this.label11);
-
             this.panel5.Controls.Add(this.lblTax);
-
             this.panel5.Controls.Add(this.lblSubTotal);
-
             this.panel5.Controls.Add(this.label9);
-
             this.panel5.Controls.Add(this.label10);
 
             this.panel5.Location = new System.Drawing.Point(345, 288);
@@ -1177,7 +1139,6 @@ namespace BillingSystem
             this.panel6.BackColor = System.Drawing.SystemColors.ActiveCaption;
 
             this.panel6.Controls.Add(this.rtfReceipt);
-
             this.panel6.Controls.Add(this.toolStrip1);
 
             this.panel6.Location = new System.Drawing.Point(682, 80);
@@ -1321,11 +1282,8 @@ namespace BillingSystem
             this.panel7.BackColor = System.Drawing.SystemColors.ActiveCaption;
 
             this.panel7.Controls.Add(this.btnExit);
-
             this.panel7.Controls.Add(this.button3);
-
             this.panel7.Controls.Add(this.button2);
-
             this.panel7.Controls.Add(this.button1);
 
             this.panel7.Location = new System.Drawing.Point(682, 354);
@@ -1444,17 +1402,11 @@ namespace BillingSystem
             this.ClientSize = new System.Drawing.Size(963, 437);
 
             this.Controls.Add(this.panel5);
-
             this.Controls.Add(this.panel7);
-
             this.Controls.Add(this.panel6);
-
             this.Controls.Add(this.panel4);
-
             this.Controls.Add(this.panel3);
-
             this.Controls.Add(this.panel2);
-
             this.Controls.Add(this.panel1);
 
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;

@@ -77,9 +77,13 @@ public partial class frm_Payroll : Form
 
     private void Button2_Click(object sender, EventArgs e)
     {
-        #region Button2 Click
+        #region Configure binding
 
         binding = true;
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

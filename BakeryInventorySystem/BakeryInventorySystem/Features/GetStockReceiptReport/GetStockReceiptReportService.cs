@@ -9,10 +9,14 @@ public sealed class GetStockReceiptReportService(IDatabaseConnections connection
 {
     public Result<GetStockReceiptReportResponse> Execute(GetStockReceiptReportRequest request)
     {
-        #region Get Stock Receipt Report
+        #region Validate input
 
         if (request.Period == "Range" && request.To.Date < request.From.Date)
             return Result<GetStockReceiptReportResponse>.ValidationError("End date must follow start date.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

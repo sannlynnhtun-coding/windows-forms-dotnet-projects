@@ -138,7 +138,6 @@ public partial class Form1 : Form
         #region btn View Products Click
 
         var view = AppServices.Provider.GetRequiredService<ViewProductsForm>();
-
         view.AddButtonsOnClosingViewProductsFormEvent += AddButtons;
 
         view.Show();
@@ -158,7 +157,6 @@ public partial class Form1 : Form
         }
 
         using var payment = AppServices.Provider.GetRequiredService<PayForm>();
-
         payment.AmountToPay = Total;
         payment.ConfirmSale = RecordCurrentSale;
 

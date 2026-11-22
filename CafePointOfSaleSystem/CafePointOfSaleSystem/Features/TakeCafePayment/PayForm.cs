@@ -39,7 +39,7 @@ public partial class PayForm : Form
         get => amountToPay;
         set
         {
-            #region Set value
+            #region Configure amount to pay
 
             amountToPay = value;
 

@@ -13,12 +13,16 @@ namespace LeaveManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -58,9 +62,7 @@ namespace LeaveManagementSystem
             this.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel1.Controls.Add(this.Label1);
-
             this.Panel1.Controls.Add(this.GroupBox1);
-
             this.Panel1.Controls.Add(this.dtglist);
 
             this.Panel1.Dock = System.Windows.Forms.DockStyle.Left;
@@ -90,7 +92,6 @@ namespace LeaveManagementSystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.cboCategory);
-
             this.GroupBox1.Controls.Add(this.txtsearch);
 
             this.GroupBox1.Location = new System.Drawing.Point(3, 11);
@@ -162,7 +163,6 @@ namespace LeaveManagementSystem
             this.ClientSize = new System.Drawing.Size(947, 607);
 
             this.Controls.Add(this.crystalReportViewer1);
-
             this.Controls.Add(this.Panel1);
 
             this.Name = "frmReports";

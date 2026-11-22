@@ -28,7 +28,6 @@ internal static class Program
         {
             var source = File.ReadAllText(file);
             var formatted = new Layout(source).Apply();
-
             formatted = Regions.Apply(formatted);
 
             var before = CSharpSyntaxTree
@@ -214,7 +213,12 @@ internal sealed class Layout(string source)
                 var previous = block.Statements[index - 1];
                 var current = block.Statements[index];
                 var related = previous is LocalDeclarationStatementSyntax && current is LocalDeclarationStatementSyntax
-                    || AssignmentOwner(previous) is string owner && owner == AssignmentOwner(current);
+                    || AssignmentOwner(previous) is string owner && owner == AssignmentOwner(current)
+                    || previous is LocalDeclarationStatementSyntax setup
+                        && setup.Declaration.Variables.Any(
+                            variable => variable.Identifier.ValueText == AssignmentOwner(
+                            current))
+                    || CollectionSetup(previous) is string collection && collection == CollectionSetup(current);
 
                 Before(current.GetFirstToken(), NewLine(Indent(current), !related));
             }
@@ -328,6 +332,18 @@ internal sealed class Layout(string source)
         #endregion
     }
 
+    private static string? CollectionSetup(StatementSyntax statement) =>
+        statement is ExpressionStatementSyntax
+        {
+            Expression: InvocationExpressionSyntax
+            {
+                Expression: MemberAccessExpressionSyntax member
+            }
+        }
+            && member.Name.Identifier.ValueText is "Add" or "AddRange" or "AddWithValue"
+            ? member.Expression.ToString()
+            : null;
+
     private void Before(SyntaxToken token, string whitespace) => Gap(
         token.GetPreviousToken().Span.End,
         token.SpanStart,
@@ -412,7 +428,7 @@ internal static class Regions
                     || old is "Run application" or "Initialize form controls" or "Execute operation")
                 {
                     var phases = block.Statements.Select(Phase).ToArray();
-                    var split = name != "InitializeComponent" && phases.Length > 2
+                    var split = name != "InitializeComponent" && phases.Length > 1
                         && region.Span.End < block.Statements[0].SpanStart
                         && block.DescendantTrivia().Count(trivia => trivia.IsDirective) == 2;
 
@@ -463,7 +479,6 @@ internal static class Regions
             var title = declarations.Any(member => member is RecordDeclarationSyntax) ? "Data contracts" : "Related declarations";
 
             changes.Add(new TextChange(new TextSpan(first.FullSpan.Start, 0), indent + "#region " + title + "\r\n\r\n"));
-
             changes.Add(new TextChange(new TextSpan(last.Span.End, 0), "\r\n\r\n" + indent + "#endregion"));
         }
 
@@ -556,7 +571,6 @@ internal static class Regions
         {
             var start = source.LastIndexOf('\n', Math.Max(0, directive.SpanStart - 1)) + 1;
             var end = source.IndexOf('\n', directive.Span.End);
-
             end = end < 0 ? source.Length : end + 1;
 
             var next = end;

@@ -27,7 +27,7 @@ public partial class Users : Form
 
     private void Users_Load(object sender, EventArgs e)
     {
-        #region Users Load
+        #region Apply operation changes
 
         LoadChoices();
 

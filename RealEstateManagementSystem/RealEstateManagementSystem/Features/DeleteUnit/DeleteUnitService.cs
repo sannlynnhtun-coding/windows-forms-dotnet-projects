@@ -9,10 +9,14 @@ public sealed class DeleteUnitService(IDatabaseConnections connections)
 {
     public Result<DeleteUnitResponse> Execute(DeleteUnitRequest request)
     {
-        #region Delete Unit
+        #region Validate input
 
         if (!int.TryParse(request.UNITID, out var valueUNITID))
             return Result<DeleteUnitResponse>.ValidationError("Enter a valid unitid.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

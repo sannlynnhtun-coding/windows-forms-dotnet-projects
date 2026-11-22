@@ -11,13 +11,17 @@ public sealed class UpdateSectionService(IDatabaseConnections connections)
 {
     public Result<UpdateSectionResponse> Execute(UpdateSectionRequest request)
     {
-        #region Update Section
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select" || request.Name.IsNullOrEmpty()
             || request.Name == "Select"
             || request.Level.IsNullOrEmpty()
             || request.Level == "Select")
             return Result<UpdateSectionResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

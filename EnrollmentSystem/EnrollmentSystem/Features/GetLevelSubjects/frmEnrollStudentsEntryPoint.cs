@@ -11,9 +11,13 @@ public partial class frmEnrollStudents
 {
     private void LoadSubjects()
     {
-        #region Load Subjects
+        #region Prepare result
 
         var result = services.GetRequiredService<GetLevelSubjectsService>().Execute(new(cboLevel.Text));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             FormUi.Bind(dtgSubject, result.Data.Table);

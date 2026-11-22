@@ -21,7 +21,6 @@ public sealed class GetPlotReceiptReportService(IDatabaseConnections connections
 
             {
                 var table = Sql.Read(connection, "SELECT * FROM Receipt WHERE RECEIPTID=@id", ("@id", request.Id));
-
                 table.TableName = "Receipt";
 
                 data.Tables.Add(table);
@@ -29,7 +28,6 @@ public sealed class GetPlotReceiptReportService(IDatabaseConnections connections
 
             {
                 var table = Sql.Read(connection, "SELECT * FROM Company", ("@id", request.Id));
-
                 table.TableName = "Company";
 
                 data.Tables.Add(table);
@@ -40,7 +38,6 @@ public sealed class GetPlotReceiptReportService(IDatabaseConnections connections
                     connection,
                     "SELECT p.PLOTNO,p.SURVEYNO FROM PlotSell p INNER JOIN Receipt r ON p.PLOTSELLID=r.PLOTSELLID WHERE r.RECEIPTID=@id",
                     ("@id", request.Id));
-
                 table.TableName = "Plotdetail";
 
                 data.Tables.Add(table);

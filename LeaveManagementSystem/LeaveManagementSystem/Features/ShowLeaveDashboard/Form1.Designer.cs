@@ -13,12 +13,16 @@ namespace LeaveManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -192,7 +196,6 @@ namespace LeaveManagementSystem
             this.groupBox1.BackColor = System.Drawing.Color.Transparent;
 
             this.groupBox1.Controls.Add(this.label1);
-
             this.groupBox1.Controls.Add(this.label2);
 
             this.groupBox1.Font = new System.Drawing.Font(
@@ -240,7 +243,6 @@ namespace LeaveManagementSystem
             this.ClientSize = new System.Drawing.Size(1010, 567);
 
             this.Controls.Add(this.groupBox1);
-
             this.Controls.Add(this.toolStrip1);
 
             this.ForeColor = System.Drawing.Color.White;

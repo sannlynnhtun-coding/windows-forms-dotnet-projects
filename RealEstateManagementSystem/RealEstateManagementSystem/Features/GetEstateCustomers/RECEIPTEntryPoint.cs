@@ -13,9 +13,13 @@ public partial class RECEIPT
 {
     private void LoadCustomers()
     {
-        #region Load Customers
+        #region Prepare result
 
         var result = services.GetRequiredService<GetEstateCustomersService>().Execute(new(lblpath.Text));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             FormUi.Choices(cmbCustomer, result.Data.Table, "CUSTOMERNAME");

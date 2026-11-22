@@ -12,9 +12,13 @@ public partial class frmStockin
 {
     private void TXTQTY_TextChanged(object sender, EventArgs e)
     {
-        #region TXTQTY Text Changed
+        #region Prepare result
 
         var result = services.GetRequiredService<CalculateStockTotalService>().Execute(new(TXTPRICE.Text, TXTQTY.Text));
+
+        #endregion
+
+        #region Configure txttot
 
         TXTTOT.Text = result.IsSuccess ? result.Data.Total.ToString() : "";
 

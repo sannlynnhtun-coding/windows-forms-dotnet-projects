@@ -117,10 +117,14 @@ internal sealed class ScriptedTransaction(ScriptedConnection connection, Isolati
 
     protected override void Dispose(bool disposing)
     {
-        #region Dispose
+        #region Process conditional steps
 
         if (disposing && !connection.Committed)
             Rollback();
+
+        #endregion
+
+        #region Dispose base
 
         base.Dispose(disposing);
 
@@ -262,6 +266,10 @@ internal sealed class ScriptedParameters : DbParameterCollection
         #region Add
 
         values.Add((DbParameter)value);
+
+        #endregion
+
+        #region Return operation result
 
         return values.Count - 1;
 

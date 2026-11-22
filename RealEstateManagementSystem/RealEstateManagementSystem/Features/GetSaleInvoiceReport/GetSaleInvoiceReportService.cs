@@ -21,7 +21,6 @@ public sealed class GetSaleInvoiceReportService(IDatabaseConnections connections
 
             {
                 var table = Sql.Read(connection, "SELECT * FROM SaleMaster WHERE SALEMASTERID=@id", ("@id", request.Id));
-
                 table.TableName = "SaleMaster";
 
                 data.Tables.Add(table);
@@ -29,7 +28,6 @@ public sealed class GetSaleInvoiceReportService(IDatabaseConnections connections
 
             {
                 var table = Sql.Read(connection, "SELECT * FROM Company", ("@id", request.Id));
-
                 table.TableName = "Company";
 
                 data.Tables.Add(table);
@@ -40,7 +38,6 @@ public sealed class GetSaleInvoiceReportService(IDatabaseConnections connections
                     connection,
                     "SELECT * FROM SaleDetail WHERE SALEMASTERID=@id ORDER BY SLNO",
                     ("@id", request.Id));
-
                 table.TableName = "SaleDetail";
 
                 data.Tables.Add(table);

@@ -11,7 +11,7 @@ public partial class frmEmployee
 {
     private void UpdateEmployee()
     {
-        #region Update Employee
+        #region Prepare result
 
         var result = services.GetRequiredService<UpdateEmployeeService>().Execute(
             new(
@@ -32,6 +32,10 @@ public partial class frmEmployee
             cbodeaprtment.Text,
             cbowtype.Text,
             dtpdhired.Value));
+
+        #endregion
+
+        #region Show
 
         MessageBox.Show(result.Message);
 

@@ -11,11 +11,15 @@ public sealed class CreateUserService(IDatabaseConnections connections)
 {
     public Result<CreateUserResponse> Execute(CreateUserRequest request)
     {
-        #region Create User
+        #region Validate input
 
         if (request.Name.IsNullOrEmpty() || request.Username.IsNullOrEmpty()
             || request.Password.IsNullOrZeroLength())
             return Result<CreateUserResponse>.ValidationError("One of the box is empty. Data is required.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

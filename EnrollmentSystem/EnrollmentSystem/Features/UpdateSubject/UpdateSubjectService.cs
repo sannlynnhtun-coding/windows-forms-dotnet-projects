@@ -11,7 +11,7 @@ public sealed class UpdateSubjectService(IDatabaseConnections connections)
 {
     public Result<UpdateSubjectResponse> Execute(UpdateSubjectRequest request)
     {
-        #region Update Subject
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select" || request.Code.IsNullOrEmpty()
             || request.Code == "Select"
@@ -20,6 +20,10 @@ public sealed class UpdateSubjectService(IDatabaseConnections connections)
             || request.Level.IsNullOrEmpty()
             || request.Level == "Select")
             return Result<UpdateSubjectResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

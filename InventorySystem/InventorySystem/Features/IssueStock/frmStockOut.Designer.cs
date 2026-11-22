@@ -13,12 +13,16 @@ namespace InventorySystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -108,17 +112,11 @@ namespace InventorySystem
             this.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel1.Controls.Add(this.Label2);
-
             this.Panel1.Controls.Add(this.txt_cusid);
-
             this.Panel1.Controls.Add(this.Label1);
-
             this.Panel1.Controls.Add(this.Label5);
-
             this.Panel1.Controls.Add(this.Label15);
-
             this.Panel1.Controls.Add(this.txtCus_lname);
-
             this.Panel1.Controls.Add(this.txtCus_fname);
 
             this.Panel1.Location = new System.Drawing.Point(12, 12);
@@ -339,11 +337,8 @@ namespace InventorySystem
             this.Panel2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel2.Controls.Add(this.Label7);
-
             this.Panel2.Controls.Add(this.Label6);
-
             this.Panel2.Controls.Add(this.dtgCus_itemlist);
-
             this.Panel2.Controls.Add(this.txtsearch);
 
             this.Panel2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
@@ -415,21 +410,13 @@ namespace InventorySystem
             this.ClientSize = new System.Drawing.Size(637, 515);
 
             this.Controls.Add(this.Button2);
-
             this.Controls.Add(this.btnviewStockout);
-
             this.Controls.Add(this.Panel1);
-
             this.Controls.Add(this.Label8);
-
             this.Controls.Add(this.btnCus_clear);
-
             this.Controls.Add(this.btnCus_Remove);
-
             this.Controls.Add(this.btnCus_save);
-
             this.Controls.Add(this.Panel3);
-
             this.Controls.Add(this.Panel2);
 
             this.Name = "frmStockOut";

@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -304,33 +308,19 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(973, 486);
 
             this.Controls.Add(this.btn_new);
-
             this.Controls.Add(this.btn_close);
-
             this.Controls.Add(this.cmbPlotSellId);
-
             this.Controls.Add(this.label13);
-
             this.Controls.Add(this.cmbSurveyNo);
-
             this.Controls.Add(this.label12);
-
             this.Controls.Add(this.cmbPlotNo);
-
             this.Controls.Add(this.label10);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.lblcustid);
-
             this.Controls.Add(this.cmbCustomer);
-
             this.Controls.Add(this.btnSearch);
-
             this.Controls.Add(this.dgvinstallment);
-
             this.Controls.Add(this.lblpath);
-
             this.Controls.Add(this.lblCompanyName);
 
             this.Name = "Ledger";

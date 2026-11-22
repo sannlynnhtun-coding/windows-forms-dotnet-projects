@@ -9,10 +9,14 @@ public sealed class DeleteSupplierService(IDatabaseConnections connections)
 {
     public Result<DeleteSupplierResponse> Execute(DeleteSupplierRequest request)
     {
-        #region Delete Supplier
+        #region Validate input
 
         if (!int.TryParse(request.ACCOUNTID, out var valueACCOUNTID))
             return Result<DeleteSupplierResponse>.ValidationError("Enter a valid accountid.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

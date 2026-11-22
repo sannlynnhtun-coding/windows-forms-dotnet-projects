@@ -11,10 +11,14 @@ public sealed class DeleteSectionService(IDatabaseConnections connections)
 {
     public Result<DeleteSectionResponse> Execute(DeleteSectionRequest request)
     {
-        #region Delete Section
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select")
             return Result<DeleteSectionResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

@@ -11,7 +11,7 @@ public partial class frmUser
 {
     private void UpdateUser()
     {
-        #region Update User
+        #region Prepare result
 
         var result = services.GetRequiredService<UpdateUserService>().Execute(
             new(
@@ -21,6 +21,10 @@ public partial class frmUser
             txtpass.Text,
             txtrpass.Text,
             cboType.Text));
+
+        #endregion
+
+        #region Show
 
         MessageBox.Show(result.Message);
 

@@ -11,7 +11,7 @@ public sealed class UpdateUserService(IDatabaseConnections connections)
 {
     public Result<UpdateUserResponse> Execute(UpdateUserRequest request)
     {
-        #region Update User
+        #region Validate input
 
         if (request.Id.IsNullOrEmpty() || request.Id == "Select" || request.Name.IsNullOrEmpty()
             || request.Name == "Select"
@@ -22,6 +22,10 @@ public sealed class UpdateUserService(IDatabaseConnections connections)
             || request.Role.IsNullOrEmpty()
             || request.Role == "Select")
             return Result<UpdateUserResponse>.ValidationError("Complete all required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

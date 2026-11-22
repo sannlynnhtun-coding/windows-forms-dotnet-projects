@@ -11,13 +11,17 @@ public partial class frmReports
 {
     private void Button1_Click(object sender, EventArgs e)
     {
-        #region Button1 Click
+        #region Prepare result
 
         var result = services.GetRequiredService<GetStudentsByGenderReportService>().Execute(
             new(
             cboLevel.Text,
             cbosy.Text,
             cbo_section.Text));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             Render(result.Data.Table, "studentbygender");

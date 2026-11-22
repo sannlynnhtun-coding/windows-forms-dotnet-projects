@@ -9,10 +9,14 @@ public sealed class DeleteGroupService(IDatabaseConnections connections)
 {
     public Result<DeleteGroupResponse> Execute(DeleteGroupRequest request)
     {
-        #region Delete Group
+        #region Validate input
 
         if (!int.TryParse(request.GROUPID, out var valueGROUPID))
             return Result<DeleteGroupResponse>.ValidationError("Enter a valid groupid.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

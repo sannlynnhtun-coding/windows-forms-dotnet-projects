@@ -13,12 +13,16 @@ namespace RealEstateManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -284,13 +288,9 @@ namespace RealEstateManagementSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.btn_new);
-
             this.GroupBox2.Controls.Add(this.btn_delete);
-
             this.GroupBox2.Controls.Add(this.btn_save);
-
             this.GroupBox2.Controls.Add(this.btn_close);
-
             this.GroupBox2.Controls.Add(this.btn_update);
 
             this.GroupBox2.Location = new System.Drawing.Point(919, 192);
@@ -408,43 +408,24 @@ namespace RealEstateManagementSystem
             this.ClientSize = new System.Drawing.Size(1100, 561);
 
             this.Controls.Add(this.GroupBox2);
-
             this.Controls.Add(this.cmbUnit);
-
             this.Controls.Add(this.txtAmount);
-
             this.Controls.Add(this.txtRate);
-
             this.Controls.Add(this.textBox2);
-
             this.Controls.Add(this.textBox1);
-
             this.Controls.Add(this.txtChequeno);
-
             this.Controls.Add(this.label7);
-
             this.Controls.Add(this.label5);
-
             this.Controls.Add(this.label4);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.txtInvoiceNo);
-
             this.Controls.Add(this.label6);
-
             this.Controls.Add(this.dgvinstallment);
-
             this.Controls.Add(this.label17);
-
             this.Controls.Add(this.dtpDate);
-
             this.Controls.Add(this.cmbCustomer);
-
             this.Controls.Add(this.lblCompanyName);
 
             this.Name = "ELECTRICINVOICE";

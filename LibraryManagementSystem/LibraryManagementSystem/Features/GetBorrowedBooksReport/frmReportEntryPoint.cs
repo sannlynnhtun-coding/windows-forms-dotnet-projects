@@ -11,9 +11,13 @@ public partial class frmReport
 {
     private void ShowBorrowedReport(string period)
     {
-        #region Show Borrowed Report
+        #region Prepare result
 
         var result = borrowed.Execute(new(period, dtp_strtDate.Value.Date, dtp_endDate.Value.Date));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             Render(result.Data.Table, result.Data.TemplateName);

@@ -24,7 +24,6 @@ public sealed class GetQuickReceiptReportService(IDatabaseConnections connection
                     connection,
                     "SELECT * FROM LedgerPosting WHERE LEDGERPOSTINGID=@id",
                     ("@id", request.PostingId));
-
                 table.TableName = "LedgerPosting";
 
                 data.Tables.Add(table);
@@ -32,7 +31,6 @@ public sealed class GetQuickReceiptReportService(IDatabaseConnections connection
 
             {
                 var table = Sql.Read(connection, "SELECT * FROM Company", ("@id", request.PostingId));
-
                 table.TableName = "Company";
 
                 data.Tables.Add(table);

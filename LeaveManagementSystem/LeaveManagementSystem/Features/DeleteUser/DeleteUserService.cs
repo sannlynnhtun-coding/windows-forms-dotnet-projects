@@ -10,10 +10,14 @@ public sealed class DeleteUserService(IDatabaseConnections connections)
 {
     public Result<DeleteUserResponse> Execute(DeleteUserRequest request)
     {
-        #region Delete User
+        #region Validate input
 
         if (!int.TryParse(request.Id, out int id) || id <= 0)
             return Result<DeleteUserResponse>.InvalidDataError("Select a user.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

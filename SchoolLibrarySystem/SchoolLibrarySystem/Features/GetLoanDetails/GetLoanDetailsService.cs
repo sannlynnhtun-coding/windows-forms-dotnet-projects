@@ -11,10 +11,14 @@ public sealed class GetLoanDetailsService(IDatabaseConnections connections)
 {
     public Result<GetLoanDetailsResponse> Execute(GetLoanDetailsRequest request)
     {
-        #region Get Loan Details
+        #region Validate input
 
         if (request.LoanId.IsNullOrEmpty())
             return Result<GetLoanDetailsResponse>.NotFoundError("Record not found.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

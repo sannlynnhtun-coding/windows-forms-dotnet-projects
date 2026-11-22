@@ -13,12 +13,16 @@ namespace MemberManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -293,33 +297,19 @@ namespace MemberManagementSystem
             this.ClientSize = new System.Drawing.Size(677, 434);
 
             this.Controls.Add(this.cbox_gender);
-
             this.Controls.Add(this.label5);
-
             this.Controls.Add(this.txt_age);
-
             this.Controls.Add(this.label4);
-
             this.Controls.Add(this.btn_clear);
-
             this.Controls.Add(this.btn_delete);
-
             this.Controls.Add(this.btn_update);
-
             this.Controls.Add(this.txt_address);
-
             this.Controls.Add(this.label3);
-
             this.Controls.Add(this.txt_lastname);
-
             this.Controls.Add(this.label2);
-
             this.Controls.Add(this.txt_firstname);
-
             this.Controls.Add(this.label1);
-
             this.Controls.Add(this.dataGridView1);
-
             this.Controls.Add(this.btn_add);
 
             this.Margin = new System.Windows.Forms.Padding(2);

@@ -10,9 +10,13 @@ public partial class frm_Payroll
 {
     private void RefreshPayrollNumber()
     {
-        #region Refresh Payroll Number
+        #region Prepare number
 
         var number = nextNumber.Execute(new());
+
+        #endregion
+
+        #region Process conditional steps
 
         if (number.IsSuccess)
             txttrancode.Text = number.Data.TransactionId;

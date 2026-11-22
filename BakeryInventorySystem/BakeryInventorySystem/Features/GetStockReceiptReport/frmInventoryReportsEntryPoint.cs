@@ -12,7 +12,7 @@ public partial class frmInventoryReports
 {
     private void LoadReceipts()
     {
-        #region Load Receipts
+        #region Prepare result
 
         var result = services.GetRequiredService<GetStockReceiptReportService>().Execute(
             new(
@@ -21,6 +21,10 @@ public partial class frmInventoryReports
             txtSearch.Text,
             dtpFrom.Value,
             dtpTo.Value));
+
+        #endregion
+
+        #region Process conditional steps
 
         if (result.IsSuccess)
             Display(result.Data.Table, result.Data.Template);

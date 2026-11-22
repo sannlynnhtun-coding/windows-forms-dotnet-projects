@@ -9,10 +9,14 @@ public sealed class DeleteTaxService(IDatabaseConnections connections)
 {
     public Result<DeleteTaxResponse> Execute(DeleteTaxRequest request)
     {
-        #region Delete Tax
+        #region Validate input
 
         if (!int.TryParse(request.TAXID, out var valueTAXID))
             return Result<DeleteTaxResponse>.ValidationError("Enter a valid taxid.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {

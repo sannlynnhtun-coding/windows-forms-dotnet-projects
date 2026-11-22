@@ -13,12 +13,16 @@ namespace EnrollmentSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -188,13 +192,9 @@ namespace EnrollmentSystem
             // GroupBox2
             // 
             this.GroupBox2.Controls.Add(this.Label4);
-
             this.GroupBox2.Controls.Add(this.ComboBox1);
-
             this.GroupBox2.Controls.Add(this.Label5);
-
             this.GroupBox2.Controls.Add(this.ComboBox2);
-
             this.GroupBox2.Controls.Add(this.Button3);
 
             this.GroupBox2.Location = new System.Drawing.Point(318, 205);
@@ -228,17 +228,11 @@ namespace EnrollmentSystem
             // GroupBox1
             // 
             this.GroupBox1.Controls.Add(this.Label6);
-
             this.GroupBox1.Controls.Add(this.cbo_section);
-
             this.GroupBox1.Controls.Add(this.Label3);
-
             this.GroupBox1.Controls.Add(this.cbosy);
-
             this.GroupBox1.Controls.Add(this.Label2);
-
             this.GroupBox1.Controls.Add(this.cboLevel);
-
             this.GroupBox1.Controls.Add(this.Button1);
 
             this.GroupBox1.Location = new System.Drawing.Point(11, 11);
@@ -294,7 +288,6 @@ namespace EnrollmentSystem
             this.Panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
 
             this.Panel1.Controls.Add(this.GroupBox1);
-
             this.Panel1.Controls.Add(this.Button2);
 
             this.Panel1.Dock = System.Windows.Forms.DockStyle.Left;
@@ -322,15 +315,10 @@ namespace EnrollmentSystem
             this.ClientSize = new System.Drawing.Size(792, 507);
 
             this.Controls.Add(this.crystalReportViewer1);
-
             this.Controls.Add(this.Label1);
-
             this.Controls.Add(this.txtsearchid);
-
             this.Controls.Add(this.GroupBox2);
-
             this.Controls.Add(this.btnstudecopy);
-
             this.Controls.Add(this.Panel1);
 
             this.Name = "frmReports";

@@ -1438,9 +1438,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.PlotSellRowChanged != null))
                 {
@@ -1454,9 +1458,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.PlotSellRowChanging != null))
                 {
@@ -1470,9 +1478,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.PlotSellRowDeleted != null))
                 {
@@ -1486,9 +1498,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.PlotSellRowDeleting != null))
                 {
@@ -1962,9 +1978,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.InstallmentRowChanged != null))
                 {
@@ -1978,9 +1998,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.InstallmentRowChanging != null))
                 {
@@ -1996,9 +2020,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.InstallmentRowDeleted != null))
                 {
@@ -2012,9 +2040,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.InstallmentRowDeleting != null))
                 {
@@ -2653,9 +2685,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.CompanyRowChanged != null))
                 {
@@ -2669,9 +2705,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.CompanyRowChanging != null))
                 {
@@ -2685,9 +2725,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.CompanyRowDeleted != null))
                 {
@@ -2701,9 +2745,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.CompanyRowDeleting != null))
                 {
@@ -3394,9 +3442,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.ReceiptRowChanged != null))
                 {
@@ -3410,9 +3462,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.ReceiptRowChanging != null))
                 {
@@ -3426,9 +3482,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.ReceiptRowDeleted != null))
                 {
@@ -3442,9 +3502,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.ReceiptRowDeleting != null))
                 {
@@ -3820,7 +3884,7 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             internal void InitVars()
             {
-                #region Init Vars
+                #region Configure this
 
                 this.columnPLOTNO = base.Columns["PLOTNO"];
                 this.columnSURVEYNO = base.Columns["SURVEYNO"];
@@ -3890,9 +3954,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.PlotdetailRowChanged != null))
                 {
@@ -3906,9 +3974,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.PlotdetailRowChanging != null))
                 {
@@ -3922,9 +3994,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.PlotdetailRowDeleted != null))
                 {
@@ -3938,9 +4014,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.PlotdetailRowDeleting != null))
                 {
@@ -4847,9 +4927,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.SaleMasterRowChanged != null))
                 {
@@ -4863,9 +4947,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.SaleMasterRowChanging != null))
                 {
@@ -4879,9 +4967,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.SaleMasterRowDeleted != null))
                 {
@@ -4895,9 +4987,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.SaleMasterRowDeleting != null))
                 {
@@ -5939,9 +6035,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.SaleDetailRowChanged != null))
                 {
@@ -5955,9 +6055,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.SaleDetailRowChanging != null))
                 {
@@ -5971,9 +6075,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.SaleDetailRowDeleted != null))
                 {
@@ -5987,9 +6095,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.SaleDetailRowDeleting != null))
                 {
@@ -6734,9 +6846,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanged(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changed
+                #region On row changed
 
                 base.OnRowChanged(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.LedgerPostingRowChanged != null))
                 {
@@ -6754,9 +6870,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowChanging(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Changing
+                #region On row changing
 
                 base.OnRowChanging(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.LedgerPostingRowChanging != null))
                 {
@@ -6774,9 +6894,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleted(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleted
+                #region On row deleted
 
                 base.OnRowDeleted(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.LedgerPostingRowDeleted != null))
                 {
@@ -6794,9 +6918,13 @@ namespace RealEstateManagementSystem
             [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             protected override void OnRowDeleting(global::System.Data.DataRowChangeEventArgs e)
             {
-                #region On Row Deleting
+                #region On row deleting
 
                 base.OnRowDeleting(e);
+
+                #endregion
+
+                #region Process conditional steps
 
                 if ((this.LedgerPostingRowDeleting != null))
                 {

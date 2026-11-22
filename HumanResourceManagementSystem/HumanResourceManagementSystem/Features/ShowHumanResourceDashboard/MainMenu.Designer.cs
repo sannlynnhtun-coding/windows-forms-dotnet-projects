@@ -13,12 +13,16 @@ namespace HumanResourceManagementSystem
         /// <param name = "disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            #region Dispose
+            #region Process conditional steps
 
             if (disposing && (components != null))
             {
                 components.Dispose();
             }
+
+            #endregion
+
+            #region Dispose base
 
             base.Dispose(disposing);
 
@@ -362,13 +366,9 @@ namespace HumanResourceManagementSystem
             this.ClientSize = new System.Drawing.Size(758, 675);
 
             this.Controls.Add(this.flowLayoutPanel1);
-
             this.Controls.Add(this.lblLEFT_LEFT_02);
-
             this.Controls.Add(this.panelBOTTOM);
-
             this.Controls.Add(this.panelTOP);
-
             this.Controls.Add(this.menuStrip1);
 
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));

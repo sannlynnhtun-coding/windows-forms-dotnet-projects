@@ -11,10 +11,14 @@ public sealed class DeleteDepartmentService(IDatabaseConnections connections)
 {
     public Result<DeleteDepartmentResponse> Execute(DeleteDepartmentRequest request)
     {
-        #region Delete Department
+        #region Validate input
 
         if (request.DEPID.IsNullOrEmpty())
             return Result<DeleteDepartmentResponse>.ValidationError("Complete the required fields.");
+
+        #endregion
+
+        #region Execute operation and handle failures
 
         try
         {
