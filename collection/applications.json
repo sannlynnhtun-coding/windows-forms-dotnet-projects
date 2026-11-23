@@ -219,14 +219,16 @@
       "categoryId": 1,
       "milestone": "M1",
       "plannedHost": "BusinessPracticeSystem",
-      "implementedHost": null,
+      "implementedHost": "BusinessPracticeSystem",
       "workflow": "StationeryStock",
       "entryAction": "ShowStationeryStock",
-      "projectPath": null,
-      "instructionsPath": null,
-      "status": "Planned",
+      "projectPath": "BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj",
+      "instructionsPath": "BusinessPracticeSystem/docs/14-StationeryStock.md",
+      "status": "In progress",
       "blockedReason": null,
-      "evidencePaths": [],
+      "evidencePaths": [
+        "collection/evidence/14.md"
+      ],
       "reuseReference": "R3"
     },
     {

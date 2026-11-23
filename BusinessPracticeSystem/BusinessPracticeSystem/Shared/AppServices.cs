@@ -1,3 +1,4 @@
+using BusinessPracticeSystem.Features.Business.StationeryStock;
 using BusinessPracticeSystem.Features.Business.BookstoreSales;
 using BusinessPracticeSystem.Features.Business.HardwareBilling;
 using BusinessPracticeSystem.Features.Catalog.PartyMaintenance;
@@ -39,6 +40,18 @@ public static class AppServices
         services.AddSingleton<CatalogCapability>();
 
         services.AddSingleton<PracticeNavigation>();
+
+        services.AddStationeryStockScreen();
+
+        services.AddShowStationeryStockFeature();
+
+        services.AddSetStationeryReorderLevelFeature();
+
+        services.AddReceiveStationeryStockFeature();
+
+        services.AddIssueStationeryStockFeature();
+
+        services.AddGetStationeryLowStockFeature();
 
         services.AddBookstoreSalesScreen();
 

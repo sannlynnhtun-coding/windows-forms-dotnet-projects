@@ -92,6 +92,28 @@
           "quantity": 4
         }
       ]
+    },
+    "14": {
+      "products": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "sku": "PENCIL",
+          "name": "Fictional pencils",
+          "unit": "piece",
+          "price": 1,
+          "quantity": 5,
+          "reorderLevel": null
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "sku": "RULER",
+          "name": "Fictional ruler",
+          "unit": "piece",
+          "price": 2,
+          "quantity": 8,
+          "reorderLevel": null
+        }
+      ]
     }
   },
   "laterTitleFixtures": "Added only when their workflows are implemented"

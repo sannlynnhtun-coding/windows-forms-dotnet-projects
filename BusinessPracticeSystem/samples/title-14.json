@@ -1,0 +1,39 @@
+{
+  "fixtureVersion": 1,
+  "title": 14,
+  "scope": "title-14/practice",
+  "products": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "sku": "PENCIL",
+      "name": "Fictional pencils",
+      "unit": "piece",
+      "price": 1,
+      "quantity": 5,
+      "reorderLevel": null
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "sku": "RULER",
+      "name": "Fictional ruler",
+      "unit": "piece",
+      "price": 2,
+      "quantity": 8,
+      "reorderLevel": null
+    }
+  ],
+  "walkthrough": {
+    "sku": "PENCIL",
+    "setReorderLevel": 4,
+    "issue": 2,
+    "afterIssue": {
+      "onHand": 3,
+      "lowStock": true
+    },
+    "receive": 2,
+    "afterReceive": {
+      "onHand": 5,
+      "lowStock": false
+    }
+  }
+}

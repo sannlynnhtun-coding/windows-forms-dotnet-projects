@@ -19,7 +19,7 @@ Generated from applications.json. Planned titles are not launchable applications
 | 11 | Mobile Shop Inventory & IMEI Tracker | Planned | Planned: BusinessPracticeSystem |
 | 12 | Bookstore Management System | In progress | [BusinessPracticeSystem](../BusinessPracticeSystem/docs/12-BookstoreSales.md) |
 | 13 | Jewelry Shop Billing & Gold Rate App | Planned | Planned: BusinessPracticeSystem |
-| 14 | Stationery Store Inventory System | Planned | Planned: BusinessPracticeSystem |
+| 14 | Stationery Store Inventory System | In progress | [BusinessPracticeSystem](../BusinessPracticeSystem/docs/14-StationeryStock.md) |
 | 15 | Automobile Spare Parts Management | Planned | Planned: BusinessPracticeSystem |
 | 16 | Grocery Store Barcode Scanner App | Planned | Planned: BusinessPracticeSystem |
 | 17 | E-Commerce Order Fulfillment Desktop App | Planned | Planned: BusinessPracticeSystem |

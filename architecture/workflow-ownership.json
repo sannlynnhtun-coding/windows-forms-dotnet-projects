@@ -5915,6 +5915,61 @@
           "registration": "AddShowHardwareBillingFeature"
         },
         {
+          "action": "GetStationeryLowStock",
+          "group": "Business",
+          "workflow": "StationeryStock",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.StationeryStock",
+          "directory": "Features/Business/StationeryStock",
+          "serviceType": "BusinessPracticeSystem.Features.Business.StationeryStock.StationeryStockGetStationeryLowStockService",
+          "entryMethod": "GetStationeryLowStock",
+          "registration": "AddGetStationeryLowStockFeature"
+        },
+        {
+          "action": "IssueStationeryStock",
+          "group": "Business",
+          "workflow": "StationeryStock",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.StationeryStock",
+          "directory": "Features/Business/StationeryStock",
+          "serviceType": "BusinessPracticeSystem.Features.Business.StationeryStock.StationeryStockIssueStationeryStockService",
+          "entryMethod": "IssueStationeryStock",
+          "registration": "AddIssueStationeryStockFeature"
+        },
+        {
+          "action": "ReceiveStationeryStock",
+          "group": "Business",
+          "workflow": "StationeryStock",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.StationeryStock",
+          "directory": "Features/Business/StationeryStock",
+          "serviceType": "BusinessPracticeSystem.Features.Business.StationeryStock.StationeryStockReceiveStationeryStockService",
+          "entryMethod": "ReceiveStationeryStock",
+          "registration": "AddReceiveStationeryStockFeature"
+        },
+        {
+          "action": "SetStationeryReorderLevel",
+          "group": "Business",
+          "workflow": "StationeryStock",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.StationeryStock",
+          "directory": "Features/Business/StationeryStock",
+          "serviceType": "BusinessPracticeSystem.Features.Business.StationeryStock.StationeryStockSetStationeryReorderLevelService",
+          "entryMethod": "SetStationeryReorderLevel",
+          "registration": "AddSetStationeryReorderLevelFeature"
+        },
+        {
+          "action": "ShowStationeryStock",
+          "group": "Business",
+          "workflow": "StationeryStock",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.StationeryStock",
+          "directory": "Features/Business/StationeryStock",
+          "serviceType": "BusinessPracticeSystem.Features.Business.StationeryStock.StationeryStockShowStationeryStockService",
+          "entryMethod": "ShowStationeryStock",
+          "registration": "AddShowStationeryStockFeature"
+        },
+        {
           "action": "CompleteSupermarketSale",
           "group": "Business",
           "workflow": "SupermarketCheckout",
@@ -6056,6 +6111,10 @@
           "directory": "Features/Business/HardwareBilling",
           "namespace": "BusinessPracticeSystem.Features.Business.HardwareBilling"
         },
+        "StationeryStockForm": {
+          "directory": "Features/Business/StationeryStock",
+          "namespace": "BusinessPracticeSystem.Features.Business.StationeryStock"
+        },
         "SupermarketCheckoutForm": {
           "directory": "Features/Business/SupermarketCheckout",
           "namespace": "BusinessPracticeSystem.Features.Business.SupermarketCheckout"
@@ -6091,6 +6150,12 @@
           "file": "Features/Business/HardwareBilling/HardwareBillingScreenRegistration.cs",
           "method": "AddHardwareBillingScreen",
           "beforeAction": "ShowHardwareBilling"
+        },
+        {
+          "form": "StationeryStockForm",
+          "file": "Features/Business/StationeryStock/StationeryStockScreenRegistration.cs",
+          "method": "AddStationeryStockScreen",
+          "beforeAction": "ShowStationeryStock"
         },
         {
           "form": "SupermarketCheckoutForm",
