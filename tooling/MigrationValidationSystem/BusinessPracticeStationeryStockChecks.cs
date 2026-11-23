@@ -105,8 +105,8 @@ internal static class BusinessPracticeStationeryStockChecks
         using (var c = database.Open())
         {
             BusinessPracticeFixture.Require(stock.Balance(c,null,new(scope,id)) == 6000, "Recovered receipt did not double-post stock");
-            c.Apply(null,"INSERT INTO FulfillmentOrder(ScopeId,StoreId,ExternalOrderId,SourceHash,LinesJson,State,Revision) VALUES(@s,'TEST','ORDER','hash','[]','Imported',1)",("@s",scope));
-            c.Apply(null,"INSERT INTO Reservation(ScopeId,ReservationId,StoreId,ExternalOrderId,ProductId,QuantityScaled,State) VALUES(@s,'reservation','TEST','ORDER',@p,2000,'Active')",("@s",scope),("@p",id));
+            c.Apply(null,"INSERT INTO FulfillmentOrder(ScopeId,ExternalStore,ExternalOrderId,SourceHash,LinesJson,State,Revision) VALUES(@s,'TEST','ORDER','hash','[]','Imported',1)",("@s",scope));
+            c.Apply(null,"INSERT INTO Reservation(ScopeId,ReservationId,ExternalStore,ExternalOrderId,ProductId,QuantityScaled,State) VALUES(@s,'reservation','TEST','ORDER',@p,2000,'Active')",("@s",scope),("@p",id));
         }
         BusinessPracticeFixture.Require(Low().Data.Products.Count == 1 && Low().Data.Products[0].OnHand == 6m && Low().Data.Products[0].Available == 4m, "Reserved copies reduce available quantity for low stock");
         BusinessPracticeFixture.Require(Call(set,"SetStationeryReorderLevel",Threshold(0,3)).IsSuccess && Low().Data.Products.Count == 0, "Zero threshold is allowed and does not flag nonnegative availability");
