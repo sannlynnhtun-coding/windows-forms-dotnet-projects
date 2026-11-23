@@ -7,21 +7,31 @@ using Shared;
 
 namespace BusinessPracticeSystem.Features.Business.StationeryStock;
 
-public sealed class StationeryStockGetStationeryLowStockService(PracticeDatabase database, CatalogCapability catalog, StockCapability stock)
+public sealed class StationeryStockGetStationeryLowStockService(
+    PracticeDatabase database,
+    CatalogCapability catalog,
+    StockCapability stock)
 {
-    public Result<GetStationeryLowStockResponse> GetStationeryLowStock(GetStationeryLowStockRequest request, CancellationToken cancellationToken = default)
+    public Result<GetStationeryLowStockResponse> GetStationeryLowStock(
+        GetStationeryLowStockRequest request,
+        CancellationToken cancellationToken = default)
     {
         #region Complete the GetStationeryLowStock action
 
         if (request.ScopeId != database.Context.Scope(14))
             return Result<GetStationeryLowStockResponse>.InvalidDataError("Choose the stationery practice title.");
 
-        return database.Read(connection =>
+        return database.Read(
+            connection =>
         {
             var rows = StationeryPolicy.Read(connection, request.ScopeId, "", catalog, stock, cancellationToken);
 
-            return Result<GetStationeryLowStockResponse>.Success(new(rows.Where(row => row.LowStock).ToList().AsReadOnly()), "Stationery stock loaded.");
-        }, cancellationToken);
+            return Result<GetStationeryLowStockResponse>.Success(
+                new(
+                rows.Where(row => row.LowStock).ToList().AsReadOnly()),
+                "Stationery stock loaded.");
+        },
+            cancellationToken);
 
         #endregion
     }
