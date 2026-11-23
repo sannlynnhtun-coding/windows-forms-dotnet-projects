@@ -1,0 +1,53 @@
+{
+  "fixtureVersion": 1,
+  "title": 12,
+  "scope": "title-12/practice",
+  "products": [
+    {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "sku": "BOOK-A",
+      "title": "Fictional Atlas",
+      "author": "Ada Example",
+      "isbn": null,
+      "publisher": null,
+      "unit": "copy",
+      "price": 2.5,
+      "quantity": 5
+    },
+    {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "sku": "BOOK-B",
+      "title": "Fictional Stories",
+      "author": "Bo Example",
+      "isbn": "PRACTICE-002",
+      "publisher": "Example Press",
+      "unit": "copy",
+      "price": 3,
+      "quantity": 4
+    }
+  ],
+  "walkthrough": {
+    "receive": {
+      "sku": "BOOK-A",
+      "quantity": 2
+    },
+    "lines": [
+      {
+        "sku": "BOOK-A",
+        "quantity": 2
+      },
+      {
+        "sku": "BOOK-B",
+        "quantity": 1
+      }
+    ],
+    "tax": 0,
+    "tender": 10,
+    "total": 8,
+    "change": 2,
+    "remaining": {
+      "BOOK-A": 5,
+      "BOOK-B": 3
+    }
+  }
+}

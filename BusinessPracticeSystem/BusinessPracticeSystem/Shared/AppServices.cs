@@ -1,3 +1,4 @@
+using BusinessPracticeSystem.Features.Business.BookstoreSales;
 using BusinessPracticeSystem.Features.Business.HardwareBilling;
 using BusinessPracticeSystem.Features.Catalog.PartyMaintenance;
 using BusinessPracticeSystem.Features.Business.SupermarketCheckout;
@@ -38,6 +39,18 @@ public static class AppServices
         services.AddSingleton<CatalogCapability>();
 
         services.AddSingleton<PracticeNavigation>();
+
+        services.AddBookstoreSalesScreen();
+
+        services.AddShowBookstoreSalesFeature();
+
+        services.AddSaveBookstoreBookFeature();
+
+        services.AddReceiveBookstoreStockFeature();
+
+        services.AddCompleteBookstoreSaleFeature();
+
+        services.AddGetBookstoreSalesFeature();
 
         services.AddHardwareBillingScreen();
 

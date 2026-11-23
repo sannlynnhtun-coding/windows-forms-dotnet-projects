@@ -185,14 +185,16 @@
       "categoryId": 1,
       "milestone": "M1",
       "plannedHost": "BusinessPracticeSystem",
-      "implementedHost": null,
+      "implementedHost": "BusinessPracticeSystem",
       "workflow": "BookstoreSales",
       "entryAction": "ShowBookstoreSales",
-      "projectPath": null,
-      "instructionsPath": null,
-      "status": "Planned",
+      "projectPath": "BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj",
+      "instructionsPath": "BusinessPracticeSystem/docs/12-BookstoreSales.md",
+      "status": "In progress",
       "blockedReason": null,
-      "evidencePaths": [],
+      "evidencePaths": [
+        "collection/evidence/12.md"
+      ],
       "reuseReference": null
     },
     {

@@ -1,10 +1,10 @@
 # Business Practice System
 
-The title 1 MVP is runnable: supermarket catalog, cart/payment, immutable saved receipts, retry/rollback recovery, and marked synthetic workspace creation/reset. It uses an independent SQLite store. Original applications, providers and schemas remain unchanged. Hardware billing (title 10) is also implemented with measured and whole units. The other titles remain planned until their workflow tasks are implemented.
+The title 1 MVP is runnable: supermarket catalog, cart/payment, immutable saved receipts, retry/rollback recovery, and marked synthetic workspace creation/reset. It uses an independent SQLite store. Original applications, providers and schemas remain unchanged. Hardware billing (title 10) is also implemented with measured and whole units. Bookstore management (title 12) adds book metadata, receiving, checkout and dated sales history. The other titles remain planned until their workflow tasks are implemented.
 
 Requires Windows x64 and .NET 10 SDK/Desktop Runtime; initial NuGet restore needs network access. No MySQL, SQL Server, ACE, Crystal runtime or paid service is needed by the new host.
 
-See [hardware setup and walkthrough](docs/10-HardwareBilling.md), [title 1 setup and walkthrough](docs/01-supermarket.md), the [collection index](../collection/README.md), and [recorded MVP evidence](../collection/evidence/01.md).
+See [bookstore setup and walkthrough](docs/12-BookstoreSales.md), [hardware setup and walkthrough](docs/10-HardwareBilling.md), [title 1 setup and walkthrough](docs/01-supermarket.md), the [collection index](../collection/README.md), and [recorded MVP evidence](../collection/evidence/01.md).
 
 ```powershell
 dotnet run --project BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj -c Release

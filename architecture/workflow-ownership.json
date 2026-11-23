@@ -5838,6 +5838,61 @@
       "project": "BusinessPracticeSystem/BusinessPracticeSystem/BusinessPracticeSystem.csproj",
       "actions": [
         {
+          "action": "CompleteBookstoreSale",
+          "group": "Business",
+          "workflow": "BookstoreSales",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.BookstoreSales",
+          "directory": "Features/Business/BookstoreSales",
+          "serviceType": "BusinessPracticeSystem.Features.Business.BookstoreSales.BookstoreSalesCompleteBookstoreSaleService",
+          "entryMethod": "CompleteBookstoreSale",
+          "registration": "AddCompleteBookstoreSaleFeature"
+        },
+        {
+          "action": "GetBookstoreSales",
+          "group": "Business",
+          "workflow": "BookstoreSales",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.BookstoreSales",
+          "directory": "Features/Business/BookstoreSales",
+          "serviceType": "BusinessPracticeSystem.Features.Business.BookstoreSales.BookstoreSalesGetBookstoreSalesService",
+          "entryMethod": "GetBookstoreSales",
+          "registration": "AddGetBookstoreSalesFeature"
+        },
+        {
+          "action": "ReceiveBookstoreStock",
+          "group": "Business",
+          "workflow": "BookstoreSales",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.BookstoreSales",
+          "directory": "Features/Business/BookstoreSales",
+          "serviceType": "BusinessPracticeSystem.Features.Business.BookstoreSales.BookstoreSalesReceiveBookstoreStockService",
+          "entryMethod": "ReceiveBookstoreStock",
+          "registration": "AddReceiveBookstoreStockFeature"
+        },
+        {
+          "action": "SaveBookstoreBook",
+          "group": "Business",
+          "workflow": "BookstoreSales",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.BookstoreSales",
+          "directory": "Features/Business/BookstoreSales",
+          "serviceType": "BusinessPracticeSystem.Features.Business.BookstoreSales.BookstoreSalesSaveBookstoreBookService",
+          "entryMethod": "SaveBookstoreBook",
+          "registration": "AddSaveBookstoreBookFeature"
+        },
+        {
+          "action": "ShowBookstoreSales",
+          "group": "Business",
+          "workflow": "BookstoreSales",
+          "kind": "workflow",
+          "namespace": "BusinessPracticeSystem.Features.Business.BookstoreSales",
+          "directory": "Features/Business/BookstoreSales",
+          "serviceType": "BusinessPracticeSystem.Features.Business.BookstoreSales.BookstoreSalesShowBookstoreSalesService",
+          "entryMethod": "ShowBookstoreSales",
+          "registration": "AddShowBookstoreSalesFeature"
+        },
+        {
           "action": "CompleteHardwareSale",
           "group": "Business",
           "workflow": "HardwareBilling",
@@ -5993,6 +6048,10 @@
         }
       ],
       "forms": {
+        "BookstoreSalesForm": {
+          "directory": "Features/Business/BookstoreSales",
+          "namespace": "BusinessPracticeSystem.Features.Business.BookstoreSales"
+        },
         "HardwareBillingForm": {
           "directory": "Features/Business/HardwareBilling",
           "namespace": "BusinessPracticeSystem.Features.Business.HardwareBilling"
@@ -6021,6 +6080,12 @@
       "resourceIdentities": [],
       "domainPolicyOwners": [],
       "screenRegistrations": [
+        {
+          "form": "BookstoreSalesForm",
+          "file": "Features/Business/BookstoreSales/BookstoreSalesScreenRegistration.cs",
+          "method": "AddBookstoreSalesScreen",
+          "beforeAction": "ShowBookstoreSales"
+        },
         {
           "form": "HardwareBillingForm",
           "file": "Features/Business/HardwareBilling/HardwareBillingScreenRegistration.cs",

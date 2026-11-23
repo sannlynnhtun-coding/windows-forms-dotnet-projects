@@ -84,6 +84,33 @@ public sealed class PracticeFixtures(PracticeDatabase database, PracticeSchema s
                 30000,
                 5000);
 
+            var bookstore = database.Context.Scope(12);
+
+            SeedProduct(connection, transaction, bookstore, ProductA, "BOOK-A", "Fictional Atlas", "copy", 25000, 5000);
+
+            SeedProduct(
+                connection,
+                transaction,
+                bookstore,
+                ProductB,
+                "BOOK-B",
+                "Fictional Stories",
+                "copy",
+                30000,
+                4000);
+
+            connection.Apply(
+                transaction,
+                "INSERT INTO BookMetadata VALUES(@s,@p,NULL,'Fictional Atlas','Ada Example',NULL)",
+                ("@s", bookstore),
+                ("@p", ProductA));
+
+            connection.Apply(
+                transaction,
+                "INSERT INTO BookMetadata VALUES(@s,@p,'PRACTICE-002','Fictional Stories','Bo Example','Example Press')",
+                ("@s", bookstore),
+                ("@p", ProductB));
+
             cancellationToken.ThrowIfCancellationRequested();
 
             database.Checkpoint?.Invoke("BeforeSeedCommit");
@@ -91,7 +118,7 @@ public sealed class PracticeFixtures(PracticeDatabase database, PracticeSchema s
             transaction.Commit();
 
             return Result<PracticeWorkspace>.Success(
-                new(database.Context.Workspace, database.Paths.DirectoryPath, 1, 4),
+                new(database.Context.Workspace, database.Paths.DirectoryPath, 1, 6),
                 "Synthetic practice workspace created.");
         }
         catch (OperationCanceledException)

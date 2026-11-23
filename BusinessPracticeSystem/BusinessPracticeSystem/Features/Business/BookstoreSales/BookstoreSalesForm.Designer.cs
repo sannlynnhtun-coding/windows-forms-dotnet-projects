@@ -194,7 +194,7 @@ public sealed partial class BookstoreSalesForm
             RowCount = 11
         };
 
-        editor.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 112));
+        editor.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
         editor.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 
         sku.Name = "bookSku";

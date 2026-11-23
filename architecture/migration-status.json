@@ -318,6 +318,7 @@
     {
       "application": "BusinessPracticeSystem",
       "features": [
+        "Features/Business/BookstoreSales",
         "Features/Business/HardwareBilling",
         "Features/Business/SupermarketCheckout",
         "Features/Catalog/CatalogMaintenance",
@@ -325,7 +326,7 @@
         "Features/Home/CollectionHome",
         "Features/Practice/PracticeSetup"
       ],
-      "actionCount": 14,
+      "actionCount": 19,
       "sharedCapabilities": [],
       "resultContract": "BusinessPracticeSystem/BusinessPracticeSystem/Shared/Result.cs",
       "explicitCompositionRoot": "BusinessPracticeSystem/BusinessPracticeSystem/Shared/AppServices.cs",

@@ -88,7 +88,7 @@ public sealed partial class BookstoreSalesForm : Form
         {
             if (selectedId is null)
             {
-                status.Text = "Select a saved book before receiving copies.";
+                status.Text = "Choose a saved book before receiving copies.";
 
                 return;
             }
