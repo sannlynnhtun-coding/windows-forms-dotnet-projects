@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Enrollment.StudentEnrollment;
@@ -25,7 +24,7 @@ public sealed class StudentEnrollmentGetLevelSubjectsService(IDatabaseConnection
 
             return Result<GetLevelSubjectsResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetLevelSubjectsResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Academics.Subjects;
@@ -31,7 +30,7 @@ public sealed class SubjectsUpdateSubjectService(IDatabaseConnections connection
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE subject SET SUBJ_CODE=@code,SUBJ_DESCRIPTION=@description,YR=@level WHERE SUBJ_ID=@id",
                 ("@id", request.Id),
@@ -39,12 +38,12 @@ public sealed class SubjectsUpdateSubjectService(IDatabaseConnections connection
                 ("@description", request.Description),
                 ("@level", request.Level));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateSubjectResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateSubjectResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateSubjectResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Academics.AcademicYears;
@@ -28,26 +27,25 @@ public sealed class AcademicYearsCreateAcademicYearService(IDatabaseConnections 
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            using (var duplicate = connection.CreateSqlCommand(
+            if (connection.ExecuteScalar<int>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM ay WHERE ACADYR=@name",
-                ("@name", request.Name)))
-                if (Convert.ToInt32(duplicate.ExecuteScalar()) > 0)
-                    return Result<CreateAcademicYearResponse>.DuplicateRecordError("This record already exists.");
+                ("@name", request.Name))) > 0)
+                return Result<CreateAcademicYearResponse>.DuplicateRecordError("This record already exists.");
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 transaction,
                 "INSERT INTO ay(ACADYR) VALUES(@name)",
                 ("@name", request.Name));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateAcademicYearResponse>.NotFoundError("Record not found.");
 
             transaction.Commit();
 
             return Result<CreateAcademicYearResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateAcademicYearResponse>.DuplicateRecordError("This record already exists.");
         }

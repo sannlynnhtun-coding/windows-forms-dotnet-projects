@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Students.StudentRecords;
@@ -28,59 +27,51 @@ public sealed class StudentRecordsDeleteStudentService(IDatabaseConnections conn
 
             using var transaction = connection.BeginTransaction();
 
-            using (var remove = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM grades WHERE IDNO=@id",
-                ("@id", request.Id)))
-                remove.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var remove = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM studentsubjects WHERE IDNO=@id",
-                ("@id", request.Id)))
-                remove.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var remove = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblrequirements WHERE IDNO=@id",
-                ("@id", request.Id)))
-                remove.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var remove = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblstuddetails WHERE IDNO=@id",
-                ("@id", request.Id)))
-                remove.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var remove = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblstudsiblings WHERE IDNO=@id",
-                ("@id", request.Id)))
-                remove.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var remove = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblstudupdatelevel WHERE IDNO=@id",
-                ("@id", request.Id)))
-                remove.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var remove = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM schoolyr WHERE IDNO=@id",
-                ("@id", request.Id)))
-                remove.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var remove = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblstudent WHERE IDNO=@id",
-                ("@id", request.Id)))
-                remove.ExecuteNonQuery();
+                ("@id", request.Id)));
 
             transaction.Commit();
 
             return Result<DeleteStudentResponse>.Success(new(), "Student deleted.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteStudentResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Administration.Users;
@@ -32,20 +31,20 @@ public sealed class UsersCreateUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "INSERT INTO useraccounts(ACCOUNT_NAME,ACCOUNT_USERNAME,ACCOUNT_PASSWORD,ACCOUNT_TYPE) VALUES(@name,@username,SHA(@password),@role)",
+                "INSERT INTO useraccounts(ACCOUNT_NAME,ACCOUNT_USERNAME,ACCOUNT_PASSWORD,ACCOUNT_TYPE) VALUES(@name,@username,@password,@role)",
                 ("@name", request.Name),
                 ("@username", request.Username),
-                ("@password", request.Password),
+                ("@password", request.Password.LegacyPasswordHash()),
                 ("@role", request.Role));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateUserResponse>.NotFoundError("Record not found.");
 
             return Result<CreateUserResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateUserResponse>.DuplicateRecordError("This record already exists.");
         }

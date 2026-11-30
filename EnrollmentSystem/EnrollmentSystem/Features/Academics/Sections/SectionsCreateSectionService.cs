@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Academics.Sections;
@@ -30,28 +29,27 @@ public sealed class SectionsCreateSectionService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            using (var duplicate = connection.CreateSqlCommand(
+            if (connection.ExecuteScalar<int>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblsection WHERE SECTION=@name AND LEVEL=@level",
                 ("@name", request.Name),
-                ("@level", request.Level)))
-                if (Convert.ToInt32(duplicate.ExecuteScalar()) > 0)
-                    return Result<CreateSectionResponse>.DuplicateRecordError("This record already exists.");
+                ("@level", request.Level))) > 0)
+                return Result<CreateSectionResponse>.DuplicateRecordError("This record already exists.");
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 transaction,
                 "INSERT INTO tblsection(SECTION,LEVEL) VALUES(@name,@level)",
                 ("@name", request.Name),
                 ("@level", request.Level));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateSectionResponse>.NotFoundError("Record not found.");
 
             transaction.Commit();
 
             return Result<CreateSectionResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateSectionResponse>.DuplicateRecordError("This record already exists.");
         }

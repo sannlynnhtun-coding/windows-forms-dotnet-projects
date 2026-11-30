@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Students.StudentRecords;
@@ -54,7 +53,7 @@ public sealed class StudentRecordsUpdateStudentService(IDatabaseConnections conn
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            using (var student = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblstudent SET FNAME=@first,LNAME=@last,MNAME=@middle,SEX=@gender,BDAY=@birth,BPLACE=@place,AGE=@age,HOME_ADD=@address,GUARDIAN=@guardian,GUARDIAN_ADD=@guardianaddress,GUARDIAN_TEL=@phone,LASTSCHOOLATTEND=@school,HEIGTH=@height,WEIGTH=@weight WHERE IDNO=@id",
                 ("@id", request.Id),
@@ -71,31 +70,28 @@ public sealed class StudentRecordsUpdateStudentService(IDatabaseConnections conn
                 ("@phone", telephone),
                 ("@school", request.LastSchool),
                 ("@height", height),
-                ("@weight", weight)))
-                if (student.ExecuteNonQuery() == 0)
-                    return Result<UpdateStudentResponse>.NotFoundError("Student not found.");
+                ("@weight", weight))) == 0)
+                return Result<UpdateStudentResponse>.NotFoundError("Student not found.");
 
-            using (var remove = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblrequirements WHERE IDNO=@id",
-                ("@id", request.Id)))
-                remove.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var requirements = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO tblrequirements(IDNO,NSO,PICID,REPORTCARD,CERTIFICATE_OF_TRANSFER) VALUES(@id,@birth,@picture,@report,@transfer)",
                 ("@id", request.Id),
                 ("@birth", request.BirthCertificate ? "Yes" : "No"),
                 ("@picture", request.Picture ? "Yes" : "No"),
                 ("@report", request.ReportCard ? "Yes" : "No"),
-                ("@transfer", request.TransferCertificate ? "Yes" : "No")))
-                requirements.ExecuteNonQuery();
+                ("@transfer", request.TransferCertificate ? "Yes" : "No")));
 
             transaction.Commit();
 
             return Result<UpdateStudentResponse>.Success(new(), "Student saved.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateStudentResponse>.DuplicateRecordError("This record already exists.");
         }

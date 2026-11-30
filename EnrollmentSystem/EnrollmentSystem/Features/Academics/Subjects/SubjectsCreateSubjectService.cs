@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Academics.Subjects;
@@ -30,19 +29,19 @@ public sealed class SubjectsCreateSubjectService(IDatabaseConnections connection
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "INSERT INTO subject(SUBJ_CODE,SUBJ_DESCRIPTION,YR) VALUES(@code,@description,@level)",
+                "INSERT INTO subject(SUBJ_CODE,SUBJ_DESCRIPTION,YR,UNIT,AY) VALUES(@code,@description,@level,0,'')",
                 ("@code", request.Code),
                 ("@description", request.Description),
                 ("@level", request.Level));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateSubjectResponse>.NotFoundError("Record not found.");
 
             return Result<CreateSubjectResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateSubjectResponse>.DuplicateRecordError("This record already exists.");
         }

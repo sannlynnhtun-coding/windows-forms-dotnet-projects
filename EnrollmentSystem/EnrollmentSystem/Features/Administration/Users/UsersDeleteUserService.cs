@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Administration.Users;
@@ -26,17 +25,17 @@ public sealed class UsersDeleteUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "DELETE FROM useraccounts WHERE ACCOUNT_ID=@id",
                 ("@id", request.Id));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<DeleteUserResponse>.NotFoundError("Record not found.");
 
             return Result<DeleteUserResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteUserResponse>.DuplicateRecordError("This record already exists.");
         }

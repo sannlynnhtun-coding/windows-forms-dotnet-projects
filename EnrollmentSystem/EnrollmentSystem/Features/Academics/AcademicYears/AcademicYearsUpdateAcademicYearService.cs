@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Academics.AcademicYears;
@@ -29,28 +28,27 @@ public sealed class AcademicYearsUpdateAcademicYearService(IDatabaseConnections 
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            using (var duplicate = connection.CreateSqlCommand(
+            if (connection.ExecuteScalar<int>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM ay WHERE ACADYR=@name AND AY_ID<>@id",
                 ("@id", request.Id),
-                ("@name", request.Name)))
-                if (Convert.ToInt32(duplicate.ExecuteScalar()) > 0)
-                    return Result<UpdateAcademicYearResponse>.DuplicateRecordError("This record already exists.");
+                ("@name", request.Name))) > 0)
+                return Result<UpdateAcademicYearResponse>.DuplicateRecordError("This record already exists.");
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 transaction,
                 "UPDATE ay SET ACADYR=@name WHERE AY_ID=@id",
                 ("@id", request.Id),
                 ("@name", request.Name));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateAcademicYearResponse>.NotFoundError("Record not found.");
 
             transaction.Commit();
 
             return Result<UpdateAcademicYearResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateAcademicYearResponse>.DuplicateRecordError("This record already exists.");
         }

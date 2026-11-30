@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Academics.Subjects;
@@ -26,17 +25,17 @@ public sealed class SubjectsDeleteSubjectService(IDatabaseConnections connection
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "DELETE FROM subject WHERE SUBJ_ID=@id",
                 ("@id", request.Id));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<DeleteSubjectResponse>.NotFoundError("Record not found.");
 
             return Result<DeleteSubjectResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteSubjectResponse>.DuplicateRecordError("This record already exists.");
         }

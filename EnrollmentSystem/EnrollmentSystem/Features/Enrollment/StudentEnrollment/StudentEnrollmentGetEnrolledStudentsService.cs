@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Enrollment.StudentEnrollment;
@@ -20,12 +19,12 @@ public sealed class StudentEnrollmentGetEnrolledStudentsService(IDatabaseConnect
             connection.Open();
 
             var table = connection.ReadTable(
-                "SELECT s.IDNO,CONCAT(FNAME,' ',LNAME,' ',MNAME) AS 'FULL NAME',SEX,AGE,HOME_ADD AS ADDRESS,LEVEL,SECTION,AY FROM tblstudent s JOIN tblstudupdatelevel sl ON s.IDNO=sl.IDNO WHERE CONCAT(FNAME,' ',LNAME,' ',MNAME) LIKE @search OR LEVEL LIKE @search OR SECTION LIKE @search OR AY LIKE @search",
+                "SELECT s.IDNO,(FNAME || ' ' || LNAME || ' ' || MNAME) AS 'FULL NAME',SEX,AGE,HOME_ADD AS ADDRESS,LEVEL,SECTION,AY FROM tblstudent s JOIN tblstudupdatelevel sl ON s.IDNO=sl.IDNO WHERE (FNAME || ' ' || LNAME || ' ' || MNAME) LIKE @search OR LEVEL LIKE @search OR SECTION LIKE @search OR AY LIKE @search",
                 ("@search", "%" + request.Search + "%"));
 
             return Result<GetEnrolledStudentsResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetEnrolledStudentsResponse>.DuplicateRecordError("This record already exists.");
         }

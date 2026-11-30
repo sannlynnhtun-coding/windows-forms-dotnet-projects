@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Academics.Sections;
@@ -27,19 +26,19 @@ public sealed class SectionsDeleteSectionService(IDatabaseConnections connection
             connection.Open();
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 transaction,
                 "DELETE FROM tblsection WHERE SECTIONID=@id",
                 ("@id", request.Id));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<DeleteSectionResponse>.NotFoundError("Record not found.");
 
             transaction.Commit();
 
             return Result<DeleteSectionResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteSectionResponse>.DuplicateRecordError("This record already exists.");
         }

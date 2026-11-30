@@ -20,25 +20,15 @@ public sealed class SignInAuthenticateUserService(IDatabaseConnections connectio
         try
         {
             using var connection = connections.CreateConnection();
-            using var command = connection.CreateCommand();
-            command.CommandText = "SELECT ACCOUNT_USERNAME, ACCOUNT_TYPE FROM useraccounts WHERE ACCOUNT_USERNAME=@username AND ACCOUNT_PASSWORD=SHA(@password)";
-
-            var username = command.CreateParameter();
-            username.ParameterName = "@username";
-            username.DbType = System.Data.DbType.String;
-            username.Value = request.Username;
-
-            var password = command.CreateParameter();
-            password.ParameterName = "@password";
-            password.DbType = System.Data.DbType.String;
-            password.Value = request.Password;
-
-            command.Parameters.Add(username);
-            command.Parameters.Add(password);
-
             connection.Open();
 
-            using var reader = command.ExecuteReader();
+            using var reader = connection.ExecuteReader(
+                "SELECT ACCOUNT_USERNAME, ACCOUNT_TYPE FROM useraccounts WHERE ACCOUNT_USERNAME=@username AND ACCOUNT_PASSWORD=@password",
+                new
+                {
+                    username = request.Username,
+                    password = request.Password.LegacyPasswordHash()
+                });
 
             if (!reader.Read())
                 return Result<AuthenticateUserResponse>.InvalidDataError(

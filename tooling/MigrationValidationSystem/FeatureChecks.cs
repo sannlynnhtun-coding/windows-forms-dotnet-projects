@@ -227,7 +227,7 @@ internal static partial class FeatureChecks
         connection.Respond = (sql, parameters) => sql.StartsWith("SELECT IDNO") ? "7" : sql.StartsWith(
             "SELECT COUNT(*) FROM tblsection") ? 1 : sql.StartsWith(
             "SELECT COUNT(*) FROM schoolyr") ? 0 : sql.StartsWith(
-            "SELECT LAST_INSERT_ID") ? 99L : 1;
+            "INSERT INTO schoolyr") ? 99L : 1;
 
         #endregion
 
@@ -272,7 +272,7 @@ internal static partial class FeatureChecks
 
         connection.Committed = false;
         connection.RolledBack = false;
-        connection.Respond = (sql, parameters) => sql.StartsWith("SELECT CONCAT") ? "0001" : sql.StartsWith(
+        connection.Respond = (sql, parameters) => sql.StartsWith("SELECT (Autonumber || EndValue)") ? "0001" : sql.StartsWith(
             "INSERT INTO tblrequirements") ? throw new DataException(
             "Injected requirements failure") : 1;
 

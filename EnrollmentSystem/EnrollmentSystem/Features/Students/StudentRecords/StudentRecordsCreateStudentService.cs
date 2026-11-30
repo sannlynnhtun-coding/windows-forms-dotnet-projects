@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Students.StudentRecords;
@@ -54,11 +53,11 @@ public sealed class StudentRecordsCreateStudentService(IDatabaseConnections conn
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            using (var seq = connection.CreateSqlCommand(
-                transaction,
-                "SELECT CONCAT(Autonumber,EndValue) FROM tblautonumber WHERE Remarks='StudentID' FOR UPDATE"))
             {
-                var current = seq.ExecuteScalar();
+                var seq = connection.Sql(
+                transaction,
+                "SELECT (Autonumber || EndValue) FROM tblautonumber WHERE Remarks='StudentID'");
+                var current = connection.ExecuteScalar(seq);
 
                 if (current is null)
                     return Result<CreateStudentResponse>.NotFoundError("Student sequence missing.");
@@ -68,7 +67,7 @@ public sealed class StudentRecordsCreateStudentService(IDatabaseConnections conn
                         "Student number changed. Start a new registration.");
             }
 
-            using (var student = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO tblstudent(IDNO,FNAME,LNAME,MNAME,SEX,BDAY,BPLACE,AGE,HOME_ADD,GUARDIAN,GUARDIAN_ADD,GUARDIAN_TEL,LASTSCHOOLATTEND,HEIGTH,WEIGTH) VALUES(@id,@first,@last,@middle,@gender,@birth,@place,@age,@address,@guardian,@guardianaddress,@phone,@school,@height,@weight)",
                 ("@id", request.Id),
@@ -85,30 +84,27 @@ public sealed class StudentRecordsCreateStudentService(IDatabaseConnections conn
                 ("@phone", telephone),
                 ("@school", request.LastSchool),
                 ("@height", height),
-                ("@weight", weight)))
-                if (student.ExecuteNonQuery() == 0)
-                    return Result<CreateStudentResponse>.NotFoundError("Student not found.");
+                ("@weight", weight))) == 0)
+                return Result<CreateStudentResponse>.NotFoundError("Student not found.");
 
-            using (var requirements = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO tblrequirements(IDNO,NSO,PICID,REPORTCARD,CERTIFICATE_OF_TRANSFER) VALUES(@id,@birth,@picture,@report,@transfer)",
                 ("@id", request.Id),
                 ("@birth", request.BirthCertificate ? "Yes" : "No"),
                 ("@picture", request.Picture ? "Yes" : "No"),
                 ("@report", request.ReportCard ? "Yes" : "No"),
-                ("@transfer", request.TransferCertificate ? "Yes" : "No")))
-                requirements.ExecuteNonQuery();
+                ("@transfer", request.TransferCertificate ? "Yes" : "No")));
 
-            using (var seq = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
-                "UPDATE tblautonumber SET EndValue=EndValue+Incrementvalue WHERE Remarks='StudentID'"))
-                seq.ExecuteNonQuery();
+                "UPDATE tblautonumber SET EndValue=EndValue+Incrementvalue WHERE Remarks='StudentID'"));
 
             transaction.Commit();
 
             return Result<CreateStudentResponse>.Success(new(), "Student saved.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateStudentResponse>.DuplicateRecordError("This record already exists.");
         }

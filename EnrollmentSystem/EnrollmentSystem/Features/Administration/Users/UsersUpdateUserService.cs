@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Administration.Users;
@@ -33,21 +32,21 @@ public sealed class UsersUpdateUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "UPDATE useraccounts SET ACCOUNT_NAME=@name,ACCOUNT_USERNAME=@username,ACCOUNT_PASSWORD=SHA(@password),ACCOUNT_TYPE=@role WHERE ACCOUNT_ID=@id",
+                "UPDATE useraccounts SET ACCOUNT_NAME=@name,ACCOUNT_USERNAME=@username,ACCOUNT_PASSWORD=@password,ACCOUNT_TYPE=@role WHERE ACCOUNT_ID=@id",
                 ("@id", request.Id),
                 ("@name", request.Name),
                 ("@username", request.Username),
-                ("@password", request.Password),
+                ("@password", request.Password.LegacyPasswordHash()),
                 ("@role", request.Role));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateUserResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateUserResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateUserResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using EnrollmentSystem.Shared;
 
 namespace EnrollmentSystem.Features.Students.StudentRecords;
@@ -19,17 +18,17 @@ public sealed class StudentRecordsGetNextStudentNumberService(IDatabaseConnectio
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "SELECT CONCAT(Autonumber,EndValue) FROM tblautonumber WHERE Remarks='StudentID'");
-            var value = command.ExecuteScalar();
+                "SELECT (Autonumber || EndValue) FROM tblautonumber WHERE Remarks='StudentID'");
+            var value = connection.ExecuteScalar(command);
 
             if (value is null)
                 return Result<GetNextStudentNumberResponse>.NotFoundError("Student sequence missing.");
 
             return Result<GetNextStudentNumberResponse>.Success(new(clock.GetLocalNow().Year + Convert.ToString(value)));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetNextStudentNumberResponse>.DuplicateRecordError("This record already exists.");
         }
