@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using MemberManagementSystem.Shared;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace MemberManagementSystem.Features.Membership.Members;
 
@@ -14,21 +13,29 @@ public sealed class MembersGetMembersService(MemberDatabase database)
         try
         {
             using var connection = database.OpenConnection();
-            using var command = connection.CreateCommand();
-            command.CommandText = "SELECT ID, firstname, lastname, address, age, gender FROM member ORDER BY ID";
+            const string sql = """
+                SELECT ID AS Id, COALESCE(CAST(firstname AS TEXT), '') AS Firstname,
+                       COALESCE(CAST(lastname AS TEXT), '') AS Lastname,
+                       COALESCE(CAST(address AS TEXT), '') AS Address,
+                       COALESCE(CAST(age AS TEXT), '') AS Age,
+                       COALESCE(CAST(gender AS TEXT), '') AS Gender
+                FROM member
+                ORDER BY ID
+                """;
 
-            using var reader = command.ExecuteReader();
+            using var reader = connection.ExecuteReader(sql);
             var members = new List<GetMembersItem>();
 
             while (reader.Read())
-                members.Add(
-                    new(
+            {
+                members.Add(new(
                     reader.GetInt64(0),
-                    Convert.ToString(reader[1]),
-                    Convert.ToString(reader[2]),
-                    Convert.ToString(reader[3]),
-                    Convert.ToString(reader[4]),
-                    Convert.ToString(reader[5])));
+                    reader.GetString(1),
+                    reader.GetString(2),
+                    reader.GetString(3),
+                    reader.GetString(4),
+                    reader.GetString(5)));
+            }
 
             return Result<GetMembersResponse>.Success(new(members));
         }

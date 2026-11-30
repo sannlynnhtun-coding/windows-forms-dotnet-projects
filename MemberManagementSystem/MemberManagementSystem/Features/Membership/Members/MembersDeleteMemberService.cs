@@ -1,6 +1,5 @@
 using System;
 using MemberManagementSystem.Shared;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace MemberManagementSystem.Features.Membership.Members;
 
@@ -20,12 +19,11 @@ public sealed class MembersDeleteMemberService(MemberDatabase database)
         try
         {
             using var connection = database.OpenConnection();
-            using var command = connection.CreateCommand();
-            command.CommandText = "DELETE FROM member WHERE ID=@id";
+            const string sql = "DELETE FROM member WHERE ID = @Id";
 
-            command.Parameters.AddWithValue("@id", request.Id);
+            var affectedRows = connection.Execute(sql, request);
 
-            return command.ExecuteNonQuery() == 0 ? Result<DeleteMemberResponse>.NotFoundError("Member not found.") : Result<DeleteMemberResponse>.Success(
+            return affectedRows == 0 ? Result<DeleteMemberResponse>.NotFoundError("Member not found.") : Result<DeleteMemberResponse>.Success(
                 new(request.Id),
                 "Successfully Deleted!");
         }

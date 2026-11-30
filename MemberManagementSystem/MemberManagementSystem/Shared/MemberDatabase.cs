@@ -1,26 +1,38 @@
-using System.Data.SQLite;
+using System;
 using System.IO;
+using global::Shared;
 
 namespace MemberManagementSystem.Shared;
 
-public sealed class MemberDatabase(string filePath)
+public sealed class MemberDatabase(string filePath, string remoteUrl = null, string authToken = null)
 {
-    public SQLiteConnection OpenConnection()
+    public SqliteConnection OpenConnection()
     {
         #region Create directory
 
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(filePath)));
+        var useLocalDatabase = remoteUrl.IsNullOrEmpty();
+
+        if (useLocalDatabase)
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(filePath)));
 
         #endregion
 
         #region Prepare connection
 
-        var connection = new SQLiteConnection(
-            new SQLiteConnectionStringBuilder
-            {
-                DataSource = filePath,
-                Version = 3
-            }.ConnectionString);
+        var options = new SqliteConnectionStringBuilder
+        {
+            DataSource = useLocalDatabase ? filePath : remoteUrl
+        };
+
+        if (!useLocalDatabase)
+        {
+            if (authToken.IsNullOrEmpty())
+                throw new InvalidOperationException("Set MEMBER_MANAGEMENT_TURSO_AUTH_TOKEN to connect to the configured Turso database.");
+
+            options["Auth Token"] = authToken;
+        }
+
+        var connection = new SqliteConnection(options.ConnectionString);
 
         #endregion
 

@@ -1,7 +1,6 @@
 using Shared;
 using System;
 using MemberManagementSystem.Shared;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace MemberManagementSystem.Features.Membership.Members;
 
@@ -24,18 +23,15 @@ public sealed class MembersCreateMemberService(MemberDatabase database)
         try
         {
             using var connection = database.OpenConnection();
-            using var command = connection.CreateCommand();
-            command.CommandText = "INSERT INTO member (firstname, lastname, address, age, gender) VALUES (@firstname, @lastname, @address, @age, @gender)";
+            const string sql = """
+                INSERT INTO member (firstname, lastname, address, age, gender)
+                VALUES (@Firstname, @Lastname, @Address, @Age, @Gender)
+                RETURNING ID
+                """;
 
-            command.Parameters.AddWithValue("@firstname", request.Firstname);
-            command.Parameters.AddWithValue("@lastname", request.Lastname);
-            command.Parameters.AddWithValue("@address", request.Address);
-            command.Parameters.AddWithValue("@age", request.Age);
-            command.Parameters.AddWithValue("@gender", request.Gender);
+            var id = connection.QuerySingle<long>(sql, request);
 
-            command.ExecuteNonQuery();
-
-            return Result<CreateMemberResponse>.Success(new(connection.LastInsertRowId), "Successfully Created!");
+            return Result<CreateMemberResponse>.Success(new(id), "Successfully Created!");
         }
         catch (Exception ex)
         {

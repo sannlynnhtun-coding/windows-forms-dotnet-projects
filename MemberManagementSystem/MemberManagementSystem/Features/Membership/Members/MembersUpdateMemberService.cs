@@ -1,7 +1,6 @@
 using Shared;
 using System;
 using MemberManagementSystem.Shared;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace MemberManagementSystem.Features.Membership.Members;
 
@@ -27,17 +26,15 @@ public sealed class MembersUpdateMemberService(MemberDatabase database)
         try
         {
             using var connection = database.OpenConnection();
-            using var command = connection.CreateCommand();
-            command.CommandText = "UPDATE member SET firstname=@firstname, lastname=@lastname, address=@address, age=@age, gender=@gender WHERE ID=@id";
+            const string sql = """
+                UPDATE member
+                SET firstname = @Firstname, lastname = @Lastname, address = @Address, age = @Age, gender = @Gender
+                WHERE ID = @Id
+                """;
 
-            command.Parameters.AddWithValue("@id", request.Id);
-            command.Parameters.AddWithValue("@firstname", request.Firstname);
-            command.Parameters.AddWithValue("@lastname", request.Lastname);
-            command.Parameters.AddWithValue("@address", request.Address);
-            command.Parameters.AddWithValue("@age", request.Age);
-            command.Parameters.AddWithValue("@gender", request.Gender);
+            var affectedRows = connection.Execute(sql, request);
 
-            return command.ExecuteNonQuery() == 0 ? Result<UpdateMemberResponse>.NotFoundError("Member not found.") : Result<UpdateMemberResponse>.Success(
+            return affectedRows == 0 ? Result<UpdateMemberResponse>.NotFoundError("Member not found.") : Result<UpdateMemberResponse>.Success(
                 new(request.Id),
                 "Successfully Updated!");
         }

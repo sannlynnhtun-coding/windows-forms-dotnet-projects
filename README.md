@@ -57,14 +57,14 @@ HumanResourceManagementSystem uses ReportViewerCore.WinForms for its existing RD
 
 ## Databases
 
-Existing database technologies, schemas, and connection settings are retained. Queries now belong to feature services, use parameters, and use transactions for related writes. Configure the corresponding database services before using database features:
+Most applications still use their original database technologies, schemas, and connection settings. Queries now belong to feature services, use parameters, and use transactions for related writes. Configure the corresponding database services before using database features:
 
 - Payroll, inventory, enrollment, the two library applications, and leave management use the MySQL connection factories in each application’s `Shared/DatabaseConnections.cs`. The old `sslMode=none` spelling was changed to `sslMode=Disabled` for the updated connector.
 - Bakery inventory uses its supplied Access database and requires a compatible Microsoft ACE OLE DB provider.
 - Real estate uses its supplied Access database with the 32-bit Microsoft Jet provider.
 - Human resources uses Microsoft.Data.SqlClient with the SQL Server settings in `Shared/DatabaseConnections.cs` and the generated dataset settings.
 - Cafe point of sale uses SQL Server LocalDB and the supplied MDF through its preserved Entity Framework model and the Microsoft.Data.SqlClient-based EF6 provider. Its SQL provider is registered at startup, and model metadata is embedded in the assembly. Provider configuration follows [Microsoft's EF6 migration guidance](https://learn.microsoft.com/en-us/ef/ef6/what-is-new/microsoft-ef6-sqlserver). The original EDMX retains its design-time provider; the embedded runtime SSDL uses the modern provider.
-- Member management uses its supplied SQLite database. Its database directory is included in outputs and is created if missing.
+- Member management uses Dapper and Turso with its existing SQLite file by default. See [Member Management database configuration](MemberManagementSystem/README.md) for hosted Turso setup.
 
 Existing database, image, and report assets that previously lived only under `bin/Debug` have been copied into source directories and configured for deployment. The original build folders remain available.
 

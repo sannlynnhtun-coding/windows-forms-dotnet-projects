@@ -22,7 +22,9 @@ internal static class AppServices
 
         #region Add singleton
 
-        services.AddSingleton(new MemberDatabase(Path.Combine(AppContext.BaseDirectory, "Database", "db_mem.db")));
+        services.AddSingleton(new MemberDatabase(Path.Combine(AppContext.BaseDirectory, "Database", "db_mem.db"),
+            Environment.GetEnvironmentVariable("MEMBER_MANAGEMENT_TURSO_URL"),
+            Environment.GetEnvironmentVariable("MEMBER_MANAGEMENT_TURSO_AUTH_TOKEN")));
 
         services.AddInitializeMemberDatabaseFeature();
 
