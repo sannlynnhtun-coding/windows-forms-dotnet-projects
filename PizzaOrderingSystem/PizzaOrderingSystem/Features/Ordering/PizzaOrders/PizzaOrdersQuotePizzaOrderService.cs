@@ -5,48 +5,8 @@ using PizzaOrderingSystem.Shared;
 
 namespace PizzaOrderingSystem.Features.Ordering.PizzaOrders;
 
-public sealed class PizzaOrdersQuotePizzaOrderService
+public sealed class PizzaOrdersQuotePizzaOrderService(PizzaMenuCatalog catalog)
 {
-    private static readonly IReadOnlyDictionary<string, decimal> toppings = new Dictionary<string, decimal>
-    {
-        ["  Pepperoni Toppings"] = 0.75m,
-        ["  Extra Cheese Toppings"] = 0.75m,
-        ["  Mushroom Toppings"] = 0.75m,
-        ["  Ham Toppings"] = 0.75m,
-        ["  Bacon Toppings"] = 0.75m,
-        ["  Ground Beef Toppings"] = 0.75m,
-        ["  Jalapeno Toppings"] = 0.75m,
-        ["  Pineapple Toppings"] = 0.75m,
-        ["  Dried Shrimps Toppings"] = 0.75m,
-        ["  Anchovies Toppings"] = 0.75m,
-        ["  Sun Dried Tomatoes Toppings"] = 0.75m,
-        ["  Spinach Toppings"] = 0.75m,
-        ["  Roasted Garlic Toppings"] = 0.75m,
-        ["  Shredded Chicken Toppings"] = 0.75m,
-    };
-
-    private static readonly IReadOnlyDictionary<string, decimal> drinks = new Dictionary<string, decimal>
-    {
-        ["Coke - Can"] = 1.45m,
-        ["Diet Coke - Can"] = 1.45m,
-        ["Iced Tea - Can"] = 1.45m,
-        ["Ginger Ale - Can"] = 1.45m,
-        ["Sprite - Can"] = 1.45m,
-        ["Root Beer - Can"] = 1.45m,
-        ["Bottled Water"] = 1.25m,
-    };
-
-    private static readonly IReadOnlyDictionary<string, decimal> extras = new Dictionary<string, decimal>
-    {
-        ["Chicken Wings"] = 3.00m,
-        ["Poutine"] = 3.00m,
-        ["Onion Rings"] = 3.00m,
-        ["Cheesy Garlic Bread"] = 3.00m,
-        ["Garlic Dip"] = 0.00m,
-        ["BBQ Dip"] = 0.00m,
-        ["Sour Cream Dip"] = 0.00m,
-    };
-
     public Result<QuotePizzaOrderResponse> QuotePizzaOrder(QuotePizzaOrderRequest request)
     {
         #region Quote Pizza Order
@@ -65,21 +25,25 @@ public sealed class PizzaOrdersQuotePizzaOrderService
                 items.Add(new(existing.Description, existing.Quantity, price));
             }
 
+            var prices = catalog.LoadPrices();
+
             if (request.PizzaSize is int size && request.Crust != null)
             {
                 string[] sizes = ["Small", "Medium", "Large", "Extra Large"];
-                decimal[] prices = [4m, 7m, 10m, 13m];
 
                 if (size < 0 || size >= sizes.Length
                     || request.Crust is not ("Normal Crust" or "Cheesy Crust" or "Sausage Crust"))
                     return Result<QuotePizzaOrderResponse>.InvalidDataError("Select a valid pizza size and crust.");
 
-                items.Add(new(request.Crust + " " + sizes[size] + " Pizza", "1", prices[size]));
+                if (!prices.TryGetValue(("Pizza", sizes[size]), out var pizzaPrice))
+                    return Result<QuotePizzaOrderResponse>.SystemError("The selected pizza price is unavailable.");
+
+                items.Add(new(request.Crust + " " + sizes[size] + " Pizza", "1", pizzaPrice));
             }
 
             foreach (string topping in request.Toppings)
             {
-                if (!toppings.TryGetValue(topping, out var price))
+                if (!prices.TryGetValue(("toppings", topping), out var price))
                     return Result<QuotePizzaOrderResponse>.InvalidDataError("Unknown topping.");
 
                 items.Add(new(topping, "", price));
@@ -87,7 +51,7 @@ public sealed class PizzaOrdersQuotePizzaOrderService
 
             foreach (var drink in request.Drinks)
             {
-                if (!drinks.TryGetValue(drink.Description, out var price))
+                if (!prices.TryGetValue(("drinks", drink.Description), out var price))
                     return Result<QuotePizzaOrderResponse>.InvalidDataError("Unknown drink.");
 
                 if (!int.TryParse(drink.Quantity, out int quantity) || quantity <= 0)
@@ -99,7 +63,7 @@ public sealed class PizzaOrdersQuotePizzaOrderService
 
             foreach (string extra in request.Extras)
             {
-                if (!extras.TryGetValue(extra, out var price))
+                if (!prices.TryGetValue(("extras", extra), out var price))
                     return Result<QuotePizzaOrderResponse>.InvalidDataError("Unknown extra.");
 
                 items.Add(new(extra, "", price));
@@ -113,6 +77,12 @@ public sealed class PizzaOrdersQuotePizzaOrderService
         catch (System.OverflowException)
         {
             return Result<QuotePizzaOrderResponse>.ValidationError("The total exceeds the supported range.");
+        }
+
+        catch (System.Exception ex)
+        when (ex is SqliteException or System.IO.IOException or System.UnauthorizedAccessException or System.InvalidOperationException)
+        {
+            return Result<QuotePizzaOrderResponse>.SystemError("The pizza menu is unavailable.");
         }
 
         #endregion

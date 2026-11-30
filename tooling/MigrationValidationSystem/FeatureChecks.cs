@@ -1043,7 +1043,11 @@ internal static partial class FeatureChecks
             drinks,
             new[] { "Chicken Wings" },
             Array.CreateInstance(existingType, 0));
-        var quote = assembly.CreateWorkflowService("QuotePizzaOrder").ExecuteWorkflowAction(request);
+        var path = Path.Combine(Path.GetTempPath(), "PizzaOrderingSystemValidation", Guid.NewGuid() + ".db");
+        var catalogType = assembly.GetType("PizzaOrderingSystem.Shared.PizzaMenuCatalog", throwOnError: true);
+        var catalog = Activator.CreateInstance(catalogType, path, null, null);
+        var quoteService = assembly.CreateWorkflowService("QuotePizzaOrder", catalog);
+        var quote = quoteService.ExecuteWorkflowAction(request);
 
         #endregion
 
@@ -1079,7 +1083,7 @@ internal static partial class FeatureChecks
         #region Apply operation changes
 
         Require(
-            assembly.CreateWorkflowService("QuotePizzaOrder").ExecuteWorkflowAction(extremeRequest).ResultFlag(
+            quoteService.ExecuteWorkflowAction(extremeRequest).ResultFlag(
                 "IsValidationError"),
             "Pizza overflow returns a result");
 
