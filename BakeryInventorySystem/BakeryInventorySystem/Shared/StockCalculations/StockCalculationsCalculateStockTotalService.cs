@@ -22,11 +22,6 @@ public sealed class StockCalculationsCalculateStockTotalService()
                     && int.TryParse(request.Quantity, out int quantity) ? available - quantity : null)) : Result<CalculateStockTotalResponse>.ValidationError(
                         result.Message);
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
-        {
-            return Result<CalculateStockTotalResponse>.DuplicateRecordError("This record already exists.");
-        }
         catch (Exception ex)
         {
             return Result<CalculateStockTotalResponse>.SystemError(ex.Message);

@@ -422,9 +422,9 @@ internal static partial class FeatureChecks
         #region Apply operation changes
 
         Require(
-            !insert.Sql.Contains("O'Brien") && insert.Sql.Contains("?") && insert.Parameters.Values.Contains("O'Brien")
+            !insert.Sql.Contains("O'Brien") && insert.Sql.Contains("@code") && insert.Parameters.Values.Contains("O'Brien")
                 && insert.Parameters.Values.Contains(7.5m),
-            "OleDb positional parameters and total");
+            "Dapper named parameters and total");
 
         connection.Committed = false;
         connection.RolledBack = false;
@@ -464,8 +464,8 @@ internal static partial class FeatureChecks
         Require(report.ResultFlag("IsSuccess"), "Bakery report result");
 
         Require(
-            connection.Calls.Single().Parameters.Values.Count(v => Equals(v, "%O'Brien%")) == 2,
-            "Repeated OleDb search placeholders bind in order");
+            connection.Calls.Single().Parameters.Values.Count(v => Equals(v, "%O'Brien%")) == 1,
+            "Repeated Dapper placeholders share a named parameter");
 
         #endregion
     }

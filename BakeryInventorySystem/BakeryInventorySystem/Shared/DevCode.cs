@@ -76,54 +76,23 @@ public static class DevCode
 
     #region Database commands
 
-    internal static DbCommand CreateSqlCommand(
-this DbConnection connection,
+    internal static CommandDefinition Sql(
+        this DbConnection connection,
         DbTransaction? transaction,
         string text,
         params (string Name, object? Value)[] parameters)
     {
-        #region Prepare command
+        var values = new DynamicParameters();
 
-        var command = connection.CreateCommand();
+        foreach (var parameter in parameters)
+            values.Add(parameter.Name, parameter.Value);
 
-        #endregion
-
-        #region Configure command
-
-        command.Transaction = transaction;
-
-        #endregion
-
-        #region Prepare values
-
-        var values = System.Linq.Enumerable.ToDictionary(parameters, p => p.Name, p => p.Value);
-
-        #endregion
-
-        #region Configure command
-
-        command.CommandText = System.Text.RegularExpressions.Regex.Replace(
-            text,
-            @"@\w+",
-            match =>
-        {
-            var parameter = command.CreateParameter();
-            parameter.ParameterName = match.Value;
-            parameter.Value = values[match.Value] ?? DBNull.Value;
-
-            command.Parameters.Add(parameter);
-
-            return "?";
-        });
-
-        #endregion
-
-        #region Return operation result
-
-        return command;
-
-        #endregion
+        return new CommandDefinition(text, values, transaction);
     }
+
+    internal static bool IsDuplicateRecord(this SqliteException exception) =>
+        exception.SqliteExtendedErrorCode is 1555 or 2067
+        || exception.Message.Contains("UNIQUE constraint failed:", StringComparison.OrdinalIgnoreCase);
 
     internal static DataTable ReadTable(
 this DbConnection connection,
@@ -132,8 +101,7 @@ this DbConnection connection,
     {
         #region Prepare command
 
-        using var command = connection.CreateSqlCommand(null, text, parameters);
-        using var reader = command.ExecuteReader();
+        using var reader = connection.ExecuteReader(connection.Sql(null, text, parameters));
         var table = new DataTable();
 
         #endregion

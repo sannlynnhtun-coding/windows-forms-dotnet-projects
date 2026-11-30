@@ -65,7 +65,7 @@ Most applications still use their original database technologies, schemas, and c
 - School Library uses Dapper with Turso. See [School Library database setup](SchoolLibrarySystem/README.md) to import an existing MySQL database.
 - Inventory uses Dapper with Turso. See [Inventory database setup](InventorySystem/README.md) to import an existing MySQL database.
 - Leave Management uses Dapper with Turso. See [Leave Management database setup](LeaveManagementSystem/README.md) to import an existing MySQL database.
-- Bakery inventory uses its supplied Access database and requires a compatible Microsoft ACE OLE DB provider.
+- Bakery Inventory uses Dapper with Turso. See [Bakery Inventory database setup](BakeryInventorySystem/README.md) to convert an existing Access database.
 - Real estate uses its supplied Access database with the 32-bit Microsoft Jet provider.
 - Human resources uses Microsoft.Data.SqlClient with the SQL Server settings in `Shared/DatabaseConnections.cs` and the generated dataset settings.
 - Cafe point of sale uses SQL Server LocalDB and the supplied MDF through its preserved Entity Framework model and the Microsoft.Data.SqlClient-based EF6 provider. Its SQL provider is registered at startup, and model metadata is embedded in the assembly. Provider configuration follows [Microsoft's EF6 migration guidance](https://learn.microsoft.com/en-us/ef/ef6/what-is-new/microsoft-ef6-sqlserver). The original EDMX retains its design-time provider; the embedded runtime SSDL uses the modern provider.
@@ -92,7 +92,7 @@ The 387 existing actions are owned by 113 complete menu workflows under `Feature
 
 The feature checks verify result statuses, immutable feature models, service boundaries, authentication parameter binding and failures, calculations, and transaction behavior. SQLite member CRUD and Real Estate accounting workflows run against disposable databases. Four populated Real Estate Crystal reports are exported to verify their data bindings, including the receipt template’s `Plotdetail` table name.
 
-Bakery’s native Access check is skipped on this machine because a compatible x64 ACE provider is not installed. Its contract, calculation, positional-parameter, and transaction tests pass using the test adapter. MySQL and SQL Server workflows use connection adapters in the tests; their production servers are not exercised end to end. See the [architecture guide](architecture/README.md) for preserved policies and database requirements.
+Bakery Inventory feature checks use embedded Turso for stock transactions and report queries. See the [architecture guide](architecture/README.md) for preserved policies and database requirements.
 
 ## Validation
 

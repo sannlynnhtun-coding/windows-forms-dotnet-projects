@@ -31,7 +31,7 @@ public sealed class ProductsUpdateProductService(IDatabaseConnections connection
             connection.Open();
 
             using var transaction = connection.BeginTransaction();
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 transaction,
                 "UPDATE tblProductInfo SET PRONAME=@name,PRODESC=@description,CATEGORY=@category,PROPRICE=@price WHERE PROCODE=@code",
                 ("@code", request.Code),
@@ -40,15 +40,14 @@ public sealed class ProductsUpdateProductService(IDatabaseConnections connection
                 ("@category", request.Category),
                 ("@price", price));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateProductResponse>.NotFoundError("Product not found.");
 
             transaction.Commit();
 
             return Result<UpdateProductResponse>.Success(new(), "Product saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateProductResponse>.DuplicateRecordError("This record already exists.");
         }

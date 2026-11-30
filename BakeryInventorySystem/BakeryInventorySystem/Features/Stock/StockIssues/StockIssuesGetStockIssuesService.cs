@@ -19,13 +19,12 @@ public sealed class StockIssuesGetStockIssuesService(IDatabaseConnections connec
             connection.Open();
 
             var table = connection.ReadTable(
-                " SELECT TRANSNUM AS [Transaction#],P.PROCODE as [ProductCode], PRONAME AS [Product], CATEGORY AS [Category],DATEOUT AS  [TransactionDate],OUTQTY AS [Quantity],OUTTOTPRICE AS [Price]  FROM tblStockOut as O, tblProductInfo AS P   WHERE P.PROCODE=O.PROCODE  AND (PRONAME + ' ' + PRODESC + ' ' + CATEGORY) LIKE @search",
+                " SELECT TRANSNUM AS [Transaction#],P.PROCODE as [ProductCode], PRONAME AS [Product], CATEGORY AS [Category],DATEOUT AS  [TransactionDate],OUTQTY AS [Quantity],OUTTOTPRICE AS [Price]  FROM tblStockOut as O, tblProductInfo AS P   WHERE P.PROCODE=O.PROCODE  AND (PRONAME ||' '|| PRODESC ||' '|| CATEGORY) LIKE @search",
                 ("@search", "%" + request.Search + "%"));
 
             return Result<GetStockIssuesResponse>.Success(new(table));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetStockIssuesResponse>.DuplicateRecordError("This record already exists.");
         }

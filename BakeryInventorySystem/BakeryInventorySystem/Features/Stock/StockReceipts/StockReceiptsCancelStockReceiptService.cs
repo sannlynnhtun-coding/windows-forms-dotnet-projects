@@ -28,11 +28,10 @@ public sealed class StockReceiptsCancelStockReceiptService(IDatabaseConnections 
             using var transaction = connection.BeginTransaction();
             var rows = new System.Collections.Generic.List<(string Code, int Quantity)>();
 
-            using (var get = connection.CreateSqlCommand(
+            using (var reader = connection.ExecuteReader(connection.Sql(
                 transaction,
                 "SELECT PROCODE,SUM(RECEIVEDQTY) FROM tblStockIn WHERE TRANSNUM=@id GROUP BY PROCODE",
-                ("@id", request.TransactionId)))
-            using (var reader = get.ExecuteReader())
+                ("@id", request.TransactionId))))
                 while (reader.Read())
                     rows.Add((Convert.ToString(reader[0]), Convert.ToInt32(reader[1])));
 
@@ -41,30 +40,28 @@ public sealed class StockReceiptsCancelStockReceiptService(IDatabaseConnections 
 
             foreach (var row in rows)
             {
-                using var reverse = connection.CreateSqlCommand(
+                var reverse = connection.Sql(
                     transaction,
                     "UPDATE tblProductInfo SET PROQTY=PROQTY-@qty WHERE PROCODE=@code AND PROQTY>=@qty",
                     ("@qty", row.Quantity),
                     ("@code", row.Code));
 
-                if (reverse.ExecuteNonQuery() == 0)
+                if (connection.Execute(reverse) == 0)
                     return Result<CancelStockReceiptResponse>.ValidationError(
                         "Stock cannot be reversed for this transaction.");
             }
 
-            using (var delete = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblStockIn WHERE TRANSNUM=@id",
-                ("@id", request.TransactionId)))
-                if (delete.ExecuteNonQuery() == 0)
-                    return Result<CancelStockReceiptResponse>.NotFoundError("Transaction not found.");
+                ("@id", request.TransactionId))) == 0)
+                return Result<CancelStockReceiptResponse>.NotFoundError("Transaction not found.");
 
             transaction.Commit();
 
             return Result<CancelStockReceiptResponse>.Success(new(), "Transaction cancelled.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CancelStockReceiptResponse>.DuplicateRecordError("This record already exists.");
         }

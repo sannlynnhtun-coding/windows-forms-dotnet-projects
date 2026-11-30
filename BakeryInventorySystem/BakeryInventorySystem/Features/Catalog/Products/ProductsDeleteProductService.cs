@@ -27,31 +27,27 @@ public sealed class ProductsDeleteProductService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction();
 
-            using (var stock = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblStockIn WHERE PROCODE=@code",
-                ("@code", request.Code)))
-                stock.ExecuteNonQuery();
+                ("@code", request.Code)));
 
-            using (var stock = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblStockOut WHERE PROCODE=@code",
-                ("@code", request.Code)))
-                stock.ExecuteNonQuery();
+                ("@code", request.Code)));
 
-            using (var product = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblProductInfo WHERE PROCODE=@code",
-                ("@code", request.Code)))
-                if (product.ExecuteNonQuery() == 0)
-                    return Result<DeleteProductResponse>.NotFoundError("Product not found.");
+                ("@code", request.Code))) == 0)
+                return Result<DeleteProductResponse>.NotFoundError("Product not found.");
 
             transaction.Commit();
 
             return Result<DeleteProductResponse>.Success(new(), "Product deleted.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteProductResponse>.DuplicateRecordError("This record already exists.");
         }

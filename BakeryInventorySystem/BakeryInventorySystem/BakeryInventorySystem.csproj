@@ -87,12 +87,13 @@
     <None Include="Resources\images.png" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="MySql.Data" Version="26.10.0" />
-    <PackageReference Include="System.Data.OleDb" Version="10.0.0" />
+    <Compile Include="GlobalUsings.cs" />
+    <PackageReference Include="Dapper" Version="2.1.89" />
+    <PackageReference Include="Turso.Data.Sqlite.Provider" Version="0.8.3" />
     <Content Include="reports\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="dbBakeshop.accdb">
+    <Content Include="..\schema.sql" Link="schema.sql">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

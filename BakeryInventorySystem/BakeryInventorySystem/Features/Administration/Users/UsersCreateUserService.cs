@@ -27,7 +27,7 @@ public sealed class UsersCreateUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO tblUser(U_NAME,U_UNAME,U_PASS,U_TYPE) VALUES(@name,@username,@password,@role)",
                 ("@name", request.Name),
@@ -35,13 +35,12 @@ public sealed class UsersCreateUserService(IDatabaseConnections connections)
                 ("@password", request.Password),
                 ("@role", request.Role));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateUserResponse>.NotFoundError("User not found.");
 
             return Result<CreateUserResponse>.Success(new(), "User saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateUserResponse>.DuplicateRecordError("This record already exists.");
         }

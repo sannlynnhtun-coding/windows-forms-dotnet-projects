@@ -43,8 +43,7 @@ public sealed class InventoryReportsGetProductCatalogReportService(IDatabaseConn
 
             return Result<GetProductCatalogReportResponse>.Success(new(table, selection.Template));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetProductCatalogReportResponse>.DuplicateRecordError("This record already exists.");
         }

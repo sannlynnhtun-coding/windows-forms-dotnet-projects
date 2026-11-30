@@ -30,27 +30,25 @@ public sealed class StockIssuesIssueStockService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction();
 
-            using (var reserve = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
-                "UPDATE tblAutoNumber SET INCNUM=INCNUM+1 WHERE ID=1"))
-                if (reserve.ExecuteNonQuery() == 0)
-                    return Result<IssueStockResponse>.NotFoundError("Stock sequence missing.");
+                "UPDATE tblAutoNumber SET INCNUM=INCNUM+1 WHERE ID=1")) == 0)
+                return Result<IssueStockResponse>.NotFoundError("Stock sequence missing.");
 
             string number;
 
-            using (var sequence = connection.CreateSqlCommand(
+            number = Convert.ToString(connection.ExecuteScalar(connection.Sql(
                 transaction,
-                "SELECT (STARTNUM & CStr(INCNUM-1)) FROM tblAutoNumber WHERE ID=1"))
-                number = Convert.ToString(sequence.ExecuteScalar());
+                "SELECT (STARTNUM || CAST(INCNUM-1 AS TEXT)) FROM tblAutoNumber WHERE ID=1")));
 
             decimal price;
 
-            using (var product = connection.CreateSqlCommand(
+            {
+                var product = connection.Sql(
                 transaction,
                 "SELECT PROPRICE FROM tblProductInfo WHERE PROCODE=@code",
-                ("@code", request.Code)))
-            {
-                var value = product.ExecuteScalar();
+                ("@code", request.Code));
+                var value = connection.ExecuteScalar(product);
 
                 if (value is null)
                     return Result<IssueStockResponse>.NotFoundError("Product not found.");
@@ -58,15 +56,14 @@ public sealed class StockIssuesIssueStockService(IDatabaseConnections connection
                 price = Convert.ToDecimal(value);
             }
 
-            using (var update = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblProductInfo SET PROQTY=PROQTY-@qty WHERE PROCODE=@code AND PROQTY>=@qty",
                 ("@qty", quantity),
-                ("@code", request.Code)))
-                if (update.ExecuteNonQuery() == 0)
-                    return Result<IssueStockResponse>.ValidationError("Insufficient available stock.");
+                ("@code", request.Code))) == 0)
+                return Result<IssueStockResponse>.ValidationError("Insufficient available stock.");
 
-            using (var insert = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO tblStockOut(TRANSNUM,PROCODE,DATEOUT,OUTQTY,OUTTOTPRICE,OUTUNIT) VALUES(@number,@code,@date,@qty,@total,@unit)",
                 ("@number", number),
@@ -74,15 +71,13 @@ public sealed class StockIssuesIssueStockService(IDatabaseConnections connection
                 ("@date", request.Date),
                 ("@qty", quantity),
                 ("@total", checked(price * quantity)),
-                ("@unit", request.Unit)))
-                insert.ExecuteNonQuery();
+                ("@unit", request.Unit)));
 
             transaction.Commit();
 
             return Result<IssueStockResponse>.Success(new(number), "Stock recorded.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<IssueStockResponse>.DuplicateRecordError("This record already exists.");
         }

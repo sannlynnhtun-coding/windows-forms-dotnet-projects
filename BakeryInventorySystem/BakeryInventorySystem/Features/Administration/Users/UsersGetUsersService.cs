@@ -19,13 +19,12 @@ public sealed class UsersGetUsersService(IDatabaseConnections connections)
             connection.Open();
 
             var table = connection.ReadTable(
-                "SELECT USERID,U_NAME AS [Name],U_UNAME AS Username,U_TYPE AS Role FROM tblUser WHERE (U_NAME+' '+U_UNAME+' '+U_TYPE) LIKE @search",
+                "SELECT USERID,U_NAME AS [Name],U_UNAME AS Username,U_TYPE AS Role FROM tblUser WHERE (U_NAME||' '||U_UNAME||' '||U_TYPE) LIKE @search",
                 ("@search", "%" + request.Search + "%"));
 
             return Result<GetUsersResponse>.Success(new(table));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetUsersResponse>.DuplicateRecordError("This record already exists.");
         }

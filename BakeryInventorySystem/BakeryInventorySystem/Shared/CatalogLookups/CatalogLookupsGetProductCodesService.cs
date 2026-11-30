@@ -22,8 +22,7 @@ public sealed class CatalogLookupsGetProductCodesService(IDatabaseConnections co
 
             return Result<GetProductCodesResponse>.Success(new(table));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetProductCodesResponse>.DuplicateRecordError("This record already exists.");
         }

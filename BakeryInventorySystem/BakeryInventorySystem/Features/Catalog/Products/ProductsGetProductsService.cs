@@ -19,13 +19,12 @@ public sealed class ProductsGetProductsService(IDatabaseConnections connections)
             connection.Open();
 
             var table = connection.ReadTable(
-                "SELECT PROCODE AS ProductCode,(PRONAME+' '+PRODESC) AS Product,CATEGORY AS Category,PROPRICE AS Price,PROQTY AS Quantity FROM tblProductInfo WHERE (PROCODE+' '+PRONAME+' '+PRODESC+' '+CATEGORY) LIKE @search",
+                "SELECT PROCODE AS ProductCode,(PRONAME||' '||PRODESC) AS Product,CATEGORY AS Category,PROPRICE AS Price,PROQTY AS Quantity FROM tblProductInfo WHERE (PROCODE||' '||PRONAME||' '||PRODESC||' '||CATEGORY) LIKE @search",
                 ("@search", "%" + request.Search + "%"));
 
             return Result<GetProductsResponse>.Success(new(table));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetProductsResponse>.DuplicateRecordError("This record already exists.");
         }

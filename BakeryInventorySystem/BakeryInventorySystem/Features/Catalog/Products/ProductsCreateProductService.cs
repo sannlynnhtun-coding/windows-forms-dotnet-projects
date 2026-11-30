@@ -32,13 +32,12 @@ public sealed class ProductsCreateProductService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction();
 
-            using (var seq = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
-                "UPDATE tblAutoNumber SET INCNUM=INCNUM+1 WHERE ID=2"))
-                if (seq.ExecuteNonQuery() == 0)
-                    return Result<CreateProductResponse>.NotFoundError("Product sequence missing.");
+                "UPDATE tblAutoNumber SET INCNUM=INCNUM+1 WHERE ID=2")) == 0)
+                return Result<CreateProductResponse>.NotFoundError("Product sequence missing.");
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 transaction,
                 "INSERT INTO tblProductInfo(PROCODE,PRONAME,PRODESC,CATEGORY,PROPRICE,PROQTY) VALUES(@code,@name,@description,@category,@price,0)",
                 ("@code", request.Code),
@@ -47,15 +46,14 @@ public sealed class ProductsCreateProductService(IDatabaseConnections connection
                 ("@category", request.Category),
                 ("@price", price));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateProductResponse>.NotFoundError("Product not found.");
 
             transaction.Commit();
 
             return Result<CreateProductResponse>.Success(new(), "Product saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateProductResponse>.DuplicateRecordError("This record already exists.");
         }

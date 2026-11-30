@@ -13,24 +13,20 @@ internal static partial class FeatureChecks
 
         Directory.CreateDirectory(folder);
 
-        string path = Path.Combine(folder, "dbBakeshop.accdb");
+        string path = Path.Combine(folder, "bakery.db");
+        var imported = Environment.GetEnvironmentVariable("BAKERY_VALIDATION_DB");
 
-        File.Copy(Path.Combine(Path.GetDirectoryName(assembly.Location), "dbBakeshop.accdb"), path);
+        if (!string.IsNullOrWhiteSpace(imported))
+            File.Copy(imported, path);
 
         var production = Activator.CreateInstance(
-            assembly.GetType(
-            "BakeryInventorySystem.Shared.DatabaseConnections",
-            true));
+            assembly.GetType("BakeryInventorySystem.Shared.DatabaseConnections", true));
         var create = production.GetType().GetMethod("CreateConnection");
-        using var prototype = (DbConnection)create.Invoke(production, [null]);
         var builder = new DbConnectionStringBuilder
         {
-            ConnectionString = prototype.ConnectionString
+            ["Data Source"] = path,
+            ["Pooling"] = false
         };
-
-        builder["Data Source"] = path;
-
-        builder["OLE DB Services"] = -2;
 
         DbConnection Connection() => (DbConnection)create.Invoke(production, [builder.ConnectionString]);
 
@@ -42,20 +38,20 @@ internal static partial class FeatureChecks
 
         try
         {
-            try
+            if (string.IsNullOrWhiteSpace(imported))
             {
                 using var connection = Connection();
+                using var command = connection.CreateCommand();
 
                 connection.Open();
-            }
-            catch (InvalidOperationException ex)
-            when (ex.Message.Contains(
-                "not registered",
-                StringComparison.OrdinalIgnoreCase))
-            {
-                Console.WriteLine("SKIP native bakery database: compatible x64 ACE provider is not installed.");
 
-                return;
+                var schema = Path.Combine(Path.GetDirectoryName(assembly.Location), "schema.sql");
+
+                command.CommandText = File.ReadAllText(schema);
+                command.ExecuteNonQuery();
+
+                command.CommandText = "INSERT INTO tblAutonumber(ID,STARTNUM,INCNUM) VALUES (1,'100','1'),(2,'200','1')";
+                command.ExecuteNonQuery();
             }
 
             object Action(string feature, params (string Name, object Value)[] values)
@@ -93,15 +89,26 @@ internal static partial class FeatureChecks
                 ("Name", "O'Brien Bread"),
                 ("Description", "Test bread"),
                 ("Category", "Bread"),
-                ("Price", "10"));
+                ("Price", "11.5"));
 
-            var receipt = Action("ReceiveStock", ("Code", code), ("Quantity", "3"));
-            var issue = Action("IssueStock", ("Code", code), ("Quantity", "2"), ("Unit", "Piece"));
+            var receipt = Action("ReceiveStock", ("Code", code), ("Quantity", "3"), ("Date", DateTime.Today));
+            var issue = Action("IssueStock", ("Code", code), ("Quantity", "2"), ("Unit", "Piece"), ("Date", DateTime.Today));
+            var receiptReport = Action("GetStockReceiptReport", ("Period", "Today"), ("Category", "Bread"), ("Search", ""));
+            var receiptRows = ((DataTable)receiptReport.ReadProperty("Table")).Rows.Cast<DataRow>();
+            var receiptRow = receiptRows.Single(row => Convert.ToString(row["ProductCode"]) == code);
+
+            Require(Convert.ToDecimal(receiptRow["TotalPrice"]) == 34m, "Bakery report preserves midpoint rounding");
+
+            var issueReport = Action("GetStockIssueReport", ("Period", "Weekly"), ("Category", "Bread"), ("Search", "O'Brien"));
+            var issueRows = ((DataTable)issueReport.ReadProperty("Table")).Rows.Cast<DataRow>();
+
+            Require(issueRows.Any(row => Convert.ToString(row["ProductCode"]) == code), "Bakery weekly report includes current issue");
+
             var details = Action("GetProductDetails", ("Code", code));
 
             Require(
                 Convert.ToInt32(((DataTable)details.ReadProperty("Table")).Rows[0]["PROQTY"]) == 1,
-                "Native bakery stock balance");
+                "Turso bakery stock balance");
 
             var failed = assembly.CreateWorkflowService("CancelStockReceipt", factory).ExecuteWorkflowAction(
                 assembly.CreateNamedWorkflowRequest(
@@ -119,13 +126,13 @@ internal static partial class FeatureChecks
 
             Require(
                 Convert.ToInt32(((DataTable)details.ReadProperty("Table")).Rows[0]["PROQTY"]) == 0,
-                "Native bakery reversals restore opening balance");
+                "Turso bakery reversals restore opening balance");
 
             Action("GetStockReceiptReport", ("Period", "Today"), ("Category", "Bread"), ("Search", "O'Brien"));
 
             Action("GetStockIssueReport", ("Period", "Weekly"), ("Category", "Bread"), ("Search", "O'Brien"));
 
-            Console.WriteLine("PASS native bakery stock transactions and Access report queries");
+            Console.WriteLine("PASS Turso bakery stock transactions and report queries");
         }
         finally
         {

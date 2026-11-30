@@ -25,8 +25,7 @@ public sealed class UsersGetUserDetailsService(IDatabaseConnections connections)
 
             return Result<GetUserDetailsResponse>.Success(new(table));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetUserDetailsResponse>.DuplicateRecordError("This record already exists.");
         }

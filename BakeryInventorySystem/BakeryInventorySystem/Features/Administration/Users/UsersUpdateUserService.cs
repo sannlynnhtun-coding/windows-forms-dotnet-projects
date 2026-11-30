@@ -28,7 +28,7 @@ public sealed class UsersUpdateUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE tblUser SET U_NAME=@name,U_UNAME=@username,U_PASS=@password,U_TYPE=@role WHERE USERID=@id",
                 ("@id", request.Id),
@@ -37,13 +37,12 @@ public sealed class UsersUpdateUserService(IDatabaseConnections connections)
                 ("@password", request.Password),
                 ("@role", request.Role));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateUserResponse>.NotFoundError("User not found.");
 
             return Result<UpdateUserResponse>.Success(new(), "User saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateUserResponse>.DuplicateRecordError("This record already exists.");
         }

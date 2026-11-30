@@ -1,5 +1,4 @@
 using Shared;
-using System.Linq;
 using System;
 using BakeryInventorySystem.Shared;
 
@@ -21,38 +20,23 @@ public sealed class SignInAuthenticateUserService(IDatabaseConnections connectio
         try
         {
             using var connection = connections.CreateConnection();
-            using var command = connection.CreateCommand();
-            command.CommandText = "SELECT U_UNAME FROM tblUser WHERE U_UNAME=? AND U_PASS=?";
-
-            var username = command.CreateParameter();
-            username.ParameterName = "@username";
-            username.DbType = System.Data.DbType.String;
-            username.Value = request.Username;
-
-            var password = command.CreateParameter();
-            password.ParameterName = "@password";
-            password.DbType = System.Data.DbType.String;
-            password.Value = request.Password;
-
-            command.Parameters.Add(username);
-            command.Parameters.Add(password);
-
             connection.Open();
 
-            using var reader = command.ExecuteReader();
+            var username = connection.QueryFirstOrDefault<string>(
+                "SELECT U_UNAME FROM tblUser WHERE U_UNAME=@username AND U_PASS=@password",
+                new
+                {
+                    username = request.Username,
+                    password = request.Password
+                });
 
-            if (!reader.Read())
+            if (username is null)
                 return Result<AuthenticateUserResponse>.InvalidDataError(
                     "Account does not exist or the password is incorrect.");
 
-            var response = new AuthenticateUserResponse(Convert.ToString(reader[0]), string.Empty);
+            var response = new AuthenticateUserResponse(username, string.Empty);
 
             return Result<AuthenticateUserResponse>.Success(response);
-        }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
-        {
-            return Result<AuthenticateUserResponse>.DuplicateRecordError("This record already exists.");
         }
         catch (Exception ex)
         {
