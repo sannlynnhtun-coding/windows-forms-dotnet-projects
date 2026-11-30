@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using SchoolLibrarySystem.Shared;
 
 namespace SchoolLibrarySystem.Features.Administration.Users;
@@ -30,15 +29,15 @@ public sealed class UsersUpdateLibraryUserService(IDatabaseConnections connectio
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "UPDATE tbluser SET Fullname=@name,User_name=@username,Pass=SHA1(@password),UserRole=@role WHERE UserId=@id",
+                "UPDATE tbluser SET Fullname=@name,User_name=@username,Pass=@password,UserRole=@role WHERE UserId=@id",
                 ("@name", request.Name),
                 ("@username", request.Username),
-                ("@password", request.Password),
+                ("@password", request.Password.LegacyPasswordHash()),
                 ("@role", request.Role),
                 ("@id", id));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<UpdateLibraryUserResponse>.NotFoundError("User not found.");
@@ -47,7 +46,7 @@ public sealed class UsersUpdateLibraryUserService(IDatabaseConnections connectio
                 new(request.Username),
                 "User has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateLibraryUserResponse>.DuplicateRecordError("This record already exists.");
         }

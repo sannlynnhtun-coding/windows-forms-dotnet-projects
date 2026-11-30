@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using SchoolLibrarySystem.Shared;
 
 namespace SchoolLibrarySystem.Features.People.Borrowers;
@@ -35,18 +34,17 @@ public sealed class BorrowersUpdateBorrowerService(IDatabaseConnections connecti
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
             int exists;
 
-            using (var command = connection.CreateSqlCommand(
+            exists = connection.ExecuteScalar<int>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblborrower WHERE BorrowerId=@id",
-                ("@id", request.BorrowerId)))
-                exists = Convert.ToInt32(command.ExecuteScalar());
+                ("@id", request.BorrowerId)));
 
             if (exists == 0)
                 return Result<UpdateBorrowerResponse>.NotFoundError("Borrower not found.");
 
             using var photo = photos.Stage(request.SourcePhoto, request.ExistingPhoto);
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblborrower SET Firstname=@first,Lastname=@last,MiddleName=@middle,Address=@address,Sex=@sex,ContactNo=@contact,CourseYear=@course,BorrowerPhoto=@photo,BorrowerType='Student' WHERE BorrowerId=@id",
                 ("@id", request.BorrowerId),
@@ -57,8 +55,7 @@ public sealed class BorrowersUpdateBorrowerService(IDatabaseConnections connecti
                 ("@sex", request.Sex),
                 ("@contact", request.Contact),
                 ("@course", request.CourseYear),
-                ("@photo", photo.FileName)))
-                command.ExecuteNonQuery();
+                ("@photo", photo.FileName)));
 
             transaction.Commit();
 
@@ -68,7 +65,7 @@ public sealed class BorrowersUpdateBorrowerService(IDatabaseConnections connecti
                 new(request.BorrowerId),
                 "Borrower has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateBorrowerResponse>.DuplicateRecordError("This record already exists.");
         }

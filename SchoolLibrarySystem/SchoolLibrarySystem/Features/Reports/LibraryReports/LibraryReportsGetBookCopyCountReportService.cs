@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using SchoolLibrarySystem.Shared;
 
 namespace SchoolLibrarySystem.Features.Reports.LibraryReports;
@@ -23,7 +22,7 @@ public sealed class LibraryReportsGetBookCopyCountReportService(IDatabaseConnect
 
             return Result<GetBookCopyCountReportResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetBookCopyCountReportResponse>.DuplicateRecordError("This record already exists.");
         }

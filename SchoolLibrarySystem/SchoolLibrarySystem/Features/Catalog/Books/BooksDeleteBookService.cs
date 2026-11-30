@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using SchoolLibrarySystem.Shared;
 
 namespace SchoolLibrarySystem.Features.Catalog.Books;
@@ -29,11 +28,10 @@ public sealed class BooksDeleteBookService(IDatabaseConnections connections)
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
             string title, status;
 
-            using (var command = connection.CreateSqlCommand(
+            using (var reader = connection.ExecuteReader(connection.Sql(
                 transaction,
-                "SELECT BookTitle,Status FROM tblbooks WHERE AccessionNo=@id FOR UPDATE",
-                ("@id", request.AccessionNo)))
-            using (var reader = command.ExecuteReader())
+                "SELECT BookTitle,Status FROM tblbooks WHERE AccessionNo=@id",
+                ("@id", request.AccessionNo))))
             {
                 if (!reader.Read())
                     return Result<DeleteBookResponse>.NotFoundError("Book not found.");
@@ -46,11 +44,10 @@ public sealed class BooksDeleteBookService(IDatabaseConnections connections)
             if (status != "Available")
                 return Result<DeleteBookResponse>.ValidationError("Return the book before deleting it.");
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblbooks WHERE AccessionNo=@id",
-                ("@id", request.AccessionNo)))
-                command.ExecuteNonQuery();
+                ("@id", request.AccessionNo)));
 
             BookCopies.Sync(connection, transaction, title);
 
@@ -60,7 +57,7 @@ public sealed class BooksDeleteBookService(IDatabaseConnections connections)
                 new(request.AccessionNo),
                 "Books has been deleted in the database");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteBookResponse>.DuplicateRecordError("This record already exists.");
         }

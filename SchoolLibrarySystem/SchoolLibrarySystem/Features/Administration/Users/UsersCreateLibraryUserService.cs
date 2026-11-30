@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using SchoolLibrarySystem.Shared;
 
 namespace SchoolLibrarySystem.Features.Administration.Users;
@@ -27,20 +26,20 @@ public sealed class UsersCreateLibraryUserService(IDatabaseConnections connectio
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "INSERT INTO tbluser (Fullname,User_name,Pass,UserRole,Status) VALUES (@name,@username,SHA1(@password),@role,'Active')",
+                "INSERT INTO tbluser (Fullname,User_name,Pass,UserRole,Status) VALUES (@name,@username,@password,@role,'Active')",
                 ("@name", request.Name),
                 ("@username", request.Username),
-                ("@password", request.Password),
+                ("@password", request.Password.LegacyPasswordHash()),
                 ("@role", request.Role));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             return Result<CreateLibraryUserResponse>.Success(
                 new(request.Username),
                 "User has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateLibraryUserResponse>.DuplicateRecordError("This record already exists.");
         }

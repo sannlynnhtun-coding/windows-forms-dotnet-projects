@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using SchoolLibrarySystem.Shared;
 
 namespace SchoolLibrarySystem.Features.Administration.Users;
@@ -26,13 +25,13 @@ public sealed class UsersDeleteLibraryUserService(IDatabaseConnections connectio
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(null, "DELETE FROM tbluser WHERE UserId=@id", ("@id", id));
+            var command = connection.Sql(null, "DELETE FROM tbluser WHERE UserId=@id", ("@id", id));
 
-            return command.ExecuteNonQuery() == 0 ? Result<DeleteLibraryUserResponse>.NotFoundError("User not found.") : Result<DeleteLibraryUserResponse>.Success(
+            return connection.Execute(command) == 0 ? Result<DeleteLibraryUserResponse>.NotFoundError("User not found.") : Result<DeleteLibraryUserResponse>.Success(
                 new(id),
                 "User has been deleted in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteLibraryUserResponse>.DuplicateRecordError("This record already exists.");
         }

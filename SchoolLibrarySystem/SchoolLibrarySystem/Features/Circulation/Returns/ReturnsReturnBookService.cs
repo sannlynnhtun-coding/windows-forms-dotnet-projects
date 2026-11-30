@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using SchoolLibrarySystem.Shared;
 
 namespace SchoolLibrarySystem.Features.Circulation.Returns;
@@ -30,11 +29,10 @@ public sealed class ReturnsReturnBookService(IDatabaseConnections connections)
             string accession, status;
             int overdue;
 
-            using (var command = connection.CreateSqlCommand(
+            using (var reader = connection.ExecuteReader(connection.Sql(
                 transaction,
-                "SELECT AccessionNo,Status,Due FROM tblborrow WHERE BorrowId=@id FOR UPDATE",
-                ("@id", id)))
-            using (var reader = command.ExecuteReader())
+                "SELECT AccessionNo,Status,Due FROM tblborrow WHERE BorrowId=@id",
+                ("@id", id))))
             {
                 if (!reader.Read())
                     return Result<ReturnBookResponse>.NotFoundError("Loan not found.");
@@ -52,29 +50,26 @@ public sealed class ReturnsReturnBookService(IDatabaseConnections connections)
             if (overdue != 0)
                 return Result<ReturnBookResponse>.ValidationError("Settle this loan in the overdue screen.");
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
-                "INSERT INTO tblreturn (BorrowId,NoCopies,DateReturned,Remarks) VALUES (@id,1,NOW(),'Returned')",
-                ("@id", id)))
-                command.ExecuteNonQuery();
+                "INSERT INTO tblreturn (BorrowId,NoCopies,DateReturned,Remarks) VALUES (@id,1,datetime('now','localtime'),'Returned')",
+                ("@id", id)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblborrow SET Status='Returned',Remarks='On Time' WHERE BorrowId=@id",
-                ("@id", id)))
-                command.ExecuteNonQuery();
+                ("@id", id)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblbooks SET Status='Available' WHERE AccessionNo=@id",
-                ("@id", accession)))
-                command.ExecuteNonQuery();
+                ("@id", accession)));
 
             transaction.Commit();
 
             return Result<ReturnBookResponse>.Success(new(accession), "Book has been returned in the library.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<ReturnBookResponse>.DuplicateRecordError("This record already exists.");
         }

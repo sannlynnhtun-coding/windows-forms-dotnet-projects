@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using SchoolLibrarySystem.Shared;
 
 namespace SchoolLibrarySystem.Features.Reports.ActivityLogs;
@@ -24,7 +23,7 @@ public sealed class ActivityLogsGetActivityLogsReportService(IDatabaseConnection
 
             return Result<GetActivityLogsReportResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetActivityLogsReportResponse>.DuplicateRecordError("This record already exists.");
         }

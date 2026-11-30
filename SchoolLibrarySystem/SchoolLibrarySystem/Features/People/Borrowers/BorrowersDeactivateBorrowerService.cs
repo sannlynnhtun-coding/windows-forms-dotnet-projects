@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using SchoolLibrarySystem.Shared;
 
 namespace SchoolLibrarySystem.Features.People.Borrowers;
@@ -26,17 +25,17 @@ public sealed class BorrowersDeactivateBorrowerService(IDatabaseConnections conn
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE tblborrower SET Stats='NotActive' WHERE BorrowerId=@id",
                 ("@id", request.BorrowerId));
 
-            return command.ExecuteNonQuery() == 0 ? Result<DeactivateBorrowerResponse>.NotFoundError(
+            return connection.Execute(command) == 0 ? Result<DeactivateBorrowerResponse>.NotFoundError(
                 "Borrower not found.") : Result<DeactivateBorrowerResponse>.Success(
                 new(request.BorrowerId),
                 "Borrower has been deleted in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeactivateBorrowerResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using SchoolLibrarySystem.Shared;
 
 namespace SchoolLibrarySystem.Features.Circulation.Returns;
@@ -35,7 +34,7 @@ public sealed class ReturnsGetLoanDetailsService(IDatabaseConnections connection
 
             return Result<GetLoanDetailsResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetLoanDetailsResponse>.DuplicateRecordError("This record already exists.");
         }

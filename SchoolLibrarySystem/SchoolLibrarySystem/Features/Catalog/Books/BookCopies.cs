@@ -17,11 +17,10 @@ internal static class BookCopies
 
         #region Apply operation changes
 
-        using (var command = connection.CreateSqlCommand(
+        count = connection.ExecuteScalar<int>(connection.Sql(
             transaction,
             "SELECT COUNT(*) FROM tblbooks WHERE BookTitle=@title",
-            ("@title", title)))
-            count = Convert.ToInt32(command.ExecuteScalar());
+            ("@title", title)));
 
         #endregion
 
@@ -29,12 +28,12 @@ internal static class BookCopies
 
         if (count == 0)
         {
-            using var remove = connection.CreateSqlCommand(
+            var remove = connection.Sql(
                 transaction,
                 "DELETE FROM tblbooknumber WHERE BOOKTITLE=@title",
                 ("@title", title));
 
-            remove.ExecuteNonQuery();
+            connection.Execute(remove);
 
             return;
         }
@@ -50,11 +49,10 @@ internal static class BookCopies
 
         #region Apply operation changes
 
-        using (var command = connection.CreateSqlCommand(
+        using (var reader = connection.ExecuteReader(connection.Sql(
             transaction,
             "SELECT BookDesc,Author,PublishDate,BookPublisher FROM tblbooks WHERE BookTitle=@title ORDER BY BookID LIMIT 1",
-            ("@title", title)))
-        using (var reader = command.ExecuteReader())
+            ("@title", title))))
         {
             reader.Read();
 
@@ -77,18 +75,17 @@ internal static class BookCopies
 
         #region Apply operation changes
 
-        using (var command = connection.CreateSqlCommand(
+        exists = connection.ExecuteScalar<int>(connection.Sql(
             transaction,
             "SELECT COUNT(*) FROM tblbooknumber WHERE BOOKTITLE=@title",
-            ("@title", title)))
-            exists = Convert.ToInt32(command.ExecuteScalar());
+            ("@title", title)));
 
         #endregion
 
         #region Prepare query
 
         string query = exists > 0 ? "UPDATE tblbooknumber SET QTY=@quantity,`Desc`=@description,Author=@author,PublishDate=@published,Publisher=@publisher WHERE BOOKTITLE=@title" : "INSERT INTO tblbooknumber (BOOKTITLE,QTY,`Desc`,Author,PublishDate,Publisher) VALUES (@title,@quantity,@description,@author,@published,@publisher)";
-        using var write = connection.CreateSqlCommand(
+        var write = connection.Sql(
             transaction,
             query,
             ("@title", title),
@@ -102,7 +99,7 @@ internal static class BookCopies
 
         #region Execute non query
 
-        write.ExecuteNonQuery();
+        connection.Execute(write);
 
         #endregion
     }
