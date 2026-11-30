@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using PayrollSystem.Shared;
 
 namespace PayrollSystem.Features.Administration.Users;
@@ -27,19 +26,19 @@ public sealed class UsersCreateUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "INSERT INTO user (name,username,pass,type) VALUES (@name,@username,SHA(@password),@type)",
+                "INSERT INTO user (name,username,pass,type) VALUES (@name,@username,@password,@type)",
                 ("@name", request.Name),
                 ("@username", request.Username),
-                ("@password", request.Password),
+                ("@password", request.Password.LegacyPasswordHash()),
                 ("@type", request.UserType));
 
-            command.ExecuteNonQuery();
+            connection.Execute(command);
 
             return Result<CreateUserResponse>.Success(new(request.Username), "Data has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateUserResponse>.DuplicateRecordError("This record already exists.");
         }

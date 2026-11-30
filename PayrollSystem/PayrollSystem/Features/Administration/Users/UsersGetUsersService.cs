@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using PayrollSystem.Shared;
 
 namespace PayrollSystem.Features.Administration.Users;
@@ -24,7 +23,7 @@ public sealed class UsersGetUsersService(IDatabaseConnections connections)
 
             return Result<GetUsersResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetUsersResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using PayrollSystem.Shared;
 
 namespace PayrollSystem.Features.People.Employees;
@@ -38,7 +37,7 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
 
             using var transaction = connection.BeginTransaction();
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO employee (emp_code,emp_fname,emp_lname,emp_mname,address,contact,status,birth_date,birth_place,emp_sex,emp_age,emerg_contct) VALUES (@code,@firstname,@lastname,@middle,@address,@contact,@status,@birth,@place,@gender,@age,@emergency)",
                 ("@code", request.Code),
@@ -52,10 +51,9 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
                 ("@place", request.BirthPlace),
                 ("@gender", request.Gender),
                 ("@age", request.Age),
-                ("@emergency", request.EmergencyContact)))
-                command.ExecuteNonQuery();
+                ("@emergency", request.EmergencyContact)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO employee_workinfo (emp_code,d_rate,p_method,position,w_status,d_hired) VALUES (@code,@rate,@method,@position,@status,@hired)",
                 ("@code", request.Code),
@@ -63,14 +61,13 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
                 ("@method", request.PaymentMethod),
                 ("@position", request.Position),
                 ("@status", request.WorkStatus),
-                ("@hired", request.HiredDate)))
-                command.ExecuteNonQuery();
+                ("@hired", request.HiredDate)));
 
             transaction.Commit();
 
             return Result<CreateEmployeeResponse>.Success(new(request.Code), "Data has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateEmployeeResponse>.DuplicateRecordError("This record already exists.");
         }

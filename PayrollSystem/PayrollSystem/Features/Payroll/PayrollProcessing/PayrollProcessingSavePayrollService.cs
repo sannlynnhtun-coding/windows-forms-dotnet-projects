@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using PayrollSystem.Shared;
 
 namespace PayrollSystem.Features.Payroll.PayrollProcessing;
@@ -67,19 +66,17 @@ public sealed class PayrollProcessingSavePayrollService(IDatabaseConnections con
 
             using var transaction = connection.BeginTransaction();
 
-            using (var employee = connection.CreateSqlCommand(
+            if (connection.ExecuteScalar<long>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM employee WHERE emp_code=@code",
-                ("@code", request.Code)))
-                if (Convert.ToInt64(employee.ExecuteScalar()) == 0)
-                    return Result<SavePayrollResponse>.NotFoundError("Employee not found.");
+                ("@code", request.Code))) == 0)
+                return Result<SavePayrollResponse>.NotFoundError("Employee not found.");
 
             string number;
 
-            using (var sequence = connection.CreateSqlCommand(
+            number = Convert.ToString(connection.ExecuteScalar(connection.Sql(
                 transaction,
-                "SELECT CONCAT(autoname,strnum) FROM autonumber WHERE id=1 FOR UPDATE"))
-                number = Convert.ToString(sequence.ExecuteScalar());
+                "SELECT (autoname || strnum) FROM autonumber WHERE id=1")));
 
             if (number.IsNullOrZeroLength())
                 return Result<SavePayrollResponse>.NotFoundError("Payroll numbering is not configured.");
@@ -92,7 +89,7 @@ public sealed class PayrollProcessingSavePayrollService(IDatabaseConnections con
 
             static decimal Number(string value) => value.IsNullOrEmpty() ? 0m : decimal.Parse(value);
 
-            using (var deductions = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO other_deduction (emp_code,trans_id,deduct1,ded_amount1,deduct2,ded_amount2,deduct3,ded_amount3,deduct4,ded_amount4,total_ded) VALUES (@code,@number,@n1,@a1,@n2,@a2,@n3,@a3,@n4,@a4,@total)",
                 ("@code", request.Code),
@@ -105,12 +102,11 @@ public sealed class PayrollProcessingSavePayrollService(IDatabaseConnections con
                 ("@a3", Number(request.Deduction3)),
                 ("@n4", request.DeductionName4),
                 ("@a4", Number(request.Deduction4)),
-                ("@total", amount.Deductions)))
-                deductions.ExecuteNonQuery();
+                ("@total", amount.Deductions)));
 
-            using (var payroll = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
-                "INSERT INTO payroll (emp_code,num_days,r_wage,overtime,hol_pay,gross_sal,cash_ad,bread_vale,philhealth,`pag-ibig`,net_income,remarks,dateissued,trans_id) VALUES (@code,@days,@wage,@ot,@holiday,@gross,@advance,@bread,@phic,@pagibig,@net,@remarks,NOW(),@number)",
+                "INSERT INTO payroll (emp_code,num_days,r_wage,overtime,hol_pay,gross_sal,cash_ad,bread_vale,philhealth,`pag-ibig`,net_income,remarks,dateissued,trans_id) VALUES (@code,@days,@wage,@ot,@holiday,@gross,@advance,@bread,@phic,@pagibig,@net,@remarks,datetime('now','localtime'),@number)",
                 ("@code", request.Code),
                 ("@days", Number(request.Days)),
                 ("@wage", amount.RateWage),
@@ -123,19 +119,17 @@ public sealed class PayrollProcessingSavePayrollService(IDatabaseConnections con
                 ("@pagibig", Number(request.Pagibig)),
                 ("@net", amount.Net),
                 ("@remarks", request.Remarks),
-                ("@number", number)))
-                payroll.ExecuteNonQuery();
+                ("@number", number)));
 
-            using (var sequence = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
-                "UPDATE autonumber SET strnum=strnum+`increment` WHERE id=1"))
-                sequence.ExecuteNonQuery();
+                "UPDATE autonumber SET strnum=strnum+`increment` WHERE id=1"));
 
             transaction.Commit();
 
             return Result<SavePayrollResponse>.Success(new(number), "Data has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<SavePayrollResponse>.DuplicateRecordError("This record already exists.");
         }

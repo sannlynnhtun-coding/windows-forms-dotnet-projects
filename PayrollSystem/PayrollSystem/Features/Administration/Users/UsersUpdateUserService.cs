@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using PayrollSystem.Shared;
 
 namespace PayrollSystem.Features.Administration.Users;
@@ -30,19 +29,19 @@ public sealed class UsersUpdateUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "UPDATE user SET name=@name,username=@username,pass=SHA(@password) WHERE user_id=@id",
+                "UPDATE user SET name=@name,username=@username,pass=@password WHERE user_id=@id",
                 ("@name", request.Name),
                 ("@username", request.Username),
-                ("@password", request.Password),
+                ("@password", request.Password.LegacyPasswordHash()),
                 ("@id", id));
 
-            return command.ExecuteNonQuery() == 0 ? Result<UpdateUserResponse>.NotFoundError("User not found.") : Result<UpdateUserResponse>.Success(
+            return connection.Execute(command) == 0 ? Result<UpdateUserResponse>.NotFoundError("User not found.") : Result<UpdateUserResponse>.Success(
                 new(id),
                 "Data has been updated in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateUserResponse>.DuplicateRecordError("This record already exists.");
         }

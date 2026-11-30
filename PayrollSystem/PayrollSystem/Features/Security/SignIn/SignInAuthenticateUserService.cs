@@ -20,31 +20,21 @@ public sealed class SignInAuthenticateUserService(IDatabaseConnections connectio
         try
         {
             using var connection = connections.CreateConnection();
-            using var command = connection.CreateCommand();
-            command.CommandText = "SELECT username FROM user WHERE username=@username AND Pass=SHA(@password)";
-
-            var username = command.CreateParameter();
-            username.ParameterName = "@username";
-            username.DbType = System.Data.DbType.String;
-            username.Value = request.Username;
-
-            var password = command.CreateParameter();
-            password.ParameterName = "@password";
-            password.DbType = System.Data.DbType.String;
-            password.Value = request.Password;
-
-            command.Parameters.Add(username);
-            command.Parameters.Add(password);
-
             connection.Open();
 
-            using var reader = command.ExecuteReader();
+            var username = connection.QueryFirstOrDefault<string>(
+                "SELECT username FROM user WHERE username=@username AND pass=@password",
+                new
+                {
+                    username = request.Username,
+                    password = request.Password.LegacyPasswordHash()
+                });
 
-            if (!reader.Read())
+            if (username is null)
                 return Result<AuthenticateUserResponse>.InvalidDataError(
                     "Account does not exist or the password is incorrect.");
 
-            var response = new AuthenticateUserResponse(Convert.ToString(reader[0]), string.Empty);
+            var response = new AuthenticateUserResponse(username, string.Empty);
 
             return Result<AuthenticateUserResponse>.Success(response);
         }

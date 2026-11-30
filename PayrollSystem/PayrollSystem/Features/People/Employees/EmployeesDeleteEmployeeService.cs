@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using PayrollSystem.Shared;
 
 namespace PayrollSystem.Features.People.Employees;
@@ -28,30 +27,27 @@ public sealed class EmployeesDeleteEmployeeService(IDatabaseConnections connecti
 
             using var transaction = connection.BeginTransaction();
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM other_deduction WHERE emp_code=@code",
-                ("@code", request.Code)))
-                command.ExecuteNonQuery();
+                ("@code", request.Code)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM employee_workinfo WHERE emp_code=@code",
-                ("@code", request.Code)))
-                command.ExecuteNonQuery();
+                ("@code", request.Code)));
 
-            using (var command = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM employee WHERE emp_code=@code",
-                ("@code", request.Code)))
-                if (command.ExecuteNonQuery() == 0)
-                    return Result<DeleteEmployeeResponse>.NotFoundError("Employee not found.");
+                ("@code", request.Code))) == 0)
+                return Result<DeleteEmployeeResponse>.NotFoundError("Employee not found.");
 
             transaction.Commit();
 
             return Result<DeleteEmployeeResponse>.Success(new(request.Code), "Employee has been deleted.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteEmployeeResponse>.DuplicateRecordError("This record already exists.");
         }

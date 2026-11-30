@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using PayrollSystem.Shared;
 
 namespace PayrollSystem.Features.Payroll.PayrollProcessing;
@@ -19,17 +18,17 @@ public sealed class PayrollProcessingGetNextPayrollNumberService(IDatabaseConnec
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "SELECT CONCAT(autoname,strnum) FROM autonumber WHERE id=1");
-            var number = Convert.ToString(command.ExecuteScalar());
+                "SELECT (autoname || strnum) FROM autonumber WHERE id=1");
+            var number = Convert.ToString(connection.ExecuteScalar(command));
 
             return number.IsNullOrZeroLength() ? Result<GetNextPayrollNumberResponse>.NotFoundError(
                 "Payroll numbering is not configured.") : Result<GetNextPayrollNumberResponse>.Success(
                 new(
                 number));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetNextPayrollNumberResponse>.DuplicateRecordError("This record already exists.");
         }
