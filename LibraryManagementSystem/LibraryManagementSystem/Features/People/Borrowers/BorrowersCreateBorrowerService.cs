@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Features.People.Borrowers;
@@ -35,20 +34,19 @@ public sealed class BorrowersCreateBorrowerService(IDatabaseConnections connecti
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
             int exists;
 
-            using (var command = connection.CreateSqlCommand(
+            exists = connection.ExecuteScalar<int>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblborrower WHERE BorrowerId=@id",
-                ("@id", request.BorrowerId)))
-                exists = Convert.ToInt32(command.ExecuteScalar());
+                ("@id", request.BorrowerId)));
 
             if (exists > 0)
                 return Result<CreateBorrowerResponse>.DuplicateRecordError("Borrower ID already exists.");
 
             using var photo = photos.Stage(request.SourcePhoto, request.ExistingPhoto);
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
-                "INSERT INTO tblborrower (BorrowerId,Firstname,Lastname,MiddleName,Address,Sex,ContactNo,CourseYear,BorrowerPhoto,BorrowerType,Stats) VALUES (@id,@first,@last,@middle,@address,@sex,@contact,@course,@photo,'Student','Active')",
+                "INSERT INTO tblborrower (BorrowerId,Firstname,Lastname,MiddleName,Address,Sex,ContactNo,CourseYear,BorrowerPhoto,BorrowerType,Stats,IMGBLOB) VALUES (@id,@first,@last,@middle,@address,@sex,@contact,@course,@photo,'Student','Active',X'')",
                 ("@id", request.BorrowerId),
                 ("@first", request.Firstname),
                 ("@last", request.Lastname),
@@ -57,8 +55,7 @@ public sealed class BorrowersCreateBorrowerService(IDatabaseConnections connecti
                 ("@sex", request.Sex),
                 ("@contact", request.Contact),
                 ("@course", request.CourseYear),
-                ("@photo", photo.FileName)))
-                command.ExecuteNonQuery();
+                ("@photo", photo.FileName)));
 
             transaction.Commit();
 
@@ -68,7 +65,7 @@ public sealed class BorrowersCreateBorrowerService(IDatabaseConnections connecti
                 new(request.BorrowerId),
                 "Borrower has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateBorrowerResponse>.DuplicateRecordError("This record already exists.");
         }

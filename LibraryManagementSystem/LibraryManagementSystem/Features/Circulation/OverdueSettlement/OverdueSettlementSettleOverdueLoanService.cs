@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Features.Circulation.OverdueSettlement;
@@ -46,11 +45,10 @@ public sealed class OverdueSettlementSettleOverdueLoanService(IDatabaseConnectio
             string accession, borrower, status;
             TimeSpan duration;
 
-            using (var command = connection.CreateSqlCommand(
+            using (var reader = connection.ExecuteReader(connection.Sql(
                 transaction,
-                "SELECT AccessionNo,BorrowerId,Status,TIMEDIFF(NOW(),DueDate) FROM tblborrow WHERE BorrowId=@id FOR UPDATE",
-                ("@id", id)))
-            using (var reader = command.ExecuteReader())
+                "SELECT AccessionNo,BorrowerId,Status,MAX(-3020399,MIN(3020399,unixepoch('now','localtime')-unixepoch(DueDate))) FROM tblborrow WHERE BorrowId=@id",
+                ("@id", id))))
             {
                 if (!reader.Read())
                     return Result<SettleOverdueLoanResponse>.NotFoundError("Loan not found.");
@@ -61,7 +59,7 @@ public sealed class OverdueSettlementSettleOverdueLoanService(IDatabaseConnectio
 
                 status = Convert.ToString(reader[2]);
 
-                duration = (TimeSpan)reader[3];
+                duration = TimeSpan.FromSeconds(Convert.ToInt64(reader[3]));
             }
 
             if (status != "Borrowed")
@@ -83,32 +81,28 @@ public sealed class OverdueSettlementSettleOverdueLoanService(IDatabaseConnectio
                         fee.Data.Total,
                         fee.Data.Change));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
-                "INSERT INTO tblpayment (BorrowId,Payment,`Change`,DatePayed,BorrowerId,Remarks) VALUES (@id,@total,@change,NOW(),@borrower,'Settled')",
+                "INSERT INTO tblpayment (BorrowId,Payment,`Change`,DatePayed,BorrowerId,Remarks) VALUES (@id,@total,@change,datetime('now','localtime'),@borrower,'Settled')",
                 ("@id", id),
                 ("@total", fee.Data.Total),
                 ("@change", fee.Data.Change),
-                ("@borrower", borrower)))
-                command.ExecuteNonQuery();
+                ("@borrower", borrower)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
-                "INSERT INTO tblreturn (BorrowId,NoCopies,DateReturned,Remarks) VALUES (@id,1,NOW(),'Returned')",
-                ("@id", id)))
-                command.ExecuteNonQuery();
+                "INSERT INTO tblreturn (BorrowId,NoCopies,DateReturned,Remarks) VALUES (@id,1,datetime('now','localtime'),'Returned')",
+                ("@id", id)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblbooks SET Status='Available' WHERE AccessionNo=@id",
-                ("@id", accession)))
-                command.ExecuteNonQuery();
+                ("@id", accession)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblborrow SET Status='Returned',Due=0 WHERE BorrowId=@id",
-                ("@id", id)))
-                command.ExecuteNonQuery();
+                ("@id", id)));
 
             transaction.Commit();
 
@@ -116,7 +110,7 @@ public sealed class OverdueSettlementSettleOverdueLoanService(IDatabaseConnectio
                 new(fee.Data.Total, fee.Data.Change),
                 "Book has been returned and settled in the library");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<SettleOverdueLoanResponse>.DuplicateRecordError("This record already exists.");
         }

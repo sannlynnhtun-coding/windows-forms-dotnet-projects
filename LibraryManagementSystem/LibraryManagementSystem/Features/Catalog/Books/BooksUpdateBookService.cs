@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Features.Catalog.Books;
@@ -34,21 +33,20 @@ public sealed class BooksUpdateBookService(IDatabaseConnections connections)
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            using (var command = connection.CreateSqlCommand(
+            if (connection.ExecuteScalar<int>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblcategory WHERE CategoryId=@id",
-                ("@id", category)))
-                if (Convert.ToInt32(command.ExecuteScalar()) == 0)
-                    return Result<UpdateBookResponse>.NotFoundError("Category not found.");
+                ("@id", category))) == 0)
+                return Result<UpdateBookResponse>.NotFoundError("Category not found.");
 
             string oldTitle;
 
-            using (var command = connection.CreateSqlCommand(
-                transaction,
-                "SELECT BookTitle FROM tblbooks WHERE AccessionNo=@id FOR UPDATE",
-                ("@id", request.AccessionNo)))
             {
-                object value = command.ExecuteScalar();
+                var command = connection.Sql(
+                transaction,
+                "SELECT BookTitle FROM tblbooks WHERE AccessionNo=@id",
+                ("@id", request.AccessionNo));
+                object value = connection.ExecuteScalar(command);
 
                 if (value == null)
                     return Result<UpdateBookResponse>.NotFoundError("Book not found.");
@@ -56,7 +54,7 @@ public sealed class BooksUpdateBookService(IDatabaseConnections connections)
                 oldTitle = Convert.ToString(value);
             }
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblbooks SET BookTitle=@title,BookDesc=@description,Author=@author,PublishDate=@published,BookPublisher=@publisher,CategoryId=@category,DeweyDecimal=@dewey,Remark='Donate',BookType=@type WHERE AccessionNo=@id",
                 ("@id", request.AccessionNo),
@@ -67,8 +65,7 @@ public sealed class BooksUpdateBookService(IDatabaseConnections connections)
                 ("@publisher", request.Publisher),
                 ("@category", category),
                 ("@dewey", request.DeweyDecimal),
-                ("@type", request.BookType)))
-                command.ExecuteNonQuery();
+                ("@type", request.BookType)));
 
             BookCopies.Sync(connection, transaction, oldTitle);
 
@@ -81,7 +78,7 @@ public sealed class BooksUpdateBookService(IDatabaseConnections connections)
                 new(request.AccessionNo),
                 "Books has been updated in the database");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateBookResponse>.DuplicateRecordError("This record already exists.");
         }

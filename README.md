@@ -59,7 +59,8 @@ HumanResourceManagementSystem uses ReportViewerCore.WinForms for its existing RD
 
 Most applications still use their original database technologies, schemas, and connection settings. Queries now belong to feature services, use parameters, and use transactions for related writes. Configure the corresponding database services before using database features:
 
-- Payroll, enrollment, and LibraryManagementSystem use the MySQL connection factories in each application’s `Shared/DatabaseConnections.cs`. The old `sslMode=none` spelling was changed to `sslMode=Disabled` for the updated connector.
+- Payroll and enrollment use the MySQL connection factories in each application’s `Shared/DatabaseConnections.cs`. The old `sslMode=none` spelling was changed to `sslMode=Disabled` for the updated connector.
+- Library Management uses Dapper with Turso. See [Library Management database setup](LibraryManagementSystem/README.md) to import an existing MySQL database.
 - School Library uses Dapper with Turso. See [School Library database setup](SchoolLibrarySystem/README.md) to import an existing MySQL database.
 - Inventory uses Dapper with Turso. See [Inventory database setup](InventorySystem/README.md) to import an existing MySQL database.
 - Leave Management uses Dapper with Turso. See [Leave Management database setup](LeaveManagementSystem/README.md) to import an existing MySQL database.

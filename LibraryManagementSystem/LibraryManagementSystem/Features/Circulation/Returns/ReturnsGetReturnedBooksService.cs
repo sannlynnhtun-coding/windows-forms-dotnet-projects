@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Features.Circulation.Returns;
@@ -25,7 +24,7 @@ public sealed class ReturnsGetReturnedBooksService(IDatabaseConnections connecti
 
             return Result<GetReturnedBooksResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetReturnedBooksResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Features.Circulation.OverdueSettlement;
@@ -26,18 +25,20 @@ public sealed class OverdueSettlementGetLoanOverdueDurationService(IDatabaseConn
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "SELECT TIMEDIFF(NOW(),DueDate) FROM tblborrow WHERE BorrowId=@id",
+                "SELECT MAX(-3020399,MIN(3020399,unixepoch('now','localtime')-unixepoch(DueDate))) FROM tblborrow WHERE BorrowId=@id",
                 ("@id", id));
-            object value = command.ExecuteScalar();
+            var seconds = connection.ExecuteScalar<long?>(command);
 
-            if (value is not TimeSpan duration)
+            if (seconds is null)
                 return Result<GetLoanOverdueDurationResponse>.NotFoundError("Loan not found.");
+
+            var duration = TimeSpan.FromSeconds(seconds.Value);
 
             return Result<GetLoanOverdueDurationResponse>.Success(new(duration, Math.Max(0, (int)duration.TotalHours)));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetLoanOverdueDurationResponse>.DuplicateRecordError("This record already exists.");
         }

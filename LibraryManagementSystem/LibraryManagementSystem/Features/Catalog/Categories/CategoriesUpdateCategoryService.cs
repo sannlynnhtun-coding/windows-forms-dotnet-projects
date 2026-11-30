@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Features.Catalog.Categories;
@@ -29,20 +28,20 @@ public sealed class CategoriesUpdateCategoryService(IDatabaseConnections connect
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE tblcategory SET Category=@name,DDecimal=@dewey WHERE CategoryId=@id",
                 ("@name", request.Name),
                 ("@dewey", request.DeweyDecimal),
                 ("@id", id));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<UpdateCategoryResponse>.NotFoundError("Category not found.");
 
             return Result<UpdateCategoryResponse>.Success(new(request.Name), "Category has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateCategoryResponse>.DuplicateRecordError("This record already exists.");
         }

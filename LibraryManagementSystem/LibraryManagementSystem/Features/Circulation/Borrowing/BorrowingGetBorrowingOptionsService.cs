@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Features.Circulation.Borrowing;
@@ -24,7 +23,7 @@ public sealed class BorrowingGetBorrowingOptionsService(IDatabaseConnections con
 
             return Result<GetBorrowingOptionsResponse>.Success(new(books, borrowers));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetBorrowingOptionsResponse>.DuplicateRecordError("This record already exists.");
         }

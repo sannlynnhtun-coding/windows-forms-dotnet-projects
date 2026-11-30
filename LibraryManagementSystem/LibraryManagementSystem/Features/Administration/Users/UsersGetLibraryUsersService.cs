@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Features.Administration.Users;
@@ -24,7 +23,7 @@ public sealed class UsersGetLibraryUsersService(IDatabaseConnections connections
 
             return Result<GetLibraryUsersResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetLibraryUsersResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Features.Circulation.Borrowing;
@@ -41,34 +40,31 @@ public sealed class BorrowingBorrowBookService(IDatabaseConnections connections,
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            using (var borrower = connection.CreateSqlCommand(
+            if (connection.ExecuteScalar<int>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblborrower WHERE BorrowerId=@id AND Stats='Active'",
-                ("@id", request.BorrowerId)))
-                if (Convert.ToInt32(borrower.ExecuteScalar()) == 0)
-                    return Result<BorrowBookResponse>.NotFoundError("Active borrower not found.");
+                ("@id", request.BorrowerId))) == 0)
+                return Result<BorrowBookResponse>.NotFoundError("Active borrower not found.");
 
-            using (var book = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblbooks SET Status='Not Available' WHERE AccessionNo=@id AND Status='Available'",
-                ("@id", request.AccessionNo)))
-                if (book.ExecuteNonQuery() != 1)
-                    return Result<BorrowBookResponse>.InvalidDataError("This book is not available.");
+                ("@id", request.AccessionNo))) != 1)
+                return Result<BorrowBookResponse>.InvalidDataError("This book is not available.");
 
-            using (var loan = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
-                "INSERT INTO tblborrow (AccessionNo,NoCopies,DateBorrowed,Purpose,Status,DueDate,BorrowerId) VALUES (@book,1,NOW(),@purpose,'Borrowed',@due,@borrower)",
+                "INSERT INTO tblborrow (AccessionNo,NoCopies,DateBorrowed,Purpose,Status,DueDate,BorrowerId,Due,Remarks) VALUES (@book,1,datetime('now','localtime'),@purpose,'Borrowed',@due,@borrower,0,'')",
                 ("@book", request.AccessionNo),
                 ("@purpose", request.Purpose),
                 ("@due", due.Data),
-                ("@borrower", request.BorrowerId)))
-                loan.ExecuteNonQuery();
+                ("@borrower", request.BorrowerId)));
 
             transaction.Commit();
 
             return Result<BorrowBookResponse>.Success(new(due.Data), "Book has been borrowed in the library");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<BorrowBookResponse>.DuplicateRecordError("This record already exists.");
         }

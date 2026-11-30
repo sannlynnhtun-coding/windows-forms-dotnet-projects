@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Shared.LibraryLookups;
@@ -35,7 +34,7 @@ public sealed class LibraryLookupsGetBookDetailsService(IDatabaseConnections con
 
             return Result<GetBookDetailsResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetBookDetailsResponse>.DuplicateRecordError("This record already exists.");
         }

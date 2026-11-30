@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LibraryManagementSystem.Shared;
 
 namespace LibraryManagementSystem.Features.Catalog.Categories;
@@ -28,26 +27,24 @@ public sealed class CategoriesDeleteCategoryService(IDatabaseConnections connect
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            using (var books = connection.CreateSqlCommand(
+            if (connection.ExecuteScalar<int>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblbooks WHERE CategoryId=@id",
-                ("@id", id)))
-                if (Convert.ToInt32(books.ExecuteScalar()) > 0)
-                    return Result<DeleteCategoryResponse>.ValidationError(
-                        "Move or remove this category's books before deleting the category.");
+                ("@id", id))) > 0)
+                return Result<DeleteCategoryResponse>.ValidationError(
+                    "Move or remove this category's books before deleting the category.");
 
-            using (var command = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblcategory WHERE CategoryId=@id AND Category!='ALL'",
-                ("@id", id)))
-                if (command.ExecuteNonQuery() == 0)
-                    return Result<DeleteCategoryResponse>.NotFoundError("Category not found.");
+                ("@id", id))) == 0)
+                return Result<DeleteCategoryResponse>.NotFoundError("Category not found.");
 
             transaction.Commit();
 
             return Result<DeleteCategoryResponse>.Success(new(id), "Data has been deleted.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteCategoryResponse>.DuplicateRecordError("This record already exists.");
         }

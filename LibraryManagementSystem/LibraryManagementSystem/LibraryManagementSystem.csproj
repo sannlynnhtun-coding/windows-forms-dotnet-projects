@@ -88,7 +88,9 @@
     <None Include="bin\Debug\Logo\unlock.jpg" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <Compile Include="GlobalUsings.cs" />
+    <PackageReference Include="Dapper" Version="2.1.89" />
+    <PackageReference Include="Turso.Data.Sqlite.Provider" Version="0.8.3" />
     <Content Include="report\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
