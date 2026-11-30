@@ -1,4 +1,3 @@
-using Microsoft.Data.Sqlite;
 using BusinessPracticeSystem.Shared.Catalog;
 using Shared;
 
@@ -7,8 +6,8 @@ namespace BusinessPracticeSystem.Shared.Stock;
 public sealed class SalePosting(CatalogCapability catalog, StockCapability stock)
 {
     public Result<SaleReceipt> Post(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         PostingRequest request,
         Action<string>? checkpoint = null)
     {
@@ -96,11 +95,10 @@ public sealed class SalePosting(CatalogCapability catalog, StockCapability stock
         if (tender.Data.Value < total)
             return Result<SaleReceipt>.ValidationError("Tender is less than the amount due.");
 
-        using var currencyQuery = connection.Command(
+        var currency = connection.Text(
             transaction,
             "SELECT Currency FROM Scope WHERE ScopeId=@s",
             ("@s", request.ScopeId));
-        var currency = currencyQuery.ExecuteScalar() as string;
 
         if (currency is null)
             return Result<SaleReceipt>.NotFoundError("Practice scope not found.");
@@ -179,18 +177,17 @@ public sealed class SalePosting(CatalogCapability catalog, StockCapability stock
         #endregion
     }
 
-    public IReadOnlyList<SaleReceipt> Recent(SqliteConnection connection, string scope, DateOnly? date = null)
+    public IReadOnlyList<SaleReceipt> Recent(TursoConnection connection, string scope, DateOnly? date = null)
     {
         #region Read immutable receipt snapshots without current-price joins
 
         var receipts = new List<SaleReceipt>();
 
-        using (var command = connection.Command(
+        using (var reader = connection.ReadRows(
             null,
             "SELECT SaleId,BusinessDate,Currency,GrossMinor,TaxMinor,TotalMinor,TenderMinor,ChangeMinor FROM Sale WHERE ScopeId=@s AND (@date='' OR BusinessDate=@date) ORDER BY rowid DESC LIMIT 100",
             ("@s", scope),
             ("@date", date?.ToString("yyyy-MM-dd") ?? "")))
-        using (var reader = command.ExecuteReader())
         {
             while (reader.Read())
                 receipts.Add(
@@ -209,12 +206,11 @@ public sealed class SalePosting(CatalogCapability catalog, StockCapability stock
 
         for (var index = 0; index < receipts.Count; index++)
         {
-            using var command = connection.Command(
+            using var reader = connection.ReadRows(
                 null,
                 "SELECT LineNumber,ProductId,Name,Unit,QuantityScaled,UnitPriceScaled,LineTotalMinor,VariantKey,BatchKey,SerialValue,BinKey,ChargesMinor FROM SaleLine WHERE ScopeId=@s AND SaleId=@id ORDER BY LineNumber",
                 ("@s", scope),
                 ("@id", receipts[index].SaleId));
-            using var reader = command.ExecuteReader();
             var lines = new List<SaleReceiptLine>();
 
             while (reader.Read())
@@ -248,17 +244,16 @@ public sealed class SalePosting(CatalogCapability catalog, StockCapability stock
         #endregion
     }
 
-    public SaleDaySummary Summary(SqliteConnection connection, string scope, DateOnly date)
+    public SaleDaySummary Summary(TursoConnection connection, string scope, DateOnly date)
     {
         #region Summarize only committed receipt totals for the business date
 
-        using var command = connection.Command(
+        using var reader = connection.ReadRows(
             null,
             "SELECT SaleId,TotalMinor FROM Sale WHERE ScopeId=@s AND BusinessDate=@date ORDER BY rowid",
             ("@s", scope),
             ("@date", date.ToString(
             "yyyy-MM-dd")));
-        using var reader = command.ExecuteReader();
         var references = new List<string>();
         long total = 0;
 

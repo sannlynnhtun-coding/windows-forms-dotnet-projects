@@ -2,7 +2,6 @@ using BusinessPracticeSystem.Shared.Stock;
 using System.Text;
 using BusinessPracticeSystem.Shared;
 using BusinessPracticeSystem.Shared.Money;
-using Microsoft.Data.Sqlite;
 using System.Diagnostics.CodeAnalysis;
 
 namespace Shared;
@@ -91,44 +90,55 @@ public static class DevCode
 
     #region Parameterized database commands
 
-    public static SqliteCommand Command(
-        this SqliteConnection connection,
-        SqliteTransaction? transaction,
+    public static System.Data.IDataReader ReadRows(
+        this TursoConnection connection,
+        DbTransaction? transaction,
         string text,
-        params (string Name, object? Value)[] values)
-    {
-        var command = connection.CreateCommand();
-        command.Transaction = transaction;
-        command.CommandText = text;
-        command.CommandTimeout = 5;
-
-        foreach (var value in values)
-            command.Parameters.AddWithValue(value.Name, value.Value ?? DBNull.Value);
-
-        return command;
-    }
+        params (string Name, object? Value)[] values) =>
+        connection.ExecuteReader(DatabaseCommand(transaction, text, values));
 
     public static int Apply(
-        this SqliteConnection connection,
-        SqliteTransaction? transaction,
+        this TursoConnection connection,
+        DbTransaction? transaction,
         string text,
-        params (string Name, object? Value)[] values)
-    {
-        using var command = connection.Command(transaction, text, values);
-
-        return command.ExecuteNonQuery();
-    }
+        params (string Name, object? Value)[] values) =>
+        connection.Execute(DatabaseCommand(transaction, text, values));
 
     public static long Number(
-        this SqliteConnection connection,
-        SqliteTransaction? transaction,
+        this TursoConnection connection,
+        DbTransaction? transaction,
         string text,
-        params (string Name, object? Value)[] values)
-    {
-        using var command = connection.Command(transaction, text, values);
-        var value = command.ExecuteScalar();
+        params (string Name, object? Value)[] values) =>
+        connection.ExecuteScalar<long>(DatabaseCommand(transaction, text, values));
 
-        return value is null or DBNull ? 0 : Convert.ToInt64(value);
+    public static string? Text(
+        this TursoConnection connection,
+        DbTransaction? transaction,
+        string text,
+        params (string Name, object? Value)[] values) =>
+        connection.ExecuteScalar<string>(DatabaseCommand(transaction, text, values));
+
+    public static bool IsConstraintViolation(this TursoException exception) =>
+        exception.Message.Contains("constraint failed", StringComparison.OrdinalIgnoreCase);
+
+    private static CommandDefinition DatabaseCommand(
+        DbTransaction? transaction,
+        string text,
+        (string Name, object? Value)[] values) =>
+        new(text, new PracticeParameters(values), transaction, commandTimeout: 5);
+
+    private sealed class PracticeParameters((string Name, object? Value)[] values) : SqlMapper.IDynamicParameters
+    {
+        public void AddParameters(System.Data.IDbCommand command, SqlMapper.Identity identity)
+        {
+            foreach (var value in values)
+            {
+                var parameter = command.CreateParameter();
+                parameter.ParameterName = value.Name;
+                parameter.Value = value.Value ?? DBNull.Value;
+                command.Parameters.Add(parameter);
+            }
+        }
     }
 
     #endregion

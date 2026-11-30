@@ -1,5 +1,4 @@
 using BusinessPracticeSystem.Shared.Stock;
-using Microsoft.Data.Sqlite;
 
 namespace BusinessPracticeSystem.Features.Business.SupermarketCheckout;
 
@@ -35,7 +34,7 @@ internal static class SupermarketReceiptStore
     }
 
     internal static IReadOnlyList<SupermarketReceipt> Recent(
-        SqliteConnection connection,
+        TursoConnection connection,
         string scope,
         SalePosting posting)
     {

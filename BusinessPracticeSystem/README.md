@@ -1,6 +1,6 @@
 # Business Practice System
 
-The title 1 MVP is runnable: supermarket catalog, cart/payment, immutable saved receipts, retry/rollback recovery, and marked synthetic workspace creation/reset. It uses an independent SQLite store. Original applications, providers and schemas remain unchanged. Hardware billing (title 10) is also implemented with measured and whole units. Bookstore management (title 12) adds book metadata, receiving, checkout and dated sales history. Stationery inventory (title 14) adds reorder levels, referenced stock movements and low-stock reporting. The other titles remain planned until their workflow tasks are implemented.
+The title 1 MVP is runnable: supermarket catalog, cart/payment, immutable saved receipts, retry/rollback recovery, and marked synthetic workspace creation/reset. Each marked workspace uses its own SQLite-compatible database file, opened by the embedded Turso engine and queried through Dapper. Workspace setup, reset, and backups operate on those local files. Hardware billing (title 10) is also implemented with measured and whole units. Bookstore management (title 12) adds book metadata, receiving, checkout and dated sales history. Stationery inventory (title 14) adds reorder levels, referenced stock movements and low-stock reporting. The other titles remain planned until their workflow tasks are implemented.
 
 Requires Windows x64 and .NET 10 SDK/Desktop Runtime; initial NuGet restore needs network access. No MySQL, SQL Server, ACE, Crystal runtime or paid service is needed by the new host.
 

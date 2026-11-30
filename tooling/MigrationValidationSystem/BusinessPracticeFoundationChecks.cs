@@ -2,7 +2,8 @@ extern alias practice;
 using System.Reflection;
 using practice::BusinessPracticeSystem.Shared;
 using practice::BusinessPracticeSystem.Shared.Database;
-using Microsoft.Data.Sqlite;
+using Turso;
+using Turso.Raw.Public;
 using practice::BusinessPracticeSystem.Shared.Stock;
 using practice::BusinessPracticeSystem.Shared.Catalog;
 using static practice::Shared.DevCode;
@@ -46,7 +47,7 @@ internal static class BusinessPracticeFoundationChecks
 
                 throw new InvalidOperationException("Cross-scope foreign key was accepted.");
             }
-            catch (SqliteException ex) when (ex.SqliteErrorCode == 19)
+            catch (TursoException ex) when (ex.IsConstraintViolation())
             {
                 Console.WriteLine("PASS cross-scope product cannot be referenced");
             }
@@ -145,10 +146,10 @@ internal static class BusinessPracticeFoundationChecks
 
         using (var connection = database.Open())
         {
-            using var command = connection.Command(null, "SELECT Dataset FROM Scope WHERE ScopeId='title-01/practice'");
+            var dataset = connection.Text(null, "SELECT Dataset FROM Scope WHERE ScopeId='title-01/practice'");
 
             BusinessPracticeFixture.Require(
-                failed.IsSystemError && (string)command.ExecuteScalar() == "after",
+                failed.IsSystemError && dataset == "after",
                 "Failed commit rolls back mutation");
         }
 
@@ -319,6 +320,8 @@ internal static class BusinessPracticeFoundationChecks
         using (var blocking = database.Open())
         using (var writeLock = blocking.BeginTransaction())
         {
+            blocking.Apply(writeLock, "UPDATE SchemaVersion SET AppliedAt=AppliedAt WHERE Version=1");
+
             var started = System.Diagnostics.Stopwatch.StartNew();
             var busy = ledger.Write(
                 "title-01/practice",
@@ -341,9 +344,14 @@ internal static class BusinessPracticeFoundationChecks
 
         using (var connection = database.Open())
         {
-            connection.Apply(
-                null,
-                "DELETE FROM SchemaVersion WHERE Version=5; DROP TABLE SyncConflict; DROP TABLE CatalogRevision; DROP TABLE BranchEvent;");
+            using var transaction = connection.BeginTransaction();
+
+            connection.Apply(transaction, "DELETE FROM SchemaVersion WHERE Version=5");
+            connection.Apply(transaction, "DROP TABLE SyncConflict");
+            connection.Apply(transaction, "DROP TABLE CatalogRevision");
+            connection.Apply(transaction, "DROP TABLE BranchEvent");
+
+            transaction.Commit();
         }
 
         database.Checkpoint = point => throw new IOException("Injected upgrade failure");

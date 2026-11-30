@@ -1,4 +1,3 @@
-using Microsoft.Data.Sqlite;
 using Shared;
 using System.Text.Json;
 
@@ -51,7 +50,7 @@ public sealed class PracticeSchema(PracticeDatabase database)
 
             Directory.CreateDirectory(paths.DirectoryPath);
 
-            using var connection = new SqliteConnection(
+            using var connection = new TursoConnection(
                 new SqliteConnectionStringBuilder
                 {
                     DataSource = paths.DatabasePath,
@@ -62,7 +61,8 @@ public sealed class PracticeSchema(PracticeDatabase database)
 
             connection.Open();
 
-            connection.Apply(null, "PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL;");
+            connection.Apply(null, "PRAGMA foreign_keys=ON");
+            connection.Apply(null, "PRAGMA journal_mode=WAL");
 
             using var transaction = connection.BeginTransaction();
 
@@ -97,7 +97,7 @@ public sealed class PracticeSchema(PracticeDatabase database)
                 "Workspace creation cancelled; incomplete data was not marked usable.");
         }
         catch (Exception ex)
-        when (ex is IOException or SqliteException or InvalidOperationException or UnauthorizedAccessException)
+        when (ex is IOException or TursoException or InvalidOperationException or UnauthorizedAccessException)
         {
             return Result<SchemaOutcome>.SystemError(
                 "Could not create practice workspace. Use a new workspace name and check permissions.");
@@ -125,17 +125,10 @@ public sealed class PracticeSchema(PracticeDatabase database)
                 database.Paths.DirectoryPath,
                 "before-upgrade-" + Guid.NewGuid().ToString("N") + ".db");
 
-            using (var backup = new SqliteConnection(
-                new SqliteConnectionStringBuilder
-                {
-                    DataSource = backupPath,
-                    Pooling = false
-                }.ToString()))
-            {
-                backup.Open();
+            // Turso requires a SQL string literal for VACUUM INTO.
+            var escapedPath = backupPath.Replace("'", "''");
 
-                connection.BackupDatabase(backup);
-            }
+            connection.Apply(null, $"VACUUM INTO '{escapedPath}'");
 
             using var transaction = connection.BeginTransaction();
 
@@ -153,7 +146,7 @@ public sealed class PracticeSchema(PracticeDatabase database)
         {
             return Result<SchemaOutcome>.BadRequestError("Upgrade cancelled. Existing data is unchanged.");
         }
-        catch (Exception ex) when (ex is IOException or SqliteException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is IOException or TursoException or UnauthorizedAccessException)
         {
             return Result<SchemaOutcome>.SystemError(
                 "Upgrade failed; the transaction was rolled back and backup retained.");
@@ -163,8 +156,8 @@ public sealed class PracticeSchema(PracticeDatabase database)
     }
 
     private static void ApplyScripts(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         int version,
         CancellationToken cancellationToken)
     {
@@ -183,7 +176,12 @@ public sealed class PracticeSchema(PracticeDatabase database)
 
             using var reader = new StreamReader(stream);
 
-            connection.Apply(transaction, reader.ReadToEnd());
+            var statements = reader.ReadToEnd().Split(
+                "-- statement",
+                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+            foreach (var statement in statements)
+                connection.Apply(transaction, statement);
 
             connection.Apply(
                 transaction,

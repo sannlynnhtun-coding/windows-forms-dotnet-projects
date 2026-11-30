@@ -1,4 +1,3 @@
-using Microsoft.Data.Sqlite;
 using Shared;
 using System.Globalization;
 using System.Security.Cryptography;
@@ -14,7 +13,7 @@ public sealed class OperationLedger(PracticeDatabase database)
         string operationId,
         string action,
         object payload,
-        Func<SqliteConnection, SqliteTransaction, Result<T>> mutation,
+        Func<TursoConnection, DbTransaction, Result<T>> mutation,
         CancellationToken cancellationToken = default)
     {
         #region Validate identity and recover an already committed operation
@@ -30,12 +29,11 @@ public sealed class OperationLedger(PracticeDatabase database)
             using var connection = database.Open();
             using var transaction = connection.BeginTransaction();
 
-            using (var command = connection.Command(
+            using (var reader = connection.ReadRows(
                 transaction,
                 "SELECT Action,RequestHash,ResponseJson,Message FROM Operation WHERE ScopeId=@scope AND OperationId=@id",
                 ("@scope", scope),
                 ("@id", operationId)))
-            using (var reader = command.ExecuteReader())
             {
                 if (reader.Read())
                 {
@@ -90,12 +88,12 @@ public sealed class OperationLedger(PracticeDatabase database)
             return Result<T>.BadRequestError(
                 "Operation cancelled before confirmation. Retry with the same reference to recover any committed outcome.");
         }
-        catch (SqliteException ex) when (ex.SqliteErrorCode == 19)
+        catch (TursoException ex) when (ex.IsConstraintViolation())
         {
             return Result<T>.DuplicateRecordError(
                 "A duplicate identity or invalid related record prevented the operation.");
         }
-        catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException or JsonException)
+        catch (Exception ex) when (ex is TursoException or IOException or UnauthorizedAccessException or JsonException)
         {
             return Result<T>.SystemError(
                 "The practice store is unavailable or the response was interrupted. Retry with the same operation reference.");

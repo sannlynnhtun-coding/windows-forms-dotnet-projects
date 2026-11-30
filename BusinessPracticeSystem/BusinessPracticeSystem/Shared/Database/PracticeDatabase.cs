@@ -1,5 +1,6 @@
 using System.Text.Json;
-using Microsoft.Data.Sqlite;
+
+using Shared;
 
 namespace BusinessPracticeSystem.Shared.Database;
 
@@ -25,7 +26,7 @@ public sealed class PracticeDatabase(PracticeContext context)
 
     #endregion
 
-    public Result<T> Read<T>(Func<SqliteConnection, Result<T>> query, CancellationToken cancellationToken = default)
+    public Result<T> Read<T>(Func<TursoConnection, Result<T>> query, CancellationToken cancellationToken = default)
     {
         #region Read through a bounded dependency boundary
 
@@ -44,7 +45,7 @@ public sealed class PracticeDatabase(PracticeContext context)
         {
             return Result<T>.BadRequestError("Read cancelled.");
         }
-        catch (Exception ex) when (ex is IOException or SqliteException or UnauthorizedAccessException or JsonException)
+        catch (Exception ex) when (ex is IOException or TursoException or UnauthorizedAccessException or JsonException)
         {
             return Result<T>.SystemError("Practice data is unavailable. Check workspace setup and try again.");
         }
@@ -52,7 +53,7 @@ public sealed class PracticeDatabase(PracticeContext context)
         #endregion
     }
 
-    public SqliteConnection Open()
+    public TursoConnection Open()
     {
         #region Open only an existing marked practice database
 
@@ -66,7 +67,10 @@ public sealed class PracticeDatabase(PracticeContext context)
         if (marker is null || marker.Host != PracticeContext.Host || marker.Workspace != Context.Workspace)
             throw new IOException("This directory is not the selected practice workspace.");
 
-        var connection = new SqliteConnection(
+        if (!File.Exists(Paths.DatabasePath))
+            throw new IOException("The practice database is missing.");
+
+        var connection = new TursoConnection(
             new SqliteConnectionStringBuilder
             {
                 DataSource = Paths.DatabasePath,
@@ -75,14 +79,21 @@ public sealed class PracticeDatabase(PracticeContext context)
                 Pooling = false
             }.ToString());
 
-        connection.Open();
+        try
+        {
+            connection.Open();
 
-        using var command = connection.CreateCommand();
-        command.CommandText = "PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;";
+            connection.Apply(null, "PRAGMA foreign_keys=ON");
+            connection.Apply(null, "PRAGMA busy_timeout=5000");
 
-        command.ExecuteNonQuery();
+            return connection;
+        }
+        catch
+        {
+            connection.Dispose();
 
-        return connection;
+            throw;
+        }
 
         #endregion
     }

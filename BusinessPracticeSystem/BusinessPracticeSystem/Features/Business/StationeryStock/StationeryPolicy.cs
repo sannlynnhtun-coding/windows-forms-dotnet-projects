@@ -1,7 +1,6 @@
 using BusinessPracticeSystem.Shared;
 using BusinessPracticeSystem.Shared.Catalog;
 using BusinessPracticeSystem.Shared.Stock;
-using Microsoft.Data.Sqlite;
 using Shared;
 
 namespace BusinessPracticeSystem.Features.Business.StationeryStock;
@@ -9,7 +8,7 @@ namespace BusinessPracticeSystem.Features.Business.StationeryStock;
 internal static class StationeryPolicy
 {
     internal static IReadOnlyList<StationeryProduct> Read(
-        SqliteConnection connection,
+        TursoConnection connection,
         string scope,
         string search,
         CatalogCapability catalog,
@@ -51,8 +50,8 @@ internal static class StationeryPolicy
     }
 
     internal static Result<StationeryMovement> Move(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         string scope,
         string operation,
         string productId,

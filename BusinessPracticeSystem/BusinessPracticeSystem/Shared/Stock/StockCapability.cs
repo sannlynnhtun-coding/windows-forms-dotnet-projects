@@ -1,4 +1,3 @@
-using Microsoft.Data.Sqlite;
 using Shared;
 
 namespace BusinessPracticeSystem.Shared.Stock;
@@ -7,13 +6,13 @@ public sealed class StockCapability
 {
     #region Scoped stock queries
 
-    public long Balance(SqliteConnection connection, SqliteTransaction? transaction, StockKey key) => connection.Number(
+    public long Balance(TursoConnection connection, DbTransaction? transaction, StockKey key) => connection.Number(
         transaction,
         "SELECT QuantityScaled FROM StockBalance WHERE ScopeId=@s AND ProductId=@p AND VariantKey=@v AND BatchKey=@b AND BinKey=@bin AND BranchId=@branch",
         Values(
             key));
 
-    public long Available(SqliteConnection connection, SqliteTransaction? transaction, StockKey key) =>
+    public long Available(TursoConnection connection, DbTransaction? transaction, StockKey key) =>
         Balance(connection, transaction, key) - connection.Number(
             transaction,
             "SELECT COALESCE(SUM(QuantityScaled),0) FROM Reservation WHERE ScopeId=@s AND ProductId=@p AND VariantKey=@v AND BatchKey=@b AND BinKey=@bin AND BranchId=@branch AND State='Active'",
@@ -29,8 +28,8 @@ public sealed class StockCapability
     #endregion
 
     public Result<StockOutcome> Adjust(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         StockKey key,
         long delta,
         string kind,
@@ -117,8 +116,8 @@ public sealed class StockCapability
     }
 
     public Result<StockOutcome> Transfer(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         StockKey sourceKey,
         string destinationBin,
         long quantity,
@@ -152,8 +151,8 @@ public sealed class StockCapability
     }
 
     public Result<ReservationOutcome> Reserve(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         StockKey key,
         ReservationOwner owner,
         long quantity)
@@ -180,8 +179,8 @@ public sealed class StockCapability
     }
 
     public Result<ReservationOutcome> Consume(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         string scope,
         ReservationOwner owner,
         string operationId)
@@ -190,13 +189,12 @@ public sealed class StockCapability
 
         var reservations = new List<(StockKey Key, long Quantity)>();
 
-        using (var command = connection.Command(
+        using (var reader = connection.ReadRows(
             transaction,
             "SELECT ProductId,VariantKey,BatchKey,BinKey,BranchId,QuantityScaled FROM Reservation WHERE ScopeId=@s AND ExternalStore=@store AND ExternalOrderId=@order AND State='Active'",
             ("@s", scope),
             ("@store", owner.StoreId),
             ("@order", owner.OrderId)))
-        using (var reader = command.ExecuteReader())
         {
             while (reader.Read())
                 reservations.Add(

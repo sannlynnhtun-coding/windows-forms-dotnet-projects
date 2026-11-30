@@ -1,5 +1,4 @@
 using BusinessPracticeSystem.Shared.Database;
-using Microsoft.Data.Sqlite;
 using Shared;
 using System.Security.Cryptography;
 using System.Text;
@@ -141,7 +140,7 @@ public sealed class PracticeFixtures(PracticeDatabase database, PracticeSchema s
             return Result<PracticeWorkspace>.BadRequestError(
                 "Sample creation cancelled. Use confirmed Reset for this newly created workspace.");
         }
-        catch (Exception ex) when (ex is SqliteException or IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is TursoException or IOException or UnauthorizedAccessException)
         {
             return Result<PracticeWorkspace>.SystemError(
                 "Sample creation failed. Existing workspaces were not overwritten; reset this new practice workspace or use a new name.");
@@ -151,8 +150,8 @@ public sealed class PracticeFixtures(PracticeDatabase database, PracticeSchema s
     }
 
     private static void SeedProduct(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         string scope,
         string id,
         string sku,

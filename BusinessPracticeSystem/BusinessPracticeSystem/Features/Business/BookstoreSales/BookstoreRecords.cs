@@ -1,5 +1,4 @@
 using BusinessPracticeSystem.Shared;
-using Microsoft.Data.Sqlite;
 using Shared;
 
 namespace BusinessPracticeSystem.Features.Business.BookstoreSales;
@@ -7,8 +6,8 @@ namespace BusinessPracticeSystem.Features.Business.BookstoreSales;
 internal static class BookstoreRecords
 {
     internal static bool Exists(
-        SqliteConnection connection,
-        SqliteTransaction? transaction,
+        TursoConnection connection,
+        DbTransaction? transaction,
         string scope,
         string productId)
     {
@@ -24,19 +23,18 @@ internal static class BookstoreRecords
     }
 
     internal static IReadOnlyList<BookstoreBook> Read(
-        SqliteConnection connection,
+        TursoConnection connection,
         string scope,
         string search,
         CancellationToken cancellationToken)
     {
         #region Read book metadata with its scoped catalog price and stock
 
-        using var command = connection.Command(
+        using var reader = connection.ReadRows(
             null,
             "SELECT p.ProductId,p.Sku,b.Title,b.Author,b.Isbn,b.Publisher,p.UnitPriceScaled,p.Revision,COALESCE((SELECT SUM(s.QuantityScaled) FROM StockBalance s WHERE s.ScopeId=p.ScopeId AND s.ProductId=p.ProductId),0),p.Active FROM Product p JOIN BookMetadata b ON b.ScopeId=p.ScopeId AND b.ProductId=p.ProductId WHERE p.ScopeId=@s AND (@search='' OR instr(lower(p.Sku||' '||b.Title||' '||b.Author||' '||COALESCE(b.Isbn,'')),lower(@search))>0) ORDER BY p.Sku",
             ("@s", scope),
             ("@search", search.Trim()));
-        using var reader = command.ExecuteReader();
         var books = new List<BookstoreBook>();
 
         while (reader.Read())

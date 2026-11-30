@@ -1,4 +1,3 @@
-using Microsoft.Data.Sqlite;
 using Shared;
 
 namespace BusinessPracticeSystem.Shared.Catalog;
@@ -6,8 +5,8 @@ namespace BusinessPracticeSystem.Shared.Catalog;
 public sealed class CatalogCapability
 {
     public IReadOnlyList<CatalogProduct> Products(
-        SqliteConnection connection,
-        SqliteTransaction? transaction,
+        TursoConnection connection,
+        DbTransaction? transaction,
         string scope,
         string search = "",
         string category = "",
@@ -15,14 +14,13 @@ public sealed class CatalogCapability
     {
         #region Query only this title's catalog
 
-        using var command = connection.Command(
+        using var reader = connection.ReadRows(
             transaction,
             "SELECT p.ProductId,p.Sku,p.Name,p.Unit,p.UnitPriceScaled,p.Category,p.Active,p.Revision,(SELECT COALESCE(SUM(b.QuantityScaled),0) FROM StockBalance b WHERE b.ScopeId=p.ScopeId AND b.ProductId=p.ProductId),p.ReorderQuantityScaled FROM Product p WHERE p.ScopeId=@s AND (p.Name LIKE @search OR p.Sku LIKE @search) AND (@category='' OR p.Category=@category) AND (@active=0 OR p.Active=1) ORDER BY p.Name,p.Sku",
             ("@s", scope),
             ("@search", "%" + search + "%"),
             ("@category", category),
             ("@active", activeOnly ? 1 : 0));
-        using var reader = command.ExecuteReader();
         var products = new List<CatalogProduct>();
 
         while (reader.Read())
@@ -44,7 +42,7 @@ public sealed class CatalogCapability
         #endregion
     }
 
-    public CatalogProduct? Product(SqliteConnection connection, SqliteTransaction? transaction, string scope, string id)
+    public CatalogProduct? Product(TursoConnection connection, DbTransaction? transaction, string scope, string id)
     {
         #region Find the selected product within its own scope
 
@@ -54,8 +52,8 @@ public sealed class CatalogCapability
     }
 
     public Result<CatalogIdentity> Save(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         CatalogProductInput input)
     {
         #region Validate catalog fields and optimistic revision
@@ -105,8 +103,8 @@ public sealed class CatalogCapability
     }
 
     public Result<CatalogIdentity> SaveBarcode(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         string scope,
         string productId,
         string barcode)
@@ -121,21 +119,18 @@ public sealed class CatalogCapability
         if (product is null)
             return Result<CatalogIdentity>.NotFoundError("Product not found in this title.");
 
-        using (var command = connection.Command(
+        var existing = connection.Text(
             transaction,
             "SELECT ProductId FROM ProductIdentifier WHERE ScopeId=@s AND IdentifierType='Barcode' AND Value=@value",
             ("@s", scope),
-            ("@value", barcode.Trim())))
+            ("@value", barcode.Trim()));
+
+        if (existing is not null)
         {
-            var existing = command.ExecuteScalar() as string;
+            if (existing != productId)
+                return Result<CatalogIdentity>.DuplicateRecordError("Barcode already belongs to another product.");
 
-            if (existing is not null)
-            {
-                if (existing != productId)
-                    return Result<CatalogIdentity>.DuplicateRecordError("Barcode already belongs to another product.");
-
-                return Result<CatalogIdentity>.Success(new(productId, product.Revision));
-            }
+            return Result<CatalogIdentity>.Success(new(productId, product.Revision));
         }
 
         connection.Apply(
@@ -157,19 +152,18 @@ public sealed class CatalogCapability
     }
 
     public CatalogProduct? Barcode(
-        SqliteConnection connection,
-        SqliteTransaction? transaction,
+        TursoConnection connection,
+        DbTransaction? transaction,
         string scope,
         string barcode)
     {
         #region Resolve the exact text identifier
 
-        using var command = connection.Command(
+        var id = connection.Text(
             transaction,
             "SELECT ProductId FROM ProductIdentifier WHERE ScopeId=@s AND IdentifierType='Barcode' AND Value=@value",
             ("@s", scope),
             ("@value", barcode.Trim()));
-        var id = command.ExecuteScalar() as string;
 
         return id is null ? null : Product(connection, transaction, scope, id);
 
@@ -177,19 +171,18 @@ public sealed class CatalogCapability
     }
 
     public IReadOnlyList<CatalogParty> Parties(
-        SqliteConnection connection,
-        SqliteTransaction? transaction,
+        TursoConnection connection,
+        DbTransaction? transaction,
         string scope,
         string type)
     {
         #region Read scoped customer or supplier records
 
-        using var command = connection.Command(
+        using var reader = connection.ReadRows(
             transaction,
             "SELECT PartyId,Type,Reference,Name,Revision FROM Party WHERE ScopeId=@s AND Type=@type ORDER BY Name",
             ("@s", scope),
             ("@type", type));
-        using var reader = command.ExecuteReader();
         var parties = new List<CatalogParty>();
 
         while (reader.Read())
@@ -208,8 +201,8 @@ public sealed class CatalogCapability
     }
 
     public Result<CatalogIdentity> SaveParty(
-        SqliteConnection connection,
-        SqliteTransaction transaction,
+        TursoConnection connection,
+        DbTransaction transaction,
         CatalogPartyInput input)
     {
         #region Validate and save the independently owned party capability

@@ -4,11 +4,13 @@ CREATE TABLE BranchEvent (
  BusinessId TEXT NOT NULL, PayloadHash TEXT NOT NULL, PayloadJson TEXT NOT NULL CHECK(json_valid(PayloadJson)), Timestamp TEXT NOT NULL,
  PRIMARY KEY(ScopeId,OriginBranchId,EventId), UNIQUE(ScopeId,OriginBranchId,Sequence), FOREIGN KEY(ScopeId) REFERENCES Scope(ScopeId)
 );
+-- statement
 CREATE TABLE CatalogRevision (
  ScopeId TEXT NOT NULL, ProductId TEXT NOT NULL, RevisionId TEXT NOT NULL, ParentsJson TEXT NOT NULL CHECK(json_valid(ParentsJson)),
  SnapshotJson TEXT NOT NULL CHECK(json_valid(SnapshotJson)), OriginBranch TEXT NOT NULL,
  PRIMARY KEY(ScopeId,ProductId,RevisionId), FOREIGN KEY(ScopeId,ProductId) REFERENCES Product(ScopeId,ProductId)
 );
+-- statement
 CREATE TABLE SyncConflict (
  ScopeId TEXT NOT NULL, ConflictId TEXT NOT NULL, ProductId TEXT NOT NULL, LeftRevisionId TEXT NOT NULL, RightRevisionId TEXT NOT NULL,
  State TEXT NOT NULL CHECK(State IN('Pending','Resolved')), ResolvedRevisionId TEXT,

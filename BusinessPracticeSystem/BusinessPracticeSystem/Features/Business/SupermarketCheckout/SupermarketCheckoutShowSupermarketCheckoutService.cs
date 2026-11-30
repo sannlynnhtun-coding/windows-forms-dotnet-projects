@@ -24,11 +24,10 @@ public sealed class SupermarketCheckoutShowSupermarketCheckoutService(
         return database.Read(
             connection =>
         {
-            using var currencyQuery = connection.Command(
+            var currency = connection.Text(
                 null,
                 "SELECT Currency FROM Scope WHERE ScopeId=@s",
                 ("@s", request.ScopeId));
-            var currency = currencyQuery.ExecuteScalar() as string;
 
             if (currency is null)
                 return Result<ShowSupermarketCheckoutResponse>.NotFoundError(
