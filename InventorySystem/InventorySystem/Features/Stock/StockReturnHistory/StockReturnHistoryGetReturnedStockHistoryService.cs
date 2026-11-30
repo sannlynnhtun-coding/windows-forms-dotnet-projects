@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Stock.StockReturnHistory;
@@ -20,12 +19,12 @@ public sealed class StockReturnHistoryGetReturnedStockHistoryService(IDatabaseCo
             connection.Open();
 
             var table = connection.ReadTable(
-                "SELECT concat(`FIRSTNAME`, `LASTNAME`) as 'FULLNAME',`STOCKRETURNNUMBER` as 'TRANSACTION#',`NAME` as 'ITEMNAME', `RETURNDATE` FROM `tblstock_return` r, `tblitems` i,`tblperson` p WHERE i.`ITEMID`=r.`ITEMID` and r.`OWNER_CUS_ID` =p.`SUPLIERCUSTOMERID` and p.TYPE not in ('Suplier') AND STOCKRETURNNUMBER LIKE @search",
+                "SELECT (`FIRSTNAME` || `LASTNAME`) as 'FULLNAME',`STOCKRETURNNUMBER` as 'TRANSACTION#',`NAME` as 'ITEMNAME', `RETURNDATE` FROM `tblstock_return` r, `tblitems` i,`tblperson` p WHERE i.`ITEMID`=r.`ITEMID` and r.`OWNER_CUS_ID` =p.`SUPLIERCUSTOMERID` and p.TYPE not in ('Suplier') AND STOCKRETURNNUMBER LIKE @search",
                 ("@search", "%" + request.Search + "%"));
 
             return Result<GetReturnedStockHistoryResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetReturnedStockHistoryResponse>.DuplicateRecordError("This record already exists.");
         }

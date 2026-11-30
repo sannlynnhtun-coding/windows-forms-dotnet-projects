@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Catalog.Units;
@@ -26,18 +25,18 @@ public sealed class UnitsCreateUnitService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO tblsettings(DESCRIPTION,PARA) VALUES(@name,'Unit')",
                 ("@name", request.Name));
-            int changed = command.ExecuteNonQuery();
+            int changed = connection.Execute(command);
 
             if (changed == 0)
                 return Result<CreateUnitResponse>.NotFoundError("Record not found.");
 
             return Result<CreateUnitResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateUnitResponse>.DuplicateRecordError("This record already exists.");
         }

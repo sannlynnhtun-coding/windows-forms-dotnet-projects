@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Reports.InventoryReports;
@@ -21,9 +20,9 @@ public sealed class InventoryReportsGetReturnedStockReportService(IDatabaseConne
 
             string query = request.Period switch
             {
-                "Daily Report" => "SELECT `STOCKRETURNNUMBER`,`NAME` AS 'Item', `RETURNDATE`, r.`QTY` as 'Quantity' FROM `tblstock_return` r,`tblitems` i WHERE r.`ITEMID`=i.`ITEMID` AND DATE(`RETURNDATE`)=CURDATE()",
-                "Weekly Report" => "SELECT `STOCKRETURNNUMBER`,`NAME` AS 'Item', `RETURNDATE`, r.`QTY` as 'Quantity' FROM `tblstock_return` r,`tblitems` i WHERE r.`ITEMID`=i.`ITEMID` AND WEEKDAY(`RETURNDATE`) >=0 AND WEEKDAY(`RETURNDATE`) <=4",
-                "Monthly Report" => "SELECT `STOCKRETURNNUMBER`,`NAME` AS 'Item', `RETURNDATE`, r.`QTY` as 'Quantity' FROM `tblstock_return` r,`tblitems` i WHERE r.`ITEMID`=i.`ITEMID` AND MONTH(`RETURNDATE`)=MONTH(CURDATE())",
+                "Daily Report" => "SELECT `STOCKRETURNNUMBER`,`NAME` AS 'Item', `RETURNDATE`, r.`QTY` as 'Quantity' FROM `tblstock_return` r,`tblitems` i WHERE r.`ITEMID`=i.`ITEMID` AND DATE(`RETURNDATE`)=date('now','localtime')",
+                "Weekly Report" => "SELECT `STOCKRETURNNUMBER`,`NAME` AS 'Item', `RETURNDATE`, r.`QTY` as 'Quantity' FROM `tblstock_return` r,`tblitems` i WHERE r.`ITEMID`=i.`ITEMID` AND strftime('%w',`RETURNDATE`) BETWEEN '1' AND '5'",
+                "Monthly Report" => "SELECT `STOCKRETURNNUMBER`,`NAME` AS 'Item', `RETURNDATE`, r.`QTY` as 'Quantity' FROM `tblstock_return` r,`tblitems` i WHERE r.`ITEMID`=i.`ITEMID` AND strftime('%m',`RETURNDATE`)=strftime('%m','now','localtime')",
                 _ => null
             };
 
@@ -32,7 +31,7 @@ public sealed class InventoryReportsGetReturnedStockReportService(IDatabaseConne
 
             return Result<GetReturnedStockReportResponse>.Success(new(connection.ReadTable(query)));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetReturnedStockReportResponse>.DuplicateRecordError("This record already exists.");
         }

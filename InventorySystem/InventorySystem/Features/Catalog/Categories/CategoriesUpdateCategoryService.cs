@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Catalog.Categories;
@@ -29,12 +28,12 @@ public sealed class CategoriesUpdateCategoryService(IDatabaseConnections connect
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
             string oldName;
 
-            using (var get = connection.CreateSqlCommand(
-                transaction,
-                "SELECT DESCRIPTION FROM tblsettings WHERE ID=@id AND PARA='Category' FOR UPDATE",
-                ("@id", request.Id)))
             {
-                var value = get.ExecuteScalar();
+                var get = connection.Sql(
+                transaction,
+                "SELECT DESCRIPTION FROM tblsettings WHERE ID=@id AND PARA='Category'",
+                ("@id", request.Id));
+                var value = connection.ExecuteScalar(get);
 
                 if (value is null)
                     return Result<UpdateCategoryResponse>.NotFoundError("Category not found.");
@@ -42,32 +41,29 @@ public sealed class CategoriesUpdateCategoryService(IDatabaseConnections connect
                 oldName = Convert.ToString(value);
             }
 
-            using (var edit = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblsettings SET DESCRIPTION=@name WHERE ID=@id",
                 ("@name", request.Name),
-                ("@id", request.Id)))
-                edit.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var seq = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblautonumber SET DESCRIPTION=@name WHERE DESCRIPTION=@old",
                 ("@name", request.Name),
-                ("@old", oldName)))
-                seq.ExecuteNonQuery();
+                ("@old", oldName)));
 
-            using (var items = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE tblitems SET TYPE=@name WHERE TYPE=@old",
                 ("@name", request.Name),
-                ("@old", oldName)))
-                items.ExecuteNonQuery();
+                ("@old", oldName)));
 
             transaction.Commit();
 
             return Result<UpdateCategoryResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateCategoryResponse>.DuplicateRecordError("This record already exists.");
         }

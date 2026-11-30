@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Reports.InventoryReports;
@@ -21,9 +20,9 @@ public sealed class InventoryReportsGetStockOutReportService(IDatabaseConnection
 
             string query = request.Period switch
             {
-                "Daily Report" => "SELECT  `TRANSACTIONNUMBER` , concat(`FIRSTNAME`,' ', `LASTNAME`) as 'Customer',    `NAME` AS  'Item', io.`QTY` ,  `TOTALPRICE` ,  `TRANSACTIONDATE`  FROM  `tblitems` i,  `tblstock_in_out` io,`tblperson` p WHERE i.`ITEMID` = io.`ITEMID` AND io.`SUPLIERCUSTOMERID`=p.`SUPLIERCUSTOMERID` AND REMARKS ='StockOut' AND DATE(`TRANSACTIONDATE`)=CURDATE()",
-                "Weekly Report" => "SELECT  `TRANSACTIONNUMBER` , concat(`FIRSTNAME`,' ', `LASTNAME`) as 'Customer',    `NAME` AS  'Item', io.`QTY` ,  `TOTALPRICE` ,  `TRANSACTIONDATE`  FROM  `tblitems` i,  `tblstock_in_out` io,`tblperson` p WHERE i.`ITEMID` = io.`ITEMID` AND io.`SUPLIERCUSTOMERID`=p.`SUPLIERCUSTOMERID` AND REMARKS ='StockOut' AND WEEKDAY(`TRANSACTIONDATE`) >=0 AND WEEKDAY(`TRANSACTIONDATE`) <=4",
-                "Monthly Report" => "SELECT  `TRANSACTIONNUMBER` , concat(`FIRSTNAME`,' ', `LASTNAME`) as 'Customer',    `NAME` AS  'Item', io.`QTY` ,  `TOTALPRICE` ,  `TRANSACTIONDATE`  FROM  `tblitems` i,  `tblstock_in_out` io,`tblperson` p WHERE i.`ITEMID` = io.`ITEMID` AND io.`SUPLIERCUSTOMERID`=p.`SUPLIERCUSTOMERID` AND REMARKS ='StockOut' AND MONTH(`TRANSACTIONDATE`)=MONTH(CURDATE())",
+                "Daily Report" => "SELECT  `TRANSACTIONNUMBER` , (`FIRSTNAME` || ' ' || `LASTNAME`) as 'Customer',    `NAME` AS  'Item', io.`QTY` ,  `TOTALPRICE` ,  `TRANSACTIONDATE`  FROM  `tblitems` i,  `tblstock_in_out` io,`tblperson` p WHERE i.`ITEMID` = io.`ITEMID` AND io.`SUPLIERCUSTOMERID`=p.`SUPLIERCUSTOMERID` AND REMARKS ='StockOut' AND DATE(`TRANSACTIONDATE`)=date('now','localtime')",
+                "Weekly Report" => "SELECT  `TRANSACTIONNUMBER` , (`FIRSTNAME` || ' ' || `LASTNAME`) as 'Customer',    `NAME` AS  'Item', io.`QTY` ,  `TOTALPRICE` ,  `TRANSACTIONDATE`  FROM  `tblitems` i,  `tblstock_in_out` io,`tblperson` p WHERE i.`ITEMID` = io.`ITEMID` AND io.`SUPLIERCUSTOMERID`=p.`SUPLIERCUSTOMERID` AND REMARKS ='StockOut' AND strftime('%w',`TRANSACTIONDATE`) BETWEEN '1' AND '5'",
+                "Monthly Report" => "SELECT  `TRANSACTIONNUMBER` , (`FIRSTNAME` || ' ' || `LASTNAME`) as 'Customer',    `NAME` AS  'Item', io.`QTY` ,  `TOTALPRICE` ,  `TRANSACTIONDATE`  FROM  `tblitems` i,  `tblstock_in_out` io,`tblperson` p WHERE i.`ITEMID` = io.`ITEMID` AND io.`SUPLIERCUSTOMERID`=p.`SUPLIERCUSTOMERID` AND REMARKS ='StockOut' AND strftime('%m',`TRANSACTIONDATE`)=strftime('%m','now','localtime')",
                 _ => null
             };
 
@@ -32,7 +31,7 @@ public sealed class InventoryReportsGetStockOutReportService(IDatabaseConnection
 
             return Result<GetStockOutReportResponse>.Success(new(connection.ReadTable(query)));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetStockOutReportResponse>.DuplicateRecordError("This record already exists.");
         }

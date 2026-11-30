@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Stock.StockIssues;
@@ -26,7 +25,7 @@ public sealed class StockIssuesGetAvailableStockService(IDatabaseConnections con
 
             return Result<GetAvailableStockResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetAvailableStockResponse>.DuplicateRecordError("This record already exists.");
         }

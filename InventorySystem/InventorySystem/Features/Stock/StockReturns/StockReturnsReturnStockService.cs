@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Stock.StockReturns;
@@ -35,11 +34,11 @@ public sealed class StockReturnsReturnStockService(IDatabaseConnections connecti
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
             string id;
 
-            using (var seq = connection.CreateSqlCommand(
-                transaction,
-                "SELECT CONCAT(STRT,END) FROM tblautonumber WHERE ID=6 FOR UPDATE"))
             {
-                var value = seq.ExecuteScalar();
+                var seq = connection.Sql(
+                transaction,
+                "SELECT STRT || `END` FROM tblautonumber WHERE ID=6");
+                var value = connection.ExecuteScalar(seq);
 
                 if (value is null)
                     return Result<ReturnStockResponse>.NotFoundError("Return sequence is missing.");
@@ -55,12 +54,11 @@ public sealed class StockReturnsReturnStockService(IDatabaseConnections connecti
                 decimal total;
                 int remaining;
 
-                using (var get = connection.CreateSqlCommand(
+                using (var reader = connection.ExecuteReader(connection.Sql(
                     transaction,
-                    "SELECT ITEMID,QTY,TOTALPRICE,SUPLIERCUSTOMERID FROM tblstock_in_out WHERE STOCKOUTID=@line AND TRANSACTIONNUMBER=@transaction AND REMARKS='StockOut' FOR UPDATE",
+                    "SELECT ITEMID,QTY,TOTALPRICE,SUPLIERCUSTOMERID FROM tblstock_in_out WHERE STOCKOUTID=@line AND TRANSACTIONNUMBER=@transaction AND REMARKS='StockOut'",
                     ("@line", line.StockOutId),
-                    ("@transaction", request.TransactionId)))
-                using (var reader = get.ExecuteReader())
+                    ("@transaction", request.TransactionId))))
                 {
                     if (!reader.Read())
                         return Result<ReturnStockResponse>.NotFoundError("Stock-out line not found.");
@@ -84,7 +82,7 @@ public sealed class StockReturnsReturnStockService(IDatabaseConnections connecti
 
                 decimal refund = checked(total / remaining * line.Quantity);
 
-                using (var add = connection.CreateSqlCommand(
+                connection.Execute(connection.Sql(
                     transaction,
                     "INSERT INTO tblstock_return(STOCKRETURNNUMBER,ITEMID,RETURNDATE,QTY,TOTALPRICE,OWNER_CUS_ID) VALUES(@return,@item,@date,@qty,@total,@customer)",
                     ("@return", id),
@@ -92,44 +90,39 @@ public sealed class StockReturnsReturnStockService(IDatabaseConnections connecti
                     ("@date", clock.GetLocalNow().Date),
                     ("@qty", line.Quantity),
                     ("@total", refund),
-                    ("@customer", customer)))
-                    add.ExecuteNonQuery();
+                    ("@customer", customer)));
 
-                using (var stock = connection.CreateSqlCommand(
+                if (connection.Execute(connection.Sql(
                     transaction,
                     "UPDATE tblitems SET QTY=QTY+@qty WHERE ITEMID=@id",
                     ("@qty", line.Quantity),
-                    ("@id", itemId)))
-                    if (stock.ExecuteNonQuery() == 0)
-                        return Result<ReturnStockResponse>.NotFoundError("The inventory item no longer exists.");
+                    ("@id", itemId))) == 0)
+                    return Result<ReturnStockResponse>.NotFoundError("The inventory item no longer exists.");
 
-                using (var remainingLine = connection.CreateSqlCommand(
+                connection.Execute(connection.Sql(
                     transaction,
                     "UPDATE tblstock_in_out SET QTY=QTY-@qty,TOTALPRICE=TOTALPRICE-@total WHERE STOCKOUTID=@id",
                     ("@qty", line.Quantity),
                     ("@total", refund),
-                    ("@id", line.StockOutId)))
-                    remainingLine.ExecuteNonQuery();
+                    ("@id", line.StockOutId)));
             }
 
-            using (var header = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO tbltransaction(TRANSACTIONNUMBER,TRANSACTIONDATE,TYPE,SUPLIERCUSTOMERID) VALUES(@id,@date,'Returned',@customer)",
                 ("@id", request.TransactionId),
                 ("@date", clock.GetLocalNow().Date),
-                ("@customer", customer)))
-                header.ExecuteNonQuery();
+                ("@customer", customer)));
 
-            using (var advance = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
-                "UPDATE tblautonumber SET END=END+INCREMENT WHERE ID=6"))
-                advance.ExecuteNonQuery();
+                "UPDATE tblautonumber SET `END`=`END`+`INCREMENT` WHERE ID=6"));
 
             transaction.Commit();
 
             return Result<ReturnStockResponse>.Success(new(id), "Stock returned.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<ReturnStockResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Catalog.Items;
@@ -32,7 +31,7 @@ public sealed class ItemsUpdateItemService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE tblitems SET NAME=@name,DESCRIPTION=@description,TYPE=@category,PRICE=@price,UNIT=@unit WHERE ITEMID=@id",
                 ("@name", request.Name),
@@ -41,14 +40,14 @@ public sealed class ItemsUpdateItemService(IDatabaseConnections connections)
                 ("@price", price),
                 ("@unit", request.Unit),
                 ("@id", request.Id));
-            int changed = command.ExecuteNonQuery();
+            int changed = connection.Execute(command);
 
             if (changed == 0)
                 return Result<UpdateItemResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateItemResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateItemResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Shared.CatalogLookups;
@@ -23,7 +22,7 @@ public sealed class CatalogLookupsGetUnitsService(IDatabaseConnections connectio
 
             return Result<GetUnitsResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetUnitsResponse>.DuplicateRecordError("This record already exists.");
         }

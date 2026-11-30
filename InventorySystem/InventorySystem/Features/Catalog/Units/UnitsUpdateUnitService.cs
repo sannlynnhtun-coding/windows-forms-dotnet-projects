@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Catalog.Units;
@@ -26,19 +25,19 @@ public sealed class UnitsUpdateUnitService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE tblsettings SET DESCRIPTION=@name WHERE ID=@id AND PARA='Unit'",
                 ("@id", request.Id),
                 ("@name", request.Name));
-            int changed = command.ExecuteNonQuery();
+            int changed = connection.Execute(command);
 
             if (changed == 0)
                 return Result<UpdateUnitResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateUnitResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateUnitResponse>.DuplicateRecordError("This record already exists.");
         }

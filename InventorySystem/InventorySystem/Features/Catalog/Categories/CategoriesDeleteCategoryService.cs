@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Catalog.Categories;
@@ -29,12 +28,12 @@ public sealed class CategoriesDeleteCategoryService(IDatabaseConnections connect
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
             string oldName;
 
-            using (var get = connection.CreateSqlCommand(
-                transaction,
-                "SELECT DESCRIPTION FROM tblsettings WHERE ID=@id AND PARA='Category' FOR UPDATE",
-                ("@id", request.Id)))
             {
-                var value = get.ExecuteScalar();
+                var get = connection.Sql(
+                transaction,
+                "SELECT DESCRIPTION FROM tblsettings WHERE ID=@id AND PARA='Category'",
+                ("@id", request.Id));
+                var value = connection.ExecuteScalar(get);
 
                 if (value is null)
                     return Result<DeleteCategoryResponse>.NotFoundError("Category not found.");
@@ -42,30 +41,27 @@ public sealed class CategoriesDeleteCategoryService(IDatabaseConnections connect
                 oldName = Convert.ToString(value);
             }
 
-            using (var check = connection.CreateSqlCommand(
+            if (connection.ExecuteScalar<int>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblitems WHERE TYPE=@name",
-                ("@name", oldName)))
-                if (Convert.ToInt32(check.ExecuteScalar()) > 0)
-                    return Result<DeleteCategoryResponse>.ValidationError("Category is used by existing items.");
+                ("@name", oldName))) > 0)
+                return Result<DeleteCategoryResponse>.ValidationError("Category is used by existing items.");
 
-            using (var remove = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblsettings WHERE ID=@id",
-                ("@id", request.Id)))
-                remove.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var seq = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM tblautonumber WHERE DESCRIPTION=@name",
-                ("@name", oldName)))
-                seq.ExecuteNonQuery();
+                ("@name", oldName)));
 
             transaction.Commit();
 
             return Result<DeleteCategoryResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteCategoryResponse>.DuplicateRecordError("This record already exists.");
         }

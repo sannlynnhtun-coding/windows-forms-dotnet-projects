@@ -610,7 +610,7 @@ internal static partial class FeatureChecks
             #endregion
         }
 
-        connection.Respond = (sql, parameters) => sql.StartsWith("SELECT COUNT") ? 1 : sql.StartsWith("SELECT CONCAT") ? "OUT0001" : sql.StartsWith(
+        connection.Respond = (sql, parameters) => sql.StartsWith("SELECT COUNT") ? 1 : sql.StartsWith("SELECT STRT ||") ? "OUT0001" : sql.StartsWith(
             "SELECT PRICE") ? Stock(
             5) : 1;
 
@@ -634,7 +634,7 @@ internal static partial class FeatureChecks
         Require(
             connection.Calls.Any(
                 c => c.Sql.StartsWith("INSERT INTO tblstock_in_out")
-                && (decimal)c.Parameters["@total"] == 25m),
+                && (decimal)c.Parameters["total"] == 25m),
             "Authoritative stock price");
 
         connection.Committed = false;
@@ -642,7 +642,7 @@ internal static partial class FeatureChecks
 
         connection.Calls.Clear();
 
-        connection.Respond = (sql, parameters) => sql.StartsWith("SELECT COUNT") ? 1 : sql.StartsWith("SELECT CONCAT") ? "OUT0002" : sql.StartsWith(
+        connection.Respond = (sql, parameters) => sql.StartsWith("SELECT COUNT") ? 1 : sql.StartsWith("SELECT STRT ||") ? "OUT0002" : sql.StartsWith(
             "SELECT PRICE") ? Stock(
             1) : 1;
 
@@ -666,7 +666,7 @@ internal static partial class FeatureChecks
 
         connection.Respond = (sql, parameters) =>
         {
-            if (sql.StartsWith("SELECT CONCAT"))
+            if (sql.StartsWith("SELECT STRT ||"))
                 return "RET0001";
 
             if (sql.StartsWith("SELECT ITEMID"))
@@ -694,7 +694,7 @@ internal static partial class FeatureChecks
         Require(
             connection.Calls.Any(
                 c => c.Sql.StartsWith("INSERT INTO tblstock_return")
-                && (decimal)c.Parameters["@total"] == 25m),
+                && (decimal)c.Parameters["total"] == 25m),
             "Return uses outstanding transaction price");
 
         #endregion

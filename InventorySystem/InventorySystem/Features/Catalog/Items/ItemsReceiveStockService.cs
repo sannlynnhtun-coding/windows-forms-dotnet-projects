@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Catalog.Items;
@@ -38,18 +37,18 @@ public sealed class ItemsReceiveStockService(IDatabaseConnections connections, T
 
             if (creating)
             {
-                using var seq = connection.CreateSqlCommand(
+                var seq = connection.Sql(
                     transaction,
-                    "SELECT CONCAT(STRT,END) FROM tblautonumber WHERE DESCRIPTION=@category FOR UPDATE",
+                    "SELECT STRT || `END` FROM tblautonumber WHERE DESCRIPTION=@category",
                     ("@category", request.Category));
-                var value = seq.ExecuteScalar();
+                var value = connection.ExecuteScalar(seq);
 
                 if (value is null)
                     return Result<ReceiveStockResponse>.NotFoundError("Category number sequence is missing.");
 
                 id = Convert.ToString(value);
 
-                using var add = connection.CreateSqlCommand(
+                var add = connection.Sql(
                     transaction,
                     "INSERT INTO tblitems(ITEMID,NAME,DESCRIPTION,TYPE,PRICE,QTY,UNIT) VALUES(@id,@name,@description,@category,@price,@qty,@unit)",
                     ("@id", id),
@@ -60,41 +59,40 @@ public sealed class ItemsReceiveStockService(IDatabaseConnections connections, T
                     ("@qty", qty),
                     ("@unit", request.Unit));
 
-                add.ExecuteNonQuery();
+                connection.Execute(add);
 
-                using var advance = connection.CreateSqlCommand(
+                var advance = connection.Sql(
                     transaction,
-                    "UPDATE tblautonumber SET END=END+INCREMENT WHERE DESCRIPTION=@category",
+                    "UPDATE tblautonumber SET `END`=`END`+`INCREMENT` WHERE DESCRIPTION=@category",
                     ("@category", request.Category));
 
-                advance.ExecuteNonQuery();
+                connection.Execute(advance);
             }
             else
             {
-                using var update = connection.CreateSqlCommand(
+                var update = connection.Sql(
                     transaction,
                     "UPDATE tblitems SET QTY=QTY+@qty WHERE ITEMID=@id",
                     ("@qty", qty),
                     ("@id", id));
 
-                if (update.ExecuteNonQuery() == 0)
+                if (connection.Execute(update) == 0)
                     return Result<ReceiveStockResponse>.NotFoundError("Item not found.");
             }
 
-            using (var stock = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
-                "INSERT INTO tblstock_in_out(ITEMID,QTY,TRANSACTIONDATE,TOTALPRICE,REMARKS) VALUES(@id,@qty,@date,@price,'StockIn')",
+                "INSERT INTO tblstock_in_out(TRANSACTIONNUMBER,ITEMID,QTY,TRANSACTIONDATE,TOTALPRICE,SUPLIERCUSTOMERID,REMARKS) VALUES('',@id,@qty,@date,@price,'','StockIn')",
                 ("@id", id),
                 ("@qty", qty),
                 ("@date", clock.GetLocalNow().Date),
-                ("@price", price)))
-                stock.ExecuteNonQuery();
+                ("@price", price)));
 
             transaction.Commit();
 
             return Result<ReceiveStockResponse>.Success(new(id), "Stock received.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<ReceiveStockResponse>.DuplicateRecordError("This record already exists.");
         }

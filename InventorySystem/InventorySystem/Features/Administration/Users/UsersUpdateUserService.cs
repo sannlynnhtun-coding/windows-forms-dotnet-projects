@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using InventorySystem.Shared;
 
 namespace InventorySystem.Features.Administration.Users;
@@ -29,22 +28,22 @@ public sealed class UsersUpdateUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
-                "UPDATE user SET name=@name,user_name=@username,pass=SHA1(@password),type=@role WHERE user_id=@id",
+                "UPDATE user SET name=@name,user_name=@username,pass=@password,type=@role WHERE user_id=@id",
                 ("@name", request.Name),
                 ("@username", request.Username),
-                ("@password", request.Password),
+                ("@password", request.Password.LegacyPasswordHash()),
                 ("@role", request.Role),
                 ("@id", request.Id));
-            int changed = command.ExecuteNonQuery();
+            int changed = connection.Execute(command);
 
             if (changed == 0)
                 return Result<UpdateUserResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateUserResponse>.Success(new(), "Saved successfully.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateUserResponse>.DuplicateRecordError("This record already exists.");
         }
