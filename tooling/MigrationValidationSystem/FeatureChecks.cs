@@ -948,7 +948,10 @@ internal static partial class FeatureChecks
     {
         #region Prepare service
 
-        var service = assembly.CreateWorkflowService("CalculateBill");
+        var path = Path.Combine(Path.GetTempPath(), "BillingSystemValidation", Guid.NewGuid() + ".db");
+        var catalogType = assembly.GetType("BillingSystem.Shared.BillingPriceCatalog", throwOnError: true);
+        var catalog = Activator.CreateInstance(catalogType, path, null, null);
+        var service = assembly.CreateWorkflowService("CalculateBill", catalog);
         object[] args = Enumerable.Repeat<object>("0", 17).ToArray();
 
         #endregion

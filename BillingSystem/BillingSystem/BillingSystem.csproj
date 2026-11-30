@@ -14,6 +14,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="GlobalUsings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="Features\Sales\Billing\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
@@ -42,6 +43,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Shared\Result.cs" />
+    <PackageReference Include="Dapper" Version="2.1.89" />
+    <PackageReference Include="Turso.Data.Sqlite.Provider" Version="0.8.3" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
   </ItemGroup>
   <ItemGroup>

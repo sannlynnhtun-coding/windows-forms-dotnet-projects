@@ -4,7 +4,7 @@ using BillingSystem.Shared;
 
 namespace BillingSystem.Features.Sales.Billing;
 
-public sealed class BillingCalculateBillService
+public sealed class BillingCalculateBillService(BillingPriceCatalog catalog)
 {
     public Result<CalculateBillResponse> CalculateBill(CalculateBillRequest request)
     {
@@ -13,8 +13,7 @@ public sealed class BillingCalculateBillService
         try
         {
             string[] inputs = [request.Latte, request.Mocha, request.Espresso, request.ValeCoffee, request.Cappuccino, request.AfricanCoffee, request.MilkTea, request.ChineseTea, request.CoffeeCake, request.RedVelvetCake, request.BlackForestCake, request.BostonCreamCake, request.LagosChocolateCake, request.KilburnChocolateCake, request.Cheesecake, request.RainbowCake];
-            decimal[] prices = [1.20m, 1.29m, 1.29m, 1.45m, 1.70m, 1.50m, 1.45m, 1.10m, 1.30m, 1.20m, 1.30m, 1.90m, 1.50m, 1.40m, 1.30m, 1.10m];
-            decimal drinks = 0, cakes = 0;
+            var quantities = new decimal[inputs.Length];
 
             for (int index = 0; index < inputs.Length; index++)
             {
@@ -22,15 +21,21 @@ public sealed class BillingCalculateBillService
                     inputs[index],
                     NumberStyles.Number,
                     CultureInfo.CurrentCulture,
-                    out decimal quantity)
-                    || quantity < 0)
+                    out quantities[index])
+                    || quantities[index] < 0)
                     return Result<CalculateBillResponse>.ValidationError(
                         "Enter a non-negative quantity for every item.");
+            }
 
+            var prices = catalog.LoadPrices();
+            decimal drinks = 0, cakes = 0;
+
+            for (int index = 0; index < quantities.Length; index++)
+            {
                 if (index < 8)
-                    drinks += quantity * prices[index];
+                    drinks += quantities[index] * prices[index];
                 else
-                    cakes += quantity * prices[index];
+                    cakes += quantities[index] * prices[index];
             }
 
             if ((!decimal.TryParse(
@@ -54,6 +59,11 @@ public sealed class BillingCalculateBillService
         catch (System.OverflowException)
         {
             return Result<CalculateBillResponse>.ValidationError("The total exceeds the supported range.");
+        }
+
+        catch (Exception ex) when (ex is SqliteException or System.IO.IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+            return Result<CalculateBillResponse>.SystemError("The billing price catalog is unavailable.");
         }
 
         #endregion

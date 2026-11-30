@@ -1,5 +1,7 @@
 using BillingSystem.Features.Sales.Billing;
 using System;
+using System.IO;
+using global::Shared;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace BillingSystem.Shared;
@@ -19,6 +21,17 @@ internal static class AppServices
         #endregion
 
         #region Add calculate bill feature
+
+        var remoteUrl = Environment.GetEnvironmentVariable("BILLING_TURSO_URL")?.Trim();
+        var filePath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "BillingSystem",
+            "billing.db");
+
+        services.AddSingleton(new BillingPriceCatalog(
+            filePath,
+            remoteUrl.IsNullOrZeroLength() ? null : remoteUrl,
+            Environment.GetEnvironmentVariable("BILLING_TURSO_AUTH_TOKEN")));
 
         services.AddCalculateBillFeature();
 
