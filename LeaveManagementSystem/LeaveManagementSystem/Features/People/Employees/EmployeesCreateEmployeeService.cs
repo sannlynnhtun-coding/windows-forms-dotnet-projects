@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.People.Employees;
@@ -44,7 +43,7 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
             connection.Open();
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
-            string next = connection.ReadYearlySequence(transaction, "employee", clock, true);
+            string next = connection.ReadYearlySequence(transaction, "employee", clock);
 
             if (next.IsNullOrZeroLength())
                 return Result<CreateEmployeeResponse>.NotFoundError("Employee numbering is not configured.");
@@ -53,7 +52,7 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
                 return Result<CreateEmployeeResponse>.DuplicateRecordError(
                     "Employee number changed. Refresh and retry.");
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO employee (EMPID,emp_fname,emp_lname,emp_mname,address,contact,status,birth_date,birth_place,emp_sex,emerg_contct,REMAININGLEAVE,DEFAULTLEAVE,ONLEAVE) VALUES (@id,@first,@last,@middle,@address,@contact,@status,@birth,@place,@gender,@emergency,30,30,0)",
                 ("@id", request.Id),
@@ -66,10 +65,9 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
                 ("@birth", request.BirthDate.Date),
                 ("@place", request.BirthPlace),
                 ("@gender", request.Gender),
-                ("@emergency", request.EmergencyContact)))
-                command.ExecuteNonQuery();
+                ("@emergency", request.EmergencyContact)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO employee_workinfo (EMPID,d_rate,p_method,position,d_hired,DEPARTMENT,w_type) VALUES (@id,@rate,@method,@position,@hired,@department,@worktype)",
                 ("@id", request.Id),
@@ -78,14 +76,12 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
                 ("@position", request.Position),
                 ("@hired", request.HiredDate.Date),
                 ("@department", request.Department),
-                ("@worktype", request.WorkType)))
-                command.ExecuteNonQuery();
+                ("@worktype", request.WorkType)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO tblleaveinfo (EMPID,LEAVEDAYS,REASONS) VALUES (@id,15,'SICK'),(@id,15,'Vacation')",
-                ("@id", request.Id)))
-                command.ExecuteNonQuery();
+                ("@id", request.Id)));
 
             connection.AdvanceSequence(transaction, "employee");
 
@@ -93,7 +89,7 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
 
             return Result<CreateEmployeeResponse>.Success(new(request.Id), "Employee has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<CreateEmployeeResponse>.DuplicateRecordError("This record already exists.");
         }

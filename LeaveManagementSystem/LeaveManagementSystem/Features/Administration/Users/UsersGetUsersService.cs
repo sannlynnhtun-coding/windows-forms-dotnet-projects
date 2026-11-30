@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.Administration.Users;
@@ -20,12 +19,12 @@ public sealed class UsersGetUsersService(IDatabaseConnections connections)
             connection.Open();
 
             var table = connection.ReadTable(
-                "SELECT user_id AS Id,name AS Name,username AS Username,type AS Type FROM tbluser WHERE CAST(user_id AS CHAR) LIKE @search",
+                "SELECT user_id AS Id,name AS Name,username AS Username,type AS Type FROM tbluser WHERE CAST(user_id AS TEXT) LIKE @search",
                 ("@search", "%" + (request.Search ?? string.Empty) + "%"));
 
             return Result<GetUsersResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<GetUsersResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.People.Employees;
@@ -28,24 +27,22 @@ public sealed class EmployeesDeleteEmployeeService(IDatabaseConnections connecti
 
             using var transaction = connection.BeginTransaction();
 
-            using (var work = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM employee_workinfo WHERE EMPID=@id",
-                ("@id", request.Id)))
-                work.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var employee = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM employee WHERE EMPID=@id",
-                ("@id", request.Id)))
-                if (employee.ExecuteNonQuery() == 0)
-                    return Result<DeleteEmployeeResponse>.NotFoundError("Employee not found.");
+                ("@id", request.Id))) == 0)
+                return Result<DeleteEmployeeResponse>.NotFoundError("Employee not found.");
 
             transaction.Commit();
 
             return Result<DeleteEmployeeResponse>.Success(new(request.Id), "Employee has been deleted.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<DeleteEmployeeResponse>.DuplicateRecordError("This record already exists.");
         }

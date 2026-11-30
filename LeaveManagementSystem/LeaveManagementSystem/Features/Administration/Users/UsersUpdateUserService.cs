@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.Administration.Users;
@@ -37,22 +36,21 @@ public sealed class UsersUpdateUserService(IDatabaseConnections connections)
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            using (var command = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
-                "UPDATE tbluser SET name=@name,username=@username,pass=SHA1(@password),type=@role WHERE user_id=@id",
+                "UPDATE tbluser SET name=@name,username=@username,pass=@password,type=@role WHERE user_id=@id",
                 ("@id", id),
                 ("@name", request.Name),
                 ("@username", request.Username),
-                ("@password", request.Password),
-                ("@role", request.Role)))
-                if (command.ExecuteNonQuery() == 0)
-                    return Result<UpdateUserResponse>.NotFoundError("User not found.");
+                ("@password", request.Password.LegacyPasswordHash()),
+                ("@role", request.Role))) == 0)
+                return Result<UpdateUserResponse>.NotFoundError("User not found.");
 
             transaction.Commit();
 
             return Result<UpdateUserResponse>.Success(new(id), "User has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<UpdateUserResponse>.DuplicateRecordError("This record already exists.");
         }

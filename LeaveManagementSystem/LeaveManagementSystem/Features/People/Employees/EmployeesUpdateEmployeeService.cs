@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.People.Employees;
@@ -45,14 +44,13 @@ public sealed class EmployeesUpdateEmployeeService(IDatabaseConnections connecti
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            using (var exists = connection.CreateSqlCommand(
+            if (connection.ExecuteScalar<int>(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM employee WHERE EMPID=@id",
-                ("@id", request.Id)))
-                if (Convert.ToInt32(exists.ExecuteScalar()) == 0)
-                    return Result<UpdateEmployeeResponse>.NotFoundError("Employee not found.");
+                ("@id", request.Id))) == 0)
+                return Result<UpdateEmployeeResponse>.NotFoundError("Employee not found.");
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE employee SET emp_fname=@first,emp_lname=@last,emp_mname=@middle,address=@address,contact=@contact,status=@status,birth_date=@birth,birth_place=@place,emp_sex=@gender,emerg_contct=@emergency WHERE EMPID=@id",
                 ("@id", request.Id),
@@ -65,10 +63,9 @@ public sealed class EmployeesUpdateEmployeeService(IDatabaseConnections connecti
                 ("@birth", request.BirthDate.Date),
                 ("@place", request.BirthPlace),
                 ("@gender", request.Gender),
-                ("@emergency", request.EmergencyContact)))
-                command.ExecuteNonQuery();
+                ("@emergency", request.EmergencyContact)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE employee_workinfo SET d_rate=@rate,p_method=@method,position=@position,d_hired=@hired,DEPARTMENT=@department,w_type=@worktype WHERE EMPID=@id",
                 ("@id", request.Id),
@@ -77,14 +74,13 @@ public sealed class EmployeesUpdateEmployeeService(IDatabaseConnections connecti
                 ("@position", request.Position),
                 ("@hired", request.HiredDate.Date),
                 ("@department", request.Department),
-                ("@worktype", request.WorkType)))
-                command.ExecuteNonQuery();
+                ("@worktype", request.WorkType)));
 
             transaction.Commit();
 
             return Result<UpdateEmployeeResponse>.Success(new(request.Id), "Employee has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<UpdateEmployeeResponse>.DuplicateRecordError("This record already exists.");
         }

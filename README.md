@@ -59,7 +59,8 @@ HumanResourceManagementSystem uses ReportViewerCore.WinForms for its existing RD
 
 Most applications still use their original database technologies, schemas, and connection settings. Queries now belong to feature services, use parameters, and use transactions for related writes. Configure the corresponding database services before using database features:
 
-- Payroll, inventory, enrollment, the two library applications, and leave management use the MySQL connection factories in each application’s `Shared/DatabaseConnections.cs`. The old `sslMode=none` spelling was changed to `sslMode=Disabled` for the updated connector.
+- Payroll, inventory, enrollment, and the two library applications use the MySQL connection factories in each application’s `Shared/DatabaseConnections.cs`. The old `sslMode=none` spelling was changed to `sslMode=Disabled` for the updated connector.
+- Leave Management uses Dapper with Turso. See [Leave Management database setup](LeaveManagementSystem/README.md) to import an existing MySQL database.
 - Bakery inventory uses its supplied Access database and requires a compatible Microsoft ACE OLE DB provider.
 - Real estate uses its supplied Access database with the 32-bit Microsoft Jet provider.
 - Human resources uses Microsoft.Data.SqlClient with the SQL Server settings in `Shared/DatabaseConnections.cs` and the generated dataset settings.

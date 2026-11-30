@@ -78,44 +78,23 @@ public static class DevCode
 
     #region Database commands
 
-    internal static DbCommand CreateSqlCommand(
-this DbConnection connection,
+    internal static CommandDefinition Sql(
+        this DbConnection connection,
         DbTransaction? transaction,
         string text,
         params (string Name, object? Value)[] parameters)
     {
-        #region Prepare command
+        var values = new DynamicParameters();
 
-        var command = connection.CreateCommand();
+        foreach (var parameter in parameters)
+            values.Add(parameter.Name, parameter.Value);
 
-        #endregion
-
-        #region Configure command
-
-        command.Transaction = transaction;
-        command.CommandText = text;
-
-        #endregion
-
-        #region Process items
-
-        foreach (var entry in parameters)
-        {
-            var parameter = command.CreateParameter();
-            parameter.ParameterName = entry.Name;
-            parameter.Value = entry.Value ?? DBNull.Value;
-
-            command.Parameters.Add(parameter);
-        }
-
-        #endregion
-
-        #region Return operation result
-
-        return command;
-
-        #endregion
+        return new CommandDefinition(text, values, transaction);
     }
+
+    internal static string LegacyPasswordHash(this string password) =>
+        Convert.ToHexString(System.Security.Cryptography.SHA1.HashData(System.Text.Encoding.UTF8.GetBytes(password)))
+            .ToLowerInvariant();
 
     internal static DataTable ReadTable(
 this DbConnection connection,
@@ -124,8 +103,7 @@ this DbConnection connection,
     {
         #region Prepare command
 
-        using var command = connection.CreateSqlCommand(null, text, parameters);
-        using var reader = command.ExecuteReader();
+        using var reader = connection.ExecuteReader(connection.Sql(null, text, parameters));
         var table = new DataTable();
 
         #endregion
@@ -151,16 +129,15 @@ this DbConnection connection,
 this DbConnection connection,
         DbTransaction? transaction,
         string name,
-        TimeProvider clock,
-        bool locked = false)
+        TimeProvider clock)
     {
         #region Prepare command
 
-        using var command = connection.CreateSqlCommand(
+        var command = connection.Sql(
             transaction,
-            "SELECT CONCAT(STRT,`END`) FROM tblautonumber WHERE DESCRIPTION=@name" + (locked ? " FOR UPDATE" : ""),
+            "SELECT STRT || `END` FROM tblautonumber WHERE DESCRIPTION=@name",
             ("@name", name));
-        string? value = Convert.ToString(command.ExecuteScalar());
+        string? value = connection.ExecuteScalar<string>(command);
 
         #endregion
 
@@ -175,7 +152,7 @@ this DbConnection connection,
     {
         #region Prepare command
 
-        using var command = connection.CreateSqlCommand(
+        var command = connection.Sql(
             transaction,
             "UPDATE tblautonumber SET `END`=`END`+`INCREMENT` WHERE DESCRIPTION=@name",
             ("@name", name));
@@ -184,7 +161,7 @@ this DbConnection connection,
 
         #region Execute non query
 
-        command.ExecuteNonQuery();
+        connection.Execute(command);
 
         #endregion
     }

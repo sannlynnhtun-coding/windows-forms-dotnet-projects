@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.Administration.Users;
@@ -26,13 +25,13 @@ public sealed class UsersDeleteUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(null, "DELETE FROM tbluser WHERE user_id=@id", ("@id", id));
+            var command = connection.Sql(null, "DELETE FROM tbluser WHERE user_id=@id", ("@id", id));
 
-            return command.ExecuteNonQuery() == 0 ? Result<DeleteUserResponse>.NotFoundError("User not found.") : Result<DeleteUserResponse>.Success(
+            return connection.Execute(command) == 0 ? Result<DeleteUserResponse>.NotFoundError("User not found.") : Result<DeleteUserResponse>.Success(
                 new(id),
                 "User has been deleted in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<DeleteUserResponse>.DuplicateRecordError("This record already exists.");
         }

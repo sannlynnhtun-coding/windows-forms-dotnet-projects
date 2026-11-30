@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.Administration.Users;
@@ -26,7 +25,7 @@ public sealed class UsersGetNextUserNumberService(IDatabaseConnections connectio
                 new(
                 id));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<GetNextUserNumberResponse>.DuplicateRecordError("This record already exists.");
         }

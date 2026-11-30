@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.Leave.LeaveApplications;
@@ -49,11 +48,10 @@ public sealed class LeaveApplicationsApplyLeaveService(IDatabaseConnections conn
             decimal balance;
             string worktype;
 
-            using (var employee = connection.CreateSqlCommand(
+            using (var reader = connection.ExecuteReader(connection.Sql(
                 transaction,
-                "SELECT e.REMAININGLEAVE,w.w_type FROM employee e JOIN employee_workinfo w ON e.EMPID=w.EMPID WHERE e.EMPID=@id FOR UPDATE",
-                ("@id", request.EmployeeId)))
-            using (var reader = employee.ExecuteReader())
+                "SELECT e.REMAININGLEAVE,w.w_type FROM employee e JOIN employee_workinfo w ON e.EMPID=w.EMPID WHERE e.EMPID=@id",
+                ("@id", request.EmployeeId))))
             {
                 if (!reader.Read())
                     return Result<ApplyLeaveResponse>.NotFoundError("Employee not found.");
@@ -69,7 +67,7 @@ public sealed class LeaveApplicationsApplyLeaveService(IDatabaseConnections conn
             if (balance < days.Data)
                 return Result<ApplyLeaveResponse>.ValidationError("Insufficient remaining leave.");
 
-            string next = connection.ReadYearlySequence(transaction, "applicationcode", clock, true);
+            string next = connection.ReadYearlySequence(transaction, "applicationcode", clock);
 
             if (next.IsNullOrZeroLength())
                 return Result<ApplyLeaveResponse>.NotFoundError(
@@ -78,7 +76,7 @@ public sealed class LeaveApplicationsApplyLeaveService(IDatabaseConnections conn
             if (next != request.ApplicationCode)
                 return Result<ApplyLeaveResponse>.DuplicateRecordError("Application number changed. Refresh and retry.");
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO `leave` (EMPID,LEAVECODE,LEAVEFORMAT,LEAVEAPPLIED,DATEFROM,DATETO,LEAVEDATE,LEAVEENDDATE,NODAYS,REASON,DAYOFFSCHEDULE,REMARKS,APPLIED,STATUS) VALUES (@id,@code,@format,@type,@from,@to,@start,@end,@days,@reason,@dayoff,'Approved',1,'Approved')",
                 ("@id", request.EmployeeId),
@@ -91,15 +89,13 @@ public sealed class LeaveApplicationsApplyLeaveService(IDatabaseConnections conn
                 ("@end", request.End.Date),
                 ("@days", days.Data),
                 ("@reason", request.Reason),
-                ("@dayoff", request.DayOff.Date)))
-                command.ExecuteNonQuery();
+                ("@dayoff", request.DayOff.Date)));
 
-            using (var command = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE employee SET ONLEAVE=1,REMAININGLEAVE=REMAININGLEAVE-@days WHERE EMPID=@id",
                 ("@days", days.Data),
-                ("@id", request.EmployeeId)))
-                command.ExecuteNonQuery();
+                ("@id", request.EmployeeId)));
 
             connection.AdvanceSequence(transaction, "applicationcode");
 
@@ -109,7 +105,7 @@ public sealed class LeaveApplicationsApplyLeaveService(IDatabaseConnections conn
                 new(next, days.Data),
                 "New leave of absence has saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<ApplyLeaveResponse>.DuplicateRecordError("This record already exists.");
         }

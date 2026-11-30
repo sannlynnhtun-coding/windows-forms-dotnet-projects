@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Shared.EmploymentLookups;
@@ -24,7 +23,7 @@ public sealed class EmploymentLookupsGetPositionsService(IDatabaseConnections co
 
             return Result<GetPositionsResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<GetPositionsResponse>.DuplicateRecordError("This record already exists.");
         }

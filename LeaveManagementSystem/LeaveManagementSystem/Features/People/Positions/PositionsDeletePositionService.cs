@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.People.Positions;
@@ -26,18 +25,18 @@ public sealed class PositionsDeletePositionService(IDatabaseConnections connecti
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "DELETE FROM tblsettings WHERE ID=@id AND FORTHE='Position'",
                 ("@id", id));
-            int affected = command.ExecuteNonQuery();
+            int affected = connection.Execute(command);
 
             if (affected == 0)
                 return Result<DeletePositionResponse>.NotFoundError("Record not found.");
 
             return Result<DeletePositionResponse>.Success(new(), "Position has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<DeletePositionResponse>.DuplicateRecordError("This record already exists.");
         }

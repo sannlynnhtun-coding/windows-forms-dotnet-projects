@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.Reports.LeaveReports;
@@ -26,12 +25,12 @@ public sealed class LeaveReportsFindReportEmployeesService(IDatabaseConnections 
                 _ => "EMPID"
             };
             var table = connection.ReadTable(
-                "SELECT EMPID AS 'Employee Id',CONCAT(emp_fname,' ',emp_lname) AS Name FROM employee WHERE " + field + " LIKE @search",
+                "SELECT EMPID AS 'Employee Id',(emp_fname || ' ' || emp_lname) AS Name FROM employee WHERE " + field + " LIKE @search",
                 ("@search", "%" + (request.Search ?? string.Empty) + "%"));
 
             return Result<FindReportEmployeesResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<FindReportEmployeesResponse>.DuplicateRecordError("This record already exists.");
         }

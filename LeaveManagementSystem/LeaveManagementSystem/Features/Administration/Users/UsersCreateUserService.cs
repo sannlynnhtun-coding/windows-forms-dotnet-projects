@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.Administration.Users;
@@ -36,21 +35,20 @@ public sealed class UsersCreateUserService(IDatabaseConnections connections, Tim
             connection.Open();
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
-            string next = connection.ReadYearlySequence(transaction, "user", clock, true);
+            string next = connection.ReadYearlySequence(transaction, "user", clock);
 
             if (next != request.Id)
                 return Result<CreateUserResponse>.DuplicateRecordError("User number changed. Refresh and retry.");
 
-            using (var command = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
-                "INSERT INTO tbluser (user_id,name,username,pass,type) VALUES (@id,@name,@username,SHA1(@password),@role)",
+                "INSERT INTO tbluser (user_id,name,username,pass,type) VALUES (@id,@name,@username,@password,@role)",
                 ("@id", id),
                 ("@name", request.Name),
                 ("@username", request.Username),
-                ("@password", request.Password),
-                ("@role", request.Role)))
-                if (command.ExecuteNonQuery() == 0)
-                    return Result<CreateUserResponse>.NotFoundError("User not found.");
+                ("@password", request.Password.LegacyPasswordHash()),
+                ("@role", request.Role))) == 0)
+                return Result<CreateUserResponse>.NotFoundError("User not found.");
 
             connection.AdvanceSequence(transaction, "user");
 
@@ -58,7 +56,7 @@ public sealed class UsersCreateUserService(IDatabaseConnections connections, Tim
 
             return Result<CreateUserResponse>.Success(new(id), "User has been saved in the database.");
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<CreateUserResponse>.DuplicateRecordError("This record already exists.");
         }

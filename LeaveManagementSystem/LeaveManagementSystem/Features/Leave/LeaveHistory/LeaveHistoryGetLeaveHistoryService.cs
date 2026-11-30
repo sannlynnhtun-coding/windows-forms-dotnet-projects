@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using MySql.Data.MySqlClient;
 using LeaveManagementSystem.Shared;
 
 namespace LeaveManagementSystem.Features.Leave.LeaveHistory;
@@ -20,12 +19,12 @@ public sealed class LeaveHistoryGetLeaveHistoryService(IDatabaseConnections conn
             connection.Open();
 
             var table = connection.ReadTable(
-                "SELECT e.EMPID AS 'Employee Id',CONCAT(emp_fname,' ',emp_lname) AS Name,LEAVEFORMAT AS Status,LEAVEAPPLIED AS 'Applied Leave',TIME(DATEFROM) AS 'From',TIME(DATETO) AS 'To',DATE(LEAVEDATE) AS 'Start of Date Leave',LEAVEENDDATE AS 'End of Date Leave',NODAYS AS 'No. Days',REASON AS Reasons FROM employee e JOIN `leave` l ON e.EMPID=l.EMPID WHERE e.EMPID LIKE @search OR CONCAT(emp_fname,' ',emp_lname) LIKE @search",
+                "SELECT e.EMPID AS 'Employee Id',(emp_fname || ' ' || emp_lname) AS Name,LEAVEFORMAT AS Status,LEAVEAPPLIED AS 'Applied Leave',TIME(DATEFROM) AS 'From',TIME(DATETO) AS 'To',DATE(LEAVEDATE) AS 'Start of Date Leave',LEAVEENDDATE AS 'End of Date Leave',NODAYS AS 'No. Days',REASON AS Reasons FROM employee e JOIN `leave` l ON e.EMPID=l.EMPID WHERE e.EMPID LIKE @search OR (emp_fname || ' ' || emp_lname) LIKE @search",
                 ("@search", "%" + (request.Search ?? string.Empty) + "%"));
 
             return Result<GetLeaveHistoryResponse>.Success(new(table));
         }
-        catch (MySqlException ex) when (ex.Number == 1062)
+        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
         {
             return Result<GetLeaveHistoryResponse>.DuplicateRecordError("This record already exists.");
         }
