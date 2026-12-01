@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region GarmentPos workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<GarmentPosForm>();
+        services.AddTransient<VariantStockForm>();
         services.AddTransient<GarmentPosShowGarmentPosService>();
         services.AddTransient<GarmentPosTask>();
         services.AddTransient<GarmentPosExecuteGarmentPosService>();
