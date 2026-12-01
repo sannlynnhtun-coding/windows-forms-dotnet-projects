@@ -109,4 +109,29 @@ public sealed class WholesaleDistributionDatabase
         }
         return logs;
     }
+
+    public (bool Success, string Role, string FullName) Authenticate(string username, string password)
+    {
+        if (username.Equals("owner", StringComparison.OrdinalIgnoreCase) && password == "owner123")
+            return (true, "Owner", "Distribution Owner");
+        if (username.Equals("sales", StringComparison.OrdinalIgnoreCase) && password == "bulk123")
+            return (true, "Sales", "Sales Executive");
+        return (false, string.Empty, string.Empty);
+    }
+
+    public (long OrdersCount, long TotalRevenueMinor, int SkusCount) GetDailySummary()
+    {
+        using var connection = Open();
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            SELECT
+                (SELECT COUNT(*) FROM PracticeOperation),
+                (SELECT COALESCE(SUM(TotalMinor), 0) FROM PracticeOperation),
+                (SELECT COUNT(*) FROM PracticeItem);
+            """;
+        using var reader = cmd.ExecuteReader();
+        if (reader.Read())
+            return (reader.GetInt64(0), reader.GetInt64(1), reader.GetInt32(2));
+        return (0, 0, 0);
+    }
 }

@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region WholesaleDistribution workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<WholesaleDistributionForm>();
+        services.AddTransient<OutstandingReportForm>();
         services.AddTransient<WholesaleDistributionShowWholesaleDistributionService>();
         services.AddTransient<WholesaleDistributionTask>();
         services.AddTransient<WholesaleDistributionExecuteWholesaleDistributionService>();
