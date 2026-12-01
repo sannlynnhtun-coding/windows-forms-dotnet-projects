@@ -41,69 +41,7 @@ public static class AppServices
 
         services.AddSingleton<PracticeNavigation>();
 
-        services.AddStationeryStockScreen();
-
-        services.AddShowStationeryStockFeature();
-
-        services.AddSetStationeryReorderLevelFeature();
-
-        services.AddReceiveStationeryStockFeature();
-
-        services.AddIssueStationeryStockFeature();
-
-        services.AddGetStationeryLowStockFeature();
-
-        services.AddBookstoreSalesScreen();
-
-        services.AddShowBookstoreSalesFeature();
-
-        services.AddSaveBookstoreBookFeature();
-
-        services.AddReceiveBookstoreStockFeature();
-
-        services.AddCompleteBookstoreSaleFeature();
-
-        services.AddGetBookstoreSalesFeature();
-
-        services.AddHardwareBillingScreen();
-
-        services.AddShowHardwareBillingFeature();
-
-        services.AddCompleteHardwareSaleFeature();
-
-        services.AddSupermarketCheckoutScreen();
-
-        services.AddShowSupermarketCheckoutFeature();
-
-        services.AddCompleteSupermarketSaleFeature();
-
-        services.AddPartyMaintenanceScreen();
-
-        services.AddGetPracticePartiesFeature();
-
-        services.AddSavePracticePartyFeature();
-
-        services.AddCatalogMaintenanceScreen();
-
-        services.AddShowCatalogMaintenanceFeature();
-
-        services.AddGetPracticeProductsFeature();
-
-        services.AddSavePracticeProductFeature();
-
-        services.AddSavePracticeBarcodeFeature();
-
-        services.AddCollectionHomeScreen();
-
-        services.AddShowCollectionHomeFeature();
-
-        services.AddPracticeSetupScreen();
-
-        services.AddShowPracticeSetupFeature();
-
-        services.AddCreatePracticeWorkspaceFeature();
-
-        services.AddResetPracticeWorkspaceFeature();
+        services.AddFeatures();
 
         return services.BuildServiceProvider();
 

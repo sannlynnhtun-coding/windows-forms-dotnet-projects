@@ -6232,7 +6232,9 @@
             "PracticeNavigation.cs"
           ]
         }
-      ]
+      ],
+      "registrationMode": "central",
+      "featureManager": "FeatureManager.cs"
     }
   ]
 }
