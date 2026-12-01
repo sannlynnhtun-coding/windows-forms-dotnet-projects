@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.People.Departments;
@@ -26,21 +25,21 @@ public sealed class DepartmentsCreateDepartmentService(IDatabaseConnections conn
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO Dep_Details VALUES(@Dep_Id,@Dep_Name,@Dep_Head,@Dep_Description,'A')",
                 ("@Dep_Id", request.DEPID),
                 ("@Dep_Name", request.DepName),
                 ("@Dep_Head", request.DepHead),
                 ("@Dep_Description", request.DSC));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<CreateDepartmentResponse>.NotFoundError("Record not found.");
 
             return Result<CreateDepartmentResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateDepartmentResponse>.DuplicateRecordError("This record already exists.");
         }

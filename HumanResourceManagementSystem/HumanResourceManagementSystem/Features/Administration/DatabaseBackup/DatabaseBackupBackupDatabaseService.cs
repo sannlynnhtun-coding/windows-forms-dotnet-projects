@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.Administration.DatabaseBackup;
@@ -28,20 +27,26 @@ public sealed class DatabaseBackupBackupDatabaseService(IDatabaseConnections con
 
             System.IO.Directory.CreateDirectory(request.Folder);
 
-            string path = System.IO.Path.Combine(
+            var path = System.IO.Path.GetFullPath(System.IO.Path.Combine(
                 request.Folder,
-                clock.GetLocalNow().ToString("ddMMyyyy_HHmmss") + ".bak");
-            using var command = connection.CreateSqlCommand(
-                null,
-                "BACKUP DATABASE [HRMS_DB] TO DISK=@path",
-                ("@path", path));
-            command.CommandTimeout = 120;
+                clock.GetLocalNow().ToString("ddMMyyyy_HHmmss") + ".db"));
 
-            command.ExecuteNonQuery();
+            if (System.IO.File.Exists(path))
+                return Result<BackupDatabaseResponse>.DuplicateRecordError("A backup already exists at this path.");
+
+            var source = connection.DataSource;
+
+            if (Uri.TryCreate(source, UriKind.Absolute, out var uri) && !uri.IsFile)
+                return Result<BackupDatabaseResponse>.InvalidDataError("Use the Turso dashboard to back up a hosted database.");
+
+            // Turso requires a quoted literal for VACUUM INTO.
+            var escapedPath = path.Replace("'", "''");
+
+            connection.Execute($"VACUUM INTO '{escapedPath}'", commandTimeout: 120);
 
             return Result<BackupDatabaseResponse>.Success(new(path), "Database backed up to " + path);
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<BackupDatabaseResponse>.DuplicateRecordError("This record already exists.");
         }

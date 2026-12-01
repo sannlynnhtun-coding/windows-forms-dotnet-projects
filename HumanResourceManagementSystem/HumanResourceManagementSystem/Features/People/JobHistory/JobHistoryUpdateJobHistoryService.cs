@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.People.JobHistory;
@@ -26,7 +25,7 @@ public sealed class JobHistoryUpdateJobHistoryService(IDatabaseConnections conne
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE Job_HSDetails SET Jh_Joingdate=@value0,jh_Resigndate=@value1,jh_Jobtitle=@value2,jh_comment= @value3 WHERE (Jh_ID = @value4)",
                 ("@value0", request.JBJOINGDATE),
@@ -40,14 +39,14 @@ public sealed class JobHistoryUpdateJobHistoryService(IDatabaseConnections conne
                 ("@jbrsgdate", request.JBRSGDATE),
                 ("@jbtitle", request.JBTITLE),
                 ("@comment", request.COMMENT));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<UpdateJobHistoryResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateJobHistoryResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateJobHistoryResponse>.DuplicateRecordError("This record already exists.");
         }

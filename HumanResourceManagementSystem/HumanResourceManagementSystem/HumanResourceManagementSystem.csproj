@@ -154,7 +154,9 @@
     <Content Include="Resources\tip.gif" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <Compile Include="GlobalUsings.cs" />
+    <PackageReference Include="Dapper" Version="2.1.89" />
+    <PackageReference Include="Turso.Data.Sqlite.Provider" Version="0.8.3" />
     <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.33" />
     <Reference Include="AnalogClockControl">
       <HintPath>lib\AnalogClockControl.dll</HintPath>

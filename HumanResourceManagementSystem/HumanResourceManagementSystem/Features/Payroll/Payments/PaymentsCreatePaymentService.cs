@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.Payroll.Payments;
@@ -45,7 +44,7 @@ public sealed class PaymentsCreatePaymentService(IDatabaseConnections connection
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO Pay_Details VALUES( @payid, @Emp_Id, @DateTime, @basic, @incentive, @apprasal, @totsal)",
                 ("@payid", request.PAYID),
@@ -55,14 +54,14 @@ public sealed class PaymentsCreatePaymentService(IDatabaseConnections connection
                 ("@incentive", request.INCENTIVES),
                 ("@apprasal", request.APPRISAL),
                 ("@totsal", total));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<CreatePaymentResponse>.NotFoundError("Record not found.");
 
             return Result<CreatePaymentResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreatePaymentResponse>.DuplicateRecordError("This record already exists.");
         }

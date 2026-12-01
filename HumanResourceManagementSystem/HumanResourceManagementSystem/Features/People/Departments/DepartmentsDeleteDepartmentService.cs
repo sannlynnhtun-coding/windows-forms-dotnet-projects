@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.People.Departments;
@@ -26,18 +25,18 @@ public sealed class DepartmentsDeleteDepartmentService(IDatabaseConnections conn
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "DELETE FROM Dep_Details  WHERE (Dep_Id = @Dep_Id)",
                 ("@Dep_Id", request.DEPID));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<DeleteDepartmentResponse>.NotFoundError("Record not found.");
 
             return Result<DeleteDepartmentResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteDepartmentResponse>.DuplicateRecordError("This record already exists.");
         }

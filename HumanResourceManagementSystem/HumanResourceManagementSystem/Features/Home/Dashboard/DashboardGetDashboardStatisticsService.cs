@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.Home.Dashboard;
@@ -23,13 +22,13 @@ public sealed class DashboardGetDashboardStatisticsService(IDatabaseConnections 
             {
                 #region Prepare command
 
-                using var command = connection.CreateSqlCommand(null, query);
+                var command = connection.Sql(null, query);
 
                 #endregion
 
                 #region Return operation result
 
-                return Convert.ToInt32(command.ExecuteScalar());
+                return Convert.ToInt32(connection.ExecuteScalar(command));
 
                 #endregion
             }
@@ -41,10 +40,10 @@ public sealed class DashboardGetDashboardStatisticsService(IDatabaseConnections 
                 Count("SELECT COUNT(*) FROM Emp_Details WHERE Sex='Male'"),
                 Count("SELECT COUNT(*) FROM Emp_Details WHERE Sex='Female'"),
                 Count(
-                    "SELECT COUNT(*) FROM Att_Details WHERE Status='IN' AND Date_Time>=CONVERT(CHAR(8),GETDATE(),112)"),
-                Count("SELECT COUNT(*) FROM Leave_Details WHERE App_Date>=CONVERT(CHAR(8),GETDATE(),112)")));
+                    "SELECT COUNT(*) FROM Att_Details WHERE Status='IN' AND Date_Time>=date('now','localtime')"),
+                Count("SELECT COUNT(*) FROM Leave_Details WHERE App_Date>=date('now','localtime')")));
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetDashboardStatisticsResponse>.DuplicateRecordError("This record already exists.");
         }

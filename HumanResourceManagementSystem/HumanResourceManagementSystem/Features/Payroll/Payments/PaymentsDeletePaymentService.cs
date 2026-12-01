@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.Payroll.Payments;
@@ -26,19 +25,19 @@ public sealed class PaymentsDeletePaymentService(IDatabaseConnections connection
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "DELETE FROM Pay_Details WHERE Pay_Id = @value0",
                 ("@value0", request.PAYID),
                 ("@payid", request.PAYID));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<DeletePaymentResponse>.NotFoundError("Record not found.");
 
             return Result<DeletePaymentResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeletePaymentResponse>.DuplicateRecordError("This record already exists.");
         }

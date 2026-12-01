@@ -46,7 +46,6 @@ namespace HumanResourceManagementSystem
             this.Emp_DetailsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.HRMS_DBDataSet = new HumanResourceManagementSystem.HRMS_DBDataSet();
             this.reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
-            this.Emp_DetailsTableAdapter = new HumanResourceManagementSystem.HRMS_DBDataSetTableAdapters.Emp_DetailsTableAdapter();
             this.txtEmpid = new System.Windows.Forms.TextBox();
             this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
@@ -85,9 +84,7 @@ namespace HumanResourceManagementSystem
             this.reportViewer1.TabIndex = 0;
 
             // 
-            // Emp_DetailsTableAdapter
             // 
-            this.Emp_DetailsTableAdapter.ClearBeforeFill = true;
 
             // 
             // txtEmpid
@@ -158,7 +155,6 @@ namespace HumanResourceManagementSystem
 
         private HRMS_DBDataSet HRMS_DBDataSet;
 
-        private HRMS_DBDataSetTableAdapters.Emp_DetailsTableAdapter Emp_DetailsTableAdapter;
 
         private System.Windows.Forms.TextBox txtEmpid;
 

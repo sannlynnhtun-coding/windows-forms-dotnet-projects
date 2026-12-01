@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.People.Attendance;
@@ -26,18 +25,18 @@ public sealed class AttendanceDeleteAttendanceService(IDatabaseConnections conne
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "DELETE FROM Att_Details  WHERE (Att_Id = @att)",
                 ("@att", request.ATTID));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<DeleteAttendanceResponse>.NotFoundError("Record not found.");
 
             return Result<DeleteAttendanceResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteAttendanceResponse>.DuplicateRecordError("This record already exists.");
         }

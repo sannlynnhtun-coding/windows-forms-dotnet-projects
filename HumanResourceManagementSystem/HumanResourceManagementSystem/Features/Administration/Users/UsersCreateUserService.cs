@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.Administration.Users;
@@ -28,7 +27,7 @@ public sealed class UsersCreateUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO Login VALUES(@value0,@value1, @value2 ,@value3)",
                 ("@value0", request.UID),
@@ -39,14 +38,14 @@ public sealed class UsersCreateUserService(IDatabaseConnections connections)
                 ("@ueid", request.UEID),
                 ("@username", request.USERNAME),
                 ("@password", request.PASSWORD));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<CreateUserResponse>.NotFoundError("Record not found.");
 
             return Result<CreateUserResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateUserResponse>.DuplicateRecordError("This record already exists.");
         }

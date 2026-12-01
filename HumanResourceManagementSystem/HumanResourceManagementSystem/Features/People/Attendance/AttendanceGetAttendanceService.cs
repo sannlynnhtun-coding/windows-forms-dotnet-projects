@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.People.Attendance;
@@ -24,7 +23,7 @@ public sealed class AttendanceGetAttendanceService(IDatabaseConnections connecti
 
             return Result<GetAttendanceResponse>.Success(new(table));
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetAttendanceResponse>.DuplicateRecordError("This record already exists.");
         }

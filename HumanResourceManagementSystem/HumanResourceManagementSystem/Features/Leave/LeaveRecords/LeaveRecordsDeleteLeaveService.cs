@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.Leave.LeaveRecords;
@@ -26,19 +25,19 @@ public sealed class LeaveRecordsDeleteLeaveService(IDatabaseConnections connecti
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "DELETE FROM Leave_Details  WHERE (Leave_Id = @value0)",
                 ("@value0", request.LEAVEID),
                 ("@leave", request.LEAVEID));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<DeleteLeaveResponse>.NotFoundError("Record not found.");
 
             return Result<DeleteLeaveResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteLeaveResponse>.DuplicateRecordError("This record already exists.");
         }

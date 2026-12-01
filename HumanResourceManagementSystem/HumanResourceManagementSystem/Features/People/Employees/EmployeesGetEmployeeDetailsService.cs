@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.People.Employees;
@@ -28,7 +27,7 @@ public sealed class EmployeesGetEmployeeDetailsService(IDatabaseConnections conn
 
             return Result<GetEmployeeDetailsResponse>.Success(new(table));
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetEmployeeDetailsResponse>.DuplicateRecordError("This record already exists.");
         }

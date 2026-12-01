@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.Payroll.Payments;
@@ -28,7 +27,7 @@ public sealed class PaymentsGetPaymentDetailsService(IDatabaseConnections connec
 
             return Result<GetPaymentDetailsResponse>.Success(new(table));
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetPaymentDetailsResponse>.DuplicateRecordError("This record already exists.");
         }

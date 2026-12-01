@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.Administration.Users;
@@ -27,7 +26,7 @@ public sealed class UsersUpdateUserService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE Login SET Login_id=@value0, Username=@value1 ,Password=@value2 WHERE  Login_id = @value3",
                 ("@value0", request.UID),
@@ -37,14 +36,14 @@ public sealed class UsersUpdateUserService(IDatabaseConnections connections)
                 ("@uid", request.UID),
                 ("@username", request.USERNAME),
                 ("@password", request.PASSWORD));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<UpdateUserResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateUserResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateUserResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -1,0 +1,94 @@
+CREATE TABLE "Att_Details" (
+    "Att_Id" TEXT COLLATE NOCASE,
+    "Emp_Id" TEXT COLLATE NOCASE,
+    "Date_Time" TEXT,
+    "Status" TEXT COLLATE NOCASE
+);
+
+CREATE TABLE "Dep_Details" (
+    "Dep_Id" TEXT COLLATE NOCASE,
+    "Dep_Name" TEXT COLLATE NOCASE,
+    "Dep_Head" TEXT COLLATE NOCASE,
+    "Dep_Description" TEXT COLLATE NOCASE,
+    "Dep_Status" TEXT COLLATE NOCASE
+);
+
+CREATE TABLE "Department" (
+    "DID" TEXT COLLATE NOCASE NOT NULL PRIMARY KEY,
+    "DeptName" TEXT COLLATE NOCASE
+);
+
+CREATE TABLE "Emp_Details" (
+    "Emp_Id" TEXT COLLATE NOCASE,
+    "Dep_Id" TEXT COLLATE NOCASE,
+    "NIC" TEXT COLLATE NOCASE,
+    "Confirmation" TEXT COLLATE NOCASE,
+    "First_Name" TEXT COLLATE NOCASE,
+    "Last_Name" TEXT COLLATE NOCASE,
+    "Full_Name" TEXT COLLATE NOCASE,
+    "Sex" TEXT COLLATE NOCASE,
+    "M_Sta" TEXT COLLATE NOCASE,
+    "Age" TEXT COLLATE NOCASE,
+    "D_O_Birth" TEXT,
+    "Address" TEXT COLLATE NOCASE,
+    "City" TEXT COLLATE NOCASE,
+    "Country" TEXT COLLATE NOCASE,
+    "Business_Number" TEXT COLLATE NOCASE,
+    "Home_Number" TEXT COLLATE NOCASE,
+    "Basic_sal" TEXT COLLATE NOCASE,
+    "Designation" TEXT COLLATE NOCASE
+);
+
+CREATE TABLE "Employee" (
+    "EID" TEXT COLLATE NOCASE NOT NULL PRIMARY KEY,
+    "DID" TEXT COLLATE NOCASE,
+    "FName" TEXT COLLATE NOCASE,
+    "LName" TEXT COLLATE NOCASE,
+    "Sex" TEXT COLLATE NOCASE,
+    "Age" TEXT COLLATE NOCASE,
+    "DOB" TEXT COLLATE NOCASE,
+    "HomeNo" TEXT COLLATE NOCASE,
+    "BusinessNo" TEXT COLLATE NOCASE
+);
+
+CREATE TABLE "Job_History" (
+    "JH_id" TEXT COLLATE NOCASE NOT NULL PRIMARY KEY,
+    "EID" TEXT COLLATE NOCASE,
+    "Job_title" TEXT COLLATE NOCASE,
+    "Join_Date" TEXT COLLATE NOCASE,
+    "Resign_Date" TEXT COLLATE NOCASE
+);
+
+CREATE TABLE "Job_HSDetails" (
+    "Jh_ID" TEXT COLLATE NOCASE,
+    "Jh_EmpID" TEXT COLLATE NOCASE,
+    "Jh_Joingdate" TEXT,
+    "jh_Resigndate" TEXT,
+    "jh_Jobtitle" TEXT COLLATE NOCASE,
+    "jh_comment" TEXT COLLATE NOCASE
+);
+
+CREATE TABLE "Leave_Details" (
+    "Leave_Id" TEXT COLLATE NOCASE,
+    "Emp_Id" TEXT COLLATE NOCASE,
+    "App_Date" TEXT,
+    "Res_Date" TEXT,
+    "Type" TEXT COLLATE NOCASE
+);
+
+CREATE TABLE "Login" (
+    "Login_id" TEXT COLLATE NOCASE NOT NULL PRIMARY KEY,
+    "Emp_Id" TEXT COLLATE NOCASE,
+    "Username" TEXT COLLATE NOCASE,
+    "Password" TEXT COLLATE NOCASE
+);
+
+CREATE TABLE "Pay_Details" (
+    "Pay_Id" TEXT COLLATE NOCASE,
+    "Emp_Id" TEXT COLLATE NOCASE,
+    "Sal_Date" TEXT,
+    "Basic_Sal" REAL,
+    "Incentives" REAL,
+    "Apprisal" REAL,
+    "Tot_Sal" REAL
+);

@@ -28,20 +28,5 @@ namespace HumanResourceManagementSystem.Properties
             }
         }
 
-        [global::System.Configuration.ApplicationScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=nuwan-pc\\sqlexpress;Initial Catalog=HRMS_DB;Integrated Security=True;Encrypt=Optional")]
-        public string HRMS_DBConnectionString
-        {
-            get
-            {
-                #region Get value
-
-                return ((string)(this["HRMS_DBConnectionString"]));
-
-                #endregion
-            }
-        }
     }
 }

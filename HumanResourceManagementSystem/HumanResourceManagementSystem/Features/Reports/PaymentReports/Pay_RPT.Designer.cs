@@ -51,7 +51,6 @@ namespace HumanResourceManagementSystem
             this.reportViewer1 = new Microsoft.Reporting.WinForms.ReportViewer();
             this.Pay_DetailsBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.HRMS_DBDataSet1 = new HumanResourceManagementSystem.HRMS_DBDataSet1();
-            this.Pay_DetailsTableAdapter = new HumanResourceManagementSystem.HRMS_DBDataSet1TableAdapters.Pay_DetailsTableAdapter();
 
             ((System.ComponentModel.ISupportInitialize)(this.Pay_DetailsBindingSource)).BeginInit();
 
@@ -135,9 +134,7 @@ namespace HumanResourceManagementSystem
             this.HRMS_DBDataSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
 
             // 
-            // Pay_DetailsTableAdapter
             // 
-            this.Pay_DetailsTableAdapter.ClearBeforeFill = true;
 
             // 
             // Pay_RPT
@@ -188,7 +185,6 @@ namespace HumanResourceManagementSystem
 
         private HRMS_DBDataSet1 HRMS_DBDataSet1;
 
-        private HRMS_DBDataSet1TableAdapters.Pay_DetailsTableAdapter Pay_DetailsTableAdapter;
 
         public System.Windows.Forms.BindingSource Pay_DetailsBindingSource;
     }

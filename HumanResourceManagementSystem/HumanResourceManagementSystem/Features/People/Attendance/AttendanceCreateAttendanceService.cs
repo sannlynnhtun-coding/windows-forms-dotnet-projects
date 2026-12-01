@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.People.Attendance;
@@ -27,21 +26,21 @@ public sealed class AttendanceCreateAttendanceService(IDatabaseConnections conne
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO Att_Details VALUES(@attid,@Emp_Id,@DateTime,@Status)",
                 ("@attid", request.ATTID),
                 ("@Emp_Id", request.EMPID),
                 ("@DateTime", request.DATETIME),
                 ("@Status", request.STATUS));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<CreateAttendanceResponse>.NotFoundError("Record not found.");
 
             return Result<CreateAttendanceResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateAttendanceResponse>.DuplicateRecordError("This record already exists.");
         }

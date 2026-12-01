@@ -2,7 +2,6 @@ using Shared;
 using System;
 using System.Data;
 using System.Linq;
-using Microsoft.Data.SqlClient;
 using HumanResourceManagementSystem.Shared;
 
 namespace HumanResourceManagementSystem.Features.People.Employees;
@@ -40,7 +39,7 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO Emp_Details VALUES(@Emp_Id,@Dep_Id,@NIC,@conf,@First_Name,@Last_Name,@Full_Name,@Sex,@msta,@Age,@DOB,@Address,@City,@Country,@Bus_Number,@Home_Number,@basic,@designation)",
                 ("@Emp_Id", request.EMPID),
@@ -61,14 +60,14 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
                 ("@Home_Number", request.HOMENUMBER),
                 ("@basic", request.BASIC),
                 ("@designation", request.DESIGNATION));
-            int count = command.ExecuteNonQuery();
+            int count = connection.Execute(command);
 
             if (count == 0)
                 return Result<CreateEmployeeResponse>.NotFoundError("Record not found.");
 
             return Result<CreateEmployeeResponse>.Success(new(count), "Saved successfully.");
         }
-        catch (SqlException ex) when (ex.Number is 2601 or 2627)
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateEmployeeResponse>.DuplicateRecordError("This record already exists.");
         }
