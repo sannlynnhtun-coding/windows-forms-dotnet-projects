@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region SpareParts workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<SparePartsForm>();
+        services.AddTransient<PartCatalogForm>();
         services.AddTransient<SparePartsShowSparePartsService>();
         services.AddTransient<SparePartsTask>();
         services.AddTransient<SparePartsExecuteSparePartsService>();

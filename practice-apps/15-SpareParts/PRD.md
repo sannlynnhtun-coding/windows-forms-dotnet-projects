@@ -1,22 +1,28 @@
-# MVP Product Requirements Document (PRD): 15 — Automobile Spare Parts Management
+# Automobile Spare Parts Management – MVP Product Requirements Document
 
-**Project**: `15-SpareParts` | **Milestone**: `M1` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack**: `.NET 10 Windows Forms` + `Turso SQLite (libSQL)` | **Version**: `1.0 MVP`
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Automobile Spare Parts Management** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+- **Vision**: Inventory and billing for auto spare parts with part numbers and vehicle compatibility.
+- **In Scope (MVP)**: Part catalog, compatibility search, billing, stock management.
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
+Parts counter staff, Shop owners.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+## 3. Core End-User Workflows & Features
+1. Login & Dashboard.
+2. Add parts with compatible vehicle models.
+3. Bill parts and deduct stock atomically.
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 4. Turso SQLite Database Tables
+`PracticeItem`, `PracticeOperation`.
+
+## 5. WinForms UI Screens & Controls (Split Forms)
+- `LoginForm.cs`
+- `DashboardForm.cs`
+- `SparePartsForm.cs`
+- `PartCatalogForm.cs`
+
+## 6. Acceptance Criteria
+- Parts tracked and billed atomically.
+- `dotnet build` passes with 0 warnings and 0 errors.
