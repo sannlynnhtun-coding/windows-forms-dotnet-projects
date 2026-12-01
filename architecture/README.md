@@ -56,6 +56,14 @@ The original [action-per-folder specification](micro-feature-vertical-slice/SKIL
 
 ## Database requirements and preserved limits
 
+The required database flow for every Windows Forms application is:
+
+```text
+Windows Form -> owning feature service -> shared database service/factory/catalog -> Turso
+```
+
+The existing shared owners are `Shared/DatabaseConnections.cs` in Payroll, Inventory, Enrollment, School Library, Bakery Inventory, Leave, Human Resources, Real Estate, Library Management, and Cafe Point of Sale; `Shared/MemberDatabase.cs` in Member Management; `Shared/BillingPriceCatalog.cs` in Billing; `Shared/PizzaMenuCatalog.cs` in Pizza Ordering; and `Shared/Database/PracticeDatabase.cs` in Business Practice. Feature services own workflow SQL and transaction boundaries, while shared owners manage provider construction and connection configuration. Forms call services for results and handle presentation. Applications retain independent databases.
+
 Each application owns its Turso connection factory or database catalog. Real Estate resolves the selected company to its own database file. The registry path is owned by `Shared/CompanyFiles.cs`. Human Resources retains the typed report tables.
 
 The supplied Leave database script has employee and user counters but no `applicationcode` counter. An existing deployment must supply that row with its intended prefix and next number before applying leave. The service returns a clear missing-sequence result rather than inventing production numbering.

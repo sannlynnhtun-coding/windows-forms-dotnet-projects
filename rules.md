@@ -19,6 +19,7 @@ The global rules at `C:/Users/Sann Lynn Htun/.codex/rules.md` apply in full. The
 
 ## Database providers
 
+- Use Turso through a shared service layer in every Windows Forms application that needs database access. Forms call feature services, which use the owning application's shared database service, connection factory, or catalog under `Shared/`. Construct provider connections and resolve database configuration only in the shared owner; keep SQL and transactions out of forms. Preserve each application's database configuration, schema, data, and transaction boundaries.
 - Preserve each application's existing database technology and schema during architectural refactoring unless the user requests a provider change.
 - If EF Core is introduced, its context and scaffolded entities must live in a separate `<App>.Database` project. Scaffold only through `dotnet ef dbcontext scaffold` with `--no-onconfiguring`, `--context-dir`, `--output-dir Entities`, and `--force` when refreshing.
 - EF Core is Database First only. Do not create Code First migrations or hardcode connection strings in `OnConfiguring`.
