@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region ElectronicsStock workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<ElectronicsStockForm>();
+        services.AddTransient<SerialEntryForm>();
         services.AddTransient<ElectronicsStockShowElectronicsStockService>();
         services.AddTransient<ElectronicsStockTask>();
         services.AddTransient<ElectronicsStockExecuteElectronicsStockService>();
