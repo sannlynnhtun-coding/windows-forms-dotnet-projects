@@ -4,8 +4,12 @@ using global::Shared;
 
 namespace MemberManagementSystem.Shared;
 
-public sealed class MemberDatabase(string filePath, string remoteUrl = null, string authToken = null)
+public sealed class MemberDatabase(string filePath, string remoteUrl, string authToken)
 {
+    public MemberDatabase(string filePath) : this(filePath, null, null)
+    {
+    }
+
     public SqliteConnection OpenConnection()
     {
         #region Create directory
