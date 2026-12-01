@@ -1,0 +1,27 @@
+using SupermarketBilling.Features.Business.SupermarketCheckout;
+using SupermarketBilling.Shared.Database;
+
+namespace SupermarketBilling;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<SupermarketDatabase>();
+
+        #endregion
+
+        #region Supermarket checkout workflow
+
+        services.AddTransient<SupermarketCheckoutForm>();
+        services.AddTransient<SupermarketCheckoutShowSupermarketCheckoutService>();
+        services.AddTransient<SupermarketCheckoutSaleTask>();
+        services.AddTransient<SupermarketCheckoutCompleteSupermarketSaleService>();
+
+        #endregion
+
+        return services;
+    }
+}

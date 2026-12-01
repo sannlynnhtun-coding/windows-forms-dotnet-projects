@@ -52,4 +52,7 @@
   <Folder Name="/shared/">
     <Project Path="shared/TursoDatabase/TursoDatabase.csproj" />
   </Folder>
+  <Folder Name="/practice-apps/">
+    <Project Path="practice-apps/01-SupermarketBilling/01-SupermarketBilling/01-SupermarketBilling.csproj" />
+  </Folder>
 </Solution>

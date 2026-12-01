@@ -58,11 +58,11 @@ The action identifiers listed below deliberately adopt the historical workflow t
 
 ### Discovery and navigation
 
-- [ ] T013 [US1] Extend tooling/test_collection.py for exact IDs/title/category counts, substring/ID search, unknown ID empty result, unsupported version and missing implemented project; quote "Unique ordered IDs 1–100; verbatim matrix title; category/range must agree; implemented project required for In progress/Accepted" (depends on T012).
+- [x] T013 [US1] Extend tooling/test_collection.py for exact IDs/title/category counts, substring/ID search, unknown ID empty result, unsupported version and missing implemented project; quote "Unique ordered IDs 1–100; verbatim matrix title; category/range must agree; implemented project required for In progress/Accepted" (depends on T012).
 
-- [ ] T014 [US1] Wire delivered routes only in BusinessPracticeSystem/BusinessPracticeSystem/Shared/Catalog/PracticeTitles.cs, Shared/Presentation/PracticeNavigation.cs and Features/Home/CollectionHome/CollectionHomeForm.cs; preserve contracts/workflow-ui.md identifiers, explicit navigation and read-only startup, with planned title status shown rather than a launch stub (depends on T013).
+- [x] T014 [US1] Wire delivered routes only in BusinessPracticeSystem/BusinessPracticeSystem/Shared/Catalog/PracticeTitles.cs, Shared/Presentation/PracticeNavigation.cs and Features/Home/CollectionHome/CollectionHomeForm.cs; preserve contracts/workflow-ui.md identifiers, explicit navigation and read-only startup, with planned title status shown rather than a launch stub (depends on T013).
 
-- [ ] T015 [US1] Reconcile current implemented paths and title 1 evidencePaths in collection/applications.json without promoting status; regenerate collection/README.md with tooling/validate_collection.py --write-index and run --check, labelling prior-provider evidence historical (depends on T014).
+- [x] T015 [US1] Reconcile current implemented paths and title 1 evidencePaths in collection/applications.json without promoting status; regenerate collection/README.md with tooling/validate_collection.py --write-index and run --check, labelling prior-provider evidence historical (depends on T014).
 
 ### Title 1: Supermarket Billing & POS System
 
