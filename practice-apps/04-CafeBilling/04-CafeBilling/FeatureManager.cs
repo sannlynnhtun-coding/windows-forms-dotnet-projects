@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region CafeBilling workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<CafeBillingForm>();
+        services.AddTransient<DayCloseForm>();
         services.AddTransient<CafeBillingShowCafeBillingService>();
         services.AddTransient<CafeBillingTask>();
         services.AddTransient<CafeBillingExecuteCafeBillingService>();

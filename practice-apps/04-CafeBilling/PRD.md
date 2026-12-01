@@ -1,22 +1,30 @@
-# MVP Product Requirements Document (PRD): 04 — Cafe Billing Dashboard
+# Cafe Billing Dashboard – MVP Product Requirements Document
 
-**Project**: `04-CafeBilling` | **Milestone**: `M1` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack**: `.NET 10 Windows Forms` + `Turso SQLite (libSQL)` | **Version**: `1.0 MVP`
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Cafe Billing Dashboard** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+- **Vision**: Lightweight, visually clean billing system for cafes focusing on quick counter sales of beverages and snacks.
+- **In Scope (MVP)**: Menu with sizes, quick counter billing, sales dashboard, end-of-day cash reconciliation.
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
+Cafe owners, Baristas / Counter staff.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+## 3. Core End-User Workflows & Features
+1. Login & Dashboard (today's sales, orders).
+2. Quick counter billing.
+3. End-of-day cash reconciliation.
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 4. Turso SQLite Database Tables
+`PracticeItem`, `PracticeOperation`.
+
+## 5. WinForms UI Screens & Controls (Split Forms)
+- `LoginForm.cs`
+- `DashboardForm.cs`
+- `CafeBillingForm.cs`
+- `DayCloseForm.cs`
+
+## 6. Acceptance Criteria
+- Quick sale of cafe items works atomically.
+- Dashboard updates after each sale.
+- Day close calculates cash difference.
+- `dotnet build` passes with 0 warnings and 0 errors.
