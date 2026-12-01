@@ -6,7 +6,7 @@
 
 ## Summary
 
-Continue the current collection rather than recreate its initial host. Preserve all 14 applications and complete M1 in BusinessPracticeSystem, extending its existing catalog, stock, money, workspace and transaction capabilities. Titles 1, 10, 12 and 14 are In progress; 96 titles are Planned and none are Accepted. Recheck reuse against current source and evidence, then deliver the seven categories in order. Keep the original capability matrix as title authority and collection/applications.json as delivery status authority.
+Preserve all 14 existing applications (the 13 original apps plus `BusinessPracticeSystem` as the Collection Index & Launcher Hub) and deliver each M1 title (1–20) as its own **standalone Windows Forms MVP project** under `practice-apps/<NN>-<ProjectName>/` (registered in `WindowsFormsSystem.slnx`). Each standalone MVP project references `shared/TursoDatabase/TursoDatabase.csproj`, owns its own WinForms UI, action-folder/`Tasks/` workflow orchestration, `FeatureManager.AddFeatures` DI registration, `Shared/Result<T>`, local Turso database schema, and disposable sample fixture. Titles 1, 10, 12 and 14 are In progress; 96 titles are Planned and none are Accepted. Keep the original capability matrix as title authority and `collection/applications.json` as delivery status authority.
 
 This plan produces design artifacts only. It does not adopt the earlier tasks, change application code, or mark any title accepted. Generate a new tasks.md for this feature next, beginning with governance/inventory alignment and M1; later category task groups require their recorded domain design entry gates.
 
@@ -70,14 +70,23 @@ The normative title matrix and historical reuse register stay in specs/001-winfo
 ### Source Code (repository root)
 
 ```text
+practice-apps/                  # standalone per-title WinForms MVP projects (M1: 01..20)
+  01-SupermarketBilling/
+    01-SupermarketBilling/
+      01-SupermarketBilling.csproj
+      FeatureManager.cs
+      GlobalUsings.cs
+      Program.cs
+      Features/<Group>/<Workflow>/<Action>/Tasks/
+      Shared/
+  ...
+  20-RetailReturns/
 BusinessPracticeSystem/BusinessPracticeSystem/
-  Features/Business/            # current title owners; retain public identities
-  Features/Catalog/
-  Features/Home/
-  Features/Practice/
-  Shared/Catalog/
-  Shared/Stock/
-  Shared/Money/
+  Features/Home/CollectionHome/ # Collection Index & Launcher Hub
+  Features/Practice/PracticeSetup/
+  Shared/                       # Shared Turso/catalog/stock/money reference
+shared/TursoDatabase/           # Shared Turso provider library
+```
   Shared/Database/Schema/
   Shared/PracticeData/
   Shared/AppServices.cs

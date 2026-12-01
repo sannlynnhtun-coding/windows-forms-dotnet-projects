@@ -16,13 +16,13 @@ The action identifiers listed below deliberately adopt the historical workflow t
 
 **Purpose**: Capture current state and governing-rule precedence; do not promote status or reset data.
 
-- [ ] T001 Record 14 projects, current SDK/package pins, 24 Business Practice actions, four In progress IDs, fixture date 2026-11-23 and current collection/architecture/Turso results in specs/002-initialize-practice-collection/implementation-baseline.md; inspect WindowsFormsSystem.slnx, collection/applications.json and architecture/workflow-ownership.json with revision and limitations.
+- [x] T001 Record 14 projects, current SDK/package pins, 24 Business Practice actions, four In progress IDs, fixture date 2026-11-23 and current collection/architecture/Turso results in specs/002-initialize-practice-collection/implementation-baseline.md; inspect WindowsFormsSystem.slnx, collection/applications.json and architecture/workflow-ownership.json with revision and limitations.
 
-- [ ] T002 Synchronize .specify/memory/constitution.md with authoritative global action-folder/Tasks and central FeatureManager.AddFeatures precedence plus shared Turso ownership; preserve historical ratification and record amendment impact, without waiving checks (depends on T001).
+- [x] T002 Synchronize .specify/memory/constitution.md with authoritative global action-folder/Tasks and central FeatureManager.AddFeatures precedence plus shared Turso ownership; preserve historical ratification and record amendment impact, without waiving checks (depends on T001).
 
-- [ ] T003 [P] Create specs/002-initialize-practice-collection/reuse-review.md with source-revision/path and gap rows for M1 IDs 1–20; quote "Many titles may map to a host; every title keeps its own scenario; a reused name alone is insufficient"; label 12/14 evidence pre-Turso and the initial batch report stale (depends on T001).
+- [x] T003 [P] Create specs/002-initialize-practice-collection/reuse-review.md with source-revision/path and gap rows for M1 IDs 1–20; quote "Many titles may map to a host; every title keeps its own scenario; a reused name alone is insufficient"; label 12/14 evidence pre-Turso and the initial batch report stale (depends on T001).
 
-- [ ] T004 [P] Capture original application names, public signatures, form/resource/report identities, database schemas/configuration and current registration order/lifetimes in specs/002-initialize-practice-collection/preservation-baseline.md using architecture/workflow-ownership.json and the 14 projects (depends on T001).
+- [x] T004 [P] Capture original application names, public signatures, form/resource/report identities, database schemas/configuration and current registration order/lifetimes in specs/002-initialize-practice-collection/preservation-baseline.md using architecture/workflow-ownership.json and the 14 projects (depends on T001).
 
 **Checkpoint**: Reuse/preservation and governance baselines are explicit; application data/status remains unchanged.
 
@@ -30,27 +30,29 @@ The action identifiers listed below deliberately adopt the historical workflow t
 
 **Purpose**: Complete this phase before story implementation. Align touched Business Practice owners, not all original applications.
 
-- [ ] T005 Extend tooling/audit_architecture.py and tooling/test_architecture_audit.py for action folders, Tasks support and central registration; update architecture/workflow-ownership.json format support atomically, retain existing checks for untouched owners and disclose their layout drift rather than deleting checks (depends on T002, T004).
+- [x] T005 Extend tooling/audit_architecture.py and tooling/test_architecture_audit.py for action folders, Tasks support and central registration; update architecture/workflow-ownership.json format support atomically, retain existing checks for untouched owners and disclose their layout drift rather than deleting checks (depends on T002, T004).
 
-- [ ] T006 Consolidate explicit Business Practice actions/screens into BusinessPracticeSystem/BusinessPracticeSystem/FeatureManager.cs and call AddFeatures once from BusinessPracticeSystem/BusinessPracticeSystem/Shared/AppServices.cs; preserve registered order/lifetimes/public names, remove obsolete duplicate registration paths and update architecture/workflow-ownership.json in the same change (depends on T005).
+- [x] T006 Consolidate explicit Business Practice actions/screens into BusinessPracticeSystem/BusinessPracticeSystem/FeatureManager.cs and call AddFeatures once from BusinessPracticeSystem/BusinessPracticeSystem/Shared/AppServices.cs; preserve registered order/lifetimes/public names, remove obsolete duplicate registration paths and update architecture/workflow-ownership.json in the same change (depends on T005).
 
-- [ ] T007 Align existing shared entry/catalog/setup orchestration in BusinessPracticeSystem/BusinessPracticeSystem/Features/Home/CollectionHome/, Features/Catalog/CatalogMaintenance/, Features/Catalog/PartyMaintenance/ and Features/Practice/PracticeSetup/ to action folders and Tasks support; preserve filenames, namespaces, designer identities and update architecture/workflow-ownership.json (depends on T006).
+- [x] T007 Align existing shared entry/catalog/setup orchestration in BusinessPracticeSystem/BusinessPracticeSystem/Features/Home/CollectionHome/, Features/Catalog/CatalogMaintenance/, Features/Catalog/PartyMaintenance/ and Features/Practice/PracticeSetup/ to action folders and Tasks support; preserve filenames, namespaces, designer identities and update architecture/workflow-ownership.json (depends on T006).
 
-- [ ] T008 Extend tooling/MigrationValidationSystem/BusinessPracticeFoundationChecks.cs and BusinessPracticeStartupChecks.cs for refused unmarked/out-of-root reset, cancelled confirmation, retained backup and no startup side effects; enforce "Workspace owner validates containment and marker before reset; synthetic only; backup retained on confirmed reset" (depends on T007).
+- [x] T008 Extend tooling/MigrationValidationSystem/BusinessPracticeFoundationChecks.cs and BusinessPracticeStartupChecks.cs for refused unmarked/out-of-root reset, cancelled confirmation, retained backup and no startup side effects; enforce "Workspace owner validates containment and marker before reset; synthetic only; backup retained on confirmed reset" (depends on T007).
 
-- [ ] T009 Fix demonstrated shared gaps in BusinessPracticeSystem/BusinessPracticeSystem/Shared/Database/PracticeDatabase.cs, PracticeSchema.cs, WorkspacePaths.cs and OperationLedger.cs: "Same ID and identical fingerprint returns committed result; changed payload conflicts; ledger and business changes commit together"; preserve five SQL resources, config and disposal; handle pre-commit rollback/post-commit response recovery and propagate cancellation (depends on T008).
+- [x] T009 Fix demonstrated shared gaps in BusinessPracticeSystem/BusinessPracticeSystem/Shared/Database/PracticeDatabase.cs, PracticeSchema.cs, WorkspacePaths.cs and OperationLedger.cs: "Same ID and identical fingerprint returns committed result; changed payload conflicts; ledger and business changes commit together"; preserve five SQL resources, config and disposal; handle pre-commit rollback/post-commit response recovery and propagate cancellation (depends on T008).
 
-- [ ] T010 Validate and complete only needed shared primitives in BusinessPracticeSystem/BusinessPracticeSystem/Shared/Catalog/CatalogCapability.cs, Shared/Stock/StockCapability.cs, Shared/Stock/SalePosting.cs and Shared/Money/MoneyModels.cs through tooling/MigrationValidationSystem/BusinessPracticeFoundationChecks.cs: "Product/variant/batch/serial/bin dimensions stay scoped; issues cannot overdraw; transfer balances and movement journal commit atomically" and "Never use binary floating point for persisted business totals" (depends on T009).
+- [x] T010 Validate and complete only needed shared primitives in BusinessPracticeSystem/BusinessPracticeSystem/Shared/Catalog/CatalogCapability.cs, Shared/Stock/StockCapability.cs, Shared/Stock/SalePosting.cs and Shared/Money/MoneyModels.cs through tooling/MigrationValidationSystem/BusinessPracticeFoundationChecks.cs: "Product/variant/batch/serial/bin dimensions stay scoped; issues cannot overdraw; transfer balances and movement journal commit atomically" and "Never use binary floating point for persisted business totals" (depends on T009).
 
-- [ ] T011 Preserve fixtures in BusinessPracticeSystem/BusinessPracticeSystem/Shared/PracticeData/PracticeFixtures.cs, Shared/Database/PracticeDefaults.cs and BusinessPracticeSystem/samples/README.md: "Scope owns all title-specific records; TitleId 1–20; currencies explicit; no cross-workspace reads/writes"; keep fixture date 2026-11-23 and reject unsupported markers without recreating workspaces (depends on T010).
+- [x] T011 Preserve fixtures in BusinessPracticeSystem/BusinessPracticeSystem/Shared/PracticeData/PracticeFixtures.cs, Shared/Database/PracticeDefaults.cs and BusinessPracticeSystem/samples/README.md: "Scope owns all title-specific records; TitleId 1–20; currencies explicit; no cross-workspace reads/writes"; keep fixture date 2026-11-23 and reject unsupported markers without recreating workspaces (depends on T010).
 
-- [ ] T012 Run foundation behavior checks, affected host build and architecture/Turso audits; record actual results and layout drift in specs/002-initialize-practice-collection/implementation-baseline.md and architecture/migration-status.json, compare preserved fingerprints, and reject unreviewed provider/schema changes before releasing story work (depends on T003, T011).
+- [x] T012 Run foundation behavior checks, affected host build and architecture/Turso audits; record actual results and layout drift in specs/002-initialize-practice-collection/implementation-baseline.md and architecture/migration-status.json, compare preserved fingerprints, and reject unreviewed provider/schema changes before releasing story work (depends on T003, T011).
 
 **Checkpoint**: Shared prerequisites pass. No title is Accepted. Existing providers, schemas, original workflows and resources remain intact.
 
 ## Phase 3: User Story 1 — Choose and run a practice application (Priority: P1)
 
-**Goal**: Discover every original title and run each delivered M1 workflow with disposable samples.
+**Goal**: Discover every original title and run each delivered M1 workflow as its own standalone Windows Forms MVP project with disposable samples.
+
+**Per-Title WinForms MVP Convention**: Each M1 title (1–20) is created as its own standalone `net10.0-windows` WinForms project under `practice-apps/<NN>-<ProjectName>/<ProjectName>/<ProjectName>.csproj` (added to `WindowsFormsSystem.slnx` under `/practice-apps/`), referencing `shared/TursoDatabase/TursoDatabase.csproj`, with its own `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/DevCode.cs`, `Shared/Result<T>`, action-folder/`Tasks/` workflow services, WinForms UI, local Turso schema + sample fixture, and verification. `BusinessPracticeSystem` serves as the Collection Index & Launcher Hub.
 
 **Independent Test**: From a fresh checkout with documented prerequisites, find a title by ID/exact text, create a marked workspace, launch its real entry action and complete its matrix fixture with the expected output. Planned entries are visibly unavailable.
 
