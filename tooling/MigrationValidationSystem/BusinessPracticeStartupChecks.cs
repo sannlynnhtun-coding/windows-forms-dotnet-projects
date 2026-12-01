@@ -71,5 +71,36 @@ internal static class BusinessPracticeStartupChecks
         BusinessPracticeFixture.Require(before == after, "Cancelled reset leaves exact database bytes unchanged");
 
         #endregion
+
+        #region Check confirmed reset retains backup and unmarked reset is refused
+
+        var confirmed = reset.ResetPracticeWorkspace(new(preview.Data.ConfirmationToken, true));
+
+        BusinessPracticeFixture.Require(
+            confirmed.IsSuccess && !string.IsNullOrWhiteSpace(confirmed.Data.BackupPath)
+            && File.Exists(confirmed.Data.BackupPath),
+            "Confirmed reset retains backup file");
+
+        var unmarkedRoot = Path.Combine(Path.GetTempPath(), "bps-unmarked-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(unmarkedRoot);
+        try
+        {
+            var unmarkedContext = new PracticeContext(unmarkedRoot, "default", new DateOnly(2026, 11, 23), "practice");
+            var unmarkedDb = new PracticeDatabase(unmarkedContext);
+            var unmarkedFixtures = new PracticeFixtures(unmarkedDb, new PracticeSchema(unmarkedDb));
+            var unmarkedReset = new PracticeSetupResetPracticeWorkspaceService(unmarkedDb, unmarkedFixtures);
+            var unmarkedResult = unmarkedReset.ResetPracticeWorkspace(new("invalid-token", true));
+
+            BusinessPracticeFixture.Require(
+                !unmarkedResult.IsSuccess,
+                "Unmarked workspace reset is refused");
+        }
+        finally
+        {
+            if (Directory.Exists(unmarkedRoot))
+                Directory.Delete(unmarkedRoot, true);
+        }
+
+        #endregion
     }
 }
