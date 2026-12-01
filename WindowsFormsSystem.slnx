@@ -55,5 +55,23 @@
   <Folder Name="/practice-apps/">
     <Project Path="practice-apps/01-SupermarketBilling/01-SupermarketBilling/01-SupermarketBilling.csproj" />
     <Project Path="practice-apps/10-HardwareBilling/10-HardwareBilling/10-HardwareBilling.csproj" />
+    <Project Path="practice-apps/02-PharmacyStock/02-PharmacyStock/02-PharmacyStock.csproj" />
+    <Project Path="practice-apps/03-RestaurantPos/03-RestaurantPos/03-RestaurantPos.csproj" />
+    <Project Path="practice-apps/04-CafeBilling/04-CafeBilling/04-CafeBilling.csproj" />
+    <Project Path="practice-apps/05-BakeryShop/05-BakeryShop/05-BakeryShop.csproj" />
+    <Project Path="practice-apps/06-ElectronicsStock/06-ElectronicsStock/06-ElectronicsStock.csproj" />
+    <Project Path="practice-apps/07-WarehouseControl/07-WarehouseControl/07-WarehouseControl.csproj" />
+    <Project Path="practice-apps/08-WholesaleDistribution/08-WholesaleDistribution/08-WholesaleDistribution.csproj" />
+    <Project Path="practice-apps/09-GarmentPos/09-GarmentPos/09-GarmentPos.csproj" />
+    <Project Path="practice-apps/11-MobileImei/11-MobileImei/11-MobileImei.csproj" />
+    <Project Path="practice-apps/12-BookstoreSales/12-BookstoreSales/12-BookstoreSales.csproj" />
+    <Project Path="practice-apps/13-JewelryBilling/13-JewelryBilling/13-JewelryBilling.csproj" />
+    <Project Path="practice-apps/14-StationeryStock/14-StationeryStock/14-StationeryStock.csproj" />
+    <Project Path="practice-apps/15-SpareParts/15-SpareParts/15-SpareParts.csproj" />
+    <Project Path="practice-apps/16-GroceryScanner/16-GroceryScanner/16-GroceryScanner.csproj" />
+    <Project Path="practice-apps/17-EcommerceFulfillment/17-EcommerceFulfillment/17-EcommerceFulfillment.csproj" />
+    <Project Path="practice-apps/18-VendorProcurement/18-VendorProcurement/18-VendorProcurement.csproj" />
+    <Project Path="practice-apps/19-InvoiceGenerator/19-InvoiceGenerator/19-InvoiceGenerator.csproj" />
+    <Project Path="practice-apps/20-MultiBranchSync/20-MultiBranchSync/20-MultiBranchSync.csproj" />
   </Folder>
 </Solution>

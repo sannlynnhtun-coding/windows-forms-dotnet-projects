@@ -1,0 +1,27 @@
+using BookstoreSales.Features.Business.BookstoreSales;
+using BookstoreSales.Shared.Database;
+
+namespace BookstoreSales;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<BookstoreSalesDatabase>();
+
+        #endregion
+
+        #region BookstoreSales workflow
+
+        services.AddTransient<BookstoreSalesForm>();
+        services.AddTransient<BookstoreSalesShowBookstoreSalesService>();
+        services.AddTransient<BookstoreSalesTask>();
+        services.AddTransient<BookstoreSalesExecuteBookstoreSalesService>();
+
+        #endregion
+
+        return services;
+    }
+}

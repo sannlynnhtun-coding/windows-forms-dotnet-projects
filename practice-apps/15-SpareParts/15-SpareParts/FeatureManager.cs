@@ -1,0 +1,27 @@
+using SpareParts.Features.Business.SpareParts;
+using SpareParts.Shared.Database;
+
+namespace SpareParts;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<SparePartsDatabase>();
+
+        #endregion
+
+        #region SpareParts workflow
+
+        services.AddTransient<SparePartsForm>();
+        services.AddTransient<SparePartsShowSparePartsService>();
+        services.AddTransient<SparePartsTask>();
+        services.AddTransient<SparePartsExecuteSparePartsService>();
+
+        #endregion
+
+        return services;
+    }
+}
