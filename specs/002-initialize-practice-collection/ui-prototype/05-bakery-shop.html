@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 05: Bakery Shop Management System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans">
+  <header class="bg-slate-900 text-white px-6 h-14 flex items-center justify-between">
+    <span class="font-bold">GoldenCrust <span class="text-emerald-400">Bakery</span></span>
+    <nav class="flex gap-2 text-xs">
+      <button data-target="s-login" class="nav-btn px-3 py-1.5 rounded bg-emerald-600">1. Login</button>
+      <button data-target="s-dash" class="nav-btn px-3 py-1.5 rounded hover:bg-slate-800">2. Dashboard</button>
+      <button data-target="s-pos" class="nav-btn px-3 py-1.5 rounded hover:bg-slate-800">3. Counter Sales</button>
+      <button data-target="s-prod" class="nav-btn px-3 py-1.5 rounded hover:bg-slate-800">4. Production Entry</button>
+    </nav>
+  </header>
+  <main class="max-w-6xl mx-auto p-6">
+    <section id="s-login" class="screen bg-white p-6 rounded-xl border max-w-md mx-auto space-y-3">
+      <h2 class="font-bold text-lg">Bakery Staff Sign In</h2>
+      <input value="baker" class="w-full border rounded px-3 py-2 text-sm" />
+      <input type="password" value="bakery123" class="w-full border rounded px-3 py-2 text-sm" />
+      <button onclick="switchScreen('s-dash')" class="w-full py-2 bg-emerald-600 text-white rounded font-semibold text-sm">Sign In</button>
+    </section>
+    <section id="s-dash" class="screen hidden grid grid-cols-3 gap-4">
+      <div class="bg-white p-5 rounded-xl border"><div class="text-xs text-slate-500">Today's Sales</div><div class="text-2xl font-bold">$480.00</div></div>
+      <div class="bg-white p-5 rounded-xl border"><div class="text-xs text-slate-500">Orders</div><div class="text-2xl font-bold text-indigo-600">34</div></div>
+      <div class="bg-white p-5 rounded-xl border"><div class="text-xs text-slate-500">Finished Goods</div><div class="text-2xl font-bold text-emerald-600">12 Items</div></div>
+    </section>
+    <section id="s-pos" class="screen hidden bg-white p-5 rounded-xl border">
+      <h2 class="font-bold mb-3">Bakery Counter Billing</h2>
+      <p class="text-sm text-slate-600">Sell breads, cakes, and pastries and deduct finished goods stock.</p>
+    </section>
+    <section id="s-prod" class="screen hidden bg-white p-5 rounded-xl border">
+      <h2 class="font-bold mb-3">Daily Production Entry</h2>
+      <p class="text-sm text-slate-600">Record daily baked batches to increase finished goods stock.</p>
+    </section>
+  </main>
+  <script>
+    function switchScreen(id) {
+      $(".screen").addClass("hidden");
+      $("#" + id).removeClass("hidden");
+      $(".nav-btn").removeClass("bg-emerald-600");
+      $(`.nav-btn[data-target="${id}"]`).addClass("bg-emerald-600");
+    }
+    $(".nav-btn").on("click", function () { switchScreen($(this).data("target")); });
+  </script>
+</body>
+</html>

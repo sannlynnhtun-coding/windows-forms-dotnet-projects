@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region BakeryShop workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<BakeryShopForm>();
+        services.AddTransient<ProductionEntryForm>();
         services.AddTransient<BakeryShopShowBakeryShopService>();
         services.AddTransient<BakeryShopTask>();
         services.AddTransient<BakeryShopExecuteBakeryShopService>();

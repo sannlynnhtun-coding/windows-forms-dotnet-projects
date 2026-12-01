@@ -109,4 +109,29 @@ public sealed class BakeryShopDatabase
         }
         return logs;
     }
+
+    public (bool Success, string Role, string FullName) Authenticate(string username, string password)
+    {
+        if (username.Equals("owner", StringComparison.OrdinalIgnoreCase) && password == "owner123")
+            return (true, "Owner", "Bakery Owner");
+        if (username.Equals("baker", StringComparison.OrdinalIgnoreCase) && password == "bakery123")
+            return (true, "Baker", "Head Baker");
+        return (false, string.Empty, string.Empty);
+    }
+
+    public (long SalesCount, long TotalRevenueMinor, int ProductsCount) GetDailySummary()
+    {
+        using var connection = Open();
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            SELECT
+                (SELECT COUNT(*) FROM PracticeOperation),
+                (SELECT COALESCE(SUM(TotalMinor), 0) FROM PracticeOperation),
+                (SELECT COUNT(*) FROM PracticeItem);
+            """;
+        using var reader = cmd.ExecuteReader();
+        if (reader.Read())
+            return (reader.GetInt64(0), reader.GetInt64(1), reader.GetInt32(2));
+        return (0, 0, 0);
+    }
 }
