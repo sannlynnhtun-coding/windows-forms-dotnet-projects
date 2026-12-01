@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region WarehouseControl workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<WarehouseControlForm>();
+        services.AddTransient<GoodsReceiptForm>();
         services.AddTransient<WarehouseControlShowWarehouseControlService>();
         services.AddTransient<WarehouseControlTask>();
         services.AddTransient<WarehouseControlExecuteWarehouseControlService>();
