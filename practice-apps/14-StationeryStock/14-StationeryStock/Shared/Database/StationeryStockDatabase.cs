@@ -109,4 +109,29 @@ public sealed class StationeryStockDatabase
         }
         return logs;
     }
+
+    public (bool Success, string Role, string FullName) Authenticate(string username, string password)
+    {
+        if (username.Equals("owner", StringComparison.OrdinalIgnoreCase) && password == "owner123")
+            return (true, "Owner", "Store Owner");
+        if (username.Equals("staff", StringComparison.OrdinalIgnoreCase) && password == "paper123")
+            return (true, "Staff", "Store Staff");
+        return (false, string.Empty, string.Empty);
+    }
+
+    public (long IssuesCount, long TotalRevenueMinor, int LowStockCount) GetDailySummary()
+    {
+        using var connection = Open();
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            SELECT
+                (SELECT COUNT(*) FROM PracticeOperation),
+                (SELECT COALESCE(SUM(TotalMinor), 0) FROM PracticeOperation),
+                (SELECT COUNT(*) FROM PracticeItem WHERE Quantity <= 5);
+            """;
+        using var reader = cmd.ExecuteReader();
+        if (reader.Read())
+            return (reader.GetInt64(0), reader.GetInt64(1), reader.GetInt32(2));
+        return (0, 0, 0);
+    }
 }
