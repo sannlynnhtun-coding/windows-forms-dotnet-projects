@@ -109,4 +109,29 @@ public sealed class JewelryBillingDatabase
         }
         return logs;
     }
+
+    public (bool Success, string Role, string FullName) Authenticate(string username, string password)
+    {
+        if (username.Equals("jeweler", StringComparison.OrdinalIgnoreCase) && password == "jeweler123")
+            return (true, "Jeweler", "Master Jeweler");
+        if (username.Equals("staff", StringComparison.OrdinalIgnoreCase) && password == "gold123")
+            return (true, "Staff", "Counter Staff");
+        return (false, string.Empty, string.Empty);
+    }
+
+    public (long SalesCount, long TotalRevenueMinor, int ItemsCount) GetDailySummary()
+    {
+        using var connection = Open();
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            SELECT
+                (SELECT COUNT(*) FROM PracticeOperation),
+                (SELECT COALESCE(SUM(TotalMinor), 0) FROM PracticeOperation),
+                (SELECT COUNT(*) FROM PracticeItem);
+            """;
+        using var reader = cmd.ExecuteReader();
+        if (reader.Read())
+            return (reader.GetInt64(0), reader.GetInt64(1), reader.GetInt32(2));
+        return (0, 0, 0);
+    }
 }

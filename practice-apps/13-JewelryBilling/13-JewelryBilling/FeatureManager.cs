@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region JewelryBilling workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<JewelryBillingForm>();
+        services.AddTransient<MetalRateForm>();
         services.AddTransient<JewelryBillingShowJewelryBillingService>();
         services.AddTransient<JewelryBillingTask>();
         services.AddTransient<JewelryBillingExecuteJewelryBillingService>();
