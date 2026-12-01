@@ -54,5 +54,6 @@
   </Folder>
   <Folder Name="/practice-apps/">
     <Project Path="practice-apps/01-SupermarketBilling/01-SupermarketBilling/01-SupermarketBilling.csproj" />
+    <Project Path="practice-apps/10-HardwareBilling/10-HardwareBilling/10-HardwareBilling.csproj" />
   </Folder>
 </Solution>
