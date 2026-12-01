@@ -1,4 +1,7 @@
-"""Collection identity, search and planned-path contract checks."""
+"""Collection identity, search and planned-path contract checks.
+
+Unique ordered IDs 1–100; verbatim matrix title; category/range must agree; implemented project required for In progress/Accepted.
+"""
 import importlib.util
 import json
 from pathlib import Path
@@ -55,8 +58,24 @@ class CollectionTests(unittest.TestCase):
         data = planned_entries()
         self.assertEqual([x["id"] for x in checker.find(data, "1")], [1])
         self.assertEqual([x["id"] for x in checker.find(data, "supermarket")], [1])
+        self.assertEqual(checker.find(data, "999"), [])
         self.assertIn("Planned", checker.render(data))
         self.assertNotIn("](../None)", checker.render(data))
+
+    def test_category_counts_unsupported_version_and_missing_project(self):
+        checker = load_checker()
+        data = planned_entries()
+        counts = [sum(1 for x in data["titles"] if x["categoryId"] == c) for c in range(1, 8)]
+        self.assertEqual(counts, [20, 15, 10, 15, 15, 15, 10])
+
+        bad_version = planned_entries()
+        bad_version["schemaVersion"] = 99
+        self.assertTrue(checker.validate(bad_version, ROOT))
+
+        missing_proj = planned_entries()
+        missing_proj["titles"][0]["status"] = "In progress"
+        missing_proj["titles"][0]["projectPath"] = None
+        self.assertTrue(checker.validate(missing_proj, ROOT))
 
 
 if __name__ == "__main__":
