@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region GroceryScanner workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<GroceryScannerForm>();
+        services.AddTransient<BarcodeCatalogForm>();
         services.AddTransient<GroceryScannerShowGroceryScannerService>();
         services.AddTransient<GroceryScannerTask>();
         services.AddTransient<GroceryScannerExecuteGroceryScannerService>();

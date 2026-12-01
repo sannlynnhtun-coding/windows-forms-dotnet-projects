@@ -1,0 +1,89 @@
+using GroceryScanner.Shared.Database;
+
+namespace GroceryScanner.Features.Business.GroceryScanner;
+
+public sealed class DashboardForm : Form
+{
+    private readonly GroceryScannerDatabase _database;
+    private readonly IServiceProvider _services;
+    private readonly Label _operatorLabel = new();
+    private readonly Label _salesKpi = new();
+    private readonly Label _billsKpi = new();
+    private readonly Label _skusKpi = new();
+
+    public DashboardForm(GroceryScannerDatabase database, IServiceProvider services)
+    {
+        _database = database;
+        _services = services;
+
+        Text = "QuickMart Scanner — Dashboard";
+        Width = 860;
+        Height = 500;
+        StartPosition = FormStartPosition.CenterScreen;
+        BackColor = Color.FromArgb(248, 250, 252);
+        Font = new Font("Segoe UI", 9.5f);
+
+        var header = new Panel { Dock = DockStyle.Top, Height = 56, BackColor = Color.FromArgb(15, 23, 42) };
+        var title = new Label
+        {
+            Text = "16 — Grocery Store Barcode Scanner App",
+            ForeColor = Color.White,
+            Font = new Font("Segoe UI", 12f, FontStyle.Bold),
+            AutoSize = true,
+            Location = new Point(20, 15)
+        };
+        _operatorLabel.ForeColor = Color.FromArgb(110, 231, 183);
+        _operatorLabel.AutoSize = true;
+        _operatorLabel.Location = new Point(560, 19);
+        header.Controls.AddRange(new Control[] { title, _operatorLabel });
+
+        _salesKpi.Location = new Point(24, 84);
+        _salesKpi.Size = new Size(240, 80);
+        _salesKpi.BackColor = Color.White;
+        _salesKpi.Padding = new Padding(12);
+        _salesKpi.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
+
+        _billsKpi.Location = new Point(284, 84);
+        _billsKpi.Size = new Size(240, 80);
+        _billsKpi.BackColor = Color.White;
+        _billsKpi.Padding = new Padding(12);
+        _billsKpi.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
+
+        _skusKpi.Location = new Point(544, 84);
+        _skusKpi.Size = new Size(240, 80);
+        _skusKpi.BackColor = Color.White;
+        _skusKpi.Padding = new Padding(12);
+        _skusKpi.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
+
+        var posBtn = CreateNavButton("Fast Barcode Scan POS", new Point(24, 196), Color.FromArgb(5, 150, 105));
+        posBtn.Click += (_, _) => _services.GetRequiredService<GroceryScannerForm>().ShowDialog(this);
+
+        var catBtn = CreateNavButton("Barcode & Price Catalog", new Point(284, 196), Color.FromArgb(79, 70, 229));
+        catBtn.Click += (_, _) => _services.GetRequiredService<BarcodeCatalogForm>().ShowDialog(this);
+
+        Controls.AddRange(new Control[] { header, _salesKpi, _billsKpi, _skusKpi, posBtn, catBtn });
+        Activated += (_, _) => RefreshKpis();
+    }
+
+    public void SetOperator(string fullName, string role) => _operatorLabel.Text = $"{fullName} ({role})";
+
+    private void RefreshKpis()
+    {
+        var summary = _database.GetDailySummary();
+        _salesKpi.Text = $"Today's Revenue\n{summary.TotalRevenueMinor} minor";
+        _billsKpi.Text = $"Bills Completed\n{summary.SalesCount}";
+        _skusKpi.Text = $"Grocery SKUs\n{summary.SkusCount}";
+    }
+
+    private static Button CreateNavButton(string text, Point location, Color backColor) => new()
+    {
+        Text = text,
+        Location = location,
+        Size = new Size(240, 48),
+        FlatStyle = FlatStyle.Flat,
+        FlatAppearance = { BorderSize = 0 },
+        BackColor = backColor,
+        ForeColor = Color.White,
+        Font = new Font("Segoe UI", 10f, FontStyle.Bold)
+    };
+}
