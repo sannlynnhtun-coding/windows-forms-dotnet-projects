@@ -109,4 +109,29 @@ public sealed class PharmacyStockDatabase
         }
         return logs;
     }
+
+    public (bool Success, string Role, string FullName) Authenticate(string username, string password)
+    {
+        if (username.Equals("manager", StringComparison.OrdinalIgnoreCase) && password == "manager123")
+            return (true, "Manager", "Pharmacy Manager");
+        if (username.Equals("pharmacist", StringComparison.OrdinalIgnoreCase) && password == "pharma123")
+            return (true, "Pharmacist", "Lead Pharmacist");
+        return (false, string.Empty, string.Empty);
+    }
+
+    public (long SalesCount, long TotalRevenueMinor, int LowStockCount) GetDailySummary()
+    {
+        using var connection = Open();
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            SELECT
+                (SELECT COUNT(*) FROM PracticeOperation),
+                (SELECT COALESCE(SUM(TotalMinor), 0) FROM PracticeOperation),
+                (SELECT COUNT(*) FROM PracticeItem WHERE Quantity <= 5);
+            """;
+        using var reader = cmd.ExecuteReader();
+        if (reader.Read())
+            return (reader.GetInt64(0), reader.GetInt64(1), reader.GetInt32(2));
+        return (0, 0, 0);
+    }
 }

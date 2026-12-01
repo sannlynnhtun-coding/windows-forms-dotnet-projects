@@ -15,7 +15,11 @@ public static class FeatureManager
 
         #region PharmacyStock workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<PharmacyStockForm>();
+        services.AddTransient<MedicineBatchForm>();
+        services.AddTransient<ReportsForm>();
         services.AddTransient<PharmacyStockShowPharmacyStockService>();
         services.AddTransient<PharmacyStockTask>();
         services.AddTransient<PharmacyStockExecutePharmacyStockService>();
