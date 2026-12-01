@@ -152,8 +152,11 @@ if inventory_path.exists():
         build_paths = {str(p["project"]).replace("\\", "/") for p in json.loads(inventory_path.read_text())}
         for node in ET.parse(solution).iter("Project"):
             path = node.get("Path", "").replace("\\", "/")
-            # This helper intentionally remains outside the application workflow inventory.
-            if path == "compatibility/LegacyReportSystem/LegacyReportSystem.csproj":
+            # Supporting infrastructure has no application menu workflows.
+            if path in {
+                "compatibility/LegacyReportSystem/LegacyReportSystem.csproj",
+                "shared/TursoDatabase/TursoDatabase.csproj",
+            }:
                 continue
             if path not in build_paths:
                 coverage_violations.append(path + ": solution application is absent from build inventory")

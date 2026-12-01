@@ -70,7 +70,7 @@ public sealed class PracticeDatabase(PracticeContext context)
         if (!File.Exists(Paths.DatabasePath))
             throw new IOException("The practice database is missing.");
 
-        var connection = new TursoConnection(
+        var connection = TursoDatabase.TursoDb.CreateEmbeddedConnection(
             new SqliteConnectionStringBuilder
             {
                 DataSource = Paths.DatabasePath,

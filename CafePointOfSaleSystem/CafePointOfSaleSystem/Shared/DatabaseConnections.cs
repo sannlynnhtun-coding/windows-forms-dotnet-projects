@@ -18,7 +18,7 @@ public sealed class DatabaseConnections : IDatabaseConnections
         #region Resolve application database settings
 
         if (connectionString is not null)
-            return new SqliteConnection(connectionString);
+            return TursoDatabase.TursoDb.CreateConnection(connectionString);
 
         var url = System.Environment.GetEnvironmentVariable("CAFE_POS_TURSO_URL");
         var token = System.Environment.GetEnvironmentVariable("CAFE_POS_TURSO_AUTH_TOKEN");
@@ -28,7 +28,7 @@ public sealed class DatabaseConnections : IDatabaseConnections
             "cafe.db");
 
         if (url.IsNullOrEmpty())
-            return new SqliteConnection(
+            return TursoDatabase.TursoDb.CreateConnection(
                 new SqliteConnectionStringBuilder
                 {
                     DataSource = path,
@@ -47,7 +47,7 @@ public sealed class DatabaseConnections : IDatabaseConnections
 
         settings["Auth Token"] = token;
 
-        return new SqliteConnection(settings.ConnectionString);
+        return TursoDatabase.TursoDb.CreateConnection(settings.ConnectionString);
 
         #endregion
     }

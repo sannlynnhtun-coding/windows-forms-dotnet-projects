@@ -2,12 +2,6 @@
   "version": 1,
   "dependencies": {
     "net10.0-windows7.0": {
-      "Dapper": {
-        "type": "Direct",
-        "requested": "[2.1.89, )",
-        "resolved": "2.1.89",
-        "contentHash": "1VjFE664wnxvuhlgP8kS4PeFFF4jqD3VkbIHW6Zlc52zuibgcz5ICnIHcQXlTp6pURpPNGLV0ZpNe5x9KePJnA=="
-      },
       "Microsoft.Extensions.DependencyInjection": {
         "type": "Direct",
         "requested": "[10.0.15, )",
@@ -26,14 +20,10 @@
           "Microsoft.Extensions.Logging": "8.0.1"
         }
       },
-      "Turso.Data.Sqlite.Provider": {
-        "type": "Direct",
-        "requested": "[0.8.3, )",
-        "resolved": "0.8.3",
-        "contentHash": "7cHhYUVAy1uOkrubjpU9Qs7F3FKKex86rrZ6YCwLl8FBvsICHdG91e7C6y1WUixZV2MO7gjazp2K4RXei1HGuw==",
-        "dependencies": {
-          "Turso.Data.Common": "0.8.3"
-        }
+      "Dapper": {
+        "type": "Transitive",
+        "resolved": "2.1.89",
+        "contentHash": "1VjFE664wnxvuhlgP8kS4PeFFF4jqD3VkbIHW6Zlc52zuibgcz5ICnIHcQXlTp6pURpPNGLV0ZpNe5x9KePJnA=="
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
         "type": "Transitive",
@@ -84,6 +74,21 @@
         "type": "Transitive",
         "resolved": "0.8.3",
         "contentHash": "Wt4LuiItDUzvc2pu7+/+SDaqLWwetNAU9cZ4Xr51vjkXfdTtsY/tVdsG1Y6IjdFh2QCNiK99Qr8XAEx544hNeg=="
+      },
+      "Turso.Data.Sqlite.Provider": {
+        "type": "Transitive",
+        "resolved": "0.8.3",
+        "contentHash": "7cHhYUVAy1uOkrubjpU9Qs7F3FKKex86rrZ6YCwLl8FBvsICHdG91e7C6y1WUixZV2MO7gjazp2K4RXei1HGuw==",
+        "dependencies": {
+          "Turso.Data.Common": "0.8.3"
+        }
+      },
+      "tursodatabase": {
+        "type": "Project",
+        "dependencies": {
+          "Dapper": "[2.1.89, )",
+          "Turso.Data.Sqlite.Provider": "[0.8.3, )"
+        }
       }
     }
   }

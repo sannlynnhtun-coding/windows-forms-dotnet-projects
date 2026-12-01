@@ -12,7 +12,7 @@ public interface IDatabaseConnections
 
 public sealed class DatabaseConnections : IDatabaseConnections
 {
-    public DbConnection CreateConnection(string connectionString = null) => new SqliteConnection(
+    public DbConnection CreateConnection(string connectionString = null) => TursoDatabase.TursoDb.CreateConnection(
         connectionString);
 }
 

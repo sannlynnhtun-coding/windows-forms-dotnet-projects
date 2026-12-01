@@ -50,7 +50,7 @@ public sealed class PracticeSchema(PracticeDatabase database)
 
             Directory.CreateDirectory(paths.DirectoryPath);
 
-            using var connection = new TursoConnection(
+            using var connection = TursoDatabase.TursoDb.CreateEmbeddedConnection(
                 new SqliteConnectionStringBuilder
                 {
                     DataSource = paths.DatabasePath,

@@ -29,7 +29,7 @@ public sealed class PizzaMenuCatalog(string filePath, string remoteUrl, string a
             settings["Auth Token"] = authToken;
         }
 
-        using var connection = new SqliteConnection(settings.ConnectionString);
+        using var connection = TursoDatabase.TursoDb.CreateConnection(settings.ConnectionString);
 
         connection.Open();
 

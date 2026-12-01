@@ -80,8 +80,6 @@
     <None Include="Resources\login.png" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Dapper" Version="2.1.89" />
-    <PackageReference Include="Turso.Data.Sqlite.Provider" Version="0.8.3" />
     <Content Include="reports\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -185,5 +183,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs;Shared\DatabaseConnections.cs;Shared\DevCode.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\shared\TursoDatabase\TursoDatabase.csproj" />
   </ItemGroup>
 </Project>

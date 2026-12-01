@@ -57,6 +57,8 @@ HumanResourceManagementSystem uses ReportViewerCore.WinForms for its existing RD
 
 ## Databases
 
+All applications reference the shared [TursoDatabase class library](shared/TursoDatabase/README.md) for connection creation and common database methods. Application adapters keep their existing configuration, while feature services retain business SQL and transactions.
+
 All 14 applications use their own Turso databases with Dapper. The setup guides describe how to open an embedded database or configure hosted Turso where supported.
 
 - Enrollment uses Dapper with Turso. See [Enrollment database setup](EnrollmentSystem/README.md) to import an existing MySQL database.

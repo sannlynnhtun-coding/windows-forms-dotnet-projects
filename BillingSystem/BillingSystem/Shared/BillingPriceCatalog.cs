@@ -29,7 +29,7 @@ public sealed class BillingPriceCatalog(string filePath, string remoteUrl, strin
             connectionString["Auth Token"] = authToken;
         }
 
-        using var connection = new SqliteConnection(connectionString.ConnectionString);
+        using var connection = TursoDatabase.TursoDb.CreateConnection(connectionString.ConnectionString);
 
         connection.Open();
 

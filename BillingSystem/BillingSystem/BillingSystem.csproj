@@ -43,8 +43,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Shared\Result.cs" />
-    <PackageReference Include="Dapper" Version="2.1.89" />
-    <PackageReference Include="Turso.Data.Sqlite.Provider" Version="0.8.3" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
   </ItemGroup>
   <ItemGroup>
@@ -64,5 +62,8 @@
   <ItemGroup />
   <ItemGroup>
     <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\shared\TursoDatabase\TursoDatabase.csproj" />
   </ItemGroup>
 </Project>

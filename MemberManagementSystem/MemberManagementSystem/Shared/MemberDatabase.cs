@@ -37,7 +37,7 @@ public sealed class MemberDatabase(string filePath, string remoteUrl, string aut
             options["Auth Token"] = authToken;
         }
 
-        var connection = new SqliteConnection(options.ConnectionString);
+        var connection = TursoDatabase.TursoDb.CreateConnection(options.ConnectionString);
 
         #endregion
 

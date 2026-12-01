@@ -49,4 +49,7 @@
   <Folder Name="/compatibility/">
     <Project Path="compatibility/LegacyReportSystem/LegacyReportSystem.csproj" />
   </Folder>
+  <Folder Name="/shared/">
+    <Project Path="shared/TursoDatabase/TursoDatabase.csproj" />
+  </Folder>
 </Solution>

@@ -84,12 +84,7 @@ public static class DevCode
         string text,
         params (string Name, object? Value)[] parameters)
     {
-        var values = new DynamicParameters();
-
-        foreach (var parameter in parameters)
-            values.Add(parameter.Name, parameter.Value);
-
-        return new CommandDefinition(text, values, transaction);
+        return TursoDatabase.TursoDb.CreateCommand(transaction, text, parameters);
     }
 
     internal static string LegacyPasswordHash(this string password) =>
@@ -102,22 +97,9 @@ this DbConnection connection,
         string text,
         params (string Name, object? Value)[] parameters)
     {
-        #region Prepare command
+        #region Read through the common Turso library
 
-        using var reader = connection.ExecuteReader(connection.Sql(null, text, parameters));
-        var table = new DataTable();
-
-        #endregion
-
-        #region Load
-
-        table.Load(reader);
-
-        #endregion
-
-        #region Return operation result
-
-        return table;
+        return TursoDatabase.TursoDb.ReadTable(connection, null, text, parameters);
 
         #endregion
     }
