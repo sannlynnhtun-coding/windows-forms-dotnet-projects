@@ -1,0 +1,27 @@
+using Minesweeper.Features.Games.Minesweeper;
+using Minesweeper.Shared.Database;
+
+namespace Minesweeper;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<MinesweeperDatabase>();
+
+        #endregion
+
+        #region Minesweeper workflow
+
+        services.AddTransient<MinesweeperForm>();
+        services.AddTransient<MinesweeperShowMinesweeperService>();
+        services.AddTransient<MinesweeperTask>();
+        services.AddTransient<MinesweeperExecuteMinesweeperService>();
+
+        #endregion
+
+        return services;
+    }
+}

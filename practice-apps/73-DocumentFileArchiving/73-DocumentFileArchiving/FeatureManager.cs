@@ -1,0 +1,27 @@
+using DocumentFileArchiving.Features.Enterprise.DocumentFileArchiving;
+using DocumentFileArchiving.Shared.Database;
+
+namespace DocumentFileArchiving;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<DocumentFileArchivingDatabase>();
+
+        #endregion
+
+        #region DocumentFileArchiving workflow
+
+        services.AddTransient<DocumentFileArchivingForm>();
+        services.AddTransient<DocumentFileArchivingShowDocumentFileArchivingService>();
+        services.AddTransient<DocumentFileArchivingTask>();
+        services.AddTransient<DocumentFileArchivingExecuteDocumentFileArchivingService>();
+
+        #endregion
+
+        return services;
+    }
+}

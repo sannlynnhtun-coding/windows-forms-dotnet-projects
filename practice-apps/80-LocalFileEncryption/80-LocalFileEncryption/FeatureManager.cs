@@ -1,0 +1,27 @@
+using LocalFileEncryption.Features.Utilities.LocalFileEncryption;
+using LocalFileEncryption.Shared.Database;
+
+namespace LocalFileEncryption;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<LocalFileEncryptionDatabase>();
+
+        #endregion
+
+        #region LocalFileEncryption workflow
+
+        services.AddTransient<LocalFileEncryptionForm>();
+        services.AddTransient<LocalFileEncryptionShowLocalFileEncryptionService>();
+        services.AddTransient<LocalFileEncryptionTask>();
+        services.AddTransient<LocalFileEncryptionExecuteLocalFileEncryptionService>();
+
+        #endregion
+
+        return services;
+    }
+}

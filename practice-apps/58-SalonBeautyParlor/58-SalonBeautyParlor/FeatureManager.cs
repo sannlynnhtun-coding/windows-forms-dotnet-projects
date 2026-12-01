@@ -1,0 +1,27 @@
+using SalonBeautyParlor.Features.Hospitality.SalonBeautyParlor;
+using SalonBeautyParlor.Shared.Database;
+
+namespace SalonBeautyParlor;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<SalonBeautyParlorDatabase>();
+
+        #endregion
+
+        #region SalonBeautyParlor workflow
+
+        services.AddTransient<SalonBeautyParlorForm>();
+        services.AddTransient<SalonBeautyParlorShowSalonBeautyParlorService>();
+        services.AddTransient<SalonBeautyParlorTask>();
+        services.AddTransient<SalonBeautyParlorExecuteSalonBeautyParlorService>();
+
+        #endregion
+
+        return services;
+    }
+}

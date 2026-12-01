@@ -1,0 +1,27 @@
+using EventBanquetHall.Features.Hospitality.EventBanquetHall;
+using EventBanquetHall.Shared.Database;
+
+namespace EventBanquetHall;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<EventBanquetHallDatabase>();
+
+        #endregion
+
+        #region EventBanquetHall workflow
+
+        services.AddTransient<EventBanquetHallForm>();
+        services.AddTransient<EventBanquetHallShowEventBanquetHallService>();
+        services.AddTransient<EventBanquetHallTask>();
+        services.AddTransient<EventBanquetHallExecuteEventBanquetHallService>();
+
+        #endregion
+
+        return services;
+    }
+}

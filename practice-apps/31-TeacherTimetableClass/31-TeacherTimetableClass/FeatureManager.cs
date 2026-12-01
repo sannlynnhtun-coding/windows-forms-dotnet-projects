@@ -1,0 +1,27 @@
+using TeacherTimetableClass.Features.Education.TeacherTimetableClass;
+using TeacherTimetableClass.Shared.Database;
+
+namespace TeacherTimetableClass;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<TeacherTimetableClassDatabase>();
+
+        #endregion
+
+        #region TeacherTimetableClass workflow
+
+        services.AddTransient<TeacherTimetableClassForm>();
+        services.AddTransient<TeacherTimetableClassShowTeacherTimetableClassService>();
+        services.AddTransient<TeacherTimetableClassTask>();
+        services.AddTransient<TeacherTimetableClassExecuteTeacherTimetableClassService>();
+
+        #endregion
+
+        return services;
+    }
+}

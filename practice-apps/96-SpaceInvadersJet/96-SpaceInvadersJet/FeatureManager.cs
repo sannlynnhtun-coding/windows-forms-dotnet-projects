@@ -1,0 +1,27 @@
+using SpaceInvadersJet.Features.Games.SpaceInvadersJet;
+using SpaceInvadersJet.Shared.Database;
+
+namespace SpaceInvadersJet;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<SpaceInvadersJetDatabase>();
+
+        #endregion
+
+        #region SpaceInvadersJet workflow
+
+        services.AddTransient<SpaceInvadersJetForm>();
+        services.AddTransient<SpaceInvadersJetShowSpaceInvadersJetService>();
+        services.AddTransient<SpaceInvadersJetTask>();
+        services.AddTransient<SpaceInvadersJetExecuteSpaceInvadersJetService>();
+
+        #endregion
+
+        return services;
+    }
+}

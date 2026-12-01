@@ -1,0 +1,27 @@
+using BankingATMSimulation.Features.Enterprise.BankingATMSimulation;
+using BankingATMSimulation.Shared.Database;
+
+namespace BankingATMSimulation;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<BankingATMSimulationDatabase>();
+
+        #endregion
+
+        #region BankingATMSimulation workflow
+
+        services.AddTransient<BankingATMSimulationForm>();
+        services.AddTransient<BankingATMSimulationShowBankingATMSimulationService>();
+        services.AddTransient<BankingATMSimulationTask>();
+        services.AddTransient<BankingATMSimulationExecuteBankingATMSimulationService>();
+
+        #endregion
+
+        return services;
+    }
+}

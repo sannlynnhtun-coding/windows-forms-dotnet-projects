@@ -1,0 +1,27 @@
+using PingPongAI.Features.Games.PingPongAI;
+using PingPongAI.Shared.Database;
+
+namespace PingPongAI;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<PingPongAIDatabase>();
+
+        #endregion
+
+        #region PingPongAI workflow
+
+        services.AddTransient<PingPongAIForm>();
+        services.AddTransient<PingPongAIShowPingPongAIService>();
+        services.AddTransient<PingPongAITask>();
+        services.AddTransient<PingPongAIExecutePingPongAIService>();
+
+        #endregion
+
+        return services;
+    }
+}

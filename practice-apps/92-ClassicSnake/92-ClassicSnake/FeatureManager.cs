@@ -1,0 +1,27 @@
+using ClassicSnake.Features.Games.ClassicSnake;
+using ClassicSnake.Shared.Database;
+
+namespace ClassicSnake;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<ClassicSnakeDatabase>();
+
+        #endregion
+
+        #region ClassicSnake workflow
+
+        services.AddTransient<ClassicSnakeForm>();
+        services.AddTransient<ClassicSnakeShowClassicSnakeService>();
+        services.AddTransient<ClassicSnakeTask>();
+        services.AddTransient<ClassicSnakeExecuteClassicSnakeService>();
+
+        #endregion
+
+        return services;
+    }
+}

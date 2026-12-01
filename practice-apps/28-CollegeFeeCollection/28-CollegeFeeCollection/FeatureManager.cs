@@ -1,0 +1,27 @@
+using CollegeFeeCollection.Features.Education.CollegeFeeCollection;
+using CollegeFeeCollection.Shared.Database;
+
+namespace CollegeFeeCollection;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<CollegeFeeCollectionDatabase>();
+
+        #endregion
+
+        #region CollegeFeeCollection workflow
+
+        services.AddTransient<CollegeFeeCollectionForm>();
+        services.AddTransient<CollegeFeeCollectionShowCollegeFeeCollectionService>();
+        services.AddTransient<CollegeFeeCollectionTask>();
+        services.AddTransient<CollegeFeeCollectionExecuteCollegeFeeCollectionService>();
+
+        #endregion
+
+        return services;
+    }
+}

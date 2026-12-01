@@ -1,0 +1,27 @@
+using SchoolManagement.Features.Education.SchoolManagement;
+using SchoolManagement.Shared.Database;
+
+namespace SchoolManagement;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<SchoolManagementDatabase>();
+
+        #endregion
+
+        #region SchoolManagement workflow
+
+        services.AddTransient<SchoolManagementForm>();
+        services.AddTransient<SchoolManagementShowSchoolManagementService>();
+        services.AddTransient<SchoolManagementTask>();
+        services.AddTransient<SchoolManagementExecuteSchoolManagementService>();
+
+        #endregion
+
+        return services;
+    }
+}

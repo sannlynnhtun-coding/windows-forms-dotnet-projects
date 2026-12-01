@@ -1,0 +1,27 @@
+using TaskKanbanProject.Features.Enterprise.TaskKanbanProject;
+using TaskKanbanProject.Shared.Database;
+
+namespace TaskKanbanProject;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<TaskKanbanProjectDatabase>();
+
+        #endregion
+
+        #region TaskKanbanProject workflow
+
+        services.AddTransient<TaskKanbanProjectForm>();
+        services.AddTransient<TaskKanbanProjectShowTaskKanbanProjectService>();
+        services.AddTransient<TaskKanbanProjectTask>();
+        services.AddTransient<TaskKanbanProjectExecuteTaskKanbanProjectService>();
+
+        #endregion
+
+        return services;
+    }
+}

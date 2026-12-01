@@ -1,0 +1,27 @@
+using MeetingRoomBooking.Features.Enterprise.MeetingRoomBooking;
+using MeetingRoomBooking.Shared.Database;
+
+namespace MeetingRoomBooking;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<MeetingRoomBookingDatabase>();
+
+        #endregion
+
+        #region MeetingRoomBooking workflow
+
+        services.AddTransient<MeetingRoomBookingForm>();
+        services.AddTransient<MeetingRoomBookingShowMeetingRoomBookingService>();
+        services.AddTransient<MeetingRoomBookingTask>();
+        services.AddTransient<MeetingRoomBookingExecuteMeetingRoomBookingService>();
+
+        #endregion
+
+        return services;
+    }
+}

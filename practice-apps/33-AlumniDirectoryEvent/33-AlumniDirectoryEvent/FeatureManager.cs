@@ -1,0 +1,27 @@
+using AlumniDirectoryEvent.Features.Education.AlumniDirectoryEvent;
+using AlumniDirectoryEvent.Shared.Database;
+
+namespace AlumniDirectoryEvent;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<AlumniDirectoryEventDatabase>();
+
+        #endregion
+
+        #region AlumniDirectoryEvent workflow
+
+        services.AddTransient<AlumniDirectoryEventForm>();
+        services.AddTransient<AlumniDirectoryEventShowAlumniDirectoryEventService>();
+        services.AddTransient<AlumniDirectoryEventTask>();
+        services.AddTransient<AlumniDirectoryEventExecuteAlumniDirectoryEventService>();
+
+        #endregion
+
+        return services;
+    }
+}

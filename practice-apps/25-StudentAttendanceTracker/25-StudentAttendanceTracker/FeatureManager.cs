@@ -1,0 +1,27 @@
+using StudentAttendanceTracker.Features.Education.StudentAttendanceTracker;
+using StudentAttendanceTracker.Shared.Database;
+
+namespace StudentAttendanceTracker;
+
+public static class FeatureManager
+{
+    public static IServiceCollection AddFeatures(this IServiceCollection services)
+    {
+        #region Database infrastructure
+
+        services.AddSingleton<StudentAttendanceTrackerDatabase>();
+
+        #endregion
+
+        #region StudentAttendanceTracker workflow
+
+        services.AddTransient<StudentAttendanceTrackerForm>();
+        services.AddTransient<StudentAttendanceTrackerShowStudentAttendanceTrackerService>();
+        services.AddTransient<StudentAttendanceTrackerTask>();
+        services.AddTransient<StudentAttendanceTrackerExecuteStudentAttendanceTrackerService>();
+
+        #endregion
+
+        return services;
+    }
+}
