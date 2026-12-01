@@ -4,10 +4,13 @@ public sealed class EmployeePayrollPayslipForm : Form
 {
     private readonly EmployeePayrollPayslipShowEmployeePayrollPayslipService _showService;
     private readonly EmployeePayrollPayslipExecuteEmployeePayrollPayslipService _executeService;
-    private readonly ListBox _recordsList = new();
+    private readonly DataGridView _grid = new();
+    private readonly TextBox _searchBox = new();
     private readonly NumericUpDown _unitsInput = new();
     private readonly Button _actionButton = new();
+    private readonly Label _selectedLabel = new();
     private readonly Label _statusLabel = new();
+    private List<(string Id, string Name, long Value, decimal Qty)> _rows = new();
 
     public EmployeePayrollPayslipForm(
         EmployeePayrollPayslipShowEmployeePayrollPayslipService showService,
@@ -17,33 +20,118 @@ public sealed class EmployeePayrollPayslipForm : Form
         _executeService = executeService;
 
         Text = "61 - Employee Payroll & Payslip Generator";
-        Width = 640;
-        Height = 400;
+        Width = 920;
+        Height = 560;
+        MinimumSize = new Size(760, 460);
         StartPosition = FormStartPosition.CenterScreen;
+        BackColor = Color.FromArgb(241, 245, 249);
+        Font = new Font("Segoe UI", 9.5f);
 
-        _recordsList.Dock = DockStyle.Top;
-        _recordsList.Height = 180;
+        var header = new Panel
+        {
+            Dock = DockStyle.Top,
+            Height = 56,
+            BackColor = Color.FromArgb(15, 23, 42),
+            Padding = new Padding(16, 10, 16, 10)
+        };
+        var headerTitle = new Label
+        {
+            Text = "61 - Employee Payroll & Payslip Generator",
+            ForeColor = Color.White,
+            Font = new Font("Segoe UI", 12f, FontStyle.Bold),
+            AutoSize = true,
+            Location = new Point(16, 15)
+        };
+        var badge = new Label
+        {
+            Text = "Turso SQLite • MVP",
+            ForeColor = Color.FromArgb(110, 231, 183),
+            AutoSize = true,
+            Anchor = AnchorStyles.Top | AnchorStyles.Right,
+            Location = new Point(740, 19)
+        };
+        header.Controls.AddRange(new Control[] { headerTitle, badge });
+
+        var rightPanel = new Panel
+        {
+            Dock = DockStyle.Right,
+            Width = 290,
+            BackColor = Color.White,
+            Padding = new Padding(16)
+        };
+
+        var actionTitle = new Label
+        {
+            Text = "Execute Action",
+            Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
+            ForeColor = Color.FromArgb(30, 41, 59),
+            Location = new Point(16, 16),
+            AutoSize = true
+        };
+
+        _selectedLabel.Text = "Selected: None";
+        _selectedLabel.Location = new Point(16, 52);
+        _selectedLabel.Size = new Size(256, 36);
+        _selectedLabel.ForeColor = Color.FromArgb(71, 85, 105);
 
         _unitsInput.Minimum = 1;
-        _unitsInput.Maximum = 1000;
+        _unitsInput.Maximum = 10000;
         _unitsInput.Value = 1;
-        _unitsInput.Location = new Point(16, 200);
+        _unitsInput.Location = new Point(16, 98);
+        _unitsInput.Width = 256;
 
         _actionButton.Text = "Run Action";
-        _actionButton.Location = new Point(160, 198);
-        _actionButton.Width = 140;
+        _actionButton.Location = new Point(16, 136);
+        _actionButton.Size = new Size(256, 36);
+        _actionButton.FlatStyle = FlatStyle.Flat;
+        _actionButton.FlatAppearance.BorderSize = 0;
+        _actionButton.BackColor = Color.FromArgb(79, 70, 229);
+        _actionButton.ForeColor = Color.White;
+        _actionButton.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
         _actionButton.Click += (_, _) => OnExecute();
 
-        _statusLabel.Location = new Point(16, 245);
-        _statusLabel.Size = new Size(590, 100);
+        _statusLabel.Location = new Point(16, 188);
+        _statusLabel.Size = new Size(256, 120);
+        _statusLabel.ForeColor = Color.FromArgb(71, 85, 105);
+        _statusLabel.Text = "Select a record and click Run Action.";
 
-        Controls.AddRange(new Control[]
+        rightPanel.Controls.AddRange(new Control[]
         {
-            _recordsList,
+            actionTitle,
+            _selectedLabel,
             _unitsInput,
             _actionButton,
             _statusLabel
         });
+
+        var leftPanel = new Panel
+        {
+            Dock = DockStyle.Fill,
+            Padding = new Padding(16)
+        };
+
+        _searchBox.Dock = DockStyle.Top;
+        _searchBox.PlaceholderText = "Filter records...";
+        _searchBox.TextChanged += (_, _) => RenderGrid();
+
+        _grid.Dock = DockStyle.Fill;
+        _grid.ReadOnly = true;
+        _grid.AllowUserToAddRows = false;
+        _grid.AllowUserToDeleteRows = false;
+        _grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        _grid.MultiSelect = false;
+        _grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        _grid.BackgroundColor = Color.White;
+        _grid.BorderStyle = BorderStyle.None;
+        _grid.RowHeadersVisible = false;
+        _grid.SelectionChanged += (_, _) => UpdateSelectionLabel();
+
+        leftPanel.Controls.Add(_grid);
+        leftPanel.Controls.Add(_searchBox);
+
+        Controls.Add(leftPanel);
+        Controls.Add(rightPanel);
+        Controls.Add(header);
 
         Load += (_, _) => LoadRecords();
     }
@@ -53,35 +141,60 @@ public sealed class EmployeePayrollPayslipForm : Form
         var result = _showService.ShowEmployeePayrollPayslip(new ShowEmployeePayrollPayslipRequest());
         if (result.IsFailure || result.Data is null)
         {
-            _statusLabel.Text = result.Error?.Reason ?? "Failed to load records.";
+            SetStatus(result.Error?.Reason ?? "Failed to load records.", true);
             return;
         }
 
-        _recordsList.Items.Clear();
-        foreach (var rec in result.Data.Records)
-            _recordsList.Items.Add($"{rec.RecordId} | {rec.Name} | Value: {rec.ValueMinor} | Units: {rec.Units}");
+        _rows = result.Data.Records
+            .Select(x => (x.RecordId, x.Name, x.ValueMinor, (decimal)x.Units))
+            .ToList();
 
-        if (_recordsList.Items.Count > 0)
-            _recordsList.SelectedIndex = 0;
+        RenderGrid();
+    }
+
+    private void RenderGrid()
+    {
+        var filter = _searchBox.Text.Trim();
+        var filtered = _rows
+            .Where(r => filter.Length == 0 || r.Name.Contains(filter, StringComparison.OrdinalIgnoreCase) || r.Id.Contains(filter, StringComparison.OrdinalIgnoreCase))
+            .Select(r => new { r.Id, r.Name, ValueMinor = r.Value, Available = r.Qty })
+            .ToList();
+
+        _grid.DataSource = filtered;
+        UpdateSelectionLabel();
+    }
+
+    private void UpdateSelectionLabel()
+    {
+        if (_grid.CurrentRow?.Cells["Id"]?.Value is string id && _grid.CurrentRow?.Cells["Name"]?.Value is string name)
+            _selectedLabel.Text = $"Selected: {id} — {name}";
+        else
+            _selectedLabel.Text = "Selected: None";
     }
 
     private void OnExecute()
     {
-        if (_recordsList.SelectedItem is not string selected)
+        if (_grid.CurrentRow?.Cells["Id"]?.Value is not string selectedId)
         {
-            _statusLabel.Text = "Select a record first.";
+            SetStatus("Select a record first.", true);
             return;
         }
 
-        var recordId = selected.Split('|')[0].Trim();
-        var result = _executeService.ExecuteEmployeePayrollPayslip(new ExecuteEmployeePayrollPayslipRequest(recordId, (int)_unitsInput.Value));
+        var result = _executeService.ExecuteEmployeePayrollPayslip(new ExecuteEmployeePayrollPayslipRequest(selectedId, (int)_unitsInput.Value));
         if (result.IsFailure || result.Data is null)
         {
-            _statusLabel.Text = $"Error: {result.Error?.Reason}";
+            SetStatus($"Error: {result.Error?.Reason}", true);
             return;
         }
-
-        _statusLabel.Text = $"Completed {result.Data.LogId}! Total: {result.Data.TotalMinor}";
+        SetStatus($"Committed {result.Data.LogId}! Total: {result.Data.TotalMinor}", false);
         LoadRecords();
+    }
+
+    private void SetStatus(string message, bool isError)
+    {
+        _statusLabel.ForeColor = isError
+            ? Color.FromArgb(190, 18, 60)
+            : Color.FromArgb(4, 120, 87);
+        _statusLabel.Text = message;
     }
 }
