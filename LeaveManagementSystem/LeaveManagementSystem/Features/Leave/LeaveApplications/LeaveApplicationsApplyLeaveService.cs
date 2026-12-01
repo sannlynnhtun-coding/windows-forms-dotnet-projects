@@ -108,7 +108,7 @@ public sealed class LeaveApplicationsApplyLeaveService(IDatabaseConnections conn
                 new(next, days.Data),
                 "New leave of absence has saved in the database.");
         }
-        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
+        catch (SqliteException ex) when (TursoDatabase.TursoDb.IsDuplicateKey(ex))
         {
             return Result<ApplyLeaveResponse>.DuplicateRecordError("This record already exists.");
         }

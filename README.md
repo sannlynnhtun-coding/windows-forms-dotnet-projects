@@ -82,6 +82,7 @@ Existing database, image, and report assets that previously lived only under `bi
 
 ```powershell
 python tooling/audit_architecture.py
+python tooling/audit_turso.py
 python -m unittest discover -s tooling -p test_architecture_audit.py
 dotnet run --project tooling/CodeFormattingSystem -- .
 dotnet build WindowsFormsSystem.slnx -c Debug -warnaserror

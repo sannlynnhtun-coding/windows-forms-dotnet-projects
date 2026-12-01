@@ -95,52 +95,31 @@ public static class DevCode
         DbTransaction? transaction,
         string text,
         params (string Name, object? Value)[] values) =>
-        connection.ExecuteReader(DatabaseCommand(transaction, text, values));
+        TursoDatabase.EmbeddedCommands.ReadRows(connection, transaction, text, values);
 
     public static int Apply(
         this TursoConnection connection,
         DbTransaction? transaction,
         string text,
         params (string Name, object? Value)[] values) =>
-        connection.Execute(DatabaseCommand(transaction, text, values));
+        TursoDatabase.EmbeddedCommands.Execute(connection, transaction, text, values);
 
     public static long Number(
         this TursoConnection connection,
         DbTransaction? transaction,
         string text,
         params (string Name, object? Value)[] values) =>
-        connection.ExecuteScalar<long>(DatabaseCommand(transaction, text, values));
+        TursoDatabase.EmbeddedCommands.Scalar<long>(connection, transaction, text, values);
 
     public static string? Text(
         this TursoConnection connection,
         DbTransaction? transaction,
         string text,
         params (string Name, object? Value)[] values) =>
-        connection.ExecuteScalar<string>(DatabaseCommand(transaction, text, values));
+        TursoDatabase.EmbeddedCommands.Scalar<string>(connection, transaction, text, values);
 
     public static bool IsConstraintViolation(this TursoException exception) =>
-        exception.Message.Contains("constraint failed", StringComparison.OrdinalIgnoreCase);
-
-    private static CommandDefinition DatabaseCommand(
-        DbTransaction? transaction,
-        string text,
-        (string Name, object? Value)[] values) =>
-        new(text, new PracticeParameters(values), transaction, commandTimeout: 5);
-
-    private sealed class PracticeParameters((string Name, object? Value)[] values) : SqlMapper.IDynamicParameters
-    {
-        public void AddParameters(System.Data.IDbCommand command, SqlMapper.Identity identity)
-        {
-            foreach (var value in values)
-            {
-                var parameter = command.CreateParameter();
-                parameter.ParameterName = value.Name;
-                parameter.Value = value.Value ?? DBNull.Value;
-
-                command.Parameters.Add(parameter);
-            }
-        }
-    }
+        TursoDatabase.TursoDb.IsConstraintViolation(exception);
 
     #endregion
 

@@ -33,7 +33,7 @@ public sealed class DepartmentsCreateDepartmentService(IDatabaseConnections conn
 
             return Result<CreateDepartmentResponse>.Success(new(), "Department has been saved in the database.");
         }
-        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
+        catch (SqliteException ex) when (TursoDatabase.TursoDb.IsDuplicateKey(ex))
         {
             return Result<CreateDepartmentResponse>.DuplicateRecordError("This record already exists.");
         }

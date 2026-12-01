@@ -34,7 +34,7 @@ public sealed class UsersGetUserDetailsService(IDatabaseConnections connections)
 
             return Result<GetUserDetailsResponse>.Success(new(table));
         }
-        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
+        catch (SqliteException ex) when (TursoDatabase.TursoDb.IsDuplicateKey(ex))
         {
             return Result<GetUserDetailsResponse>.DuplicateRecordError("This record already exists.");
         }

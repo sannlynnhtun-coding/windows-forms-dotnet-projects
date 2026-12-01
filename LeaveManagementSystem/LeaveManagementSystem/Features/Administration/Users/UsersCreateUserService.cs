@@ -57,7 +57,7 @@ public sealed class UsersCreateUserService(IDatabaseConnections connections, Tim
 
             return Result<CreateUserResponse>.Success(new(id), "User has been saved in the database.");
         }
-        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
+        catch (SqliteException ex) when (TursoDatabase.TursoDb.IsDuplicateKey(ex))
         {
             return Result<CreateUserResponse>.DuplicateRecordError("This record already exists.");
         }

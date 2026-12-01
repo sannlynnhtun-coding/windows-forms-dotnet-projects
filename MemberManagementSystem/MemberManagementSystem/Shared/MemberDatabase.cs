@@ -23,38 +23,13 @@ public sealed class MemberDatabase(string filePath, string remoteUrl, string aut
 
         #region Prepare connection
 
-        var options = new SqliteConnectionStringBuilder
-        {
-            DataSource = useLocalDatabase ? filePath : remoteUrl
-        };
+        var settings = TursoDatabase.TursoDb.BuildConnectionString(
+            filePath,
+            useLocalDatabase ? null : remoteUrl,
+            authToken,
+            "Set MEMBER_MANAGEMENT_TURSO_AUTH_TOKEN to connect to the configured Turso database.");
 
-        if (!useLocalDatabase)
-        {
-            if (authToken.IsNullOrEmpty())
-                throw new InvalidOperationException(
-                    "Set MEMBER_MANAGEMENT_TURSO_AUTH_TOKEN to connect to the configured Turso database.");
-
-            options["Auth Token"] = authToken;
-        }
-
-        var connection = TursoDatabase.TursoDb.CreateConnection(options.ConnectionString);
-
-        #endregion
-
-        #region Execute operation and handle failures
-
-        try
-        {
-            connection.Open();
-
-            return connection;
-        }
-        catch
-        {
-            connection.Dispose();
-
-            throw;
-        }
+        return TursoDatabase.TursoDb.OpenConnection(settings);
 
         #endregion
     }

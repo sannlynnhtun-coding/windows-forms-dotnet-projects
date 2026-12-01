@@ -2,6 +2,83 @@ namespace TursoDatabase;
 
 public static class TursoDb
 {
+    public static void VacuumInto(DbConnection connection, string destination, int commandTimeout = 120)
+    {
+        #region Escape the file path literal required by Turso
+
+        var escapedPath = destination.Replace("'", "''");
+
+        connection.Execute($"VACUUM INTO '{escapedPath}'", commandTimeout: commandTimeout);
+
+        #endregion
+    }
+
+    public static string BuildConnectionString(
+        string localPath,
+        string? remoteUrl,
+        string? authToken,
+        string missingTokenMessage,
+        SqliteOpenMode localMode = SqliteOpenMode.ReadWriteCreate,
+        bool? pooling = null,
+        bool? foreignKeys = null)
+    {
+        #region Preserve local and remote connection settings
+
+        var settings = new SqliteConnectionStringBuilder
+        {
+            DataSource = remoteUrl ?? localPath
+        };
+
+        if (remoteUrl is null)
+            settings.Mode = localMode;
+
+        if (pooling.HasValue)
+            settings.Pooling = pooling.Value;
+
+        if (foreignKeys.HasValue)
+            settings.ForeignKeys = foreignKeys.Value;
+
+        if (remoteUrl is not null)
+        {
+            if (string.IsNullOrWhiteSpace(authToken))
+                throw new InvalidOperationException(missingTokenMessage);
+
+            settings["Auth Token"] = authToken;
+        }
+
+        return settings.ConnectionString;
+
+        #endregion
+    }
+
+    public static bool IsDuplicateKey(SqliteException exception)
+    {
+        #region Recognize primary and unique key error codes
+
+        return exception.SqliteExtendedErrorCode is 1555 or 2067;
+
+        #endregion
+    }
+
+    public static bool IsDuplicateRecord(SqliteException exception)
+    {
+        #region Preserve compatibility provider message fallback
+
+        return IsDuplicateKey(exception)
+            || exception.Message.Contains("UNIQUE constraint failed:", StringComparison.OrdinalIgnoreCase);
+
+        #endregion
+    }
+
+    public static bool IsConstraintViolation(Exception exception)
+    {
+        #region Preserve embedded provider constraint classification
+
+        return exception.Message.Contains("constraint failed", StringComparison.OrdinalIgnoreCase);
+
+        #endregion
+    }
+
     public static global::Turso.TursoConnection CreateEmbeddedConnection(string connectionString)
     {
         #region Preserve the embedded provider used by practice workspaces

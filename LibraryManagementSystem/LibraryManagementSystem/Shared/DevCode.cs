@@ -86,8 +86,7 @@ public static class DevCode
     }
 
     internal static bool IsDuplicateRecord(this SqliteException exception) =>
-        exception.SqliteExtendedErrorCode is 1555 or 2067
-        || exception.Message.Contains("UNIQUE constraint failed:", StringComparison.OrdinalIgnoreCase);
+        TursoDatabase.TursoDb.IsDuplicateRecord(exception);
 
     internal static string LegacyPasswordHash(this string password) =>
         Convert

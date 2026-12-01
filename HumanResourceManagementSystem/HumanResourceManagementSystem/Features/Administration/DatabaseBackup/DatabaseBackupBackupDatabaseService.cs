@@ -41,10 +41,7 @@ public sealed class DatabaseBackupBackupDatabaseService(IDatabaseConnections con
                 return Result<BackupDatabaseResponse>.InvalidDataError(
                     "Use the Turso dashboard to back up a hosted database.");
 
-            // Turso requires a quoted literal for VACUUM INTO.
-            var escapedPath = path.Replace("'", "''");
-
-            connection.Execute($"VACUUM INTO '{escapedPath}'", commandTimeout: 120);
+            TursoDatabase.TursoDb.VacuumInto(connection, path);
 
             return Result<BackupDatabaseResponse>.Success(new(path), "Database backed up to " + path);
         }

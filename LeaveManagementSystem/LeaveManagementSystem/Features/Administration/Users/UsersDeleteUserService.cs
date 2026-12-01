@@ -31,7 +31,7 @@ public sealed class UsersDeleteUserService(IDatabaseConnections connections)
                 new(id),
                 "User has been deleted in the database.");
         }
-        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
+        catch (SqliteException ex) when (TursoDatabase.TursoDb.IsDuplicateKey(ex))
         {
             return Result<DeleteUserResponse>.DuplicateRecordError("This record already exists.");
         }

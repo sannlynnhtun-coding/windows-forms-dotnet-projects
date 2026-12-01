@@ -92,7 +92,7 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
 
             return Result<CreateEmployeeResponse>.Success(new(request.Id), "Employee has been saved in the database.");
         }
-        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
+        catch (SqliteException ex) when (TursoDatabase.TursoDb.IsDuplicateKey(ex))
         {
             return Result<CreateEmployeeResponse>.DuplicateRecordError("This record already exists.");
         }

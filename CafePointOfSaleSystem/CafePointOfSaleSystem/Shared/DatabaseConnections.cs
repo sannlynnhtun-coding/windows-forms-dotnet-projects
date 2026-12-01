@@ -26,28 +26,15 @@ public sealed class DatabaseConnections : IDatabaseConnections
             System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData),
             "CafePointOfSaleSystem",
             "cafe.db");
+        var settings = TursoDatabase.TursoDb.BuildConnectionString(
+            path,
+            url.IsNullOrEmpty() ? null : url,
+            token,
+            "The Cafe Point of Sale Turso authentication token is missing.",
+            localMode: SqliteOpenMode.ReadWrite,
+            foreignKeys: true);
 
-        if (url.IsNullOrEmpty())
-            return TursoDatabase.TursoDb.CreateConnection(
-                new SqliteConnectionStringBuilder
-                {
-                    DataSource = path,
-                    Mode = SqliteOpenMode.ReadWrite,
-                    ForeignKeys = true
-                }.ConnectionString);
-
-        if (token.IsNullOrEmpty())
-            throw new System.InvalidOperationException("The Cafe Point of Sale Turso authentication token is missing.");
-
-        var settings = new SqliteConnectionStringBuilder
-        {
-            DataSource = url,
-            ForeignKeys = true
-        };
-
-        settings["Auth Token"] = token;
-
-        return TursoDatabase.TursoDb.CreateConnection(settings.ConnectionString);
+        return TursoDatabase.TursoDb.CreateConnection(settings);
 
         #endregion
     }

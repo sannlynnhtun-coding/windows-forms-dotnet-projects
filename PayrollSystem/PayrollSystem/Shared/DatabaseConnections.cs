@@ -26,26 +26,14 @@ public sealed class DatabaseConnections : IDatabaseConnections
             System.Environment.GetFolderPath(System.Environment.SpecialFolder.LocalApplicationData),
             "PayrollSystem",
             "payroll.db");
+        var settings = TursoDatabase.TursoDb.BuildConnectionString(
+            path,
+            url.IsNullOrEmpty() ? null : url,
+            token,
+            "The Payroll Turso authentication token is missing.",
+            localMode: SqliteOpenMode.ReadWrite);
 
-        if (url.IsNullOrEmpty())
-            return TursoDatabase.TursoDb.CreateConnection(
-                new SqliteConnectionStringBuilder
-                {
-                    DataSource = path,
-                    Mode = SqliteOpenMode.ReadWrite
-                }.ConnectionString);
-
-        if (token.IsNullOrEmpty())
-            throw new System.InvalidOperationException("The Payroll Turso authentication token is missing.");
-
-        var settings = new SqliteConnectionStringBuilder
-        {
-            DataSource = url
-        };
-
-        settings["Auth Token"] = token;
-
-        return TursoDatabase.TursoDb.CreateConnection(settings.ConnectionString);
+        return TursoDatabase.TursoDb.CreateConnection(settings);
 
         #endregion
     }

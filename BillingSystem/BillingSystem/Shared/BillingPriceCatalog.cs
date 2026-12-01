@@ -11,27 +11,16 @@ public sealed class BillingPriceCatalog(string filePath, string remoteUrl, strin
     {
         #region Open the billing database
 
-        var connectionString = new SqliteConnectionStringBuilder
-        {
-            DataSource = remoteUrl ?? filePath,
-            Pooling = false
-        };
-
         if (remoteUrl is null)
-        {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(filePath)));
-        }
-        else
-        {
-            if (authToken.IsNullOrEmpty())
-                throw new InvalidOperationException("The billing Turso authentication token is missing.");
 
-            connectionString["Auth Token"] = authToken;
-        }
-
-        using var connection = TursoDatabase.TursoDb.CreateConnection(connectionString.ConnectionString);
-
-        connection.Open();
+        var settings = TursoDatabase.TursoDb.BuildConnectionString(
+            filePath,
+            remoteUrl,
+            authToken,
+            "The billing Turso authentication token is missing.",
+            pooling: false);
+        using var connection = TursoDatabase.TursoDb.OpenConnection(settings);
 
         #endregion
 

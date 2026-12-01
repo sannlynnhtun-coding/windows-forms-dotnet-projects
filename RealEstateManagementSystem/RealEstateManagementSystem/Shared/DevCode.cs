@@ -152,8 +152,7 @@ public static class DevCode
     }
 
     internal static bool IsDuplicateRecord(this SqliteException exception) =>
-        exception.SqliteExtendedErrorCode is 1555 or 2067
-        || exception.Message.Contains("UNIQUE constraint failed:", StringComparison.OrdinalIgnoreCase);
+        TursoDatabase.TursoDb.IsDuplicateRecord(exception);
 
     internal static DataTable ReadTable(
 this DbConnection connection,
@@ -266,11 +265,10 @@ this System.Data.Common.DbConnection connection,
         #region Create a consistent backup before publishing it
 
         var temporary = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".db");
-        var escaped = temporary.Replace("'", "''");
 
         try
         {
-            connection.Execute($"VACUUM INTO '{escaped}'", commandTimeout: 120);
+            TursoDatabase.TursoDb.VacuumInto(connection, temporary);
 
             File.Move(temporary, path);
         }

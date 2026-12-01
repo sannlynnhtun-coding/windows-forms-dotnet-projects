@@ -11,27 +11,16 @@ public sealed class PizzaMenuCatalog(string filePath, string remoteUrl, string a
     {
         #region Open the pizza database
 
-        var settings = new SqliteConnectionStringBuilder
-        {
-            DataSource = remoteUrl ?? filePath,
-            Pooling = false
-        };
-
         if (remoteUrl is null)
-        {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(filePath)));
-        }
-        else
-        {
-            if (authToken.IsNullOrEmpty())
-                throw new InvalidOperationException("The pizza Turso authentication token is missing.");
 
-            settings["Auth Token"] = authToken;
-        }
-
-        using var connection = TursoDatabase.TursoDb.CreateConnection(settings.ConnectionString);
-
-        connection.Open();
+        var settings = TursoDatabase.TursoDb.BuildConnectionString(
+            filePath,
+            remoteUrl,
+            authToken,
+            "The pizza Turso authentication token is missing.",
+            pooling: false);
+        using var connection = TursoDatabase.TursoDb.OpenConnection(settings);
 
         #endregion
 

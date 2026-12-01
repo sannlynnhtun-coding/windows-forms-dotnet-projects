@@ -23,7 +23,7 @@ public sealed class EmployeesGetAllEmployeesReportService(IDatabaseConnections c
 
             return Result<GetAllEmployeesReportResponse>.Success(new(table));
         }
-        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
+        catch (SqliteException ex) when (TursoDatabase.TursoDb.IsDuplicateKey(ex))
         {
             return Result<GetAllEmployeesReportResponse>.DuplicateRecordError("This record already exists.");
         }

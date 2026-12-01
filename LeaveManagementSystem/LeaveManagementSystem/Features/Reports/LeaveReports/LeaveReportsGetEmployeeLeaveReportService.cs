@@ -24,7 +24,7 @@ public sealed class LeaveReportsGetEmployeeLeaveReportService(IDatabaseConnectio
 
             return Result<GetEmployeeLeaveReportResponse>.Success(new(table));
         }
-        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
+        catch (SqliteException ex) when (TursoDatabase.TursoDb.IsDuplicateKey(ex))
         {
             return Result<GetEmployeeLeaveReportResponse>.DuplicateRecordError("This record already exists.");
         }

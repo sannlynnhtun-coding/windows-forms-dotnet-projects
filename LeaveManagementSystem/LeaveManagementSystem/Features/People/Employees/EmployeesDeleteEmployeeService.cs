@@ -44,7 +44,7 @@ public sealed class EmployeesDeleteEmployeeService(IDatabaseConnections connecti
 
             return Result<DeleteEmployeeResponse>.Success(new(request.Id), "Employee has been deleted.");
         }
-        catch (SqliteException ex) when (ex.SqliteExtendedErrorCode is 1555 or 2067)
+        catch (SqliteException ex) when (TursoDatabase.TursoDb.IsDuplicateKey(ex))
         {
             return Result<DeleteEmployeeResponse>.DuplicateRecordError("This record already exists.");
         }

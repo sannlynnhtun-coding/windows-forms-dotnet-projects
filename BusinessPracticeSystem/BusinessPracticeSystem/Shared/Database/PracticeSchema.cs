@@ -126,10 +126,7 @@ public sealed class PracticeSchema(PracticeDatabase database)
                 database.Paths.DirectoryPath,
                 "before-upgrade-" + Guid.NewGuid().ToString("N") + ".db");
 
-            // Turso requires a SQL string literal for VACUUM INTO.
-            var escapedPath = backupPath.Replace("'", "''");
-
-            connection.Apply(null, $"VACUUM INTO '{escapedPath}'");
+            TursoDatabase.TursoDb.VacuumInto(connection, backupPath, commandTimeout: 5);
 
             using var transaction = connection.BeginTransaction();
 
