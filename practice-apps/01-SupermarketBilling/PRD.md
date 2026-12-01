@@ -1,22 +1,40 @@
-# MVP Product Requirements Document (PRD): 01 — Supermarket Billing & POS System
+# Supermarket Billing & POS System – MVP Product Requirements Document
 
-**Project**: `01-SupermarketBilling` | **Milestone**: `M1` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack**: `.NET 10 Windows Forms` + `Turso SQLite (libSQL)` | **Version**: `1.0 MVP`
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Supermarket Billing & POS System** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+- **Vision**: Provide a simple, reliable desktop Point of Sale and billing system that allows supermarket staff to quickly process sales, manage basic inventory, and generate invoices/receipts without internet dependency for core operations, while supporting optional Turso cloud sync.
+- **In Scope (MVP)**:
+  - Product catalog management (add, edit, search, stock tracking)
+  - Fast billing/checkout with barcode support (keyboard wedge or manual entry)
+  - Customer optional capture
+  - Invoice generation and basic receipt preview
+  - Daily sales summary and stock reports
+  - User login with roles (`Cashier`, `Manager`)
+  - Local Turso SQLite database with schema ready for future Turso sync
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
+- **Cashiers**: Primary users for billing and checkout.
+- **Store Managers / Owners**: Inventory updates, reports, user management.
+- **Store Assistants**: Stock entry and product lookup.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+## 3. Core End-User Workflows & Features
+1. **Login & Dashboard**: Role-based access (`Cashier` / `Manager`), today's sales total, low-stock alerts.
+2. **Product Management**: Add/Edit products (Name, Barcode, Category, UnitPrice, CostPrice, StockQty, TaxRate, Unit), search/filter.
+3. **Billing / POS Workflow**: Scan barcode or select product, adjust quantity, view subtotal/tax/grand total, choose payment method (`Cash`, `Card`, `UPI`), complete sale (deducts stock, records `Sales` + `SaleItems`, shows receipt).
+4. **Reports**: Daily Sales Report and Low Stock Report.
+5. **Settings**: Store name, default tax rate.
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 4. Turso SQLite Database Tables
+`Users`, `Categories`, `Products`, `Customers`, `Sales`, `SaleItems`, `Settings`.
+
+## 5. WinForms UI Screens & Controls
+- `SupermarketCheckoutForm` with Role Login, Fast Billing/POS tab (Barcode input, Cart grid, Payment & Receipt), Products/Inventory tab, and Reports tab.
+
+## 6. Acceptance Criteria
+- Login validates roles; Cashier/Manager access works.
+- Product CRUD & barcode lookup work.
+- Completing a sale deducts stock atomically and records `Sales` + `SaleItems`.
+- Selling more than available stock is blocked.
+- Daily sales report matches completed sales.
+- `dotnet build` passes with 0 warnings and 0 errors.

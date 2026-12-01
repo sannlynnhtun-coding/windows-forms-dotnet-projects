@@ -32,11 +32,25 @@ public sealed class SupermarketDatabase
 
     private static void EnsureSchema(IDbConnection connection)
     {
-        #region Create tables if missing
+        #region Create Grok PRD tables if missing
 
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = """
+                CREATE TABLE IF NOT EXISTS Users (
+                    UserId INTEGER PRIMARY KEY AUTOINCREMENT,
+                    Username TEXT UNIQUE NOT NULL,
+                    PasswordHash TEXT NOT NULL,
+                    Role TEXT NOT NULL CHECK(Role IN ('Cashier','Manager')),
+                    FullName TEXT,
+                    IsActive INTEGER DEFAULT 1
+                );
+
+                CREATE TABLE IF NOT EXISTS Categories (
+                    CategoryId INTEGER PRIMARY KEY AUTOINCREMENT,
+                    CategoryName TEXT UNIQUE NOT NULL
+                );
+
                 CREATE TABLE IF NOT EXISTS Product (
                     ProductId TEXT PRIMARY KEY,
                     Sku TEXT NOT NULL,
@@ -45,12 +59,21 @@ public sealed class SupermarketDatabase
                     StockQty INTEGER NOT NULL
                 );
 
+                CREATE TABLE IF NOT EXISTS Customers (
+                    CustomerId INTEGER PRIMARY KEY AUTOINCREMENT,
+                    Name TEXT,
+                    Phone TEXT UNIQUE,
+                    Address TEXT
+                );
+
                 CREATE TABLE IF NOT EXISTS Sale (
                     SaleId TEXT PRIMARY KEY,
                     CreatedAtUtc TEXT NOT NULL,
                     TotalMinor INTEGER NOT NULL,
                     TenderMinor INTEGER NOT NULL,
-                    ChangeMinor INTEGER NOT NULL
+                    ChangeMinor INTEGER NOT NULL,
+                    PaymentMethod TEXT DEFAULT 'Cash',
+                    Username TEXT DEFAULT 'cashier'
                 );
 
                 CREATE TABLE IF NOT EXISTS SaleLine (
@@ -63,13 +86,43 @@ public sealed class SupermarketDatabase
                     LineTotalMinor INTEGER NOT NULL,
                     FOREIGN KEY (SaleId) REFERENCES Sale(SaleId)
                 );
+
+                CREATE TABLE IF NOT EXISTS Settings (
+                    Key TEXT PRIMARY KEY,
+                    Value TEXT
+                );
                 """;
             cmd.ExecuteNonQuery();
         }
 
         #endregion
 
-        #region Seed initial sample products when empty
+        #region Seed initial users, categories, products, and settings
+
+        long userCount;
+        using (var uc = connection.CreateCommand())
+        {
+            uc.CommandText = "SELECT COUNT(*) FROM Users;";
+            userCount = Convert.ToInt64(uc.ExecuteScalar());
+        }
+
+        if (userCount == 0)
+        {
+            using var seedUsers = connection.CreateCommand();
+            seedUsers.CommandText = """
+                INSERT INTO Users (Username, PasswordHash, Role, FullName, IsActive)
+                VALUES
+                    ('manager', 'manager123', 'Manager', 'Store Manager', 1),
+                    ('cashier', 'cashier123', 'Cashier', 'Front Cashier', 1);
+
+                INSERT OR IGNORE INTO Categories (CategoryName)
+                VALUES ('Dairy'), ('Bakery'), ('Beverages');
+
+                INSERT OR IGNORE INTO Settings (Key, Value)
+                VALUES ('StoreName', 'Supermarket POS MVP'), ('DefaultTaxRate', '0');
+                """;
+            seedUsers.ExecuteNonQuery();
+        }
 
         long count;
         using (var countCmd = connection.CreateCommand())
@@ -85,7 +138,8 @@ public sealed class SupermarketDatabase
                 INSERT INTO Product (ProductId, Sku, Name, UnitPriceMinor, StockQty)
                 VALUES
                     ('p-milk', 'SKU-001', 'Fresh Milk 1L', 250, 20),
-                    ('p-bread', 'SKU-002', 'Whole Wheat Bread', 180, 15);
+                    ('p-bread', 'SKU-002', 'Whole Wheat Bread', 180, 15),
+                    ('p-water', 'SKU-003', 'Mineral Water 500ml', 100, 40);
                 """;
             seedCmd.ExecuteNonQuery();
         }
@@ -93,19 +147,29 @@ public sealed class SupermarketDatabase
         #endregion
     }
 
-    public void AddRecord(string name, long valueMinor, int units)
+    public (bool Success, string Role, string FullName) Authenticate(string username, string password)
+    {
+        using var connection = Open();
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = "SELECT Role, FullName FROM Users WHERE Username = $u AND PasswordHash = $p AND IsActive = 1;";
+        var pu = cmd.CreateParameter(); pu.ParameterName = "$u"; pu.Value = username; cmd.Parameters.Add(pu);
+        var pp = cmd.CreateParameter(); pp.ParameterName = "$p"; pp.Value = password; cmd.Parameters.Add(pp);
+        using var reader = cmd.ExecuteReader();
+        if (reader.Read())
+            return (true, reader.GetString(0), reader.IsDBNull(1) ? username : reader.GetString(1));
+        return (false, string.Empty, string.Empty);
+    }
+
+    public void AddRecord(string name, long valueMinor, int units, string? sku = null)
     {
         using var connection = Open();
         using var cmd = connection.CreateCommand();
         cmd.CommandText = """
             INSERT INTO Product (ProductId, Sku, Name, UnitPriceMinor, StockQty)
-                VALUES ($id, $sku, $name, $val, $qty);
+            VALUES ($id, $sku, $name, $val, $qty);
             """;
         var pId = cmd.CreateParameter(); pId.ParameterName = "$id"; pId.Value = "rec-" + Guid.NewGuid().ToString("N")[..6]; cmd.Parameters.Add(pId);
-            var pSku = cmd.CreateParameter();
-            pSku.ParameterName = "$sku";
-            pSku.Value = "SKU-" + Guid.NewGuid().ToString("N")[..4].ToUpperInvariant();
-            cmd.Parameters.Add(pSku);
+        var pSku = cmd.CreateParameter(); pSku.ParameterName = "$sku"; pSku.Value = sku.IsNullOrEmpty() ? "SKU-" + Guid.NewGuid().ToString("N")[..4].ToUpperInvariant() : sku; cmd.Parameters.Add(pSku);
         var pName = cmd.CreateParameter(); pName.ParameterName = "$name"; pName.Value = name; cmd.Parameters.Add(pName);
         var pVal = cmd.CreateParameter(); pVal.ParameterName = "$val"; pVal.Value = valueMinor; cmd.Parameters.Add(pVal);
         var pQty = cmd.CreateParameter(); pQty.ParameterName = "$qty"; pQty.Value = units; cmd.Parameters.Add(pQty);
@@ -116,13 +180,27 @@ public sealed class SupermarketDatabase
     {
         using var connection = Open();
         using var cmd = connection.CreateCommand();
-        cmd.CommandText = "SELECT SaleId, SaleId, 1, TotalMinor, CreatedAtUtc FROM Sale ORDER BY CreatedAtUtc DESC LIMIT 10;";
+        cmd.CommandText = "SELECT SaleId, SaleId, 1, TotalMinor, CreatedAtUtc FROM Sale ORDER BY CreatedAtUtc DESC LIMIT 20;";
         var logs = new List<(string, string, int, long, string)>();
         using var reader = cmd.ExecuteReader();
         while (reader.Read())
-        {
             logs.Add((reader.GetString(0), reader.GetString(1), reader.GetInt32(2), reader.GetInt64(3), reader.GetString(4)));
-        }
         return logs;
+    }
+
+    public (long SalesCount, long TotalRevenueMinor, int LowStockCount) GetDailySummary()
+    {
+        using var connection = Open();
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            SELECT
+                (SELECT COUNT(*) FROM Sale),
+                (SELECT COALESCE(SUM(TotalMinor), 0) FROM Sale),
+                (SELECT COUNT(*) FROM Product WHERE StockQty <= 5);
+            """;
+        using var reader = cmd.ExecuteReader();
+        if (reader.Read())
+            return (reader.GetInt64(0), reader.GetInt64(1), reader.GetInt32(2));
+        return (0, 0, 0);
     }
 }
