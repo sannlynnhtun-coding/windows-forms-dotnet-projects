@@ -15,7 +15,11 @@ public static class FeatureManager
 
         #region Supermarket checkout workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<SupermarketCheckoutForm>();
+        services.AddTransient<ProductListForm>();
+        services.AddTransient<ReportsForm>();
         services.AddTransient<SupermarketCheckoutShowSupermarketCheckoutService>();
         services.AddTransient<SupermarketCheckoutSaleTask>();
         services.AddTransient<SupermarketCheckoutCompleteSupermarketSaleService>();
