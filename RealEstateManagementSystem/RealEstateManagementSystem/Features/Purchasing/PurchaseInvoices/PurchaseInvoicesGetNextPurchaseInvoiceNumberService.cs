@@ -26,8 +26,7 @@ public sealed class PurchaseInvoicesGetNextPurchaseInvoiceNumberService(IDatabas
                 "PurchaseMaster",
                 "PURCHASEMASTERID")));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetNextPurchaseInvoiceNumberResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -18,13 +18,27 @@ public sealed class CompaniesGetCompaniesService(IDatabaseConnections connection
 
             connection.Open();
 
-            return Result<GetCompaniesResponse>.Success(
-                new(
-                connection.ReadTable(
-                "SELECT COMPANYID,COMPANYNAME,FINANCIALYEARFROM,PATH FROM Company")));
+            var companies = connection.ReadTable(
+                "SELECT COMPANYID,COMPANYNAME,FINANCIALYEARFROM,PATH FROM Company");
+
+            foreach (DataRow row in companies.Rows)
+            {
+                var name = Convert.ToString(row["COMPANYNAME"]);
+                var path = Convert.ToString(row["PATH"]);
+
+                var accessPath = path.IsNullOrEmpty()
+                    || path.Contains("Provider=", StringComparison.OrdinalIgnoreCase)
+                    || path.EndsWith(".mdb", StringComparison.OrdinalIgnoreCase)
+                    || path.EndsWith(".accdb", StringComparison.OrdinalIgnoreCase);
+
+                if (name.IsValidCompanyName() && accessPath)
+                    row["PATH"] = System.IO.Path.Combine(files.DataDirectory, name, "accountmanagement.db")
+                        .ToCompanyConnectionString();
+            }
+
+            return Result<GetCompaniesResponse>.Success(new(companies));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetCompaniesResponse>.DuplicateRecordError("This record already exists.");
         }

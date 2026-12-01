@@ -25,18 +25,17 @@ public sealed class ServiceCallsDeleteServiceCallService(IDatabaseConnections co
 
             connection.Open();
 
-            using var delete = connection.CreateSqlCommand(
+            var delete = connection.Sql(
                 null,
                 "DELETE FROM CallRecorder WHERE CALLID=@id",
                 ("@id", request.Id));
 
-            if (delete.ExecuteNonQuery() == 0)
+            if (connection.Execute(delete) == 0)
                 return Result<DeleteServiceCallResponse>.NotFoundError("Call not found.");
 
             return Result<DeleteServiceCallResponse>.Success(new(), "Call deleted.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteServiceCallResponse>.DuplicateRecordError("This record already exists.");
         }

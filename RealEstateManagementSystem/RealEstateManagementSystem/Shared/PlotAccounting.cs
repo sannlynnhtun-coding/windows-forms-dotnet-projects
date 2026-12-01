@@ -20,11 +20,10 @@ internal static class PlotAccounting
             row["AGREEMENTAMOUNT"]), balance = total;
         DateTime date = Convert.ToDateTime(row["PLOTSELLDATE"]);
 
-        using (var clear = connection.CreateSqlCommand(
+        connection.Execute(connection.Sql(
             transaction,
             "DELETE FROM Ledger WHERE PLOTSELLID=@id",
-            ("@id", plot)))
-            clear.ExecuteNonQuery();
+            ("@id", plot)));
 
         void Post(DateTime when, string type, int voucher, int debit, int credit)
         {
@@ -36,7 +35,7 @@ internal static class PlotAccounting
 
             #region Prepare entry
 
-            using var entry = connection.CreateSqlCommand(
+            var entry = connection.Sql(
                 transaction,
                 "INSERT INTO Ledger(PLOTSELLID,VOUCHERDATE,VOUCHERTYPE,VOUCHERNO,DEBIT,CREDIT,BAL) VALUES(@plot,@date,@type,@voucher,@debit,@credit,@balance)",
                 ("@plot", plot),
@@ -51,7 +50,7 @@ internal static class PlotAccounting
 
             #region Execute non query
 
-            entry.ExecuteNonQuery();
+            connection.Execute(entry);
 
             #endregion
         }
@@ -75,13 +74,12 @@ internal static class PlotAccounting
                 0,
                 Convert.ToInt32(receipt["AMOUNT"]));
 
-        using (var update = connection.CreateSqlCommand(
+        connection.Execute(connection.Sql(
             transaction,
             "UPDATE PlotSell SET TOTALPAIDAMOUNT=@paid,BALANCEAMOUNT=@balance WHERE PLOTSELLID=@plot",
             ("@paid", checked(total - balance)),
             ("@balance", balance),
-            ("@plot", plot)))
-            update.ExecuteNonQuery();
+            ("@plot", plot)));
 
         var installments = connection.ReadTable(
             transaction,
@@ -96,14 +94,14 @@ internal static class PlotAccounting
                 if (Convert.ToInt32(receipt["INSTALLMENTNO"]) == number)
                     paid = checked(paid + Convert.ToInt32(receipt["AMOUNT"]));
 
-            using var status = connection.CreateSqlCommand(
+            var status = connection.Sql(
                 transaction,
                 "UPDATE Installment SET PAIDSTATUS=@status WHERE PLOTSELLID=@plot AND INSTALLMENTNO=@number",
                 ("@status", paid >= Convert.ToInt32(installment["INSTALLMENT"]) ? "PAID" : "UNPAID"),
                 ("@plot", plot),
                 ("@number", number));
 
-            status.ExecuteNonQuery();
+            connection.Execute(status);
         }
 
         #endregion

@@ -9,7 +9,6 @@ using System.Data.Common;
 
 
 using System.IO;
-using System.Data.OleDb;
 
 namespace Shared;
 
@@ -143,54 +142,23 @@ public static class DevCode
 
     #region Database commands
 
-    internal static DbCommand CreateSqlCommand(
-this DbConnection connection,
+    internal static CommandDefinition Sql(
+        this DbConnection connection,
         DbTransaction? transaction,
         string text,
         params (string Name, object? Value)[] parameters)
     {
-        #region Prepare command
+        var values = new DynamicParameters();
 
-        var command = connection.CreateCommand();
+        foreach (var parameter in parameters)
+            values.Add(parameter.Name, parameter.Value);
 
-        #endregion
-
-        #region Configure command
-
-        command.Transaction = transaction;
-
-        #endregion
-
-        #region Prepare values
-
-        var values = System.Linq.Enumerable.ToDictionary(parameters, p => p.Name, p => p.Value);
-
-        #endregion
-
-        #region Configure command
-
-        command.CommandText = System.Text.RegularExpressions.Regex.Replace(
-            text,
-            @"(?<!@)@\w+",
-            match =>
-        {
-            var parameter = command.CreateParameter();
-            parameter.ParameterName = match.Value;
-            parameter.Value = values[match.Value] ?? DBNull.Value;
-
-            command.Parameters.Add(parameter);
-
-            return "?";
-        });
-
-        #endregion
-
-        #region Return operation result
-
-        return command;
-
-        #endregion
+        return new CommandDefinition(text, values, transaction);
     }
+
+    internal static bool IsDuplicateRecord(this SqliteException exception) =>
+        exception.SqliteExtendedErrorCode is 1555 or 2067
+        || exception.Message.Contains("UNIQUE constraint failed:", StringComparison.OrdinalIgnoreCase);
 
     internal static DataTable ReadTable(
 this DbConnection connection,
@@ -212,8 +180,7 @@ this System.Data.Common.DbConnection connection,
     {
         #region Prepare command
 
-        using var command = connection.CreateSqlCommand(transaction, text, parameters);
-        using var reader = command.ExecuteReader();
+        using var reader = connection.ExecuteReader(connection.Sql(transaction, text, parameters));
         var table = new DataTable();
 
         #endregion
@@ -231,6 +198,48 @@ this System.Data.Common.DbConnection connection,
         #endregion
     }
 
+    internal static DataTable ReadReportTable(
+        this DbConnection connection,
+        string query,
+        params (string Name, object? Value)[] parameters)
+    {
+        var raw = connection.ReadTable(query, parameters);
+        var report = new DataTable();
+
+        foreach (DataColumn column in raw.Columns)
+        {
+            var type = column.ColumnName.ToUpperInvariant() switch
+            {
+                "ATDATE" or "CALLDATE" or "CALLTIME" or "CHEQUEDATE" or "CREDITDATE"
+                    or "EXPIRYDATE" or "FINANCIALYEAREND" or "FINANCIALYEARFROM" or "FIRSTDAY"
+                    or "FROMDATE" or "INSTALLMENTDATE" or "INVENTORYDATE" or "INVOICEDATE"
+                    or "LDATE" or "MFGDATE" or "PLOTSELLDATE" or "PURCHASEDATE" or "RECEIPTDATE"
+                    or "SALEDATE" or "TODATE" or "VENDORINVOICEDATE" or "VISITDATE" or "VISITTIME" => typeof(DateTime),
+                _ when column.DataType == typeof(long) => typeof(int),
+                _ => column.DataType
+            };
+
+            report.Columns.Add(column.ColumnName, type);
+        }
+
+        foreach (DataRow row in raw.Rows)
+        {
+            var output = report.NewRow();
+
+            foreach (DataColumn column in report.Columns)
+            {
+                var value = row[column.ColumnName];
+                output[column] = value is DBNull || column.DataType.IsInstanceOfType(value)
+                    ? value
+                    : Convert.ChangeType(value, column.DataType, System.Globalization.CultureInfo.InvariantCulture);
+            }
+
+            report.Rows.Add(output);
+        }
+
+        return report;
+    }
+
     #endregion
 
     #region Database commands
@@ -244,10 +253,10 @@ this System.Data.Common.DbConnection connection,
     {
         #region Prepare command
 
-        using var command = connection.CreateSqlCommand(
+        var command = connection.Sql(
             transaction,
             "SELECT MAX([" + column + "]) FROM [" + table + "]");
-        var value = command.ExecuteScalar();
+        var value = connection.ExecuteScalar(command);
 
         #endregion
 
@@ -262,11 +271,34 @@ this System.Data.Common.DbConnection connection,
 
     #region Company paths and names
 
-    public static string ToCompanyConnectionString(this string path) => new OleDbConnectionStringBuilder
+    public static string ToCompanyConnectionString(this string path) => new SqliteConnectionStringBuilder
     {
-        Provider = "Microsoft.Jet.OLEDB.4.0",
-        DataSource = path
-    }.ConnectionString + ";OLE DB Services=-2";
+        DataSource = path,
+        Mode = SqliteOpenMode.ReadWrite,
+        Pooling = false
+    }.ConnectionString;
+
+    internal static void BackupCompanyTo(this DbConnection connection, string path)
+    {
+        #region Create a consistent backup before publishing it
+
+        var temporary = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".db");
+        var escaped = temporary.Replace("'", "''");
+
+        try
+        {
+            connection.Execute($"VACUUM INTO '{escaped}'", commandTimeout: 120);
+
+            File.Move(temporary, path);
+        }
+        finally
+        {
+            if (File.Exists(temporary))
+                File.Delete(temporary);
+        }
+
+        #endregion
+    }
 
     public static bool IsValidCompanyName([NotNullWhen(true)] this string? name) => !name.IsNullOrEmpty()
         && name == name.Trim()

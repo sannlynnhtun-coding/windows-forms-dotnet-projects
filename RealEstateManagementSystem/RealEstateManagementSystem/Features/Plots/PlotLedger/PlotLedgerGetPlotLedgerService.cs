@@ -24,8 +24,7 @@ public sealed class PlotLedgerGetPlotLedgerService(IDatabaseConnections connecti
 
             return Result<GetPlotLedgerResponse>.Success(new(rows));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetPlotLedgerResponse>.DuplicateRecordError("This record already exists.");
         }

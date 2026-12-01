@@ -36,12 +36,11 @@ public sealed class PlotReceiptsUpdatePlotReceiptService(IDatabaseConnections co
             using var transaction = connection.BeginTransaction();
             int id = request.Id;
 
-            using (var original = connection.CreateSqlCommand(
+            {
+                var value = connection.ExecuteScalar(connection.Sql(
                 transaction,
                 "SELECT PLOTSELLID FROM Receipt WHERE RECEIPTID=@id",
-                ("@id", id)))
-            {
-                var value = original.ExecuteScalar();
+                ("@id", id)));
 
                 if (value is null)
                     return Result<UpdatePlotReceiptResponse>.NotFoundError("Receipt not found.");
@@ -71,25 +70,23 @@ public sealed class PlotReceiptsUpdatePlotReceiptService(IDatabaseConnections co
 
             int installmentPaid, totalPaid;
 
-            using (var sum = connection.CreateSqlCommand(
+            {
+                var value = connection.ExecuteScalar(connection.Sql(
                 transaction,
                 "SELECT SUM(AMOUNT) FROM Receipt WHERE PLOTSELLID=@plot AND INSTALLMENTNO=@number AND RECEIPTID<>@id",
                 ("@plot", request.PlotId),
                 ("@number", request.InstallmentNumber),
-                ("@id", id)))
-            {
-                var value = sum.ExecuteScalar();
+                ("@id", id)));
 
                 installmentPaid = value is null || value == DBNull.Value ? 0 : Convert.ToInt32(value);
             }
 
-            using (var sum = connection.CreateSqlCommand(
+            {
+                var value = connection.ExecuteScalar(connection.Sql(
                 transaction,
                 "SELECT SUM(AMOUNT) FROM Receipt WHERE PLOTSELLID=@plot AND RECEIPTID<>@id",
                 ("@plot", request.PlotId),
-                ("@id", id)))
-            {
-                var value = sum.ExecuteScalar();
+                ("@id", id)));
 
                 totalPaid = value is null || value == DBNull.Value ? 0 : Convert.ToInt32(value);
             }
@@ -101,7 +98,7 @@ public sealed class PlotReceiptsUpdatePlotReceiptService(IDatabaseConnections co
                 return Result<UpdatePlotReceiptResponse>.ValidationError(
                     "Payment exceeds the installment or plot balance.");
 
-            using (var receipt = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "UPDATE Receipt SET RECEIPTDATE=@RECEIPTDATE,CUSTOMERID=@CUSTOMERID,CUSTOMERNAME=@CUSTOMERNAME,PAYMENTMODE=@PAYMENTMODE,CHEQUEDATE=@CHEQUEDATE,CHEQUENO=@CHEQUENO,INSTALLMENTNO=@INSTALLMENTNO,INSTALLMENTDATE=@INSTALLMENTDATE,AMOUNT=@AMOUNT,EXTRADETAIL=@EXTRADETAIL,PLOTSELLID=@PLOTSELLID WHERE RECEIPTID=@RECEIPTID",
                 ("@RECEIPTID", id),
@@ -115,8 +112,7 @@ public sealed class PlotReceiptsUpdatePlotReceiptService(IDatabaseConnections co
                 ("@INSTALLMENTDATE", schedules.Rows[0]["INSTALLMENTDATE"]),
                 ("@AMOUNT", amount),
                 ("@EXTRADETAIL", request.Extra),
-                ("@PLOTSELLID", request.PlotId)))
-                receipt.ExecuteNonQuery();
+                ("@PLOTSELLID", request.PlotId)));
 
             PlotAccounting.Rebuild(connection, transaction, request.PlotId);
 
@@ -124,8 +120,7 @@ public sealed class PlotReceiptsUpdatePlotReceiptService(IDatabaseConnections co
 
             return Result<UpdatePlotReceiptResponse>.Success(new(id), "Receipt saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdatePlotReceiptResponse>.DuplicateRecordError("This record already exists.");
         }

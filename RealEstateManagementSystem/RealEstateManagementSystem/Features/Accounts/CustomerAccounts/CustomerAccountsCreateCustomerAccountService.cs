@@ -31,7 +31,7 @@ public sealed class CustomerAccountsCreateCustomerAccountService(IDatabaseConnec
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO Account(ACCOUNTID,ACCOUNTNAME,ADDRESS,PHONE,EMAIL,EXTRA,EXTRA1,OPBAL,DC,ACCOUNTGROUPID,ACCOUNTGROUPNAME) VALUES(@ACCOUNTID,@ACCOUNTNAME,@ADDRESS,@PHONE,@EMAIL,@EXTRA,@EXTRA1,@OPBAL,@DC,32,'CUSTOMERS')",
                 ("@ACCOUNTID", valueACCOUNTID),
@@ -44,13 +44,12 @@ public sealed class CustomerAccountsCreateCustomerAccountService(IDatabaseConnec
                 ("@OPBAL", valueOPBAL),
                 ("@DC", request.DC));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateCustomerAccountResponse>.NotFoundError("Record not found.");
 
             return Result<CreateCustomerAccountResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateCustomerAccountResponse>.DuplicateRecordError("This record already exists.");
         }

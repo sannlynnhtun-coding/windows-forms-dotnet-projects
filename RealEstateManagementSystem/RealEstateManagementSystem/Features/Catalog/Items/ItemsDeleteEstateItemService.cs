@@ -27,33 +27,29 @@ public sealed class ItemsDeleteEstateItemService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction();
 
-            using (var references = connection.CreateSqlCommand(
+            if (Convert.ToInt32(connection.ExecuteScalar(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM INVENTORY WHERE ITEMID=@id AND VOUCHERTYPE<>'OPENING STOCK'",
-                ("@id", request.Id)))
-                if (Convert.ToInt32(references.ExecuteScalar()) > 0)
-                    return Result<DeleteEstateItemResponse>.ValidationError(
-                        "Delete the referencing transactions first.");
+                ("@id", request.Id)))) > 0)
+                return Result<DeleteEstateItemResponse>.ValidationError(
+                    "Delete the referencing transactions first.");
 
-            using (var inventory = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM INVENTORY WHERE ITEMID=@id",
-                ("@id", request.Id)))
-                inventory.ExecuteNonQuery();
+                ("@id", request.Id)));
 
-            using (var item = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM ItemMaster WHERE ITEMID=@id",
-                ("@id", request.Id)))
-                if (item.ExecuteNonQuery() == 0)
-                    return Result<DeleteEstateItemResponse>.NotFoundError("Item not found.");
+                ("@id", request.Id))) == 0)
+                return Result<DeleteEstateItemResponse>.NotFoundError("Item not found.");
 
             transaction.Commit();
 
             return Result<DeleteEstateItemResponse>.Success(new(), "Item deleted.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteEstateItemResponse>.DuplicateRecordError("This record already exists.");
         }

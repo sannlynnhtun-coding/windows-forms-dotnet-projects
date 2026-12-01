@@ -26,12 +26,12 @@ public sealed class PlotReceiptsGetPlotInstallmentBalanceService(IDatabaseConnec
             if (rows.Rows.Count == 0)
                 return Result<GetPlotInstallmentBalanceResponse>.NotFoundError("Installment not found.");
 
-            using var payments = connection.CreateSqlCommand(
+            var payments = connection.Sql(
                 null,
                 "SELECT SUM(AMOUNT) FROM Receipt WHERE PLOTSELLID=@plot AND INSTALLMENTNO=@number",
                 ("@plot", request.PlotId),
                 ("@number", request.Number));
-            var value = payments.ExecuteScalar();
+            var value = connection.ExecuteScalar(payments);
             int paid = value is null || value == DBNull.Value ? 0 : Convert.ToInt32(value), amount = Convert.ToInt32(
                 rows.Rows[0]["INSTALLMENT"]);
 
@@ -42,8 +42,7 @@ public sealed class PlotReceiptsGetPlotInstallmentBalanceService(IDatabaseConnec
                 paid,
                 amount - paid));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetPlotInstallmentBalanceResponse>.DuplicateRecordError("This record already exists.");
         }

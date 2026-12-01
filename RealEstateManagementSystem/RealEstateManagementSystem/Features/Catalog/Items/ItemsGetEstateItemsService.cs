@@ -26,8 +26,7 @@ public sealed class ItemsGetEstateItemsService(IDatabaseConnections connections)
 
             return Result<GetEstateItemsResponse>.Success(new(rows));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetEstateItemsResponse>.DuplicateRecordError("This record already exists.");
         }

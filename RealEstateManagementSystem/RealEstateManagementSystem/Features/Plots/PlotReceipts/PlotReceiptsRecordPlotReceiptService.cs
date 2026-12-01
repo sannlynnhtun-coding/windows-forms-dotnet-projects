@@ -55,25 +55,23 @@ public sealed class PlotReceiptsRecordPlotReceiptService(IDatabaseConnections co
 
             int installmentPaid, totalPaid;
 
-            using (var sum = connection.CreateSqlCommand(
+            {
+                var value = connection.ExecuteScalar(connection.Sql(
                 transaction,
                 "SELECT SUM(AMOUNT) FROM Receipt WHERE PLOTSELLID=@plot AND INSTALLMENTNO=@number AND RECEIPTID<>@id",
                 ("@plot", request.PlotId),
                 ("@number", request.InstallmentNumber),
-                ("@id", id)))
-            {
-                var value = sum.ExecuteScalar();
+                ("@id", id)));
 
                 installmentPaid = value is null || value == DBNull.Value ? 0 : Convert.ToInt32(value);
             }
 
-            using (var sum = connection.CreateSqlCommand(
+            {
+                var value = connection.ExecuteScalar(connection.Sql(
                 transaction,
                 "SELECT SUM(AMOUNT) FROM Receipt WHERE PLOTSELLID=@plot AND RECEIPTID<>@id",
                 ("@plot", request.PlotId),
-                ("@id", id)))
-            {
-                var value = sum.ExecuteScalar();
+                ("@id", id)));
 
                 totalPaid = value is null || value == DBNull.Value ? 0 : Convert.ToInt32(value);
             }
@@ -85,7 +83,7 @@ public sealed class PlotReceiptsRecordPlotReceiptService(IDatabaseConnections co
                 return Result<RecordPlotReceiptResponse>.ValidationError(
                     "Payment exceeds the installment or plot balance.");
 
-            using (var receipt = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO Receipt(RECEIPTID,RECEIPTDATE,CUSTOMERID,CUSTOMERNAME,PAYMENTMODE,CHEQUEDATE,CHEQUENO,INSTALLMENTNO,INSTALLMENTDATE,AMOUNT,EXTRADETAIL,PLOTSELLID) VALUES(@RECEIPTID,@RECEIPTDATE,@CUSTOMERID,@CUSTOMERNAME,@PAYMENTMODE,@CHEQUEDATE,@CHEQUENO,@INSTALLMENTNO,@INSTALLMENTDATE,@AMOUNT,@EXTRADETAIL,@PLOTSELLID)",
                 ("@RECEIPTID", id),
@@ -99,8 +97,7 @@ public sealed class PlotReceiptsRecordPlotReceiptService(IDatabaseConnections co
                 ("@INSTALLMENTDATE", schedules.Rows[0]["INSTALLMENTDATE"]),
                 ("@AMOUNT", amount),
                 ("@EXTRADETAIL", request.Extra),
-                ("@PLOTSELLID", request.PlotId)))
-                receipt.ExecuteNonQuery();
+                ("@PLOTSELLID", request.PlotId)));
 
             PlotAccounting.Rebuild(connection, transaction, request.PlotId);
 
@@ -108,8 +105,7 @@ public sealed class PlotReceiptsRecordPlotReceiptService(IDatabaseConnections co
 
             return Result<RecordPlotReceiptResponse>.Success(new(id), "Receipt saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<RecordPlotReceiptResponse>.DuplicateRecordError("This record already exists.");
         }

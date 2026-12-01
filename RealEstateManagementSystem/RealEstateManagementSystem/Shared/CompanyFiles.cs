@@ -1,7 +1,6 @@
 using Shared;
 using System;
 using System.IO;
-using System.Data.OleDb;
 
 
 namespace RealEstateManagementSystem.Shared;
@@ -15,7 +14,7 @@ public sealed class CompanyFiles(string dataDirectory)
         get;
     } = Path.GetFullPath(dataDirectory);
 
-    public string RegistryPath => Path.Combine(DataDirectory, "accountmanagement.mdb");
+    public string RegistryPath => Path.Combine(DataDirectory, "accountmanagement.db");
 
     public string RegistryConnectionString => RegistryPath.ToCompanyConnectionString();
 }

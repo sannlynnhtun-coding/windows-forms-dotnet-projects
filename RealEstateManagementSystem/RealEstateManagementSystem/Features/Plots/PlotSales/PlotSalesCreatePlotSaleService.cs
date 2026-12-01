@@ -57,12 +57,11 @@ public sealed class PlotSalesCreatePlotSaleService(IDatabaseConnections connecti
             using var transaction = connection.BeginTransaction();
             int customer;
 
-            using (var find = connection.CreateSqlCommand(
+            {
+                var value = connection.ExecuteScalar(connection.Sql(
                 transaction,
                 "SELECT CUSTOMERID FROM Customer WHERE CUSTOMERNAME=@name",
-                ("@name", request.CustomerName)))
-            {
-                var value = find.ExecuteScalar();
+                ("@name", request.CustomerName)));
 
                 if (value is null)
                     return Result<CreatePlotSaleResponse>.NotFoundError("Customer not found.");
@@ -72,7 +71,7 @@ public sealed class PlotSalesCreatePlotSaleService(IDatabaseConnections connecti
 
             int id = connection.NextRecordNumber(transaction, "PlotSell", "PLOTSELLID");
 
-            using (var plot = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO PlotSell(PLOTSELLID,CUSTOMERID,CUSTOMERNAME,PLOTNO,SURVEYNO,PLOTSIZE,RATE,TOTALAMOUNT,BOOKINGAMOUNT,AGREEMENTAMOUNT,TOTALPAIDAMOUNT,BALANCEAMOUNT,EXTRADETAIL,PLOTSELLDATE) VALUES(@PLOTSELLID,@CUSTOMERID,@CUSTOMERNAME,@PLOTNO,@SURVEYNO,@PLOTSIZE,@RATE,@TOTALAMOUNT,@BOOKINGAMOUNT,@AGREEMENTAMOUNT,@TOTALPAIDAMOUNT,@BALANCEAMOUNT,@EXTRADETAIL,@PLOTSELLDATE)",
                 ("@PLOTSELLID", id),
@@ -88,13 +87,12 @@ public sealed class PlotSalesCreatePlotSaleService(IDatabaseConnections connecti
                 ("@TOTALPAIDAMOUNT", amounts.Paid),
                 ("@BALANCEAMOUNT", amounts.Balance),
                 ("@EXTRADETAIL", request.Extra),
-                ("@PLOTSELLDATE", request.Date)))
-                if (plot.ExecuteNonQuery() == 0)
-                    return Result<CreatePlotSaleResponse>.NotFoundError("Plot sale not found.");
+                ("@PLOTSELLDATE", request.Date))) == 0)
+                return Result<CreatePlotSaleResponse>.NotFoundError("Plot sale not found.");
 
             foreach (var installment in request.Installments)
             {
-                using var insert = connection.CreateSqlCommand(
+                var insert = connection.Sql(
                     transaction,
                     "INSERT INTO Installment(INSTALLMENTNO,INSTALLMENTDATE,INSTALLMENT,PLOTSELLID,CUSTOMERID,PAIDSTATUS) VALUES(@number,@date,@amount,@plot,@customer,'UNPAID')",
                     ("@number", installment.Number),
@@ -103,7 +101,7 @@ public sealed class PlotSalesCreatePlotSaleService(IDatabaseConnections connecti
                     ("@plot", id),
                     ("@customer", customer));
 
-                insert.ExecuteNonQuery();
+                connection.Execute(insert);
             }
 
             PlotAccounting.Rebuild(connection, transaction, id);
@@ -112,8 +110,7 @@ public sealed class PlotSalesCreatePlotSaleService(IDatabaseConnections connecti
 
             return Result<CreatePlotSaleResponse>.Success(new(id), "Plot sale saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreatePlotSaleResponse>.DuplicateRecordError("This record already exists.");
         }

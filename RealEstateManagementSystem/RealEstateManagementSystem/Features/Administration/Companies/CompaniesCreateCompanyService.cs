@@ -28,26 +28,25 @@ public sealed class CompaniesCreateCompanyService(IDatabaseConnections connectio
 
             System.IO.Directory.CreateDirectory(folder);
 
-            string target = System.IO.Path.Combine(folder, "accountmanagement.mdb");
-            string stage = System.IO.Path.Combine(folder, "staging-" + Guid.NewGuid().ToString("N") + ".mdb");
+            string target = System.IO.Path.Combine(folder, "accountmanagement.db");
+            string stage = System.IO.Path.Combine(folder, "staging-" + Guid.NewGuid().ToString("N") + ".db");
             bool published = false, completed = false;
 
             try
             {
-                System.IO.File.Copy(files.RegistryPath, stage, false);
-
                 using var registry = connections.CreateConnection(files.RegistryConnectionString);
 
                 registry.Open();
 
+                registry.BackupCompanyTo(stage);
+
                 using var registryTransaction = registry.BeginTransaction();
 
-                using (var duplicate = registry.CreateSqlCommand(
+                if (Convert.ToInt32(registry.ExecuteScalar(registry.Sql(
                     registryTransaction,
                     "SELECT COUNT(*) FROM Company WHERE COMPANYNAME=@name",
-                    ("@name", request.Name)))
-                    if (Convert.ToInt32(duplicate.ExecuteScalar()) > 0)
-                        return Result<CreateCompanyResponse>.DuplicateRecordError("Company name already exists.");
+                    ("@name", request.Name)))) > 0)
+                    return Result<CreateCompanyResponse>.DuplicateRecordError("Company name already exists.");
 
                 string insert = "INSERT INTO Company(COMPANYNAME,ADDRESS,PHONENO,EMAIL,WEB,FINANCIALYEARFROM,FINANCIALYEAREND,TINNO,CSTNO,EXTRA1,EXTRA2,PATH) VALUES(@name,@address,@phone,@email,@web,@from,@to,@tin,@cst,@extra1,@extra2,@path)";
 
@@ -57,10 +56,9 @@ public sealed class CompaniesCreateCompanyService(IDatabaseConnections connectio
 
                     using var transaction = company.BeginTransaction();
 
-                    using (var clear = company.CreateSqlCommand(transaction, "DELETE FROM Company"))
-                        clear.ExecuteNonQuery();
+                    company.Execute(company.Sql(transaction, "DELETE FROM Company"));
 
-                    using (var add = company.CreateSqlCommand(
+                    company.Execute(company.Sql(
                         transaction,
                         insert,
                         ("@name", request.Name),
@@ -74,15 +72,14 @@ public sealed class CompaniesCreateCompanyService(IDatabaseConnections connectio
                         ("@cst", request.Cst),
                         ("@extra1", request.Extra1),
                         ("@extra2", request.Extra2),
-                        ("@path", target.ToCompanyConnectionString())))
-                        add.ExecuteNonQuery();
+                        ("@path", target.ToCompanyConnectionString())));
 
                     transaction.Commit();
                 }
 
-                using (var add = registry.CreateSqlCommand(
+                var id = registry.ExecuteScalar<int>(registry.Sql(
                     registryTransaction,
-                    insert,
+                    insert + " RETURNING COMPANYID",
                     ("@name", request.Name),
                     ("@address", request.Address),
                     ("@phone", request.Phone),
@@ -94,13 +91,7 @@ public sealed class CompaniesCreateCompanyService(IDatabaseConnections connectio
                     ("@cst", request.Cst),
                     ("@extra1", request.Extra1),
                     ("@extra2", request.Extra2),
-                    ("@path", target.ToCompanyConnectionString())))
-                    add.ExecuteNonQuery();
-
-                int id;
-
-                using (var key = registry.CreateSqlCommand(registryTransaction, "SELECT @@IDENTITY"))
-                    id = Convert.ToInt32(key.ExecuteScalar());
+                    ("@path", target.ToCompanyConnectionString())));
 
                 System.IO.File.Move(stage, target);
 
@@ -129,8 +120,7 @@ public sealed class CompaniesCreateCompanyService(IDatabaseConnections connectio
                 }
             }
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateCompanyResponse>.DuplicateRecordError("This record already exists.");
         }

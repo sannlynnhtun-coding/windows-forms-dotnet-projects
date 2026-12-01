@@ -25,8 +25,7 @@ public sealed class PlotSalesGetNextPlotSaleNumberService(IDatabaseConnections c
                 "PlotSell",
                 "PLOTSELLID")));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetNextPlotSaleNumberResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -28,7 +28,7 @@ public sealed class CustomersUpdateCustomerService(IDatabaseConnections connecti
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE Customer SET CUSTOMERNAME=@CUSTOMERNAME,ADDRESS=@ADDRESS,PHONENO=@PHONENO,MOBILENO=@MOBILENO,EMAIL=@EMAIL,EXTRADETAIL=@EXTRADETAIL,EXTRADETAIL1=@EXTRADETAIL1 WHERE CUSTOMERID=@CUSTOMERID",
                 ("@CUSTOMERNAME", request.CUSTOMERNAME),
@@ -40,13 +40,12 @@ public sealed class CustomersUpdateCustomerService(IDatabaseConnections connecti
                 ("@EXTRADETAIL1", request.EXTRADETAIL1),
                 ("@CUSTOMERID", valueCUSTOMERID));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateCustomerResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateCustomerResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateCustomerResponse>.DuplicateRecordError("This record already exists.");
         }

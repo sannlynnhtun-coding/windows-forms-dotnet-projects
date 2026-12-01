@@ -6,7 +6,7 @@ using RealEstateManagementSystem.Shared;
 
 namespace RealEstateManagementSystem.Features.Administration.DatabaseBackup;
 
-public sealed class DatabaseBackupBackupCompanyDatabaseService(TimeProvider clock)
+public sealed class DatabaseBackupBackupCompanyDatabaseService(IDatabaseConnections connections, TimeProvider clock)
 {
     public Result<BackupCompanyDatabaseResponse> BackupCompanyDatabase(BackupCompanyDatabaseRequest request)
     {
@@ -21,10 +21,14 @@ public sealed class DatabaseBackupBackupCompanyDatabaseService(TimeProvider cloc
 
         try
         {
-            var source = new System.Data.OleDb.OleDbConnectionStringBuilder(request.ConnectionString).DataSource;
+            var source = new SqliteConnectionStringBuilder(request.ConnectionString).DataSource;
 
             if (!System.IO.File.Exists(source))
                 return Result<BackupCompanyDatabaseResponse>.NotFoundError("Company database was not found.");
+
+            using var connection = connections.CreateConnection(request.ConnectionString);
+
+            connection.Open();
 
             var destinations = new System.Collections.Generic.List<string>();
 
@@ -40,17 +44,19 @@ public sealed class DatabaseBackupBackupCompanyDatabaseService(TimeProvider cloc
 
                 System.IO.Directory.CreateDirectory(folder);
 
-                string destination = System.IO.Path.Combine(folder, "accountmanagement.mdb");
+                string destination = System.IO.Path.Combine(folder, "accountmanagement.db");
 
-                System.IO.File.Copy(source, destination, false);
+                if (System.IO.File.Exists(destination))
+                    return Result<BackupCompanyDatabaseResponse>.DuplicateRecordError("A backup already exists at this destination.");
+
+                connection.BackupCompanyTo(destination);
 
                 destinations.Add(destination);
             }
 
             return Result<BackupCompanyDatabaseResponse>.Success(new(destinations), "Backup completed.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<BackupCompanyDatabaseResponse>.DuplicateRecordError("This record already exists.");
         }

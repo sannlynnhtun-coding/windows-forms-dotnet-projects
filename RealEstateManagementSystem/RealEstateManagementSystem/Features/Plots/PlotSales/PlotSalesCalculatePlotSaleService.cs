@@ -21,11 +21,6 @@ public sealed class PlotSalesCalculatePlotSaleService()
                 result.Data.Paid,
                 result.Data.Balance)) : Result<CalculatePlotSaleResponse>.ValidationError(result.Message);
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
-        {
-            return Result<CalculatePlotSaleResponse>.DuplicateRecordError("This record already exists.");
-        }
         catch (Exception ex)
         {
             return Result<CalculatePlotSaleResponse>.SystemError(ex.Message);

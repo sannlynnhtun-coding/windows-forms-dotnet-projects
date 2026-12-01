@@ -21,10 +21,9 @@ public sealed class SignInCheckApplicationLicenseService(IDatabaseConnections co
             using var transaction = connection.BeginTransaction();
             DateTime? expiration = null, first = null;
 
-            using (var command = connection.CreateSqlCommand(
+            using (var reader = connection.ExecuteReader(connection.Sql(
                 transaction,
-                "SELECT ExpiryDate,FirstDay FROM Expiry WHERE Sr=1"))
-            using (var reader = command.ExecuteReader())
+                "SELECT ExpiryDate,FirstDay FROM Expiry WHERE Sr=1")))
             {
                 if (!reader.Read())
                     return Result<CheckApplicationLicenseResponse>.NotFoundError("License record not found.");
@@ -44,13 +43,13 @@ public sealed class SignInCheckApplicationLicenseService(IDatabaseConnections co
 
                 first = today;
 
-                using var initialize = connection.CreateSqlCommand(
+                var initialize = connection.Sql(
                     transaction,
                     "UPDATE Expiry SET ExpiryDate=@expiration,FirstDay=@first WHERE Sr=1",
                     ("@expiration", expiration),
                     ("@first", first));
 
-                initialize.ExecuteNonQuery();
+                connection.Execute(initialize);
             }
 
             if (first > today || expiration < today)
@@ -68,8 +67,7 @@ public sealed class SignInCheckApplicationLicenseService(IDatabaseConnections co
                 new(expiration.Value, days),
                 "You have " + days + " days left.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CheckApplicationLicenseResponse>.DuplicateRecordError("This record already exists.");
         }

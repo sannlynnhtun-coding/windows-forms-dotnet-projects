@@ -18,19 +18,18 @@ public sealed class QuickReceiptsGetNextQuickReceiptNumberService(IDatabaseConne
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "SELECT MAX(VOCHERNO) FROM LedgerPosting WHERE VOUCHERTYPE=@kind",
                 ("@kind", "QUICK RECEIPT"));
-            var value = command.ExecuteScalar();
+            var value = connection.ExecuteScalar(command);
 
             return Result<GetNextQuickReceiptNumberResponse>.Success(
                 new(
                 value is null || value == DBNull.Value ? 1 : checked(Convert.ToInt32(
                 value) + 1)));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetNextQuickReceiptNumberResponse>.DuplicateRecordError("This record already exists.");
         }

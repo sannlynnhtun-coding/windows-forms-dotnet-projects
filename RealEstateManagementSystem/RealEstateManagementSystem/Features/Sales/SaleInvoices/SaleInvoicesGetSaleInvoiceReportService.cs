@@ -21,21 +21,21 @@ public sealed class SaleInvoicesGetSaleInvoiceReportService(IDatabaseConnections
             var data = new DataSet();
 
             {
-                var table = connection.ReadTable("SELECT * FROM SaleMaster WHERE SALEMASTERID=@id", ("@id", request.Id));
+                var table = connection.ReadReportTable("SELECT * FROM SaleMaster WHERE SALEMASTERID=@id", ("@id", request.Id));
                 table.TableName = "SaleMaster";
 
                 data.Tables.Add(table);
             }
 
             {
-                var table = connection.ReadTable("SELECT * FROM Company", ("@id", request.Id));
+                var table = connection.ReadReportTable("SELECT * FROM Company", ("@id", request.Id));
                 table.TableName = "Company";
 
                 data.Tables.Add(table);
             }
 
             {
-                var table = connection.ReadTable(
+                var table = connection.ReadReportTable(
                     "SELECT * FROM SaleDetail WHERE SALEMASTERID=@id ORDER BY SLNO",
                     ("@id", request.Id));
                 table.TableName = "SaleDetail";
@@ -45,8 +45,7 @@ public sealed class SaleInvoicesGetSaleInvoiceReportService(IDatabaseConnections
 
             return Result<GetSaleInvoiceReportResponse>.Success(new(data));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetSaleInvoiceReportResponse>.DuplicateRecordError("This record already exists.");
         }

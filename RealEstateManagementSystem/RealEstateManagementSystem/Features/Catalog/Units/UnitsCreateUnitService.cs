@@ -28,19 +28,18 @@ public sealed class UnitsCreateUnitService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO Unit(UNITID,UNITNAME) VALUES(@UNITID,@UNITNAME)",
                 ("@UNITID", valueUNITID),
                 ("@UNITNAME", request.UNITNAME));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateUnitResponse>.NotFoundError("Record not found.");
 
             return Result<CreateUnitResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateUnitResponse>.DuplicateRecordError("This record already exists.");
         }

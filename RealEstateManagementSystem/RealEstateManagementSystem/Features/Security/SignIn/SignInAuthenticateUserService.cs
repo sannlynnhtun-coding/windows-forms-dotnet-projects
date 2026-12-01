@@ -21,25 +21,16 @@ public sealed class SignInAuthenticateUserService(IDatabaseConnections connectio
         try
         {
             using var connection = connections.CreateConnection(request.CompanyConnectionString);
-            using var command = connection.CreateCommand();
-            command.CommandText = "SELECT USERNAME FROM LOGIN WHERE USERNAME=? AND PASSWORD=?";
 
-            var username = command.CreateParameter();
-            username.ParameterName = "@username";
-            username.DbType = System.Data.DbType.String;
-            username.Value = request.Username;
-
-            var password = command.CreateParameter();
-            password.ParameterName = "@password";
-            password.DbType = System.Data.DbType.String;
-            password.Value = request.Password;
-
-            command.Parameters.Add(username);
-            command.Parameters.Add(password);
+            const string sql = "SELECT USERNAME FROM LOGIN WHERE USERNAME=@username AND PASSWORD=@password";
 
             connection.Open();
 
-            using var reader = command.ExecuteReader();
+            using var reader = connection.ExecuteReader(sql, new
+            {
+                username = request.Username,
+                password = request.Password
+            });
 
             if (!reader.Read())
                 return Result<AuthenticateUserResponse>.InvalidDataError(
@@ -49,8 +40,7 @@ public sealed class SignInAuthenticateUserService(IDatabaseConnections connectio
 
             return Result<AuthenticateUserResponse>.Success(response);
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<AuthenticateUserResponse>.DuplicateRecordError("This record already exists.");
         }

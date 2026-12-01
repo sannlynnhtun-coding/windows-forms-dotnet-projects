@@ -44,11 +44,11 @@ public sealed class ItemsCreateEstateItemService(IDatabaseConnections connection
             {
                 #region Prepare command
 
-                using var command = connection.CreateSqlCommand(
+                var command = connection.Sql(
                     transaction,
                     "SELECT [" + key + "] FROM [" + table + "] WHERE [" + label + "]=@name",
                     ("@name", name));
-                var value = command.ExecuteScalar();
+                var value = connection.ExecuteScalar(command);
 
                 #endregion
 
@@ -83,7 +83,7 @@ public sealed class ItemsCreateEstateItemService(IDatabaseConnections connection
                 request.AlternateUnit);
             int id = connection.NextRecordNumber(transaction, "ItemMaster", "ITEMID");
 
-            using (var item = connection.CreateSqlCommand(
+            if (connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO ItemMaster(ITEMID,ITEMNAME,GROUPID,GROUPNAME,PRODUCTCOMPANYID,PRODUCTCOMPANYNAME,UNITID,UNITNAME,TAXID,TAXNAME,PURCHASERATE,SALERATE,MRP,OPSTOCK,OPSTOCKVALUE,MINIMUMQTY,ALTUNITID,ALTUNITNAME,CONVERSIONFACTOR,MAINTAINBATCH) VALUES(@ITEMID,@ITEMNAME,@GROUPID,@GROUPNAME,@PRODUCTCOMPANYID,@PRODUCTCOMPANYNAME,@UNITID,@UNITNAME,@TAXID,@TAXNAME,@PURCHASERATE,@SALERATE,@MRP,@OPSTOCK,@OPSTOCKVALUE,@MINIMUMQTY,@ALTUNITID,@ALTUNITNAME,@CONVERSIONFACTOR,@MAINTAINBATCH)",
                 ("@ITEMID", id),
@@ -105,20 +105,18 @@ public sealed class ItemsCreateEstateItemService(IDatabaseConnections connection
                 ("@ALTUNITID", alternate),
                 ("@ALTUNITNAME", request.AlternateUnit),
                 ("@CONVERSIONFACTOR", conversion),
-                ("@MAINTAINBATCH", request.MaintainBatch ? "true" : "false")))
-                if (item.ExecuteNonQuery() == 0)
-                    return Result<CreateEstateItemResponse>.NotFoundError("Item not found.");
+                ("@MAINTAINBATCH", request.MaintainBatch ? "true" : "false"))) == 0)
+                return Result<CreateEstateItemResponse>.NotFoundError("Item not found.");
 
-            using (var old = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "DELETE FROM INVENTORY WHERE ITEMID=@id AND VOUCHERTYPE='OPENING STOCK'",
-                ("@id", id)))
-                old.ExecuteNonQuery();
+                ("@id", id)));
 
             if (opening > 0)
             {
                 int inventory = connection.NextRecordNumber(transaction, "INVENTORY", "INVENTORYID");
-                using var stock = connection.CreateSqlCommand(
+                var stock = connection.Sql(
                     transaction,
                     "INSERT INTO INVENTORY(INVENTORYID,INVENTORYDATE,VOUCHERTYPE,VOUCHERNO,ITEMID,ITEMNAME,INQTY,OUTQTY) VALUES(@inventory,@date,'OPENING STOCK',@id,@id,@name,@qty,0)",
                     ("@inventory", inventory),
@@ -127,15 +125,14 @@ public sealed class ItemsCreateEstateItemService(IDatabaseConnections connection
                     ("@name", request.Name),
                     ("@qty", opening));
 
-                stock.ExecuteNonQuery();
+                connection.Execute(stock);
             }
 
             transaction.Commit();
 
             return Result<CreateEstateItemResponse>.Success(new(id), "Item saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateEstateItemResponse>.DuplicateRecordError("This record already exists.");
         }

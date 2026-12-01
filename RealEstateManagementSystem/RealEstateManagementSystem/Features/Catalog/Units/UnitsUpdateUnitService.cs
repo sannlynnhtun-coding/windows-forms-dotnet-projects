@@ -28,19 +28,18 @@ public sealed class UnitsUpdateUnitService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE Unit SET UNITNAME=@UNITNAME WHERE UNITID=@UNITID",
                 ("@UNITID", valueUNITID),
                 ("@UNITNAME", request.UNITNAME));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateUnitResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateUnitResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateUnitResponse>.DuplicateRecordError("This record already exists.");
         }

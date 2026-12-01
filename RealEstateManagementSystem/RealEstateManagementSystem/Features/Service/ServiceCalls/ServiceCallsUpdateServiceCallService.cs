@@ -219,17 +219,16 @@ public sealed class ServiceCallsUpdateServiceCallService(IDatabaseConnections co
             string query = "UPDATE CallRecorder SET " + string.Join(
                 ",",
                 fields.Where(f => f != "CALLID").Select(f => "[" + f + "]=@" + f)) + " WHERE CALLID=@CALLID";
-            using var command = connection.CreateSqlCommand(transaction, query, parameters.ToArray());
+            var command = connection.Sql(transaction, query, parameters.ToArray());
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateServiceCallResponse>.NotFoundError("Call not found.");
 
             transaction.Commit();
 
             return Result<UpdateServiceCallResponse>.Success(new(), "Call saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateServiceCallResponse>.DuplicateRecordError("This record already exists.");
         }

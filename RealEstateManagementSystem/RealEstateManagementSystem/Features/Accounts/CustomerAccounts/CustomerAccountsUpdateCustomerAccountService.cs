@@ -31,7 +31,7 @@ public sealed class CustomerAccountsUpdateCustomerAccountService(IDatabaseConnec
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE Account SET ACCOUNTNAME=@ACCOUNTNAME,ADDRESS=@ADDRESS,PHONE=@PHONE,EMAIL=@EMAIL,EXTRA=@EXTRA,EXTRA1=@EXTRA1,OPBAL=@OPBAL,DC=@DC WHERE ACCOUNTID=@ACCOUNTID",
                 ("@ACCOUNTID", valueACCOUNTID),
@@ -44,13 +44,12 @@ public sealed class CustomerAccountsUpdateCustomerAccountService(IDatabaseConnec
                 ("@OPBAL", valueOPBAL),
                 ("@DC", request.DC));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateCustomerAccountResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateCustomerAccountResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateCustomerAccountResponse>.DuplicateRecordError("This record already exists.");
         }

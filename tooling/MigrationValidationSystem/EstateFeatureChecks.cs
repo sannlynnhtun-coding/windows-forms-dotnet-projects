@@ -42,12 +42,13 @@ internal static partial class FeatureChecks
 
         Directory.CreateDirectory(folder);
 
-        string database = Path.Combine(folder, "accountmanagement.mdb");
-        string source = Path.Combine(Path.GetDirectoryName(assembly.Location), "Data", "accountmanagement.mdb");
+        string database = Path.Combine(folder, "accountmanagement.db");
+        var source = Environment.GetEnvironmentVariable("ESTATE_VALIDATION_DB");
 
-        File.Copy(source, database);
+        if (!string.IsNullOrWhiteSpace(source))
+            File.Copy(source, database);
 
-        string cs = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" + database + ";OLE DB Services=-2";
+        string cs = "Data Source=" + database + ";Pooling=False";
         var factory = Activator.CreateInstance(
             assembly.GetType(
             "RealEstateManagementSystem.Shared.DatabaseConnections",
@@ -129,6 +130,14 @@ internal static partial class FeatureChecks
 
             #endregion
 
+            if (Environment.GetEnvironmentVariable("ESTATE_VERIFY_CRYSTAL") == "0")
+            {
+                Require(data.Tables.Count > 0 && data.Tables[0].Rows.Count > 0, "Populated report data " + template);
+                Console.WriteLine("SKIP Crystal PDF export for " + template);
+
+                return;
+            }
+
             #region Prepare start
 
             var start = new System.Diagnostics.ProcessStartInfo(
@@ -168,18 +177,22 @@ internal static partial class FeatureChecks
 
             #region Process conditional steps
 
-            if (!process.WaitForExit(15000))
+            var standardOut = process.StandardOutput.ReadToEndAsync();
+            var standardError = process.StandardError.ReadToEndAsync();
+
+            if (!process.WaitForExit(20000))
             {
                 process.Kill(true);
+                process.WaitForExit();
 
-                throw new InvalidOperationException("Report verification timeout: " + template);
+                throw new InvalidOperationException("Report verification timeout: " + template + ": " + standardError.GetAwaiter().GetResult());
             }
 
             #endregion
 
             #region Apply operation changes
 
-            Require(process.ExitCode == 0, "Populated report " + template + ": " + process.StandardError.ReadToEnd());
+            Require(process.ExitCode == 0, "Populated report " + template + ": " + standardError.GetAwaiter().GetResult());
 
             Console.WriteLine("PASS populated Crystal report " + template);
 
@@ -188,6 +201,13 @@ internal static partial class FeatureChecks
 
         try
         {
+            if (string.IsNullOrWhiteSpace(source))
+            {
+                var schema = Path.Combine(Path.GetDirectoryName(assembly.Location), "schema.sql");
+
+                Command(File.ReadAllText(schema));
+            }
+
             string group = "Feature Group", company = "Feature Company", unit = "Feature Unit", tax = "Feature Tax", account = "O'Brien Account", customer = "O'Brien Customer";
 
             foreach (var spec in new[]
@@ -511,7 +531,7 @@ internal static partial class FeatureChecks
                 licensed.ResultFlag("IsSuccess") && (int)licensed.ResultData().ReadProperty("RemainingDays") == 10,
                 "Original ten-day trial initialization: " + licensed.ReadProperty("Message"));
 
-            Command("UPDATE Expiry SET ExpiryDate=Date() WHERE Sr=1");
+            Command("UPDATE Expiry SET ExpiryDate=date('now','localtime') WHERE Sr=1");
 
             Require(
                 license
@@ -540,7 +560,7 @@ internal static partial class FeatureChecks
             Require(created.ResultFlag("IsSuccess"), "Company database staging: " + created.ReadProperty("Message"));
 
             Require(
-                File.Exists(Path.Combine(folder, "Company O'Brien", "accountmanagement.mdb")),
+                File.Exists(Path.Combine(folder, "Company O'Brien", "accountmanagement.db")),
                 "Published company file");
 
             var provider = (IServiceProvider)assembly

@@ -31,7 +31,7 @@ public sealed class TaxesUpdateTaxService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE Tax SET TAXNAME=@TAXNAME,TAXATIONTYPE=@TAXATIONTYPE,TAXPER=@TAXPER WHERE TAXID=@TAXID",
                 ("@TAXID", valueTAXID),
@@ -39,13 +39,12 @@ public sealed class TaxesUpdateTaxService(IDatabaseConnections connections)
                 ("@TAXATIONTYPE", request.TAXATIONTYPE),
                 ("@TAXPER", valueTAXPER));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateTaxResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateTaxResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateTaxResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -24,8 +24,7 @@ public sealed class PlotReceiptsGetUnpaidPlotInstallmentsService(IDatabaseConnec
                 "SELECT INSTALLMENTNO FROM Installment WHERE PLOTSELLID=@id AND PAIDSTATUS='UNPAID' ORDER BY INSTALLMENTNO",
                 ("@id", request.PlotId))));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetUnpaidPlotInstallmentsResponse>.DuplicateRecordError("This record already exists.");
         }

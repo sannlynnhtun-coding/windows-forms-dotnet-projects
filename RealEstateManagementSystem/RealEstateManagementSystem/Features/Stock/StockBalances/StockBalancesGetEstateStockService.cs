@@ -23,8 +23,7 @@ public sealed class StockBalancesGetEstateStockService(IDatabaseConnections conn
 
             return Result<GetEstateStockResponse>.Success(new(rows));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetEstateStockResponse>.DuplicateRecordError("This record already exists.");
         }

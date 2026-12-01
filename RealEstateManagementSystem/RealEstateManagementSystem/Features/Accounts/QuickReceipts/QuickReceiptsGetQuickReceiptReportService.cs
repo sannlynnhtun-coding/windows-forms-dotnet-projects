@@ -21,7 +21,7 @@ public sealed class QuickReceiptsGetQuickReceiptReportService(IDatabaseConnectio
             var data = new DataSet();
 
             {
-                var table = connection.ReadTable(
+                var table = connection.ReadReportTable(
                     "SELECT * FROM LedgerPosting WHERE LEDGERPOSTINGID=@id",
                     ("@id", request.PostingId));
                 table.TableName = "LedgerPosting";
@@ -30,7 +30,7 @@ public sealed class QuickReceiptsGetQuickReceiptReportService(IDatabaseConnectio
             }
 
             {
-                var table = connection.ReadTable("SELECT * FROM Company", ("@id", request.PostingId));
+                var table = connection.ReadReportTable("SELECT * FROM Company", ("@id", request.PostingId));
                 table.TableName = "Company";
 
                 data.Tables.Add(table);
@@ -38,8 +38,7 @@ public sealed class QuickReceiptsGetQuickReceiptReportService(IDatabaseConnectio
 
             return Result<GetQuickReceiptReportResponse>.Success(new(data));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetQuickReceiptReportResponse>.DuplicateRecordError("This record already exists.");
         }

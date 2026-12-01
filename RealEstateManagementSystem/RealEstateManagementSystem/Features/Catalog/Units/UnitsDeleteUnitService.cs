@@ -25,18 +25,17 @@ public sealed class UnitsDeleteUnitService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "DELETE FROM Unit WHERE UNITID=@UNITID",
                 ("@UNITID", valueUNITID));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<DeleteUnitResponse>.NotFoundError("Record not found.");
 
             return Result<DeleteUnitResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteUnitResponse>.DuplicateRecordError("This record already exists.");
         }

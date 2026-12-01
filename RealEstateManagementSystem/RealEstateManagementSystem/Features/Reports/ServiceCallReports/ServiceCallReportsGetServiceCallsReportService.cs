@@ -18,13 +18,12 @@ public sealed class ServiceCallReportsGetServiceCallsReportService(IDatabaseConn
 
             connection.Open();
 
-            var table = connection.ReadTable(
+            var table = connection.ReadReportTable(
                 "SELECT c.CALLID,c.ACCOUNTNAME,a.ADDRESS,c.PHONENO AS PHONE,c.ITEMNAME,c.PROBLEM,c.EMPLOYEENAME,c.VISITDATE,c.CALLTIME AS VISITTIME,c.CALLSTATUS,c.NOTES AS PROBLEMFOUND FROM CallRecorder c LEFT JOIN Account a ON c.ACCOUNTID=a.ACCOUNTID");
 
             return Result<GetServiceCallsReportResponse>.Success(new(table));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetServiceCallsReportResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -34,11 +34,6 @@ public sealed class InvoiceCalculationsCalculateInvoiceLineService()
                 value.Discount,
                 value.Amount));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
-        {
-            return Result<CalculateInvoiceLineResponse>.DuplicateRecordError("This record already exists.");
-        }
         catch (Exception ex)
         {
             return Result<CalculateInvoiceLineResponse>.SystemError(ex.Message);

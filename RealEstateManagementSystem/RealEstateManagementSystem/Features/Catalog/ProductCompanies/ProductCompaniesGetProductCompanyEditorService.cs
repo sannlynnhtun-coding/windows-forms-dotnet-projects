@@ -18,16 +18,15 @@ public sealed class ProductCompaniesGetProductCompanyEditorService(IDatabaseConn
 
             connection.Open();
 
-            using var number = connection.CreateSqlCommand(null, "SELECT MAX(PRODUCTCOMPANYID) FROM ProductCompany");
-            var current = number.ExecuteScalar();
+            var number = connection.Sql(null, "SELECT MAX(PRODUCTCOMPANYID) FROM ProductCompany");
+            var current = connection.ExecuteScalar(number);
             string next = (current is null || current == DBNull.Value ? 1 : checked(Convert.ToInt32(current) + 1))
                 .ToString();
             var rows = connection.ReadTable("SELECT PRODUCTCOMPANYID,PRODUCTCOMPANYNAME FROM ProductCompany");
 
             return Result<GetProductCompanyEditorResponse>.Success(new(next, rows));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetProductCompanyEditorResponse>.DuplicateRecordError("This record already exists.");
         }

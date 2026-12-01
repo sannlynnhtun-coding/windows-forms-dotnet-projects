@@ -217,27 +217,25 @@ public sealed class ServiceCallsCreateServiceCallService(IDatabaseConnections co
 
             using var transaction = connection.BeginTransaction();
 
-            using (var duplicate = connection.CreateSqlCommand(
+            if (Convert.ToInt32(connection.ExecuteScalar(connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM CallRecorder WHERE CALLID=@id",
-                ("@id", callId)))
-                if (Convert.ToInt32(duplicate.ExecuteScalar()) > 0)
-                    return Result<CreateServiceCallResponse>.DuplicateRecordError("Call number already exists.");
+                ("@id", callId)))) > 0)
+                return Result<CreateServiceCallResponse>.DuplicateRecordError("Call number already exists.");
 
             string query = "INSERT INTO CallRecorder (" + string.Join(",", fields.Select(f => "[" + f + "]")) + ") VALUES (" + string.Join(
                 ",",
                 fields.Select(f => "@" + f)) + ")";
-            using var command = connection.CreateSqlCommand(transaction, query, parameters.ToArray());
+            var command = connection.Sql(transaction, query, parameters.ToArray());
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateServiceCallResponse>.NotFoundError("Call not found.");
 
             transaction.Commit();
 
             return Result<CreateServiceCallResponse>.Success(new(), "Call saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateServiceCallResponse>.DuplicateRecordError("This record already exists.");
         }

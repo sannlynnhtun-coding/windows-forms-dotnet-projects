@@ -28,19 +28,18 @@ public sealed class ProductCompaniesUpdateProductCompanyService(IDatabaseConnect
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE ProductCompany SET PRODUCTCOMPANYNAME=@PRODUCTCOMPANYNAME WHERE PRODUCTCOMPANYID=@PRODUCTCOMPANYID",
                 ("@PRODUCTCOMPANYID", valuePRODUCTCOMPANYID),
                 ("@PRODUCTCOMPANYNAME", request.PRODUCTCOMPANYNAME));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateProductCompanyResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateProductCompanyResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateProductCompanyResponse>.DuplicateRecordError("This record already exists.");
         }

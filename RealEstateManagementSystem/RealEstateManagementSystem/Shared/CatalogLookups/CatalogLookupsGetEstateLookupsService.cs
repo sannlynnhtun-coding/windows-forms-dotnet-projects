@@ -27,8 +27,7 @@ public sealed class CatalogLookupsGetEstateLookupsService(IDatabaseConnections c
                 connection.ReadTable("SELECT ITEMID,ITEMNAME FROM ItemMaster"),
                 connection.ReadTable("SELECT ACCOUNTID,ACCOUNTNAME,ACCOUNTGROUPNAME FROM Account")));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetEstateLookupsResponse>.DuplicateRecordError("This record already exists.");
         }

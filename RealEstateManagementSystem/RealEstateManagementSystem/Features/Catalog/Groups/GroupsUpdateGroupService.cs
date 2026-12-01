@@ -28,19 +28,18 @@ public sealed class GroupsUpdateGroupService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "UPDATE ProductGroup SET GROUPNAME=@GROUPNAME WHERE GROUPID=@GROUPID",
                 ("@GROUPID", valueGROUPID),
                 ("@GROUPNAME", request.GROUPNAME));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<UpdateGroupResponse>.NotFoundError("Record not found.");
 
             return Result<UpdateGroupResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<UpdateGroupResponse>.DuplicateRecordError("This record already exists.");
         }

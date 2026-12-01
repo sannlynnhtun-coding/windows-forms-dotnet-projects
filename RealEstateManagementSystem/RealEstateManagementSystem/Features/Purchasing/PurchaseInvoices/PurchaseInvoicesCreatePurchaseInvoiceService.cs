@@ -29,12 +29,11 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
             using var transaction = connection.BeginTransaction();
             int account;
 
-            using (var lookup = connection.CreateSqlCommand(
+            {
+                var value = connection.ExecuteScalar(connection.Sql(
                 transaction,
                 "SELECT ACCOUNTID FROM Account WHERE ACCOUNTNAME=@name",
-                ("@name", request.AccountName)))
-            {
-                var value = lookup.ExecuteScalar();
+                ("@name", request.AccountName)));
 
                 if (value is null)
                     return Result<CreatePurchaseInvoiceResponse>.NotFoundError("Account not found.");
@@ -81,7 +80,7 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
                 return Result<CreatePurchaseInvoiceResponse>.ValidationError(
                     "This database requires ledger totals to be whole amounts within its integer range.");
 
-            using (var header = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO PurchaseMaster(PURCHASEMASTERID,PURCHASEDATE,PURCHASETYPE,CREDITDATE,ACCOUNTID,ACCOUNTNAME,GRANDTOTAL,TOTAL,TAX,DISCOUNT,LRNO,TRANSPORTCOMPANY,VENDORINVOICEDATE,VENDORINVOICENO) VALUES(@0,@1,@2,@3,@4,@5,@6,@7,@8,@9,@10,@11,@12,@13)",
                 ("@0", id),
@@ -97,8 +96,7 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
                 ("@10", request.LrNumber),
                 ("@11", request.Transport),
                 ("@12", request.VendorDate),
-                ("@13", request.VendorNumber)))
-                header.ExecuteNonQuery();
+                ("@13", request.VendorNumber)));
 
             int serial = 0;
 
@@ -111,7 +109,7 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
                 var amount = line.Amount;
                 var item = line.Item;
 
-                using (var detail = connection.CreateSqlCommand(
+                connection.Execute(connection.Sql(
                     transaction,
                     "INSERT INTO PurchaseDetail(PURCHASEDETAILID,PURCHASEMASTERID,ITEMID,ITEMNAME,SERIALNO,MODELNO,QTY,RATE,BASICAMOUNT,NETAMOUNT,UNITID,UNITNAME,TAXID,TAXNAME,TAXAMOUNT,DISCOUNT,AMOUNT,SLNO,DISCOUNTPER) VALUES(@0,@1,@2,@3,@4,@5,@6,@7,@8,@9,@10,@11,@12,@13,@14,@15,@16,@17,@18)",
                     ("@0", rowId),
@@ -132,10 +130,9 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
                     ("@15", amount.Discount),
                     ("@16", amount.Amount),
                     ("@17", ++serial),
-                    ("@18", amount.DiscountPercent)))
-                    detail.ExecuteNonQuery();
+                    ("@18", amount.DiscountPercent)));
 
-                using (var inventory = connection.CreateSqlCommand(
+                connection.Execute(connection.Sql(
                     transaction,
                     "INSERT INTO INVENTORY(INVENTORYID,INVENTORYDATE,VOUCHERTYPE,VOUCHERNO,ITEMID,ITEMNAME,INQTY,OUTQTY) VALUES(@inventory,@date,@kind,@id,@item,@name,@in,@out)",
                     ("@inventory", inventoryId),
@@ -145,13 +142,12 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
                     ("@item", line.Input.ItemId),
                     ("@name", item["ITEMNAME"]),
                     ("@in", amount.Quantity),
-                    ("@out", 0)))
-                    inventory.ExecuteNonQuery();
+                    ("@out", 0)));
             }
 
             int posting = connection.NextRecordNumber(transaction, "LedgerPosting", "LEDGERPOSTINGID");
 
-            using (var ledger = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO LedgerPosting(LEDGERPOSTINGID,LDATE,ACCOUNTID,ACCOUNTNAME,VOUCHERTYPE,VOCHERNO,DEBIT,CREDIT) VALUES(@posting,@date,@account,@name,@kind,@id,@debit,@credit)",
                 ("@posting", posting),
@@ -161,15 +157,13 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
                 ("@kind", "PURCHASE INVOICE"),
                 ("@id", id),
                 ("@debit", 0),
-                ("@credit", (int)total)))
-                ledger.ExecuteNonQuery();
+                ("@credit", (int)total)));
 
             transaction.Commit();
 
             return Result<CreatePurchaseInvoiceResponse>.Success(new(id, total), "Invoice saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreatePurchaseInvoiceResponse>.DuplicateRecordError("This record already exists.");
         }

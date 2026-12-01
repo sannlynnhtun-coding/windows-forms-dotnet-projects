@@ -11,8 +11,6 @@ def output_for(parent, entry):
     rid = entry.get('runtimeIdentifier')
     if rid:
         output = output / rid
-    elif entry['name'] == 'RealEstateManagementSystem':
-        output = output / 'win-x86'
     return output
 
 
@@ -43,7 +41,7 @@ def run(entry):
  shutil.copy2(harness,test)
  config=out/(entry['name']+'.dll.config')
  if config.exists():shutil.copy2(config,out/(harness.name+'.config'))
- dotnet='C:/Program Files (x86)/dotnet/dotnet.exe' if entry['name']=='RealEstateManagementSystem' else 'dotnet'
+ dotnet='dotnet'
  cmd=[dotnet,'exec','--runtimeconfig',str(out/(entry['name']+'.runtimeconfig.json')),'--depsfile',str(out/(entry['name']+'.deps.json')),str(test),str(dll)]
  logs=[];success=True
  modes=modes_for(entry)

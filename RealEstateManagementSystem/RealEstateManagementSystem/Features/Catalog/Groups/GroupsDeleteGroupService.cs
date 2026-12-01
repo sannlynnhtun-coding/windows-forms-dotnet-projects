@@ -25,18 +25,17 @@ public sealed class GroupsDeleteGroupService(IDatabaseConnections connections)
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "DELETE FROM ProductGroup WHERE GROUPID=@GROUPID",
                 ("@GROUPID", valueGROUPID));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<DeleteGroupResponse>.NotFoundError("Record not found.");
 
             return Result<DeleteGroupResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<DeleteGroupResponse>.DuplicateRecordError("This record already exists.");
         }

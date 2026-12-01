@@ -53,7 +53,12 @@ internal static class AppServices
 
         services.AddSingleton<TimeProvider>(TimeProvider.System);
 
-        services.AddSingleton(new CompanyFiles(System.IO.Path.Combine(AppContext.BaseDirectory, "Data")));
+        var dataDirectory = Environment.GetEnvironmentVariable("REAL_ESTATE_DATA_DIRECTORY")
+            ?? System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "RealEstateManagementSystem");
+
+        services.AddSingleton(new CompanyFiles(dataDirectory));
 
         services.AddSingleton<RealEstateManagementSystem.Shared.IDatabaseConnections, RealEstateManagementSystem.Shared.DatabaseConnections>();
 

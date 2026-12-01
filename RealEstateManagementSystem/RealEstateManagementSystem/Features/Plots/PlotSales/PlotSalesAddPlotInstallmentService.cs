@@ -38,11 +38,6 @@ public sealed class PlotSalesAddPlotInstallmentService()
                 total,
                 request.Balance - total));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
-        {
-            return Result<AddPlotInstallmentResponse>.DuplicateRecordError("This record already exists.");
-        }
         catch (Exception ex)
         {
             return Result<AddPlotInstallmentResponse>.SystemError(ex.Message);

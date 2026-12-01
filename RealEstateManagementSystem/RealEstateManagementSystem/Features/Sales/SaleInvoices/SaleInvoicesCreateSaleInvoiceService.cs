@@ -29,12 +29,11 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
             using var transaction = connection.BeginTransaction();
             int account;
 
-            using (var lookup = connection.CreateSqlCommand(
+            {
+                var value = connection.ExecuteScalar(connection.Sql(
                 transaction,
                 "SELECT ACCOUNTID FROM Account WHERE ACCOUNTNAME=@name",
-                ("@name", request.AccountName)))
-            {
-                var value = lookup.ExecuteScalar();
+                ("@name", request.AccountName)));
 
                 if (value is null)
                     return Result<CreateSaleInvoiceResponse>.NotFoundError("Account not found.");
@@ -88,7 +87,7 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
                 return Result<CreateSaleInvoiceResponse>.ValidationError(
                     "Enter a whole payment between zero and the invoice total.");
 
-            using (var header = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO SaleMaster(SALEMASTERID,SALEDATE,SALETYPE,CREDITDATE,ACCOUNTID,ACCOUNTNAME,GRANDTOTAL,TOTAL,TAX,DISCOUNT,LRNO,TRANSPORTCOMPANY,PAID,PAYMENTDUE) VALUES(@0,@1,@2,@3,@4,@5,@6,@7,@8,@9,@10,@11,@12,@13)",
                 ("@0", id),
@@ -104,8 +103,7 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
                 ("@10", request.LrNumber),
                 ("@11", request.Transport),
                 ("@12", paid),
-                ("@13", total - paid)))
-                header.ExecuteNonQuery();
+                ("@13", total - paid)));
 
             int serial = 0;
 
@@ -118,7 +116,7 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
                 var amount = line.Amount;
                 var item = line.Item;
 
-                using (var detail = connection.CreateSqlCommand(
+                connection.Execute(connection.Sql(
                     transaction,
                     "INSERT INTO SaleDetail(SALEDETAILID,SALEMASTERID,ITEMID,ITEMNAME,SERIALNO,MODELNO,QTY,RATE,BASICAMOUNT,NETAMOUNT,UNITID,UNITNAME,TAXID,TAXNAME,TAXAMOUNT,DISCOUNT,AMOUNT,SLNO,DISCOUNTPER) VALUES(@0,@1,@2,@3,@4,@5,@6,@7,@8,@9,@10,@11,@12,@13,@14,@15,@16,@17,@18)",
                     ("@0", rowId),
@@ -139,10 +137,9 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
                     ("@15", amount.Discount),
                     ("@16", amount.Amount),
                     ("@17", ++serial),
-                    ("@18", amount.DiscountPercent)))
-                    detail.ExecuteNonQuery();
+                    ("@18", amount.DiscountPercent)));
 
-                using (var inventory = connection.CreateSqlCommand(
+                connection.Execute(connection.Sql(
                     transaction,
                     "INSERT INTO INVENTORY(INVENTORYID,INVENTORYDATE,VOUCHERTYPE,VOUCHERNO,ITEMID,ITEMNAME,INQTY,OUTQTY) VALUES(@inventory,@date,@kind,@id,@item,@name,@in,@out)",
                     ("@inventory", inventoryId),
@@ -152,13 +149,12 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
                     ("@item", line.Input.ItemId),
                     ("@name", item["ITEMNAME"]),
                     ("@in", 0),
-                    ("@out", amount.Quantity)))
-                    inventory.ExecuteNonQuery();
+                    ("@out", amount.Quantity)));
             }
 
             int posting = connection.NextRecordNumber(transaction, "LedgerPosting", "LEDGERPOSTINGID");
 
-            using (var ledger = connection.CreateSqlCommand(
+            connection.Execute(connection.Sql(
                 transaction,
                 "INSERT INTO LedgerPosting(LEDGERPOSTINGID,LDATE,ACCOUNTID,ACCOUNTNAME,VOUCHERTYPE,VOCHERNO,DEBIT,CREDIT) VALUES(@posting,@date,@account,@name,@kind,@id,@debit,@credit)",
                 ("@posting", posting),
@@ -168,14 +164,13 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
                 ("@kind", "VAT INVOICE"),
                 ("@id", id),
                 ("@debit", (int)total),
-                ("@credit", 0)))
-                ledger.ExecuteNonQuery();
+                ("@credit", 0)));
 
             if (paid > 0)
             {
                 posting = connection.NextRecordNumber(transaction, "LedgerPosting", "LEDGERPOSTINGID");
 
-                using var payment = connection.CreateSqlCommand(
+                var payment = connection.Sql(
                     transaction,
                     "INSERT INTO LedgerPosting(LEDGERPOSTINGID,LDATE,ACCOUNTID,ACCOUNTNAME,VOUCHERTYPE,VOCHERNO,DEBIT,CREDIT) VALUES(@posting,@date,@account,@name,'VATINVOICE INSTANT PAYMENT',@id,0,@paid)",
                     ("@posting", posting),
@@ -185,15 +180,14 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
                     ("@id", id),
                     ("@paid", (int)paid));
 
-                payment.ExecuteNonQuery();
+                connection.Execute(payment);
             }
 
             transaction.Commit();
 
             return Result<CreateSaleInvoiceResponse>.Success(new(id, total), "Invoice saved.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateSaleInvoiceResponse>.DuplicateRecordError("This record already exists.");
         }

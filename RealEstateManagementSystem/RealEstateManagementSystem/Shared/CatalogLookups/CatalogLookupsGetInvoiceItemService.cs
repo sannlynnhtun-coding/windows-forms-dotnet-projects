@@ -27,8 +27,7 @@ public sealed class CatalogLookupsGetInvoiceItemService(IDatabaseConnections con
 
             return Result<GetInvoiceItemResponse>.Success(new(rows));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetInvoiceItemResponse>.DuplicateRecordError("This record already exists.");
         }

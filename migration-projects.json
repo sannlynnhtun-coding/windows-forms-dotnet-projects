@@ -53,6 +53,7 @@
     "project": "RealEstateManagementSystem\\RealEstateManagementSystem\\RealEstateManagementSystem.csproj",
     "originalNamespace": "ACCOUNTMANAGEMENT",
     "folder": "RealEstateManagementSystem",
+    "runtimeIdentifier": "win-x64",
     "solution": "RealEstateManagementSystem/RealEstateManagementSystem.slnx"
   },
   {

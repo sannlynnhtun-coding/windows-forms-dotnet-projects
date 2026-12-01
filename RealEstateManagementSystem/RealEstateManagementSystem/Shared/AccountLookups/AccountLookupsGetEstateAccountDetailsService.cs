@@ -25,8 +25,7 @@ public sealed class AccountLookupsGetEstateAccountDetailsService(IDatabaseConnec
 
             return Result<GetEstateAccountDetailsResponse>.Success(new(rows));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetEstateAccountDetailsResponse>.DuplicateRecordError("This record already exists.");
         }

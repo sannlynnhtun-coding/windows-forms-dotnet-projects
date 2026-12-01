@@ -28,19 +28,18 @@ public sealed class ProductCompaniesCreateProductCompanyService(IDatabaseConnect
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO ProductCompany(PRODUCTCOMPANYID,PRODUCTCOMPANYNAME) VALUES(@PRODUCTCOMPANYID,@PRODUCTCOMPANYNAME)",
                 ("@PRODUCTCOMPANYID", valuePRODUCTCOMPANYID),
                 ("@PRODUCTCOMPANYNAME", request.PRODUCTCOMPANYNAME));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateProductCompanyResponse>.NotFoundError("Record not found.");
 
             return Result<CreateProductCompanyResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateProductCompanyResponse>.DuplicateRecordError("This record already exists.");
         }

@@ -21,21 +21,21 @@ public sealed class PlotSalesGetPlotSaleReportService(IDatabaseConnections conne
             var data = new DataSet();
 
             {
-                var table = connection.ReadTable("SELECT * FROM PlotSell WHERE PLOTSELLID=@id", ("@id", request.Id));
+                var table = connection.ReadReportTable("SELECT * FROM PlotSell WHERE PLOTSELLID=@id", ("@id", request.Id));
                 table.TableName = "PlotSell";
 
                 data.Tables.Add(table);
             }
 
             {
-                var table = connection.ReadTable("SELECT * FROM Company", ("@id", request.Id));
+                var table = connection.ReadReportTable("SELECT * FROM Company", ("@id", request.Id));
                 table.TableName = "Company";
 
                 data.Tables.Add(table);
             }
 
             {
-                var table = connection.ReadTable(
+                var table = connection.ReadReportTable(
                     "SELECT INSTALLMENTNO,INSTALLMENTDATE,INSTALLMENT FROM Installment WHERE PLOTSELLID=@id",
                     ("@id", request.Id));
                 table.TableName = "Installment";
@@ -45,8 +45,7 @@ public sealed class PlotSalesGetPlotSaleReportService(IDatabaseConnections conne
 
             return Result<GetPlotSaleReportResponse>.Success(new(data));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetPlotSaleReportResponse>.DuplicateRecordError("This record already exists.");
         }

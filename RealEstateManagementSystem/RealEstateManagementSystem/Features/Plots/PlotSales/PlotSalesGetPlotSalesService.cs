@@ -39,8 +39,7 @@ public sealed class PlotSalesGetPlotSalesService(IDatabaseConnections connection
                 ("@from", request.From.Date),
                 ("@to", request.To.Date.AddDays(1)))));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetPlotSalesResponse>.DuplicateRecordError("This record already exists.");
         }

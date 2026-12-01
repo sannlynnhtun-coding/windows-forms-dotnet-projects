@@ -37,7 +37,7 @@ dotnet build WindowsFormsSystem.slnx -c Release
 dotnet run --project PayrollSystem/PayrollSystem/PayrollSystem.csproj -c Release --no-build
 ```
 
-Set the desired application as the startup project in Visual Studio. Outputs are under each project's `bin/Release/net10.0-windows` directory. RealEstateManagementSystem adds a `win-x86` subdirectory and requires the x86 .NET 10 Desktop Runtime because its existing database uses Microsoft Jet OLE DB.
+Set the desired application as the startup project in Visual Studio. Outputs are under each project's `bin/Release/net10.0-windows` directory. RealEstateManagementSystem adds a `win-x64` subdirectory and uses the x64 .NET 10 Desktop Runtime.
 
 To publish an application:
 
@@ -66,7 +66,7 @@ Most applications still use their original database technologies, schemas, and c
 - Inventory uses Dapper with Turso. See [Inventory database setup](InventorySystem/README.md) to import an existing MySQL database.
 - Leave Management uses Dapper with Turso. See [Leave Management database setup](LeaveManagementSystem/README.md) to import an existing MySQL database.
 - Bakery Inventory uses Dapper with Turso. See [Bakery Inventory database setup](BakeryInventorySystem/README.md) to convert an existing Access database.
-- Real estate uses its supplied Access database with the 32-bit Microsoft Jet provider.
+- Real Estate uses Dapper with embedded Turso. See [Real Estate database setup](RealEstateManagementSystem/README.md) to convert its Access registry and company databases.
 - Human Resources uses Dapper with Turso. See [Human Resources database setup](HumanResourceManagementSystem/README.md) to migrate an existing SQL Server database.
 - Cafe Point of Sale uses Dapper with Turso. See [Cafe Point of Sale database setup](CafePointOfSaleSystem/README.md) to migrate SQL Server LocalDB data.
 - Member management uses Dapper and Turso with its existing SQLite file by default. See [Member Management database configuration](MemberManagementSystem/README.md) for hosted Turso setup.

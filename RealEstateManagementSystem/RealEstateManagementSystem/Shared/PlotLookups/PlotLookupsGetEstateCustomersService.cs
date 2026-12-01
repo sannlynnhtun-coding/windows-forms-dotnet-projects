@@ -22,8 +22,7 @@ public sealed class PlotLookupsGetEstateCustomersService(IDatabaseConnections co
 
             return Result<GetEstateCustomersResponse>.Success(new(rows));
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<GetEstateCustomersResponse>.DuplicateRecordError("This record already exists.");
         }

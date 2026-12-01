@@ -31,7 +31,7 @@ public sealed class SuppliersCreateSupplierService(IDatabaseConnections connecti
 
             connection.Open();
 
-            using var command = connection.CreateSqlCommand(
+            var command = connection.Sql(
                 null,
                 "INSERT INTO Account(ACCOUNTID,ACCOUNTNAME,ADDRESS,PHONE,EMAIL,EXTRA,EXTRA1,OPBAL,DC,ACCOUNTGROUPID,ACCOUNTGROUPNAME) VALUES(@ACCOUNTID,@ACCOUNTNAME,@ADDRESS,@PHONE,@EMAIL,@EXTRA,@EXTRA1,@OPBAL,@DC,33,'SUPPLIERS')",
                 ("@ACCOUNTID", valueACCOUNTID),
@@ -44,13 +44,12 @@ public sealed class SuppliersCreateSupplierService(IDatabaseConnections connecti
                 ("@OPBAL", valueOPBAL),
                 ("@DC", request.DC));
 
-            if (command.ExecuteNonQuery() == 0)
+            if (connection.Execute(command) == 0)
                 return Result<CreateSupplierResponse>.NotFoundError("Record not found.");
 
             return Result<CreateSupplierResponse>.Success(new(), "Saved successfully.");
         }
-        catch (System.Data.OleDb.OleDbException ex)
-        when (ex.Errors.Cast<System.Data.OleDb.OleDbError>().Any(error => error.NativeError == 3022))
+        catch (SqliteException ex) when (ex.IsDuplicateRecord())
         {
             return Result<CreateSupplierResponse>.DuplicateRecordError("This record already exists.");
         }
