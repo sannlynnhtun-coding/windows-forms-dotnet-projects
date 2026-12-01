@@ -1,12 +1,11 @@
 using Shared;
 using System;
 using System.Linq;
-using System.Data.Entity;
 using CafePointOfSaleSystem.Shared;
 
 namespace CafePointOfSaleSystem.Features.Catalog.Products;
 
-public sealed class ProductsCreateCategoryService(Func<Database1Entities> createContext)
+public sealed class ProductsCreateCategoryService(IDatabaseConnections connections)
 {
     public Result<CreateCategoryResponse> CreateCategory(CreateCategoryRequest request)
     {
@@ -22,18 +21,19 @@ public sealed class ProductsCreateCategoryService(Func<Database1Entities> create
 
         try
         {
-            using var context = createContext();
-            var category = new tblCategory
-            {
-                CategoryName = request.Name,
-                categoryImage = request.Image
-            };
+            using var connection = connections.CreateConnection();
 
-            context.tblCategory.Add(category);
+            connection.Open();
 
-            context.SaveChanges();
+            var id = connection.ExecuteScalar<int>(
+                """
+                INSERT INTO tblCategory (CategoryName, categoryImage)
+                VALUES (@Name, @Image)
+                RETURNING categoryId
+                """,
+                request);
 
-            return Result<CreateCategoryResponse>.Success(new(category.categoryId), "Category Saved");
+            return Result<CreateCategoryResponse>.Success(new(id), "Category Saved");
         }
         catch (Exception ex)
         {

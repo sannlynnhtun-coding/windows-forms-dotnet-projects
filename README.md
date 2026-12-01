@@ -68,7 +68,7 @@ Most applications still use their original database technologies, schemas, and c
 - Bakery Inventory uses Dapper with Turso. See [Bakery Inventory database setup](BakeryInventorySystem/README.md) to convert an existing Access database.
 - Real estate uses its supplied Access database with the 32-bit Microsoft Jet provider.
 - Human Resources uses Dapper with Turso. See [Human Resources database setup](HumanResourceManagementSystem/README.md) to migrate an existing SQL Server database.
-- Cafe point of sale uses SQL Server LocalDB and the supplied MDF through its preserved Entity Framework model and the Microsoft.Data.SqlClient-based EF6 provider. Its SQL provider is registered at startup, and model metadata is embedded in the assembly. Provider configuration follows [Microsoft's EF6 migration guidance](https://learn.microsoft.com/en-us/ef/ef6/what-is-new/microsoft-ef6-sqlserver). The original EDMX retains its design-time provider; the embedded runtime SSDL uses the modern provider.
+- Cafe Point of Sale uses Dapper with Turso. See [Cafe Point of Sale database setup](CafePointOfSaleSystem/README.md) to migrate SQL Server LocalDB data.
 - Member management uses Dapper and Turso with its existing SQLite file by default. See [Member Management database configuration](MemberManagementSystem/README.md) for hosted Turso setup.
 
 Existing database, image, and report assets that previously lived only under `bin/Debug` have been copied into source directories and configured for deployment. The original build folders remain available.

@@ -1,12 +1,11 @@
 using Shared;
 using System;
-using System.Data.Entity;
 using System.Linq;
 using CafePointOfSaleSystem.Shared;
 
 namespace CafePointOfSaleSystem.Features.Security.SignIn;
 
-public sealed class SignInAuthenticateUserService(Func<CafePointOfSaleSystem.Database1Entities> createContext)
+public sealed class SignInAuthenticateUserService(IDatabaseConnections connections)
 {
     public Result<AuthenticateUserResponse> AuthenticateUser(AuthenticateUserRequest request)
     {
@@ -21,23 +20,18 @@ public sealed class SignInAuthenticateUserService(Func<CafePointOfSaleSystem.Dat
 
         try
         {
-            using var context = createContext();
-            var user = context
-                .tblUsers
-                .AsNoTracking()
-                .Where(user => user.userName == request.Username)
-                .ToList()
-                .FirstOrDefault(
-                    user => string.Equals(
-                    user.userName,
-                    request.Username,
-                    StringComparison.Ordinal)
-                    && string.Equals(user.password, request.Password, StringComparison.Ordinal));
+            using var connection = connections.CreateConnection();
 
-            return user == null ? Result<AuthenticateUserResponse>.InvalidDataError("Wrong Username and/or Password.") : Result<AuthenticateUserResponse>.Success(
-                new(
-                user.userName,
-                string.Empty));
+            connection.Open();
+
+            var username = connection.QueryFirstOrDefault<string>(
+                "SELECT userName FROM tblUsers WHERE userName = @Username AND password = @Password",
+                request);
+
+            if (username is null)
+                return Result<AuthenticateUserResponse>.InvalidDataError("Wrong Username and/or Password.");
+
+            return Result<AuthenticateUserResponse>.Success(new(username, string.Empty));
         }
         catch (Exception ex)
         {

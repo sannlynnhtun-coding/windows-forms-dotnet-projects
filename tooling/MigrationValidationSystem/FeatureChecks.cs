@@ -1341,14 +1341,10 @@ internal static partial class FeatureChecks
 
         #endregion
 
-        #region Prepare context type
+        #region Prepare connection factory
 
-        var contextType = assembly.GetType("CafePointOfSaleSystem.Database1Entities", true);
-        var factoryType = typeof(Func<>).MakeGenericType(contextType);
-        var failure = System.Linq.Expressions.Expression.Throw(
-            System.Linq.Expressions.Expression.New(typeof(InvalidOperationException)),
-            contextType);
-        var factory = System.Linq.Expressions.Expression.Lambda(factoryType, failure).Compile();
+        var contract = assembly.GetType("CafePointOfSaleSystem.Shared.IDatabaseConnections", true);
+        var factory = ConnectionFactoryProxy.Create(contract, () => throw new InvalidOperationException());
         var registration = assembly.CreateWorkflowService("RegisterUser", factory);
 
         #endregion

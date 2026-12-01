@@ -1,11 +1,10 @@
 using System;
 using System.Linq;
-using System.Data.Entity;
 using CafePointOfSaleSystem.Shared;
 
 namespace CafePointOfSaleSystem.Shared.CatalogLookups;
 
-public sealed class CatalogLookupsGetProductsService(Func<Database1Entities> createContext)
+public sealed class CatalogLookupsGetProductsService(IDatabaseConnections connections)
 {
     public Result<GetProductsResponse> GetProducts(GetProductsRequest request)
     {
@@ -13,23 +12,27 @@ public sealed class CatalogLookupsGetProductsService(Func<Database1Entities> cre
 
         try
         {
-            using var context = createContext();
-            IQueryable<tblProduct> query = context.tblProduct.AsNoTracking();
+            using var connection = connections.CreateConnection();
 
-            if (request.CategoryId.HasValue)
-                query = query.Where(product => product.categoryId == request.CategoryId.Value);
+            connection.Open();
 
-            var products = query
-                .OrderBy(product => product.productId)
-                .ToList()
-                .Select(
-                    product => new GetProductsItem(
-                    product.productId,
-                    product.productName,
-                    product.productPrice,
-                    product.categoryId,
-                    product.productImage))
-                .ToList();
+            var products = new System.Collections.Generic.List<GetProductsItem>();
+            using var rows = connection.ExecuteReader(
+                """
+                SELECT productId, productName, productPriceCents, categoryId, productImage
+                FROM tblProduct
+                WHERE @CategoryId IS NULL OR categoryId = @CategoryId
+                ORDER BY productId
+                """,
+                request);
+
+            while (rows.Read())
+                products.Add(new(
+                    rows.GetInt32(0),
+                    rows.IsDBNull(1) ? null : rows.GetString(1),
+                    rows.IsDBNull(2) ? null : rows.GetInt64(2) / 100m,
+                    rows.IsDBNull(3) ? null : rows.GetInt32(3),
+                    rows.IsDBNull(4) ? null : (byte[])rows.GetValue(4)));
 
             return Result<GetProductsResponse>.Success(new(products));
         }

@@ -16,13 +16,7 @@ namespace CafePointOfSaleSystem
         [STAThread]
         static void Main()
         {
-            #region Register factory
-
-            System.Data.Common.DbProviderFactories.RegisterFactory(
-                "Microsoft.Data.SqlClient",
-                Microsoft.Data.SqlClient.SqlClientFactory.Instance);
-
-            AppDomain.CurrentDomain.SetData("DataDirectory", AppContext.BaseDirectory);
+            #region Configure Windows Forms
 
             Application.EnableVisualStyles();
 

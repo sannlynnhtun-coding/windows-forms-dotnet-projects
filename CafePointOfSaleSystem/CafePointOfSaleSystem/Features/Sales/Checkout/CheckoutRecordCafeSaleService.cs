@@ -1,11 +1,10 @@
 using System;
 using System.Linq;
-using System.Data.Entity;
 using CafePointOfSaleSystem.Shared;
 
 namespace CafePointOfSaleSystem.Features.Sales.Checkout;
 
-public sealed class CheckoutRecordCafeSaleService(Func<Database1Entities> createContext)
+public sealed class CheckoutRecordCafeSaleService(IDatabaseConnections connections)
 {
     public Result<RecordCafeSaleResponse> RecordCafeSale(RecordCafeSaleRequest request)
     {
@@ -20,32 +19,42 @@ public sealed class CheckoutRecordCafeSaleService(Func<Database1Entities> create
 
         try
         {
-            using var context = createContext();
-            using var transaction = context.Database.BeginTransaction();
-            var ids = request.Items.Select(item => item.ProductId).Distinct().ToList();
+            using var connection = connections.CreateConnection();
 
-            if (context.tblProduct.Count(product => ids.Contains(product.productId)) != ids.Count)
+            connection.Open();
+
+            using var transaction = connection.BeginTransaction();
+            var ids = request.Items.Select(item => item.ProductId).Distinct().ToArray();
+
+            if (connection.ExecuteScalar<int>(
+                "SELECT COUNT(*) FROM tblProduct WHERE productId IN @Ids",
+                new
+                {
+                    Ids = ids
+                },
+                transaction) != ids.Length)
                 return Result<RecordCafeSaleResponse>.NotFoundError("An ordered product no longer exists.");
 
-            var sale = new tblTransaction
-            {
-                transactionDate = DateTime.Now
-            };
+            var id = connection.ExecuteScalar<int>(
+                "INSERT INTO tblTransaction (transactionDate) VALUES (@Date) RETURNING transactionId",
+                new
+                {
+                    Date = DateTime.Now
+                },
+                transaction);
 
-            foreach (var item in request.Items)
-                sale.tblTransactionItem.Add(
-                    new tblTransactionItem
-                    {
-                        productId = item.ProductId
-                    });
-
-            context.tblTransaction.Add(sale);
-
-            context.SaveChanges();
+            connection.Execute(
+                "INSERT INTO tblTransactionItem (transactionId, productId) VALUES (@TransactionId, @ProductId)",
+                request.Items.Select(item => new
+                {
+                    TransactionId = id,
+                    item.ProductId
+                }),
+                transaction);
 
             transaction.Commit();
 
-            return Result<RecordCafeSaleResponse>.Success(new(sale.transactionId));
+            return Result<RecordCafeSaleResponse>.Success(new(id));
         }
         catch (Exception ex)
         {

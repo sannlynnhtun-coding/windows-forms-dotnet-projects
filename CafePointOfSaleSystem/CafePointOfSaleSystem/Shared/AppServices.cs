@@ -24,7 +24,7 @@ internal static class AppServices
 
         #region Add singleton
 
-        services.AddSingleton<System.Func<Database1Entities>>(_ => () => new Database1Entities());
+        services.AddSingleton<IDatabaseConnections, DatabaseConnections>();
 
         services.AddRegisterUserFeature();
 

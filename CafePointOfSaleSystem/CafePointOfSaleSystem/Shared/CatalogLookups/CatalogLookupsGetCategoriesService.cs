@@ -1,11 +1,10 @@
 using System;
 using System.Linq;
-using System.Data.Entity;
 using CafePointOfSaleSystem.Shared;
 
 namespace CafePointOfSaleSystem.Shared.CatalogLookups;
 
-public sealed class CatalogLookupsGetCategoriesService(Func<Database1Entities> createContext)
+public sealed class CatalogLookupsGetCategoriesService(IDatabaseConnections connections)
 {
     public Result<GetCategoriesResponse> GetCategories(GetCategoriesRequest request)
     {
@@ -13,18 +12,19 @@ public sealed class CatalogLookupsGetCategoriesService(Func<Database1Entities> c
 
         try
         {
-            using var context = createContext();
-            var categories = context
-                .tblCategory
-                .AsNoTracking()
-                .OrderBy(category => category.categoryId)
-                .ToList()
-                .Select(
-                    category => new GetCategoriesItem(
-                    category.categoryId,
-                    category.CategoryName,
-                    category.categoryImage))
-                .ToList();
+            using var connection = connections.CreateConnection();
+
+            connection.Open();
+
+            var categories = new System.Collections.Generic.List<GetCategoriesItem>();
+            using var rows = connection.ExecuteReader(
+                "SELECT categoryId, CategoryName, categoryImage FROM tblCategory ORDER BY categoryId");
+
+            while (rows.Read())
+                categories.Add(new(
+                    rows.GetInt32(0),
+                    rows.IsDBNull(1) ? null : rows.GetString(1),
+                    rows.IsDBNull(2) ? null : (byte[])rows.GetValue(2)));
 
             return Result<GetCategoriesResponse>.Success(new(categories));
         }

@@ -166,56 +166,6 @@ internal static class Program
                 return 0;
             }
 
-            if (args.Length > 1 && args[1] == "--ef-model")
-            {
-                var client = Assembly.Load("Microsoft.Data.SqlClient");
-                var factory = (DbProviderFactory)client
-                    .GetType("Microsoft.Data.SqlClient.SqlClientFactory", true)
-                    .GetField("Instance")
-                    .GetValue(null);
-
-                DbProviderFactories.RegisterFactory("Microsoft.Data.SqlClient", factory);
-
-                AppDomain.CurrentDomain.SetData("DataDirectory", Path.GetDirectoryName(path));
-
-                using var context = (IDisposable)Activator.CreateInstance(
-                    assembly.GetType(
-                    "CafePointOfSaleSystem.Database1Entities",
-                    true));
-                var users = context.GetType().GetProperty("tblUsers").GetValue(context);
-                string sql = users.ToString();
-
-                if (!sql.Contains("SELECT", StringComparison.OrdinalIgnoreCase) || !sql.Contains("tblUsers"))
-                    throw new InvalidOperationException(
-                        "EF6 did not generate the expected SQL from its embedded model.");
-
-                Console.WriteLine("PASS EF6 model and SQL generation with Microsoft.Data.SqlClient");
-
-                return 0;
-            }
-
-            if (args.Length > 1 && args[1] == "--sql-adapters")
-            {
-                foreach (var type in assembly.GetTypes().Where(t => t.Name.EndsWith("TableAdapter")))
-                {
-                    using var adapter = (IDisposable)Activator.CreateInstance(type, true);
-                    var property = type.GetProperty(
-                        "Connection",
-                        BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
-                    using var connection = (DbConnection)property.GetValue(adapter);
-
-                    if (connection.GetType().FullName != "Microsoft.Data.SqlClient.SqlConnection")
-                        throw new InvalidOperationException("A table adapter still uses the legacy SQL provider.");
-
-                    if (connection.ConnectionString.IsNullOrZeroLength())
-                        throw new InvalidOperationException("A table adapter lost its configured connection string.");
-
-                    Console.WriteLine("PASS SQL adapter configuration " + type.FullName);
-                }
-
-                return 0;
-            }
-
             if (args.Length > 1 && args[1] == "--database-config")
             {
                 var type = assembly.GetTypes().FirstOrDefault(t => t.Name == "SQLConfig");

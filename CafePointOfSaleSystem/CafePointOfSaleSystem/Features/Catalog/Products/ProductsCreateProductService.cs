@@ -1,12 +1,11 @@
 using Shared;
 using System;
 using System.Linq;
-using System.Data.Entity;
 using CafePointOfSaleSystem.Shared;
 
 namespace CafePointOfSaleSystem.Features.Catalog.Products;
 
-public sealed class ProductsCreateProductService(Func<Database1Entities> createContext)
+public sealed class ProductsCreateProductService(IDatabaseConnections connections)
 {
     public Result<CreateProductResponse> CreateProduct(CreateProductRequest request)
     {
@@ -24,24 +23,44 @@ public sealed class ProductsCreateProductService(Func<Database1Entities> createC
 
         try
         {
-            using var context = createContext();
+            using var connection = connections.CreateConnection();
 
-            if (!context.tblCategory.Any(category => category.categoryId == request.CategoryId.Value))
+            connection.Open();
+
+            using var transaction = connection.BeginTransaction();
+
+            if (connection.ExecuteScalar<int>(
+                "SELECT COUNT(*) FROM tblCategory WHERE categoryId = @CategoryId",
+                new
+                {
+                    request.CategoryId
+                },
+                transaction) == 0)
                 return Result<CreateProductResponse>.NotFoundError("Category not found.");
 
-            var product = new tblProduct
-            {
-                productName = request.Name,
-                productPrice = price,
-                categoryId = request.CategoryId,
-                productImage = request.Image
-            };
+            var roundedPrice = decimal.Round(price, 2, MidpointRounding.AwayFromZero);
 
-            context.tblProduct.Add(product);
+            if (roundedPrice > 9999999999999999.99m)
+                return Result<CreateProductResponse>.ValidationError("The price exceeds the supported range.");
 
-            context.SaveChanges();
+            var id = connection.ExecuteScalar<int>(
+                """
+                INSERT INTO tblProduct (productName, productPriceCents, categoryId, productImage)
+                VALUES (@Name, @PriceCents, @CategoryId, @Image)
+                RETURNING productId
+                """,
+                new
+                {
+                    request.Name,
+                    PriceCents = decimal.ToInt64(roundedPrice * 100m),
+                    request.CategoryId,
+                    request.Image
+                },
+                transaction);
 
-            return Result<CreateProductResponse>.Success(new(product.productId), "Product Saved");
+            transaction.Commit();
+
+            return Result<CreateProductResponse>.Success(new(id), "Product Saved");
         }
         catch (Exception ex)
         {

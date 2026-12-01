@@ -20,10 +20,8 @@ def modes_for(entry):
     if entry.get('validationProfile') == 'practice':
         return ['resources', 'startup', '--practice-config', '--feature-tests']
     modes = ['resources', 'startup', '--database-config', '--dataset-xml', '--feature-tests']
-    if entry['name'] == 'CafePointOfSaleSystem':
-        modes += ['--ef-model']
     if entry['name'] == 'HumanResourceManagementSystem':
-        modes += ['--sql-adapters', 'MainMenu', 'Emp_RPT', 'Pay_RPT']
+        modes += ['MainMenu', 'Emp_RPT', 'Pay_RPT']
     return modes
 
 

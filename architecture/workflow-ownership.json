@@ -5815,21 +5815,6 @@
           "path": "Features/Catalog/Products/ViewProductsForm.resx",
           "logicalName": "CafePointOfSaleSystem.ViewProductsForm.resources",
           "dependentUpon": "ViewProductsForm.cs"
-        },
-        {
-          "path": "Model1.csdl",
-          "logicalName": null,
-          "dependentUpon": null
-        },
-        {
-          "path": "Model1.ssdl",
-          "logicalName": null,
-          "dependentUpon": null
-        },
-        {
-          "path": "Model1.msl",
-          "logicalName": null,
-          "dependentUpon": null
         }
       ]
     },
