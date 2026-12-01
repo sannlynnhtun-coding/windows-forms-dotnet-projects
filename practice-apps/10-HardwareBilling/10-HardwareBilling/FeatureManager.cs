@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region Hardware billing workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<HardwareBillingForm>();
+        services.AddTransient<PurchaseEntryForm>();
         services.AddTransient<HardwareBillingShowHardwareBillingService>();
         services.AddTransient<HardwareBillingSaleTask>();
         services.AddTransient<HardwareBillingCompleteHardwareSaleService>();

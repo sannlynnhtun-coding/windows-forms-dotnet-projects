@@ -1,22 +1,28 @@
-# MVP Product Requirements Document (PRD): 10 — Hardware Store Billing App
+# Hardware Store Billing App – MVP Product Requirements Document
 
-**Project**: `10-HardwareBilling` | **Milestone**: `M1` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack**: `.NET 10 Windows Forms` + `Turso SQLite (libSQL)` | **Version**: `1.0 MVP`
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Hardware Store Billing App** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+- **Vision**: Billing and inventory for hardware stores dealing with pieces, bags, meters, and kg.
+- **In Scope (MVP)**: Product with unit of measure, whole-unit vs decimal-unit quantity validation, billing, purchase/stock-in.
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
+Counter staff, Owners.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+## 3. Core End-User Workflows & Features
+1. Login & Dashboard.
+2. Bill with whole-unit (`bag`) and decimal (`meter`) quantities.
+3. Stock-in via purchase entry.
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 4. Turso SQLite Database Tables
+`HardwareItem`, `HardwareSale`, `HardwareSaleLine`.
+
+## 5. WinForms UI Screens & Controls (Split Forms)
+- `LoginForm.cs`
+- `DashboardForm.cs`
+- `HardwareBillingForm.cs`
+- `PurchaseEntryForm.cs`
+
+## 6. Acceptance Criteria
+- Fractional quantities rejected for whole-unit items; decimal quantities supported for measured items.
+- `dotnet build` passes with 0 warnings and 0 errors.

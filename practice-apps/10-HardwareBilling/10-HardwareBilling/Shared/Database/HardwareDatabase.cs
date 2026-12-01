@@ -128,4 +128,29 @@ public sealed class HardwareDatabase
         }
         return logs;
     }
+
+    public (bool Success, string Role, string FullName) Authenticate(string username, string password)
+    {
+        if (username.Equals("owner", StringComparison.OrdinalIgnoreCase) && password == "owner123")
+            return (true, "Owner", "Hardware Owner");
+        if (username.Equals("staff", StringComparison.OrdinalIgnoreCase) && password == "iron123")
+            return (true, "Staff", "Counter Staff");
+        return (false, string.Empty, string.Empty);
+    }
+
+    public (long SalesCount, long TotalRevenueMinor, int ItemsCount) GetDailySummary()
+    {
+        using var connection = Open();
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            SELECT
+                (SELECT COUNT(*) FROM HardwareSale),
+                (SELECT COALESCE(SUM(TotalMinor), 0) FROM HardwareSale),
+                (SELECT COUNT(*) FROM HardwareItem);
+            """;
+        using var reader = cmd.ExecuteReader();
+        if (reader.Read())
+            return (reader.GetInt64(0), reader.GetInt64(1), reader.GetInt32(2));
+        return (0, 0, 0);
+    }
 }
