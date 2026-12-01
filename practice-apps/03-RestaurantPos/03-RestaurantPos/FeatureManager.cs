@@ -15,7 +15,11 @@ public static class FeatureManager
 
         #region RestaurantPos workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<RestaurantPosForm>();
+        services.AddTransient<MenuManagementForm>();
+        services.AddTransient<KitchenDisplayForm>();
         services.AddTransient<RestaurantPosShowRestaurantPosService>();
         services.AddTransient<RestaurantPosTask>();
         services.AddTransient<RestaurantPosExecuteRestaurantPosService>();
