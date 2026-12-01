@@ -63,17 +63,31 @@ for project in MANIFEST["projects"]:
     for name, paths in declarations.items():
         if len(paths) > 1:
             violations.append(f"{name}: duplicate model owners: {', '.join(paths)}")
+    central_reg = project.get("registrationMode") == "central"
+    feature_manager_path = parent / project.get("featureManager", "FeatureManager.cs")
+    feature_manager_text = feature_manager_path.read_text(encoding="utf-8-sig") if central_reg and feature_manager_path.exists() else ""
+    if central_reg:
+        if not feature_manager_path.exists() or not re.search(r"\bAddFeatures\s*\(\s*this\s+IServiceCollection\s+services\s*\)", feature_manager_text):
+            violations.append("FeatureManager.cs: missing AddFeatures(this IServiceCollection services)")
+        if not re.search(r"\bAddFeatures\s*\(\s*\)", composition):
+            violations.append("Composition root: missing AddFeatures() call")
     for action in project["actions"]:
         name, owner = action["action"], parent / action["directory"]
-        registration = owner / (name + "Registration.cs")
-        if not registration.exists() or not re.search(r"\b" + action["registration"] + r"\s*\(", registration.read_text()):
-            violations.append(f"{name}: missing explicit registration")
-        if not re.search(r"\b" + action["registration"] + r"\s*\(\s*\)", composition):
-            violations.append(f"{name}: missing composition-root registration")
+        if central_reg:
+            if action["serviceType"] and action["serviceType"].split(".")[-1] not in feature_manager_text:
+                violations.append(f"{name}: missing central FeatureManager registration")
+        else:
+            registration = owner / (name + "Registration.cs")
+            if not registration.exists() or not re.search(r"\b" + action["registration"] + r"\s*\(", registration.read_text()):
+                violations.append(f"{name}: missing explicit registration")
+            if not re.search(r"\b" + action["registration"] + r"\s*\(\s*\)", composition):
+                violations.append(f"{name}: missing composition-root registration")
         if not action["serviceType"]:
             continue
         expected = action["workflow"] + name + "Service"
-        service, models = owner / (expected + ".cs"), owner / (action["workflow"] + "Models.cs")
+        use_action_folder = action.get("actionFolder", project.get("layout") == "action-folder")
+        action_dir = owner / name if use_action_folder else owner
+        service, models = action_dir / (expected + ".cs"), owner / (action["workflow"] + "Models.cs")
         if not service.exists():
             violations.append(f"{name}: missing {expected}.cs in its owner")
             continue
@@ -104,7 +118,10 @@ for project in MANIFEST["projects"]:
         if not file.exists() or not re.search(r"\b(?:class|record)\s+" + policy["type"] + r"\b", file.read_text()):
             violations.append(f"{policy['type']}: missing workflow-owned policy")
     for registration in project.get("screenRegistrations", []):
-        if not (parent / registration["file"]).exists() or registration["method"] + "()" not in composition:
+        if central_reg:
+            if registration["form"] not in feature_manager_text:
+                violations.append(f"{registration['form']}: missing central screen registration")
+        elif not (parent / registration["file"]).exists() or registration["method"] + "()" not in composition:
             violations.append(f"{registration['form']}: missing workflow screen registration")
         elif composition.index(registration["method"] + "()") > composition.index("Add" + registration["beforeAction"] + "Feature()"):
             violations.append(f"{registration['form']}: registration order changed")
