@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region BookstoreSales workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<BookstoreSalesForm>();
+        services.AddTransient<BookCatalogForm>();
         services.AddTransient<BookstoreSalesShowBookstoreSalesService>();
         services.AddTransient<BookstoreSalesTask>();
         services.AddTransient<BookstoreSalesExecuteBookstoreSalesService>();
