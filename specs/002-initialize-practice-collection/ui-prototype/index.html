@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Windows Forms Practice MVP — Real-World UI Prototype</title>
+  <title>Windows Forms Practice MVP — Full End-User UI Prototype</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
@@ -12,7 +12,7 @@
   <header class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between shadow">
     <div>
       <h1 id="app-title" class="text-lg font-semibold tracking-tight">01 — Supermarket Billing &amp; POS System</h1>
-      <p class="text-xs text-slate-400">Turso Local Store • Action-Folder MVP</p>
+      <p class="text-xs text-slate-400">End-User Ready MVP • Turso Local Store • Action-Folder Architecture</p>
     </div>
     <span class="px-3 py-1 text-xs font-medium rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
       Connected: Turso SQLite
@@ -20,52 +20,95 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-    <!-- Left: Records Table -->
-    <section class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
-        <h2 class="font-semibold text-slate-800">Records &amp; Inventory</h2>
-        <input id="search-box" type="text" placeholder="Filter records..."
-               class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+  <main class="flex-1 max-w-7xl w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Left: Records Table + Activity Log -->
+    <section class="lg:col-span-2 flex flex-col gap-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+          <h2 class="font-semibold text-slate-800">Records &amp; Inventory</h2>
+          <input id="search-box" type="text" placeholder="Filter records..."
+                 class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-xs border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3">ID</th>
+                <th class="px-5 py-3">Name</th>
+                <th class="px-5 py-3 text-right">Value (Minor)</th>
+                <th class="px-5 py-3 text-right">Available</th>
+              </tr>
+            </thead>
+            <tbody id="records-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
       </div>
-      <div class="overflow-x-auto flex-1">
-        <table class="w-full text-sm text-left">
-          <thead class="bg-slate-50 text-slate-500 uppercase text-xs border-b border-slate-200">
-            <tr>
-              <th class="px-5 py-3">ID</th>
-              <th class="px-5 py-3">Name</th>
-              <th class="px-5 py-3 text-right">Value (Minor)</th>
-              <th class="px-5 py-3 text-right">Available</th>
-            </tr>
-          </thead>
-          <tbody id="records-body" class="divide-y divide-slate-100"></tbody>
-        </table>
+
+      <!-- Activity Log -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 flex flex-col overflow-hidden">
+        <div class="px-5 py-3 border-b border-slate-200 bg-slate-50">
+          <h3 class="text-sm font-semibold text-slate-700">Committed Activity Log</h3>
+        </div>
+        <div class="overflow-x-auto max-h-48">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50 text-slate-500 uppercase border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-2">Log ID</th>
+                <th class="px-4 py-2">Record</th>
+                <th class="px-4 py-2 text-right">Units</th>
+                <th class="px-4 py-2 text-right">Total</th>
+                <th class="px-4 py-2">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="log-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <!-- Right: Action & Receipt Panel -->
-    <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between gap-5">
-      <div class="space-y-4">
-        <h2 class="font-semibold text-slate-800 border-b border-slate-200 pb-3">Execute Action</h2>
-        <div>
-          <label class="block text-xs font-medium text-slate-500 mb-1">Selected Record</label>
-          <div id="selected-label" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-medium text-slate-700">
-            None
-          </div>
-        </div>
-        <div>
-          <label for="qty-input" class="block text-xs font-medium text-slate-500 mb-1">Quantity / Units</label>
-          <input id="qty-input" type="number" min="1" value="1"
+    <!-- Right: Add Record + Execute Action -->
+    <section class="flex flex-col gap-6">
+      <!-- Add New Record -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-3">
+        <h2 class="font-semibold text-slate-800 border-b border-slate-200 pb-2">Add New Record</h2>
+        <input id="new-name" type="text" placeholder="Record name..."
+               class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="new-value" type="number" min="1" value="150" placeholder="Value"
+                 class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="new-units" type="number" min="1" value="10" placeholder="Units"
                  class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
-        <button id="run-btn"
-                class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg transition">
-          Run Action
+        <button id="add-btn"
+                class="w-full py-2 px-4 bg-slate-800 hover:bg-slate-900 text-white font-medium text-sm rounded-lg transition">
+          Add Record
         </button>
       </div>
 
-      <div id="status-card" class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
-        Select a record and click Run Action to commit atomically.
+      <!-- Execute Action -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between gap-4 flex-1">
+        <div class="space-y-3">
+          <h2 class="font-semibold text-slate-800 border-b border-slate-200 pb-2">Execute Action</h2>
+          <div>
+            <label class="block text-xs font-medium text-slate-500 mb-1">Selected Record</label>
+            <div id="selected-label" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm font-medium text-slate-700">
+              None
+            </div>
+          </div>
+          <div>
+            <label for="qty-input" class="block text-xs font-medium text-slate-500 mb-1">Quantity / Units</label>
+            <input id="qty-input" type="number" min="1" value="1"
+                   class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <button id="run-btn"
+                  class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg transition">
+            Run Action
+          </button>
+        </div>
+
+        <div id="status-card" class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600">
+          Select a record and click Run Action to commit atomically.
+        </div>
       </div>
     </section>
   </main>
@@ -76,7 +119,15 @@
         { id: "rec-01", name: "Sample Item A", value: 250, units: 20 },
         { id: "rec-02", name: "Sample Item B", value: 400, units: 15 }
       ];
+      const logs = [];
       let selectedId = records[0].id;
+
+      function setStatus(msg, isError) {
+        $("#status-card")
+          .removeClass("bg-slate-50 bg-emerald-50 bg-rose-50 text-slate-600 text-emerald-800 text-rose-800 border-slate-200 border-emerald-200 border-rose-200")
+          .addClass(isError ? "bg-rose-50 text-rose-800 border-rose-200" : "bg-emerald-50 text-emerald-800 border-emerald-200")
+          .text(msg);
+      }
 
       function renderTable(filter = "") {
         const $body = $("#records-body").empty();
@@ -97,6 +148,21 @@
         $("#selected-label").text(sel ? `${sel.id} — ${sel.name}` : "None");
       }
 
+      function renderLogs() {
+        const $logBody = $("#log-body").empty();
+        logs.slice(0, 10).forEach(l => {
+          $logBody.append(`
+            <tr>
+              <td class="px-4 py-2 font-mono text-slate-500">${l.id}</td>
+              <td class="px-4 py-2">${l.recordId}</td>
+              <td class="px-4 py-2 text-right">${l.units}</td>
+              <td class="px-4 py-2 text-right font-semibold">${l.total}</td>
+              <td class="px-4 py-2 text-slate-500">${l.ts}</td>
+            </tr>
+          `);
+        });
+      }
+
       $("#records-body").on("click", "tr", function () {
         selectedId = $(this).data("id");
         renderTable($("#search-box").val());
@@ -106,26 +172,40 @@
         renderTable($(this).val());
       });
 
+      $("#add-btn").on("click", function () {
+        const name = $("#new-name").val().trim();
+        const value = parseInt($("#new-value").val(), 10);
+        const units = parseInt($("#new-units").val(), 10);
+        if (!name || isNaN(value) || value <= 0 || isNaN(units) || units <= 0) {
+          setStatus("Enter a valid name, positive value, and positive units.", true);
+          return;
+        }
+        const id = "rec-" + String(records.length + 1).padStart(2, "0");
+        records.push({ id, name, value, units });
+        selectedId = id;
+        $("#new-name").val("");
+        setStatus(`Added ${id} (${name}).`, false);
+        renderTable($("#search-box").val());
+      });
+
       $("#run-btn").on("click", function () {
         const qty = parseInt($("#qty-input").val(), 10);
         const rec = records.find(r => r.id === selectedId);
         if (!rec || isNaN(qty) || qty <= 0 || qty > rec.units) {
-          $("#status-card")
-            .removeClass("bg-slate-50 bg-emerald-50 text-slate-600 text-emerald-800")
-            .addClass("bg-rose-50 text-rose-800 border-rose-200")
-            .text("Invalid quantity or insufficient units.");
+          setStatus("Invalid quantity or insufficient units.", true);
           return;
         }
         rec.units -= qty;
         const total = rec.value * qty;
-        $("#status-card")
-          .removeClass("bg-slate-50 bg-rose-50 text-slate-600 text-rose-800")
-          .addClass("bg-emerald-50 text-emerald-800 border-emerald-200")
-          .text(`Committed! ${qty} x ${rec.value} = ${total} minor units.`);
+        const logId = "log-" + Math.random().toString(16).slice(2, 8);
+        logs.unshift({ id: logId, recordId: rec.id, units: qty, total, ts: new Date().toLocaleTimeString() });
+        setStatus(`Committed ${logId}! ${qty} x ${rec.value} = ${total} minor units.`, false);
         renderTable($("#search-box").val());
+        renderLogs();
       });
 
       renderTable();
+      renderLogs();
     });
   </script>
 </body>

@@ -80,4 +80,33 @@ public sealed class InpatientWardBedDatabase
 
         #endregion
     }
+
+    public void AddRecord(string name, long valueMinor, int units)
+    {
+        using var connection = Open();
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = """
+            INSERT INTO PracticeRecord (RecordId, Name, ValueMinor, Units)
+                VALUES ($id, $name, $val, $qty);
+            """;
+        var pId = cmd.CreateParameter(); pId.ParameterName = "$id"; pId.Value = "rec-" + Guid.NewGuid().ToString("N")[..6]; cmd.Parameters.Add(pId);
+        var pName = cmd.CreateParameter(); pName.ParameterName = "$name"; pName.Value = name; cmd.Parameters.Add(pName);
+        var pVal = cmd.CreateParameter(); pVal.ParameterName = "$val"; pVal.Value = valueMinor; cmd.Parameters.Add(pVal);
+        var pQty = cmd.CreateParameter(); pQty.ParameterName = "$qty"; pQty.Value = units; cmd.Parameters.Add(pQty);
+        cmd.ExecuteNonQuery();
+    }
+
+    public IReadOnlyList<(string LogId, string RecordId, int Units, long TotalMinor, string CreatedAtUtc)> GetRecentLogs()
+    {
+        using var connection = Open();
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = "SELECT LogId, RecordId, Units, TotalMinor, CreatedAtUtc FROM PracticeActionLog ORDER BY CreatedAtUtc DESC LIMIT 10;";
+        var logs = new List<(string, string, int, long, string)>();
+        using var reader = cmd.ExecuteReader();
+        while (reader.Read())
+        {
+            logs.Add((reader.GetString(0), reader.GetString(1), reader.GetInt32(2), reader.GetInt64(3), reader.GetString(4)));
+        }
+        return logs;
+    }
 }
