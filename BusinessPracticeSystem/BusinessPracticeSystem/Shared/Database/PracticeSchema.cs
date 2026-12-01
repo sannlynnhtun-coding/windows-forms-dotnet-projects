@@ -62,6 +62,7 @@ public sealed class PracticeSchema(PracticeDatabase database)
             connection.Open();
 
             connection.Apply(null, "PRAGMA foreign_keys=ON");
+
             connection.Apply(null, "PRAGMA journal_mode=WAL");
 
             using var transaction = connection.BeginTransaction();
@@ -175,7 +176,6 @@ public sealed class PracticeSchema(PracticeDatabase database)
                 throw new IOException("Schema resource not found.");
 
             using var reader = new StreamReader(stream);
-
             var statements = reader.ReadToEnd().Split(
                 "-- statement",
                 StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);

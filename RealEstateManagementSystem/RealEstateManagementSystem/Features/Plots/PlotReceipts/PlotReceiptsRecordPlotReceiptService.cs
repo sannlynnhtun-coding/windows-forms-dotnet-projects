@@ -56,7 +56,8 @@ public sealed class PlotReceiptsRecordPlotReceiptService(IDatabaseConnections co
             int installmentPaid, totalPaid;
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT SUM(AMOUNT) FROM Receipt WHERE PLOTSELLID=@plot AND INSTALLMENTNO=@number AND RECEIPTID<>@id",
                 ("@plot", request.PlotId),
@@ -67,7 +68,8 @@ public sealed class PlotReceiptsRecordPlotReceiptService(IDatabaseConnections co
             }
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT SUM(AMOUNT) FROM Receipt WHERE PLOTSELLID=@plot AND RECEIPTID<>@id",
                 ("@plot", request.PlotId),
@@ -83,7 +85,8 @@ public sealed class PlotReceiptsRecordPlotReceiptService(IDatabaseConnections co
                 return Result<RecordPlotReceiptResponse>.ValidationError(
                     "Payment exceeds the installment or plot balance.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO Receipt(RECEIPTID,RECEIPTDATE,CUSTOMERID,CUSTOMERNAME,PAYMENTMODE,CHEQUEDATE,CHEQUENO,INSTALLMENTNO,INSTALLMENTDATE,AMOUNT,EXTRADETAIL,PLOTSELLID) VALUES(@RECEIPTID,@RECEIPTDATE,@CUSTOMERID,@CUSTOMERNAME,@PAYMENTMODE,@CHEQUEDATE,@CHEQUENO,@INSTALLMENTNO,@INSTALLMENTDATE,@AMOUNT,@EXTRADETAIL,@PLOTSELLID)",
                 ("@RECEIPTID", id),

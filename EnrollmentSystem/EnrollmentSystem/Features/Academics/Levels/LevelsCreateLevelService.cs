@@ -27,7 +27,8 @@ public sealed class LevelsCreateLevelService(IDatabaseConnections connections)
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM level WHERE LEVEL=@name",
                 ("@name", request.Name))) > 0)

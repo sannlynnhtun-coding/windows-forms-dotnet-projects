@@ -20,7 +20,8 @@ internal static class PlotAccounting
             row["AGREEMENTAMOUNT"]), balance = total;
         DateTime date = Convert.ToDateTime(row["PLOTSELLDATE"]);
 
-        connection.Execute(connection.Sql(
+        connection.Execute(
+            connection.Sql(
             transaction,
             "DELETE FROM Ledger WHERE PLOTSELLID=@id",
             ("@id", plot)));
@@ -74,7 +75,8 @@ internal static class PlotAccounting
                 0,
                 Convert.ToInt32(receipt["AMOUNT"]));
 
-        connection.Execute(connection.Sql(
+        connection.Execute(
+            connection.Sql(
             transaction,
             "UPDATE PlotSell SET TOTALPAIDAMOUNT=@paid,BALANCEAMOUNT=@balance WHERE PLOTSELLID=@plot",
             ("@paid", checked(total - balance)),

@@ -28,7 +28,8 @@ public sealed class StockReceiptsCancelStockReceiptService(IDatabaseConnections 
             using var transaction = connection.BeginTransaction();
             var rows = new System.Collections.Generic.List<(string Code, int Quantity)>();
 
-            using (var reader = connection.ExecuteReader(connection.Sql(
+            using (var reader = connection.ExecuteReader(
+                connection.Sql(
                 transaction,
                 "SELECT PROCODE,SUM(RECEIVEDQTY) FROM tblStockIn WHERE TRANSNUM=@id GROUP BY PROCODE",
                 ("@id", request.TransactionId))))
@@ -51,7 +52,8 @@ public sealed class StockReceiptsCancelStockReceiptService(IDatabaseConnections 
                         "Stock cannot be reversed for this transaction.");
             }
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblStockIn WHERE TRANSNUM=@id",
                 ("@id", request.TransactionId))) == 0)

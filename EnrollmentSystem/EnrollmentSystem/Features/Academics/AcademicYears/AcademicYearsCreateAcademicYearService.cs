@@ -27,7 +27,8 @@ public sealed class AcademicYearsCreateAcademicYearService(IDatabaseConnections 
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM ay WHERE ACADYR=@name",
                 ("@name", request.Name))) > 0)

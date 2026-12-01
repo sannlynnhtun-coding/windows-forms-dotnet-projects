@@ -20,6 +20,7 @@ public sealed class SignInAuthenticateUserService(IDatabaseConnections connectio
         try
         {
             using var connection = connections.CreateConnection();
+
             connection.Open();
 
             using var reader = connection.ExecuteReader(

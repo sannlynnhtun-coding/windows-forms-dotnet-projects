@@ -1,4 +1,4 @@
-"""Build all 13 applications sequentially and return a failing exit code on failure."""
+"""Build all registered applications sequentially and return a failing exit code on failure."""
 from pathlib import Path
 import argparse
 import json

@@ -52,7 +52,8 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
                 return Result<CreateEmployeeResponse>.DuplicateRecordError(
                     "Employee number changed. Refresh and retry.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO employee (EMPID,emp_fname,emp_lname,emp_mname,address,contact,status,birth_date,birth_place,emp_sex,emerg_contct,REMAININGLEAVE,DEFAULTLEAVE,ONLEAVE) VALUES (@id,@first,@last,@middle,@address,@contact,@status,@birth,@place,@gender,@emergency,30,30,0)",
                 ("@id", request.Id),
@@ -67,7 +68,8 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
                 ("@gender", request.Gender),
                 ("@emergency", request.EmergencyContact)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO employee_workinfo (EMPID,d_rate,p_method,position,d_hired,DEPARTMENT,w_type) VALUES (@id,@rate,@method,@position,@hired,@department,@worktype)",
                 ("@id", request.Id),
@@ -78,7 +80,8 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
                 ("@department", request.Department),
                 ("@worktype", request.WorkType)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblleaveinfo (EMPID,LEAVEDAYS,REASONS) VALUES (@id,15,'SICK'),(@id,15,'Vacation')",
                 ("@id", request.Id)));

@@ -27,17 +27,20 @@ public sealed class ProductsDeleteProductService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction();
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblStockIn WHERE PROCODE=@code",
                 ("@code", request.Code)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblStockOut WHERE PROCODE=@code",
                 ("@code", request.Code)));
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblProductInfo WHERE PROCODE=@code",
                 ("@code", request.Code))) == 0)

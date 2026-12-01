@@ -41,19 +41,22 @@ public sealed class CategoriesUpdateCategoryService(IDatabaseConnections connect
                 oldName = Convert.ToString(value);
             }
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblsettings SET DESCRIPTION=@name WHERE ID=@id",
                 ("@name", request.Name),
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblautonumber SET DESCRIPTION=@name WHERE DESCRIPTION=@old",
                 ("@name", request.Name),
                 ("@old", oldName)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblitems SET TYPE=@name WHERE TYPE=@old",
                 ("@name", request.Name),

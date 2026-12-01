@@ -30,7 +30,8 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
             int account;
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT ACCOUNTID FROM Account WHERE ACCOUNTNAME=@name",
                 ("@name", request.AccountName)));
@@ -80,7 +81,8 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
                 return Result<CreatePurchaseInvoiceResponse>.ValidationError(
                     "This database requires ledger totals to be whole amounts within its integer range.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO PurchaseMaster(PURCHASEMASTERID,PURCHASEDATE,PURCHASETYPE,CREDITDATE,ACCOUNTID,ACCOUNTNAME,GRANDTOTAL,TOTAL,TAX,DISCOUNT,LRNO,TRANSPORTCOMPANY,VENDORINVOICEDATE,VENDORINVOICENO) VALUES(@0,@1,@2,@3,@4,@5,@6,@7,@8,@9,@10,@11,@12,@13)",
                 ("@0", id),
@@ -109,7 +111,8 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
                 var amount = line.Amount;
                 var item = line.Item;
 
-                connection.Execute(connection.Sql(
+                connection.Execute(
+                    connection.Sql(
                     transaction,
                     "INSERT INTO PurchaseDetail(PURCHASEDETAILID,PURCHASEMASTERID,ITEMID,ITEMNAME,SERIALNO,MODELNO,QTY,RATE,BASICAMOUNT,NETAMOUNT,UNITID,UNITNAME,TAXID,TAXNAME,TAXAMOUNT,DISCOUNT,AMOUNT,SLNO,DISCOUNTPER) VALUES(@0,@1,@2,@3,@4,@5,@6,@7,@8,@9,@10,@11,@12,@13,@14,@15,@16,@17,@18)",
                     ("@0", rowId),
@@ -132,7 +135,8 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
                     ("@17", ++serial),
                     ("@18", amount.DiscountPercent)));
 
-                connection.Execute(connection.Sql(
+                connection.Execute(
+                    connection.Sql(
                     transaction,
                     "INSERT INTO INVENTORY(INVENTORYID,INVENTORYDATE,VOUCHERTYPE,VOUCHERNO,ITEMID,ITEMNAME,INQTY,OUTQTY) VALUES(@inventory,@date,@kind,@id,@item,@name,@in,@out)",
                     ("@inventory", inventoryId),
@@ -147,7 +151,8 @@ public sealed class PurchaseInvoicesCreatePurchaseInvoiceService(IDatabaseConnec
 
             int posting = connection.NextRecordNumber(transaction, "LedgerPosting", "LEDGERPOSTINGID");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO LedgerPosting(LEDGERPOSTINGID,LDATE,ACCOUNTID,ACCOUNTNAME,VOUCHERTYPE,VOCHERNO,DEBIT,CREDIT) VALUES(@posting,@date,@account,@name,@kind,@id,@debit,@credit)",
                 ("@posting", posting),

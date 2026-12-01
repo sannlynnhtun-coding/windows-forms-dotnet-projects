@@ -27,42 +27,50 @@ public sealed class StudentRecordsDeleteStudentService(IDatabaseConnections conn
 
             using var transaction = connection.BeginTransaction();
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM grades WHERE IDNO=@id",
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM studentsubjects WHERE IDNO=@id",
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblrequirements WHERE IDNO=@id",
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblstuddetails WHERE IDNO=@id",
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblstudsiblings WHERE IDNO=@id",
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblstudupdatelevel WHERE IDNO=@id",
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM schoolyr WHERE IDNO=@id",
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblstudent WHERE IDNO=@id",
                 ("@id", request.Id)));

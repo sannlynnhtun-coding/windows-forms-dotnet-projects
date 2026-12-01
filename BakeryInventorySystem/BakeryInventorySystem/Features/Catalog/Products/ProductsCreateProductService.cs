@@ -32,7 +32,8 @@ public sealed class ProductsCreateProductService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction();
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblAutoNumber SET INCNUM=INCNUM+1 WHERE ID=2")) == 0)
                 return Result<CreateProductResponse>.NotFoundError("Product sequence missing.");

@@ -15,9 +15,10 @@ internal static class BookCopies
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure count
 
-        count = connection.ExecuteScalar<int>(connection.Sql(
+        count = connection.ExecuteScalar<int>(
+            connection.Sql(
             transaction,
             "SELECT COUNT(*) FROM tblbooks WHERE BookTitle=@title",
             ("@title", title)));
@@ -49,7 +50,8 @@ internal static class BookCopies
 
         #region Apply operation changes
 
-        using (var reader = connection.ExecuteReader(connection.Sql(
+        using (var reader = connection.ExecuteReader(
+            connection.Sql(
             transaction,
             "SELECT BookDesc,Author,PublishDate,BookPublisher FROM tblbooks WHERE BookTitle=@title ORDER BY BookID LIMIT 1",
             ("@title", title))))
@@ -73,9 +75,10 @@ internal static class BookCopies
 
         #endregion
 
-        #region Apply operation changes
+        #region Configure exists
 
-        exists = connection.ExecuteScalar<int>(connection.Sql(
+        exists = connection.ExecuteScalar<int>(
+            connection.Sql(
             transaction,
             "SELECT COUNT(*) FROM tblbooknumber WHERE BOOKTITLE=@title",
             ("@title", title)));

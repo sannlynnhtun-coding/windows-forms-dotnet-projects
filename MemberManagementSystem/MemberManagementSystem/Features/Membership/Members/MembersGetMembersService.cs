@@ -22,13 +22,13 @@ public sealed class MembersGetMembersService(MemberDatabase database)
                 FROM member
                 ORDER BY ID
                 """;
-
             using var reader = connection.ExecuteReader(sql);
             var members = new List<GetMembersItem>();
 
             while (reader.Read())
             {
-                members.Add(new(
+                members.Add(
+                    new(
                     reader.GetInt64(0),
                     reader.GetString(1),
                     reader.GetString(2),

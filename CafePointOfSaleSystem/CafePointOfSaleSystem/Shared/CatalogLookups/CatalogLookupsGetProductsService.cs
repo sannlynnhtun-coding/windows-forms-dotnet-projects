@@ -27,7 +27,8 @@ public sealed class CatalogLookupsGetProductsService(IDatabaseConnections connec
                 request);
 
             while (rows.Read())
-                products.Add(new(
+                products.Add(
+                    new(
                     rows.GetInt32(0),
                     rows.IsDBNull(1) ? null : rows.GetString(1),
                     rows.IsDBNull(2) ? null : rows.GetInt64(2) / 100m,

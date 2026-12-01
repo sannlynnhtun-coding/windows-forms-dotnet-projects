@@ -58,7 +58,8 @@ public sealed class PlotSalesCreatePlotSaleService(IDatabaseConnections connecti
             int customer;
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT CUSTOMERID FROM Customer WHERE CUSTOMERNAME=@name",
                 ("@name", request.CustomerName)));
@@ -71,7 +72,8 @@ public sealed class PlotSalesCreatePlotSaleService(IDatabaseConnections connecti
 
             int id = connection.NextRecordNumber(transaction, "PlotSell", "PLOTSELLID");
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO PlotSell(PLOTSELLID,CUSTOMERID,CUSTOMERNAME,PLOTNO,SURVEYNO,PLOTSIZE,RATE,TOTALAMOUNT,BOOKINGAMOUNT,AGREEMENTAMOUNT,TOTALPAIDAMOUNT,BALANCEAMOUNT,EXTRADETAIL,PLOTSELLDATE) VALUES(@PLOTSELLID,@CUSTOMERID,@CUSTOMERNAME,@PLOTNO,@SURVEYNO,@PLOTSIZE,@RATE,@TOTALAMOUNT,@BOOKINGAMOUNT,@AGREEMENTAMOUNT,@TOTALPAIDAMOUNT,@BALANCEAMOUNT,@EXTRADETAIL,@PLOTSELLDATE)",
                 ("@PLOTSELLID", id),

@@ -40,19 +40,22 @@ public sealed class BorrowingBorrowBookService(IDatabaseConnections connections,
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblborrower WHERE BorrowerId=@id AND Stats='Active'",
                 ("@id", request.BorrowerId))) == 0)
                 return Result<BorrowBookResponse>.NotFoundError("Active borrower not found.");
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblbooks SET Status='Not Available' WHERE AccessionNo=@id AND Status='Available'",
                 ("@id", request.AccessionNo))) != 1)
                 return Result<BorrowBookResponse>.InvalidDataError("This book is not available.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblborrow (AccessionNo,NoCopies,DateBorrowed,Purpose,Status,DueDate,BorrowerId,Due,Remarks) VALUES (@book,1,datetime('now','localtime'),@purpose,'Borrowed',@due,@borrower,0,'')",
                 ("@book", request.AccessionNo),

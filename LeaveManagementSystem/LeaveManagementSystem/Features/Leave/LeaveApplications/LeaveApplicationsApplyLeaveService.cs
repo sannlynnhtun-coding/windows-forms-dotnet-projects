@@ -48,7 +48,8 @@ public sealed class LeaveApplicationsApplyLeaveService(IDatabaseConnections conn
             decimal balance;
             string worktype;
 
-            using (var reader = connection.ExecuteReader(connection.Sql(
+            using (var reader = connection.ExecuteReader(
+                connection.Sql(
                 transaction,
                 "SELECT e.REMAININGLEAVE,w.w_type FROM employee e JOIN employee_workinfo w ON e.EMPID=w.EMPID WHERE e.EMPID=@id",
                 ("@id", request.EmployeeId))))
@@ -76,7 +77,8 @@ public sealed class LeaveApplicationsApplyLeaveService(IDatabaseConnections conn
             if (next != request.ApplicationCode)
                 return Result<ApplyLeaveResponse>.DuplicateRecordError("Application number changed. Refresh and retry.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO `leave` (EMPID,LEAVECODE,LEAVEFORMAT,LEAVEAPPLIED,DATEFROM,DATETO,LEAVEDATE,LEAVEENDDATE,NODAYS,REASON,DAYOFFSCHEDULE,REMARKS,APPLIED,STATUS) VALUES (@id,@code,@format,@type,@from,@to,@start,@end,@days,@reason,@dayoff,'Approved',1,'Approved')",
                 ("@id", request.EmployeeId),
@@ -91,7 +93,8 @@ public sealed class LeaveApplicationsApplyLeaveService(IDatabaseConnections conn
                 ("@reason", request.Reason),
                 ("@dayoff", request.DayOff.Date)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE employee SET ONLEAVE=1,REMAININGLEAVE=REMAININGLEAVE-@days WHERE EMPID=@id",
                 ("@days", days.Data),

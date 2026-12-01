@@ -61,7 +61,8 @@ public sealed class BillingCalculateBillService(BillingPriceCatalog catalog)
             return Result<CalculateBillResponse>.ValidationError("The total exceeds the supported range.");
         }
 
-        catch (Exception ex) when (ex is SqliteException or System.IO.IOException or UnauthorizedAccessException or InvalidOperationException)
+        catch (Exception ex)
+        when (ex is SqliteException or System.IO.IOException or UnauthorizedAccessException or InvalidOperationException)
         {
             return Result<CalculateBillResponse>.SystemError("The billing price catalog is unavailable.");
         }

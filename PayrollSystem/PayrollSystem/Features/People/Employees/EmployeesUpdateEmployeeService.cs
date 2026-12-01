@@ -37,13 +37,15 @@ public sealed class EmployeesUpdateEmployeeService(IDatabaseConnections connecti
 
             using var transaction = connection.BeginTransaction();
 
-            if (connection.ExecuteScalar<long>(connection.Sql(
+            if (connection.ExecuteScalar<long>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM employee WHERE emp_code=@code",
                 ("@code", request.Code))) == 0)
                 return Result<UpdateEmployeeResponse>.NotFoundError("Employee not found.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE employee SET emp_fname=@firstname,emp_lname=@lastname,emp_mname=@middle,address=@address,contact=@contact,status=@status,birth_date=@birth,birth_place=@place,emp_sex=@gender,emp_age=@age,emerg_contct=@emergency WHERE emp_code=@code",
                 ("@code", request.Code),
@@ -59,7 +61,8 @@ public sealed class EmployeesUpdateEmployeeService(IDatabaseConnections connecti
                 ("@age", request.Age),
                 ("@emergency", request.EmergencyContact)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE employee_workinfo SET d_rate=@rate,p_method=@method,position=@position,w_status=@status,d_hired=@hired WHERE emp_code=@code",
                 ("@code", request.Code),

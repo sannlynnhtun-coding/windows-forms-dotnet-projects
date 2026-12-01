@@ -48,9 +48,11 @@ internal static partial class FeatureChecks
                 var schema = Path.Combine(Path.GetDirectoryName(assembly.Location), "schema.sql");
 
                 command.CommandText = File.ReadAllText(schema);
+
                 command.ExecuteNonQuery();
 
                 command.CommandText = "INSERT INTO tblAutonumber(ID,STARTNUM,INCNUM) VALUES (1,'100','1'),(2,'200','1')";
+
                 command.ExecuteNonQuery();
             }
 
@@ -92,17 +94,32 @@ internal static partial class FeatureChecks
                 ("Price", "11.5"));
 
             var receipt = Action("ReceiveStock", ("Code", code), ("Quantity", "3"), ("Date", DateTime.Today));
-            var issue = Action("IssueStock", ("Code", code), ("Quantity", "2"), ("Unit", "Piece"), ("Date", DateTime.Today));
-            var receiptReport = Action("GetStockReceiptReport", ("Period", "Today"), ("Category", "Bread"), ("Search", ""));
+            var issue = Action(
+                "IssueStock",
+                ("Code", code),
+                ("Quantity", "2"),
+                ("Unit", "Piece"),
+                ("Date", DateTime.Today));
+            var receiptReport = Action(
+                "GetStockReceiptReport",
+                ("Period", "Today"),
+                ("Category", "Bread"),
+                ("Search", ""));
             var receiptRows = ((DataTable)receiptReport.ReadProperty("Table")).Rows.Cast<DataRow>();
             var receiptRow = receiptRows.Single(row => Convert.ToString(row["ProductCode"]) == code);
 
             Require(Convert.ToDecimal(receiptRow["TotalPrice"]) == 34m, "Bakery report preserves midpoint rounding");
 
-            var issueReport = Action("GetStockIssueReport", ("Period", "Weekly"), ("Category", "Bread"), ("Search", "O'Brien"));
+            var issueReport = Action(
+                "GetStockIssueReport",
+                ("Period", "Weekly"),
+                ("Category", "Bread"),
+                ("Search", "O'Brien"));
             var issueRows = ((DataTable)issueReport.ReadProperty("Table")).Rows.Cast<DataRow>();
 
-            Require(issueRows.Any(row => Convert.ToString(row["ProductCode"]) == code), "Bakery weekly report includes current issue");
+            Require(
+                issueRows.Any(row => Convert.ToString(row["ProductCode"]) == code),
+                "Bakery weekly report includes current issue");
 
             var details = Action("GetProductDetails", ("Code", code));
 

@@ -67,7 +67,8 @@ public sealed class StudentRecordsCreateStudentService(IDatabaseConnections conn
                         "Student number changed. Start a new registration.");
             }
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblstudent(IDNO,FNAME,LNAME,MNAME,SEX,BDAY,BPLACE,AGE,HOME_ADD,GUARDIAN,GUARDIAN_ADD,GUARDIAN_TEL,LASTSCHOOLATTEND,HEIGTH,WEIGTH) VALUES(@id,@first,@last,@middle,@gender,@birth,@place,@age,@address,@guardian,@guardianaddress,@phone,@school,@height,@weight)",
                 ("@id", request.Id),
@@ -87,7 +88,8 @@ public sealed class StudentRecordsCreateStudentService(IDatabaseConnections conn
                 ("@weight", weight))) == 0)
                 return Result<CreateStudentResponse>.NotFoundError("Student not found.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblrequirements(IDNO,NSO,PICID,REPORTCARD,CERTIFICATE_OF_TRANSFER) VALUES(@id,@birth,@picture,@report,@transfer)",
                 ("@id", request.Id),
@@ -96,7 +98,8 @@ public sealed class StudentRecordsCreateStudentService(IDatabaseConnections conn
                 ("@report", request.ReportCard ? "Yes" : "No"),
                 ("@transfer", request.TransferCertificate ? "Yes" : "No")));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblautonumber SET EndValue=EndValue+Incrementvalue WHERE Remarks='StudentID'"));
 

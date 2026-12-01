@@ -27,7 +27,8 @@ public sealed class DatabaseBackupBackupDatabaseService(IDatabaseConnections con
 
             System.IO.Directory.CreateDirectory(request.Folder);
 
-            var path = System.IO.Path.GetFullPath(System.IO.Path.Combine(
+            var path = System.IO.Path.GetFullPath(
+                System.IO.Path.Combine(
                 request.Folder,
                 clock.GetLocalNow().ToString("ddMMyyyy_HHmmss") + ".db"));
 
@@ -37,7 +38,8 @@ public sealed class DatabaseBackupBackupDatabaseService(IDatabaseConnections con
             var source = connection.DataSource;
 
             if (Uri.TryCreate(source, UriKind.Absolute, out var uri) && !uri.IsFile)
-                return Result<BackupDatabaseResponse>.InvalidDataError("Use the Turso dashboard to back up a hosted database.");
+                return Result<BackupDatabaseResponse>.InvalidDataError(
+                    "Use the Turso dashboard to back up a hosted database.");
 
             // Turso requires a quoted literal for VACUUM INTO.
             var escapedPath = path.Replace("'", "''");

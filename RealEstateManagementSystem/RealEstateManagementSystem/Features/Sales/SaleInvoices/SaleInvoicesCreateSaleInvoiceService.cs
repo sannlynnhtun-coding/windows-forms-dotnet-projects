@@ -30,7 +30,8 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
             int account;
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT ACCOUNTID FROM Account WHERE ACCOUNTNAME=@name",
                 ("@name", request.AccountName)));
@@ -87,7 +88,8 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
                 return Result<CreateSaleInvoiceResponse>.ValidationError(
                     "Enter a whole payment between zero and the invoice total.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO SaleMaster(SALEMASTERID,SALEDATE,SALETYPE,CREDITDATE,ACCOUNTID,ACCOUNTNAME,GRANDTOTAL,TOTAL,TAX,DISCOUNT,LRNO,TRANSPORTCOMPANY,PAID,PAYMENTDUE) VALUES(@0,@1,@2,@3,@4,@5,@6,@7,@8,@9,@10,@11,@12,@13)",
                 ("@0", id),
@@ -116,7 +118,8 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
                 var amount = line.Amount;
                 var item = line.Item;
 
-                connection.Execute(connection.Sql(
+                connection.Execute(
+                    connection.Sql(
                     transaction,
                     "INSERT INTO SaleDetail(SALEDETAILID,SALEMASTERID,ITEMID,ITEMNAME,SERIALNO,MODELNO,QTY,RATE,BASICAMOUNT,NETAMOUNT,UNITID,UNITNAME,TAXID,TAXNAME,TAXAMOUNT,DISCOUNT,AMOUNT,SLNO,DISCOUNTPER) VALUES(@0,@1,@2,@3,@4,@5,@6,@7,@8,@9,@10,@11,@12,@13,@14,@15,@16,@17,@18)",
                     ("@0", rowId),
@@ -139,7 +142,8 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
                     ("@17", ++serial),
                     ("@18", amount.DiscountPercent)));
 
-                connection.Execute(connection.Sql(
+                connection.Execute(
+                    connection.Sql(
                     transaction,
                     "INSERT INTO INVENTORY(INVENTORYID,INVENTORYDATE,VOUCHERTYPE,VOUCHERNO,ITEMID,ITEMNAME,INQTY,OUTQTY) VALUES(@inventory,@date,@kind,@id,@item,@name,@in,@out)",
                     ("@inventory", inventoryId),
@@ -154,7 +158,8 @@ public sealed class SaleInvoicesCreateSaleInvoiceService(IDatabaseConnections co
 
             int posting = connection.NextRecordNumber(transaction, "LedgerPosting", "LEDGERPOSTINGID");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO LedgerPosting(LEDGERPOSTINGID,LDATE,ACCOUNTID,ACCOUNTNAME,VOUCHERTYPE,VOCHERNO,DEBIT,CREDIT) VALUES(@posting,@date,@account,@name,@kind,@id,@debit,@credit)",
                 ("@posting", posting),

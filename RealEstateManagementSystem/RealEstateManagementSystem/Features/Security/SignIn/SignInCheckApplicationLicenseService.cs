@@ -21,7 +21,8 @@ public sealed class SignInCheckApplicationLicenseService(IDatabaseConnections co
             using var transaction = connection.BeginTransaction();
             DateTime? expiration = null, first = null;
 
-            using (var reader = connection.ExecuteReader(connection.Sql(
+            using (var reader = connection.ExecuteReader(
+                connection.Sql(
                 transaction,
                 "SELECT ExpiryDate,FirstDay FROM Expiry WHERE Sr=1")))
             {

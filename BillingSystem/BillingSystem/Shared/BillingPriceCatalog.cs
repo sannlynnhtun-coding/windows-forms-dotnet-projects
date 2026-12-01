@@ -59,7 +59,8 @@ public sealed class BillingPriceCatalog(string filePath, string remoteUrl, strin
             """,
             transaction: transaction);
 
-        var prices = connection.Query<long>(
+        var prices = connection
+            .Query<long>(
             "SELECT PriceCents FROM BillingPrice ORDER BY ItemIndex",
             transaction: transaction)
             .Select(cents => cents / 100m)

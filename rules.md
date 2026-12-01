@@ -1,6 +1,6 @@
 # Repository architecture rules
 
-These rules apply to all 13 Windows Forms applications and their supporting projects.
+These rules apply to all 14 Windows Forms applications and their supporting projects.
 
 The global rules at `C:/Users/Sann Lynn Htun/.codex/rules.md` apply in full. The conventions below adapt their workflow structure to these existing Windows Forms applications.
 

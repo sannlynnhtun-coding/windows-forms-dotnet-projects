@@ -84,6 +84,7 @@ public sealed class PracticeDatabase(PracticeContext context)
             connection.Open();
 
             connection.Apply(null, "PRAGMA foreign_keys=ON");
+
             connection.Apply(null, "PRAGMA busy_timeout=5000");
 
             return connection;

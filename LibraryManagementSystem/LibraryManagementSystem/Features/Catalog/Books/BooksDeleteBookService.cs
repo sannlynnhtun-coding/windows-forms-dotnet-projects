@@ -28,7 +28,8 @@ public sealed class BooksDeleteBookService(IDatabaseConnections connections)
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
             string title, status;
 
-            using (var reader = connection.ExecuteReader(connection.Sql(
+            using (var reader = connection.ExecuteReader(
+                connection.Sql(
                 transaction,
                 "SELECT BookTitle,Status FROM tblbooks WHERE AccessionNo=@id",
                 ("@id", request.AccessionNo))))
@@ -44,7 +45,8 @@ public sealed class BooksDeleteBookService(IDatabaseConnections connections)
             if (status != "Available")
                 return Result<DeleteBookResponse>.ValidationError("Return the book before deleting it.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblbooks WHERE AccessionNo=@id",
                 ("@id", request.AccessionNo)));

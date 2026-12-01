@@ -28,11 +28,12 @@ public sealed class DatabaseConnections : IDatabaseConnections
             "leave.db");
 
         if (url.IsNullOrEmpty())
-            return new SqliteConnection(new SqliteConnectionStringBuilder
-            {
-                DataSource = path,
-                Mode = SqliteOpenMode.ReadWrite
-            }.ConnectionString);
+            return new SqliteConnection(
+                new SqliteConnectionStringBuilder
+                {
+                    DataSource = path,
+                    Mode = SqliteOpenMode.ReadWrite
+                }.ConnectionString);
 
         if (token.IsNullOrEmpty())
             throw new System.InvalidOperationException("The Leave Management Turso authentication token is missing.");

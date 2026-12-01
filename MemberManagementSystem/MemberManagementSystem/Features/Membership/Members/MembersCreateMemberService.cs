@@ -28,7 +28,6 @@ public sealed class MembersCreateMemberService(MemberDatabase database)
                 VALUES (@Firstname, @Lastname, @Address, @Age, @Gender)
                 RETURNING ID
                 """;
-
             var id = connection.QuerySingle<long>(sql, request);
 
             return Result<CreateMemberResponse>.Success(new(id), "Successfully Created!");

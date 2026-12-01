@@ -36,7 +36,8 @@ public sealed class QuickReceiptsRecordQuickReceiptService(IDatabaseConnections 
             int account;
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT ACCOUNTID FROM Account WHERE ACCOUNTNAME=@name",
                 ("@name", request.AccountName)));
@@ -50,7 +51,8 @@ public sealed class QuickReceiptsRecordQuickReceiptService(IDatabaseConnections 
             int number;
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT MAX(VOCHERNO) FROM LedgerPosting WHERE VOUCHERTYPE=@kind",
                 ("@kind", "QUICK RECEIPT")));
@@ -60,7 +62,8 @@ public sealed class QuickReceiptsRecordQuickReceiptService(IDatabaseConnections 
 
             int posting = connection.NextRecordNumber(transaction, "LedgerPosting", "LEDGERPOSTINGID");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO LedgerPosting(LEDGERPOSTINGID,LDATE,ACCOUNTID,ACCOUNTNAME,VOUCHERTYPE,VOCHERNO,DEBIT,CREDIT,EXTRA,EXTRA1) VALUES(@posting,@date,@account,@name,@kind,@number,@debit,@credit,@cheque,@chequedate)",
                 ("@posting", posting),

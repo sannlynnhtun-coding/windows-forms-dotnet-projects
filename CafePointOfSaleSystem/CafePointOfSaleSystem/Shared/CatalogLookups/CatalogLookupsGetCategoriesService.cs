@@ -21,7 +21,8 @@ public sealed class CatalogLookupsGetCategoriesService(IDatabaseConnections conn
                 "SELECT categoryId, CategoryName, categoryImage FROM tblCategory ORDER BY categoryId");
 
             while (rows.Read())
-                categories.Add(new(
+                categories.Add(
+                    new(
                     rows.GetInt32(0),
                     rows.IsDBNull(1) ? null : rows.GetString(1),
                     rows.IsDBNull(2) ? null : (byte[])rows.GetValue(2)));

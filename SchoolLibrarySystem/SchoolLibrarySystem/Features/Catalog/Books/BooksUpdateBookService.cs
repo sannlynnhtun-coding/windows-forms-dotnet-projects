@@ -33,7 +33,8 @@ public sealed class BooksUpdateBookService(IDatabaseConnections connections)
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblcategory WHERE CategoryId=@id",
                 ("@id", category))) == 0)
@@ -54,7 +55,8 @@ public sealed class BooksUpdateBookService(IDatabaseConnections connections)
                 oldTitle = Convert.ToString(value);
             }
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblbooks SET BookTitle=@title,BookDesc=@description,Author=@author,PublishDate=@published,BookPublisher=@publisher,CategoryId=@category,DeweyDecimal=@dewey,Remark='Donate',BookType=@type WHERE AccessionNo=@id",
                 ("@id", request.AccessionNo),

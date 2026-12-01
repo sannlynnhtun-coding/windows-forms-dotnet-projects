@@ -93,7 +93,8 @@ public static class DevCode
     }
 
     internal static string LegacyPasswordHash(this string password) =>
-        Convert.ToHexString(System.Security.Cryptography.SHA1.HashData(System.Text.Encoding.UTF8.GetBytes(password)))
+        Convert
+            .ToHexString(System.Security.Cryptography.SHA1.HashData(System.Text.Encoding.UTF8.GetBytes(password)))
             .ToLowerInvariant();
 
     internal static DataTable ReadTable(

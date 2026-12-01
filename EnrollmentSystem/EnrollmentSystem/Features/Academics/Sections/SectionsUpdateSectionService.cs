@@ -30,7 +30,8 @@ public sealed class SectionsUpdateSectionService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblsection WHERE SECTION=@name AND LEVEL=@level AND SECTIONID<>@id",
                 ("@id", request.Id),

@@ -83,7 +83,8 @@ public sealed class ItemsCreateEstateItemService(IDatabaseConnections connection
                 request.AlternateUnit);
             int id = connection.NextRecordNumber(transaction, "ItemMaster", "ITEMID");
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO ItemMaster(ITEMID,ITEMNAME,GROUPID,GROUPNAME,PRODUCTCOMPANYID,PRODUCTCOMPANYNAME,UNITID,UNITNAME,TAXID,TAXNAME,PURCHASERATE,SALERATE,MRP,OPSTOCK,OPSTOCKVALUE,MINIMUMQTY,ALTUNITID,ALTUNITNAME,CONVERSIONFACTOR,MAINTAINBATCH) VALUES(@ITEMID,@ITEMNAME,@GROUPID,@GROUPNAME,@PRODUCTCOMPANYID,@PRODUCTCOMPANYNAME,@UNITID,@UNITNAME,@TAXID,@TAXNAME,@PURCHASERATE,@SALERATE,@MRP,@OPSTOCK,@OPSTOCKVALUE,@MINIMUMQTY,@ALTUNITID,@ALTUNITNAME,@CONVERSIONFACTOR,@MAINTAINBATCH)",
                 ("@ITEMID", id),
@@ -108,7 +109,8 @@ public sealed class ItemsCreateEstateItemService(IDatabaseConnections connection
                 ("@MAINTAINBATCH", request.MaintainBatch ? "true" : "false"))) == 0)
                 return Result<CreateEstateItemResponse>.NotFoundError("Item not found.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM INVENTORY WHERE ITEMID=@id AND VOUCHERTYPE='OPENING STOCK'",
                 ("@id", id)));

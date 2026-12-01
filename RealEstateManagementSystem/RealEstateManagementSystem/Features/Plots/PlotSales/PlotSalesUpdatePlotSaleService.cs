@@ -58,7 +58,8 @@ public sealed class PlotSalesUpdatePlotSaleService(IDatabaseConnections connecti
             int customer;
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT CUSTOMERID FROM Customer WHERE CUSTOMERNAME=@name",
                 ("@name", request.CustomerName)));
@@ -71,19 +72,23 @@ public sealed class PlotSalesUpdatePlotSaleService(IDatabaseConnections connecti
 
             int id = request.Id;
 
-            if (Convert.ToInt32(connection.ExecuteScalar(connection.Sql(
+            if (Convert.ToInt32(
+                connection.ExecuteScalar(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM Receipt WHERE PLOTSELLID=@id",
                 ("@id", id)))) > 0)
                 return Result<UpdatePlotSaleResponse>.ValidationError(
                     "This plot has receipts. Reverse those receipts before amending the sale.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM Installment WHERE PLOTSELLID=@id",
                 ("@id", id)));
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE PlotSell SET CUSTOMERID=@CUSTOMERID,CUSTOMERNAME=@CUSTOMERNAME,PLOTNO=@PLOTNO,SURVEYNO=@SURVEYNO,PLOTSIZE=@PLOTSIZE,RATE=@RATE,TOTALAMOUNT=@TOTALAMOUNT,BOOKINGAMOUNT=@BOOKINGAMOUNT,AGREEMENTAMOUNT=@AGREEMENTAMOUNT,TOTALPAIDAMOUNT=@TOTALPAIDAMOUNT,BALANCEAMOUNT=@BALANCEAMOUNT,EXTRADETAIL=@EXTRADETAIL,PLOTSELLDATE=@PLOTSELLDATE WHERE PLOTSELLID=@PLOTSELLID",
                 ("@PLOTSELLID", id),

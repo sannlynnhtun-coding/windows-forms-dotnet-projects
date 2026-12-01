@@ -21,7 +21,9 @@ public sealed class SaleInvoicesGetSaleInvoiceReportService(IDatabaseConnections
             var data = new DataSet();
 
             {
-                var table = connection.ReadReportTable("SELECT * FROM SaleMaster WHERE SALEMASTERID=@id", ("@id", request.Id));
+                var table = connection.ReadReportTable(
+                    "SELECT * FROM SaleMaster WHERE SALEMASTERID=@id",
+                    ("@id", request.Id));
                 table.TableName = "SaleMaster";
 
                 data.Tables.Add(table);

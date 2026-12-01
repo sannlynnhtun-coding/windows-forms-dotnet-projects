@@ -30,14 +30,16 @@ public sealed class StockIssuesIssueStockService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction();
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblAutoNumber SET INCNUM=INCNUM+1 WHERE ID=1")) == 0)
                 return Result<IssueStockResponse>.NotFoundError("Stock sequence missing.");
 
             string number;
-
-            number = Convert.ToString(connection.ExecuteScalar(connection.Sql(
+            number = Convert.ToString(
+                connection.ExecuteScalar(
+                connection.Sql(
                 transaction,
                 "SELECT (STARTNUM || CAST(INCNUM-1 AS TEXT)) FROM tblAutoNumber WHERE ID=1")));
 
@@ -56,14 +58,16 @@ public sealed class StockIssuesIssueStockService(IDatabaseConnections connection
                 price = Convert.ToDecimal(value);
             }
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblProductInfo SET PROQTY=PROQTY-@qty WHERE PROCODE=@code AND PROQTY>=@qty",
                 ("@qty", quantity),
                 ("@code", request.Code))) == 0)
                 return Result<IssueStockResponse>.ValidationError("Insufficient available stock.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblStockOut(TRANSNUM,PROCODE,DATEOUT,OUTQTY,OUTTOTPRICE,OUTUNIT) VALUES(@number,@code,@date,@qty,@total,@unit)",
                 ("@number", number),

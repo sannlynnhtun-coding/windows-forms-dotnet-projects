@@ -33,8 +33,8 @@ public sealed class BorrowersCreateBorrowerService(IDatabaseConnections connecti
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
             int exists;
-
-            exists = connection.ExecuteScalar<int>(connection.Sql(
+            exists = connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblborrower WHERE BorrowerId=@id",
                 ("@id", request.BorrowerId)));
@@ -44,7 +44,8 @@ public sealed class BorrowersCreateBorrowerService(IDatabaseConnections connecti
 
             using var photo = photos.Stage(request.SourcePhoto, request.ExistingPhoto);
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblborrower (BorrowerId,Firstname,Lastname,MiddleName,Address,Sex,ContactNo,CourseYear,BorrowerPhoto,BorrowerType,Stats,IMGBLOB) VALUES (@id,@first,@last,@middle,@address,@sex,@contact,@course,@photo,'Student','Active',X'')",
                 ("@id", request.BorrowerId),

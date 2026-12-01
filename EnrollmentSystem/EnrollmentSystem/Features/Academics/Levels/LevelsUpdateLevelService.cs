@@ -28,7 +28,8 @@ public sealed class LevelsUpdateLevelService(IDatabaseConnections connections)
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM level WHERE LEVEL=@name AND YR_ID<>@id",
                 ("@id", request.Id),

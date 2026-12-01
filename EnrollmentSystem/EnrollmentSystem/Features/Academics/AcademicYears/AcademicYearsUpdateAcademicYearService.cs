@@ -28,7 +28,8 @@ public sealed class AcademicYearsUpdateAcademicYearService(IDatabaseConnections 
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM ay WHERE ACADYR=@name AND AY_ID<>@id",
                 ("@id", request.Id),

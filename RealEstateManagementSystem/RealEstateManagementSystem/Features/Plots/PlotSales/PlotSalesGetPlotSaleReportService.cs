@@ -21,7 +21,9 @@ public sealed class PlotSalesGetPlotSaleReportService(IDatabaseConnections conne
             var data = new DataSet();
 
             {
-                var table = connection.ReadReportTable("SELECT * FROM PlotSell WHERE PLOTSELLID=@id", ("@id", request.Id));
+                var table = connection.ReadReportTable(
+                    "SELECT * FROM PlotSell WHERE PLOTSELLID=@id",
+                    ("@id", request.Id));
                 table.TableName = "PlotSell";
 
                 data.Tables.Add(table);

@@ -28,7 +28,8 @@ internal static class AppServices
             "PizzaOrderingSystem",
             "pizza.db");
 
-        services.AddSingleton(new PizzaMenuCatalog(
+        services.AddSingleton(
+            new PizzaMenuCatalog(
             filePath,
             remoteUrl.IsNullOrEmpty() ? null : remoteUrl,
             Environment.GetEnvironmentVariable("PIZZA_ORDERING_TURSO_AUTH_TOKEN")));

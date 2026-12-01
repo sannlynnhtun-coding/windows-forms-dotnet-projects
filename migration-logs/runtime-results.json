@@ -22,9 +22,7 @@
   {
     "name": "BakeryInventorySystem",
     "success": true,
-    "skippedChecks": [
-      "SKIP native bakery database: compatible x64 ACE provider is not installed."
-    ]
+    "skippedChecks": []
   },
   {
     "name": "LeaveManagementSystem",

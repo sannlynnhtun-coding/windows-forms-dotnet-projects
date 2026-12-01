@@ -1,6 +1,6 @@
 # Complete menu workflow architecture
 
-All 13 applications follow the [global and repository rules](../rules.md). The explicit [workflow ownership map](workflow-ownership.json) records each existing action identifier, service type, contract namespace, screen owner, domain policy, and embedded-resource identity. The generated [architecture inventory](migration-status.json) records the checked rules and any remaining violations.
+All 14 applications follow the [global and repository rules](../rules.md). The explicit [workflow ownership map](workflow-ownership.json) records each existing action identifier, service type, contract namespace, screen owner, domain policy, and embedded-resource identity. The generated [architecture inventory](migration-status.json) records the checked rules and any remaining violations.
 
 | Application | Complete workflows | Existing actions |
 | --- | ---: | ---: |
@@ -32,7 +32,7 @@ All 13 applications follow the [global and repository rules](../rules.md). The e
 
 Each project owns its receiver extensions in `Shared/DevCode.cs`, using `namespace Shared` and `public static class DevCode`. Extensions are grouped by string validation, database commands, form presentation, date calculations, numbering, and company paths as applicable. Existing callers use receiver syntax.
 
-String checks preserve their original semantics: `IsNullOrEmpty()` includes whitespace, while `IsNullOrZeroLength()` keeps password and sequence checks whitespace sensitive. Nullable flow annotations are retained. Database command extensions retain the owning provider's SQL and parameter order, including Bakery's positional bindings and Real Estate's Jet parameter handling. Grid and input helpers preserve their existing UI behavior.
+String checks preserve their original semantics: `IsNullOrEmpty()` includes whitespace, while `IsNullOrZeroLength()` keeps password and sequence checks whitespace sensitive. Nullable flow annotations are retained. Database command extensions bind named parameters through Dapper in each application. Grid and input helpers preserve their existing UI behavior.
 
 Payroll calculation, HR payment policy, book-copy rules, borrower photo staging, borrowing due dates, overdue fees, plot-sale policy, and checkout state live with their owning workflow. Shared invoice rules and plot-ledger accounting retain one shared owner because multiple workflows use them. Connection factories, result contracts, composition roots, and the report bridge remain infrastructure. Framework-generated dataset/resource members retain their required contracts.
 
@@ -51,25 +51,25 @@ The original [action-per-folder specification](micro-feature-vertical-slice/SKIL
 - Inventory stock issue and return actions use database prices and transactional stock, history, and numbering writes. Category renaming preserves its sequence. Returns cannot exceed the outstanding stock-out quantity.
 - HR’s horizontal BL/DAL classes were replaced by action services. Employee age and payment totals are calculated outside forms; text is parameterized and report data is loaded through slices.
 - Enrollment registration saves student, requirements, and numbering together. Enrollment saves the current level, academic-year record, and grades together, using the newly inserted school-year ID. A repeated enrollment in the same academic year returns a duplicate result.
-- Bakery product, stock, reversal, user, and report actions use slices with positional OLE DB bindings. Stock and numbering changes commit together. Reversing a receipt cannot make stock negative.
+- Bakery product, stock, reversal, user, and report actions use Dapper with embedded Turso. Stock and numbering changes commit together. Reversing a receipt cannot make stock negative.
 - Real Estate catalog/opening-stock changes, invoices, quick payments/receipts, plot sales, schedules, and installment receipts use services and transactions. Invoice lines and installment schedules are staged in the screen until Save. Receipt amendments rebuild the plot ledger and installment status. Ledger reads compute running balances without rewriting cheque metadata. Company files are staged before registry publication. Trial date checks remain in a dedicated slice.
 
 ## Database requirements and preserved limits
 
-Connection settings are in each application’s `Shared/DatabaseConnections.cs`, with the existing cafe EF6 configuration and HR generated dataset settings retained. Real Estate’s selected company determines its connection string; registry file configuration is in `Shared/CompanyFiles.cs`.
+Each application owns its Turso connection factory or database catalog. Real Estate resolves the selected company to its own database file. The registry path is owned by `Shared/CompanyFiles.cs`. Human Resources retains the typed report tables.
 
 The supplied Leave database script has employee and user counters but no `applicationcode` counter. An existing deployment must supply that row with its intended prefix and next number before applying leave. The service returns a clear missing-sequence result rather than inventing production numbering.
 
 Real Estate’s supplied MDB stores ledger and plot amounts as integers. Services validate whole amounts within that range. Some service-call controls refer to columns absent from the supplied MDB. The call services detect the available schema and return an explicit invalid-data result if a missing field is populated; they do not silently discard those details or alter the schema. Use the matching database schema for those optional fields.
 
-Jet/OLE DB uses its supported default transaction isolation. Related writes remain atomic; duplicate key errors become duplicate-record results. Existing report resources and template names are preserved. The installment receipt data uses the template’s actual `Plotdetail` table name.
+Turso transactions keep related writes atomic. Duplicate key errors become duplicate-record results. Existing report resources and template names are preserved. The installment receipt data uses the template’s actual `Plotdetail` table name.
 
 ## Verification
 
 Run the commands in [../README.md](../README.md#architecture-verification). The static audit checks flat workflow folders, service and action names, consolidated immutable models, explicit registrations, generic receiver helpers, policy ownership, preserved embedded-resource identities, presentation dependencies, cross-workflow service imports, and detected legacy SQL/EF form access. Its scope is recorded in the inventory; a passing static audit does not establish interactive behavior. The runtime harness checks action/request naming, service boundaries, model ownership, resources, startup construction, and receiver-helper behavior. It reads the ownership manifest only inside the validation tool; application dispatch remains explicitly registered.
 
-Behavior checks cover result states, authentication binding and failure cases, original calculation policies, malformed input, temporary SQLite CRUD, and scripted transaction commit/rollback paths. Real Estate is exercised against a disposable copy of its supplied Jet MDB: catalog creation, item stock, purchase/sale posting, quick receipts/payments, plot schedules, receipt settlement/amendment, overpayment rejection, company publication, and configured trial expiry. Its four populated Crystal reports must export successfully.
+Behavior checks cover result states, authentication binding and failure cases, original calculation policies, malformed input, temporary SQLite CRUD, and scripted transaction commit/rollback paths. Real Estate is exercised against a disposable embedded Turso database: catalog creation, item stock, purchase/sale posting, quick receipts/payments, plot schedules, receipt settlement/amendment, overpayment rejection, company publication, and configured trial expiry. Its four populated Crystal reports must export successfully.
 
-The x64 ACE provider is not installed on the validation machine, so Bakery’s native database test reports a skip. Its adapter-based behavior checks still run. External MySQL and SQL Server deployments are not verified end to end. Build checks do not constitute an interactive review of every screen or every report with production data.
+Bakery and Real Estate can also run their feature checks against disposable copies of converted Access data. Hosted deployments and production report contents are outside the runtime suite.
 
 Structured build/runtime results are committed in `../migration-logs/`; full logs are generated locally. The local `../migration-backup.zip` retains the original source and is excluded from Git. Temporary database fixtures are removed after validation; the supplied source databases are not modified by these tests.

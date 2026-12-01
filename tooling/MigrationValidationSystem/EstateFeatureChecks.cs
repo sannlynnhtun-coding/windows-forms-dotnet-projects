@@ -130,14 +130,6 @@ internal static partial class FeatureChecks
 
             #endregion
 
-            if (Environment.GetEnvironmentVariable("ESTATE_VERIFY_CRYSTAL") == "0")
-            {
-                Require(data.Tables.Count > 0 && data.Tables[0].Rows.Count > 0, "Populated report data " + template);
-                Console.WriteLine("SKIP Crystal PDF export for " + template);
-
-                return;
-            }
-
             #region Prepare start
 
             var start = new System.Diagnostics.ProcessStartInfo(
@@ -183,16 +175,26 @@ internal static partial class FeatureChecks
             if (!process.WaitForExit(20000))
             {
                 process.Kill(true);
+
                 process.WaitForExit();
 
-                throw new InvalidOperationException("Report verification timeout: " + template + ": " + standardError.GetAwaiter().GetResult());
+                throw new InvalidOperationException(
+                    "Report verification timeout: " + template + ": " + standardError
+                    .GetAwaiter()
+                    .GetResult() + standardOut
+                    .GetAwaiter()
+                    .GetResult());
             }
 
             #endregion
 
             #region Apply operation changes
 
-            Require(process.ExitCode == 0, "Populated report " + template + ": " + standardError.GetAwaiter().GetResult());
+            Require(
+                process.ExitCode == 0,
+                "Populated report " + template + ": " + standardError.GetAwaiter().GetResult() + standardOut
+                .GetAwaiter()
+                .GetResult());
 
             Console.WriteLine("PASS populated Crystal report " + template);
 

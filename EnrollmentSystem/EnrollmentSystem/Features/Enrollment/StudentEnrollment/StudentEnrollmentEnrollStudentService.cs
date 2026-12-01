@@ -32,13 +32,15 @@ public sealed class StudentEnrollmentEnrollStudentService(IDatabaseConnections c
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.ExecuteScalar(connection.Sql(
+            if (connection.ExecuteScalar(
+                connection.Sql(
                 transaction,
                 "SELECT IDNO FROM tblstudent WHERE IDNO=@id",
                 ("@id", request.Id))) is null)
                 return Result<EnrollStudentResponse>.NotFoundError("Student not found.");
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblsection WHERE LEVEL=@level AND SECTION=@section",
                 ("@level", request.Level),
@@ -46,7 +48,8 @@ public sealed class StudentEnrollmentEnrollStudentService(IDatabaseConnections c
                 return Result<EnrollStudentResponse>.InvalidDataError(
                     "Section does not belong to the selected level.");
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM schoolyr WHERE IDNO=@id AND AY=@year",
                 ("@id", request.Id),
@@ -54,12 +57,14 @@ public sealed class StudentEnrollmentEnrollStudentService(IDatabaseConnections c
                 return Result<EnrollStudentResponse>.DuplicateRecordError(
                     "Student is already enrolled for this academic year.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblstudupdatelevel WHERE IDNO=@id",
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblstudupdatelevel(IDNO,LEVEL,SECTION,AY) VALUES(@id,@level,@section,@year)",
                 ("@id", request.Id),
@@ -67,7 +72,8 @@ public sealed class StudentEnrollmentEnrollStudentService(IDatabaseConnections c
                 ("@section", request.Section),
                 ("@year", request.AcademicYear)));
 
-            var schoolYearId = connection.ExecuteScalar<long>(connection.Sql(
+            var schoolYearId = connection.ExecuteScalar<long>(
+                connection.Sql(
                 transaction,
                 "INSERT INTO schoolyr(AY,YR,SECTION,IDNO,STATUS) VALUES(@year,@level,@section,@id,'') RETURNING SYID",
                 ("@year", request.AcademicYear),
@@ -75,7 +81,8 @@ public sealed class StudentEnrollmentEnrollStudentService(IDatabaseConnections c
                 ("@section", request.Section),
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO grades(IDNO,SUBJ_ID,INST_ID,SYID,PRE,MID,FIN,FIN_AVE,REMARKS) SELECT @id,SUBJ_ID,0,@year,0,0,0,0,'' FROM subject WHERE YR=@level",
                 ("@id", request.Id),

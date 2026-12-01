@@ -1,0 +1,12 @@
+<Project>
+  <Target Name="FilterTursoNativeAssetsForWindows"
+          BeforeTargets="ResolveLockFileCopyLocalFiles"
+          DependsOnTargets="ResolvePackageAssets"
+          Condition="'$(TargetPlatformIdentifier)' == 'Windows'">
+    <ItemGroup>
+      <RuntimeTargetsCopyLocalItems Remove="@(RuntimeTargetsCopyLocalItems)"
+          Condition="'%(RuntimeTargetsCopyLocalItems.NuGetPackageId)' == 'Turso.Data.Native'
+                     and !$([System.String]::Copy('%(RuntimeTargetsCopyLocalItems.RuntimeIdentifier)').StartsWith('win-'))" />
+    </ItemGroup>
+  </Target>
+</Project>

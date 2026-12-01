@@ -28,12 +28,13 @@ public sealed class DatabaseConnections : IDatabaseConnections
             "cafe.db");
 
         if (url.IsNullOrEmpty())
-            return new SqliteConnection(new SqliteConnectionStringBuilder
-            {
-                DataSource = path,
-                Mode = SqliteOpenMode.ReadWrite,
-                ForeignKeys = true
-            }.ConnectionString);
+            return new SqliteConnection(
+                new SqliteConnectionStringBuilder
+                {
+                    DataSource = path,
+                    Mode = SqliteOpenMode.ReadWrite,
+                    ForeignKeys = true
+                }.ConnectionString);
 
         if (token.IsNullOrEmpty())
             throw new System.InvalidOperationException("The Cafe Point of Sale Turso authentication token is missing.");

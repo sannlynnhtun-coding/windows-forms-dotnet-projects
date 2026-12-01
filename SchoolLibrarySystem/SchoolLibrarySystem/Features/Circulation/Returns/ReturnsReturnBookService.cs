@@ -29,7 +29,8 @@ public sealed class ReturnsReturnBookService(IDatabaseConnections connections)
             string accession, status;
             int overdue;
 
-            using (var reader = connection.ExecuteReader(connection.Sql(
+            using (var reader = connection.ExecuteReader(
+                connection.Sql(
                 transaction,
                 "SELECT AccessionNo,Status,Due FROM tblborrow WHERE BorrowId=@id",
                 ("@id", id))))
@@ -50,17 +51,20 @@ public sealed class ReturnsReturnBookService(IDatabaseConnections connections)
             if (overdue != 0)
                 return Result<ReturnBookResponse>.ValidationError("Settle this loan in the overdue screen.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblreturn (BorrowId,NoCopies,DateReturned,Remarks) VALUES (@id,1,datetime('now','localtime'),'Returned')",
                 ("@id", id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblborrow SET Status='Returned',Remarks='On Time' WHERE BorrowId=@id",
                 ("@id", id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblbooks SET Status='Available' WHERE AccessionNo=@id",
                 ("@id", accession)));

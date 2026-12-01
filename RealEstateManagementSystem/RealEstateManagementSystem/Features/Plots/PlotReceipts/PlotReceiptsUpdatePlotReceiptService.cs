@@ -37,7 +37,8 @@ public sealed class PlotReceiptsUpdatePlotReceiptService(IDatabaseConnections co
             int id = request.Id;
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT PLOTSELLID FROM Receipt WHERE RECEIPTID=@id",
                 ("@id", id)));
@@ -71,7 +72,8 @@ public sealed class PlotReceiptsUpdatePlotReceiptService(IDatabaseConnections co
             int installmentPaid, totalPaid;
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT SUM(AMOUNT) FROM Receipt WHERE PLOTSELLID=@plot AND INSTALLMENTNO=@number AND RECEIPTID<>@id",
                 ("@plot", request.PlotId),
@@ -82,7 +84,8 @@ public sealed class PlotReceiptsUpdatePlotReceiptService(IDatabaseConnections co
             }
 
             {
-                var value = connection.ExecuteScalar(connection.Sql(
+                var value = connection.ExecuteScalar(
+                    connection.Sql(
                 transaction,
                 "SELECT SUM(AMOUNT) FROM Receipt WHERE PLOTSELLID=@plot AND RECEIPTID<>@id",
                 ("@plot", request.PlotId),
@@ -98,7 +101,8 @@ public sealed class PlotReceiptsUpdatePlotReceiptService(IDatabaseConnections co
                 return Result<UpdatePlotReceiptResponse>.ValidationError(
                     "Payment exceeds the installment or plot balance.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE Receipt SET RECEIPTDATE=@RECEIPTDATE,CUSTOMERID=@CUSTOMERID,CUSTOMERNAME=@CUSTOMERNAME,PAYMENTMODE=@PAYMENTMODE,CHEQUEDATE=@CHEQUEDATE,CHEQUENO=@CHEQUENO,INSTALLMENTNO=@INSTALLMENTNO,INSTALLMENTDATE=@INSTALLMENTDATE,AMOUNT=@AMOUNT,EXTRADETAIL=@EXTRADETAIL,PLOTSELLID=@PLOTSELLID WHERE RECEIPTID=@RECEIPTID",
                 ("@RECEIPTID", id),

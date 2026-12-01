@@ -27,14 +27,16 @@ public sealed class CategoriesDeleteCategoryService(IDatabaseConnections connect
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblbooks WHERE CategoryId=@id",
                 ("@id", id))) > 0)
                 return Result<DeleteCategoryResponse>.ValidationError(
                     "Move or remove this category's books before deleting the category.");
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblcategory WHERE CategoryId=@id AND Category!='ALL'",
                 ("@id", id))) == 0)

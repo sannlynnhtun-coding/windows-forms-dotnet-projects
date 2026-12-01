@@ -31,7 +31,8 @@ public sealed class MemberDatabase(string filePath, string remoteUrl, string aut
         if (!useLocalDatabase)
         {
             if (authToken.IsNullOrEmpty())
-                throw new InvalidOperationException("Set MEMBER_MANAGEMENT_TURSO_AUTH_TOKEN to connect to the configured Turso database.");
+                throw new InvalidOperationException(
+                    "Set MEMBER_MANAGEMENT_TURSO_AUTH_TOKEN to connect to the configured Turso database.");
 
             options["Auth Token"] = authToken;
         }

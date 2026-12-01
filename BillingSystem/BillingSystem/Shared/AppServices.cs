@@ -28,7 +28,8 @@ internal static class AppServices
             "BillingSystem",
             "billing.db");
 
-        services.AddSingleton(new BillingPriceCatalog(
+        services.AddSingleton(
+            new BillingPriceCatalog(
             filePath,
             remoteUrl.IsNullOrZeroLength() ? null : remoteUrl,
             Environment.GetEnvironmentVariable("BILLING_TURSO_AUTH_TOKEN")));

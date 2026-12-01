@@ -66,15 +66,17 @@ public sealed class PayrollProcessingSavePayrollService(IDatabaseConnections con
 
             using var transaction = connection.BeginTransaction();
 
-            if (connection.ExecuteScalar<long>(connection.Sql(
+            if (connection.ExecuteScalar<long>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM employee WHERE emp_code=@code",
                 ("@code", request.Code))) == 0)
                 return Result<SavePayrollResponse>.NotFoundError("Employee not found.");
 
             string number;
-
-            number = Convert.ToString(connection.ExecuteScalar(connection.Sql(
+            number = Convert.ToString(
+                connection.ExecuteScalar(
+                connection.Sql(
                 transaction,
                 "SELECT (autoname || strnum) FROM autonumber WHERE id=1")));
 
@@ -89,7 +91,8 @@ public sealed class PayrollProcessingSavePayrollService(IDatabaseConnections con
 
             static decimal Number(string value) => value.IsNullOrEmpty() ? 0m : decimal.Parse(value);
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO other_deduction (emp_code,trans_id,deduct1,ded_amount1,deduct2,ded_amount2,deduct3,ded_amount3,deduct4,ded_amount4,total_ded) VALUES (@code,@number,@n1,@a1,@n2,@a2,@n3,@a3,@n4,@a4,@total)",
                 ("@code", request.Code),
@@ -104,7 +107,8 @@ public sealed class PayrollProcessingSavePayrollService(IDatabaseConnections con
                 ("@a4", Number(request.Deduction4)),
                 ("@total", amount.Deductions)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO payroll (emp_code,num_days,r_wage,overtime,hol_pay,gross_sal,cash_ad,bread_vale,philhealth,`pag-ibig`,net_income,remarks,dateissued,trans_id) VALUES (@code,@days,@wage,@ot,@holiday,@gross,@advance,@bread,@phic,@pagibig,@net,@remarks,datetime('now','localtime'),@number)",
                 ("@code", request.Code),
@@ -121,7 +125,8 @@ public sealed class PayrollProcessingSavePayrollService(IDatabaseConnections con
                 ("@remarks", request.Remarks),
                 ("@number", number)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE autonumber SET strnum=strnum+`increment` WHERE id=1"));
 

@@ -185,7 +185,6 @@ namespace HumanResourceManagementSystem
 
         private HRMS_DBDataSet1 HRMS_DBDataSet1;
 
-
         public System.Windows.Forms.BindingSource Pay_DetailsBindingSource;
     }
 }

@@ -36,7 +36,8 @@ public sealed class UsersUpdateUserService(IDatabaseConnections connections)
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tbluser SET name=@name,username=@username,pass=@password,type=@role WHERE user_id=@id",
                 ("@id", id),

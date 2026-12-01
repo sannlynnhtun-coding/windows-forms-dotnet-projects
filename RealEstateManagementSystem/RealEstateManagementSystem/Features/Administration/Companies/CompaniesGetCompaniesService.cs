@@ -25,14 +25,16 @@ public sealed class CompaniesGetCompaniesService(IDatabaseConnections connection
             {
                 var name = Convert.ToString(row["COMPANYNAME"]);
                 var path = Convert.ToString(row["PATH"]);
-
                 var accessPath = path.IsNullOrEmpty()
                     || path.Contains("Provider=", StringComparison.OrdinalIgnoreCase)
                     || path.EndsWith(".mdb", StringComparison.OrdinalIgnoreCase)
                     || path.EndsWith(".accdb", StringComparison.OrdinalIgnoreCase);
 
                 if (name.IsValidCompanyName() && accessPath)
-                    row["PATH"] = System.IO.Path.Combine(files.DataDirectory, name, "accountmanagement.db")
+                    row["PATH"] = System
+                        .IO
+                        .Path
+                        .Combine(files.DataDirectory, name, "accountmanagement.db")
                         .ToCompanyConnectionString();
             }
 

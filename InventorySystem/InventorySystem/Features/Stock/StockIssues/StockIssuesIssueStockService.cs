@@ -33,7 +33,8 @@ public sealed class StockIssuesIssueStockService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblperson WHERE SUPLIERCUSTOMERID=@id AND TYPE='Customer'",
                 ("@id", request.CustomerId))) == 0)
@@ -57,7 +58,8 @@ public sealed class StockIssuesIssueStockService(IDatabaseConnections connection
             {
                 decimal price;
 
-                using (var reader = connection.ExecuteReader(connection.Sql(
+                using (var reader = connection.ExecuteReader(
+                    connection.Sql(
                     transaction,
                     "SELECT PRICE,QTY FROM tblitems WHERE ITEMID=@id",
                     ("@id", line.ItemId))))
@@ -72,7 +74,8 @@ public sealed class StockIssuesIssueStockService(IDatabaseConnections connection
                             "Insufficient available stock: " + line.ItemId);
                 }
 
-                connection.Execute(connection.Sql(
+                connection.Execute(
+                    connection.Sql(
                     transaction,
                     "INSERT INTO tblstock_in_out(TRANSACTIONNUMBER,ITEMID,TRANSACTIONDATE,QTY,TOTALPRICE,SUPLIERCUSTOMERID,REMARKS) VALUES(@transaction,@id,@date,@qty,@total,@customer,'StockOut')",
                     ("@transaction", id),
@@ -82,21 +85,24 @@ public sealed class StockIssuesIssueStockService(IDatabaseConnections connection
                     ("@total", checked(price * line.Quantity)),
                     ("@customer", request.CustomerId)));
 
-                connection.Execute(connection.Sql(
+                connection.Execute(
+                    connection.Sql(
                     transaction,
                     "UPDATE tblitems SET QTY=QTY-@qty WHERE ITEMID=@id",
                     ("@qty", line.Quantity),
                     ("@id", line.ItemId)));
             }
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tbltransaction(TRANSACTIONNUMBER,TRANSACTIONDATE,TYPE,SUPLIERCUSTOMERID) VALUES(@id,@date,'StockOut',@customer)",
                 ("@id", id),
                 ("@date", clock.GetLocalNow().Date),
                 ("@customer", request.CustomerId)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblautonumber SET `END`=`END`+`INCREMENT` WHERE ID=5"));
 

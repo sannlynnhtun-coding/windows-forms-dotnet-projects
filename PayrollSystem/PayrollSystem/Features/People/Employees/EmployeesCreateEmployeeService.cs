@@ -37,7 +37,8 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
 
             using var transaction = connection.BeginTransaction();
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO employee (emp_code,emp_fname,emp_lname,emp_mname,address,contact,status,birth_date,birth_place,emp_sex,emp_age,emerg_contct) VALUES (@code,@firstname,@lastname,@middle,@address,@contact,@status,@birth,@place,@gender,@age,@emergency)",
                 ("@code", request.Code),
@@ -53,7 +54,8 @@ public sealed class EmployeesCreateEmployeeService(IDatabaseConnections connecti
                 ("@age", request.Age),
                 ("@emergency", request.EmergencyContact)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO employee_workinfo (emp_code,d_rate,p_method,position,w_status,d_hired) VALUES (@code,@rate,@method,@position,@status,@hired)",
                 ("@code", request.Code),

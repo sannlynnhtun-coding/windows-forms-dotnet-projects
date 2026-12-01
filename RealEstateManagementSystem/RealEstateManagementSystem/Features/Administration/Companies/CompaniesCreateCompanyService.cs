@@ -42,7 +42,9 @@ public sealed class CompaniesCreateCompanyService(IDatabaseConnections connectio
 
                 using var registryTransaction = registry.BeginTransaction();
 
-                if (Convert.ToInt32(registry.ExecuteScalar(registry.Sql(
+                if (Convert.ToInt32(
+                    registry.ExecuteScalar(
+                    registry.Sql(
                     registryTransaction,
                     "SELECT COUNT(*) FROM Company WHERE COMPANYNAME=@name",
                     ("@name", request.Name)))) > 0)
@@ -58,7 +60,8 @@ public sealed class CompaniesCreateCompanyService(IDatabaseConnections connectio
 
                     company.Execute(company.Sql(transaction, "DELETE FROM Company"));
 
-                    company.Execute(company.Sql(
+                    company.Execute(
+                        company.Sql(
                         transaction,
                         insert,
                         ("@name", request.Name),
@@ -77,7 +80,8 @@ public sealed class CompaniesCreateCompanyService(IDatabaseConnections connectio
                     transaction.Commit();
                 }
 
-                var id = registry.ExecuteScalar<int>(registry.Sql(
+                var id = registry.ExecuteScalar<int>(
+                    registry.Sql(
                     registryTransaction,
                     insert + " RETURNING COMPANYID",
                     ("@name", request.Name),

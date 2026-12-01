@@ -217,7 +217,9 @@ public sealed class ServiceCallsCreateServiceCallService(IDatabaseConnections co
 
             using var transaction = connection.BeginTransaction();
 
-            if (Convert.ToInt32(connection.ExecuteScalar(connection.Sql(
+            if (Convert.ToInt32(
+                connection.ExecuteScalar(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM CallRecorder WHERE CALLID=@id",
                 ("@id", callId)))) > 0)

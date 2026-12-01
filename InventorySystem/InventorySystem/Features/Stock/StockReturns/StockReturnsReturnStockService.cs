@@ -54,7 +54,8 @@ public sealed class StockReturnsReturnStockService(IDatabaseConnections connecti
                 decimal total;
                 int remaining;
 
-                using (var reader = connection.ExecuteReader(connection.Sql(
+                using (var reader = connection.ExecuteReader(
+                    connection.Sql(
                     transaction,
                     "SELECT ITEMID,QTY,TOTALPRICE,SUPLIERCUSTOMERID FROM tblstock_in_out WHERE STOCKOUTID=@line AND TRANSACTIONNUMBER=@transaction AND REMARKS='StockOut'",
                     ("@line", line.StockOutId),
@@ -82,7 +83,8 @@ public sealed class StockReturnsReturnStockService(IDatabaseConnections connecti
 
                 decimal refund = checked(total / remaining * line.Quantity);
 
-                connection.Execute(connection.Sql(
+                connection.Execute(
+                    connection.Sql(
                     transaction,
                     "INSERT INTO tblstock_return(STOCKRETURNNUMBER,ITEMID,RETURNDATE,QTY,TOTALPRICE,OWNER_CUS_ID) VALUES(@return,@item,@date,@qty,@total,@customer)",
                     ("@return", id),
@@ -92,14 +94,16 @@ public sealed class StockReturnsReturnStockService(IDatabaseConnections connecti
                     ("@total", refund),
                     ("@customer", customer)));
 
-                if (connection.Execute(connection.Sql(
+                if (connection.Execute(
+                    connection.Sql(
                     transaction,
                     "UPDATE tblitems SET QTY=QTY+@qty WHERE ITEMID=@id",
                     ("@qty", line.Quantity),
                     ("@id", itemId))) == 0)
                     return Result<ReturnStockResponse>.NotFoundError("The inventory item no longer exists.");
 
-                connection.Execute(connection.Sql(
+                connection.Execute(
+                    connection.Sql(
                     transaction,
                     "UPDATE tblstock_in_out SET QTY=QTY-@qty,TOTALPRICE=TOTALPRICE-@total WHERE STOCKOUTID=@id",
                     ("@qty", line.Quantity),
@@ -107,14 +111,16 @@ public sealed class StockReturnsReturnStockService(IDatabaseConnections connecti
                     ("@id", line.StockOutId)));
             }
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tbltransaction(TRANSACTIONNUMBER,TRANSACTIONDATE,TYPE,SUPLIERCUSTOMERID) VALUES(@id,@date,'Returned',@customer)",
                 ("@id", request.TransactionId),
                 ("@date", clock.GetLocalNow().Date),
                 ("@customer", customer)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblautonumber SET `END`=`END`+`INCREMENT` WHERE ID=6"));
 

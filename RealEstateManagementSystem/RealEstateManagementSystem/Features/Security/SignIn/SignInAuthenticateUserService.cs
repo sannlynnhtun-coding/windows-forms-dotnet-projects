@@ -21,16 +21,17 @@ public sealed class SignInAuthenticateUserService(IDatabaseConnections connectio
         try
         {
             using var connection = connections.CreateConnection(request.CompanyConnectionString);
-
             const string sql = "SELECT USERNAME FROM LOGIN WHERE USERNAME=@username AND PASSWORD=@password";
 
             connection.Open();
 
-            using var reader = connection.ExecuteReader(sql, new
-            {
-                username = request.Username,
-                password = request.Password
-            });
+            using var reader = connection.ExecuteReader(
+                sql,
+                new
+                {
+                    username = request.Username,
+                    password = request.Password
+                });
 
             if (!reader.Read())
                 return Result<AuthenticateUserResponse>.InvalidDataError(

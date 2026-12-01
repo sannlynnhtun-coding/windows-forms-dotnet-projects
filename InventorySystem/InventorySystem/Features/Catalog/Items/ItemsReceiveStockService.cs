@@ -80,7 +80,8 @@ public sealed class ItemsReceiveStockService(IDatabaseConnections connections, T
                     return Result<ReceiveStockResponse>.NotFoundError("Item not found.");
             }
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblstock_in_out(TRANSACTIONNUMBER,ITEMID,QTY,TRANSACTIONDATE,TOTALPRICE,SUPLIERCUSTOMERID,REMARKS) VALUES('',@id,@qty,@date,@price,'','StockIn')",
                 ("@id", id),

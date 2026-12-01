@@ -27,19 +27,23 @@ public sealed class ItemsDeleteEstateItemService(IDatabaseConnections connection
 
             using var transaction = connection.BeginTransaction();
 
-            if (Convert.ToInt32(connection.ExecuteScalar(connection.Sql(
+            if (Convert.ToInt32(
+                connection.ExecuteScalar(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM INVENTORY WHERE ITEMID=@id AND VOUCHERTYPE<>'OPENING STOCK'",
                 ("@id", request.Id)))) > 0)
                 return Result<DeleteEstateItemResponse>.ValidationError(
                     "Delete the referencing transactions first.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM INVENTORY WHERE ITEMID=@id",
                 ("@id", request.Id)));
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM ItemMaster WHERE ITEMID=@id",
                 ("@id", request.Id))) == 0)

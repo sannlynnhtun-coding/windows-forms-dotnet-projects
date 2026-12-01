@@ -28,11 +28,12 @@ public sealed class DatabaseConnections : IDatabaseConnections
             "inventory.db");
 
         if (url.IsNullOrEmpty())
-            return new SqliteConnection(new SqliteConnectionStringBuilder
-            {
-                DataSource = path,
-                Mode = SqliteOpenMode.ReadWrite
-            }.ConnectionString);
+            return new SqliteConnection(
+                new SqliteConnectionStringBuilder
+                {
+                    DataSource = path,
+                    Mode = SqliteOpenMode.ReadWrite
+                }.ConnectionString);
 
         if (token.IsNullOrEmpty())
             throw new System.InvalidOperationException("The Inventory Turso authentication token is missing.");

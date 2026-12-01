@@ -41,18 +41,21 @@ public sealed class CategoriesDeleteCategoryService(IDatabaseConnections connect
                 oldName = Convert.ToString(value);
             }
 
-            if (connection.ExecuteScalar<int>(connection.Sql(
+            if (connection.ExecuteScalar<int>(
+                connection.Sql(
                 transaction,
                 "SELECT COUNT(*) FROM tblitems WHERE TYPE=@name",
                 ("@name", oldName))) > 0)
                 return Result<DeleteCategoryResponse>.ValidationError("Category is used by existing items.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblsettings WHERE ID=@id",
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblautonumber WHERE DESCRIPTION=@name",
                 ("@name", oldName)));

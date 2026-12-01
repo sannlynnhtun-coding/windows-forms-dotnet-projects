@@ -85,7 +85,8 @@ public sealed class ItemsUpdateEstateItemService(IDatabaseConnections connection
             if (!int.TryParse(request.Id, out int id) || id <= 0)
                 return Result<UpdateEstateItemResponse>.ValidationError("Select an item.");
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE ItemMaster SET ITEMNAME=@ITEMNAME,GROUPID=@GROUPID,GROUPNAME=@GROUPNAME,PRODUCTCOMPANYID=@PRODUCTCOMPANYID,PRODUCTCOMPANYNAME=@PRODUCTCOMPANYNAME,UNITID=@UNITID,UNITNAME=@UNITNAME,TAXID=@TAXID,TAXNAME=@TAXNAME,PURCHASERATE=@PURCHASERATE,SALERATE=@SALERATE,MRP=@MRP,OPSTOCK=@OPSTOCK,OPSTOCKVALUE=@OPSTOCKVALUE,MINIMUMQTY=@MINIMUMQTY,ALTUNITID=@ALTUNITID,ALTUNITNAME=@ALTUNITNAME,CONVERSIONFACTOR=@CONVERSIONFACTOR,MAINTAINBATCH=@MAINTAINBATCH WHERE ITEMID=@ITEMID",
                 ("@ITEMID", id),
@@ -110,7 +111,8 @@ public sealed class ItemsUpdateEstateItemService(IDatabaseConnections connection
                 ("@MAINTAINBATCH", request.MaintainBatch ? "true" : "false"))) == 0)
                 return Result<UpdateEstateItemResponse>.NotFoundError("Item not found.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM INVENTORY WHERE ITEMID=@id AND VOUCHERTYPE='OPENING STOCK'",
                 ("@id", id)));

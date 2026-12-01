@@ -47,7 +47,8 @@ public sealed class DatabaseBackupBackupCompanyDatabaseService(IDatabaseConnecti
                 string destination = System.IO.Path.Combine(folder, "accountmanagement.db");
 
                 if (System.IO.File.Exists(destination))
-                    return Result<BackupCompanyDatabaseResponse>.DuplicateRecordError("A backup already exists at this destination.");
+                    return Result<BackupCompanyDatabaseResponse>.DuplicateRecordError(
+                        "A backup already exists at this destination.");
 
                 connection.BackupCompanyTo(destination);
 

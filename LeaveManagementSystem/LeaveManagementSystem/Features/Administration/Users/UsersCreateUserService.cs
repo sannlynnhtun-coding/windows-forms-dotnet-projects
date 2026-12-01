@@ -40,7 +40,8 @@ public sealed class UsersCreateUserService(IDatabaseConnections connections, Tim
             if (next != request.Id)
                 return Result<CreateUserResponse>.DuplicateRecordError("User number changed. Refresh and retry.");
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tbluser (user_id,name,username,pass,type) VALUES (@id,@name,@username,@password,@role)",
                 ("@id", id),

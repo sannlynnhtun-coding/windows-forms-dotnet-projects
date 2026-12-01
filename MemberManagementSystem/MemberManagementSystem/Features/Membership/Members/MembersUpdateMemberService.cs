@@ -31,7 +31,6 @@ public sealed class MembersUpdateMemberService(MemberDatabase database)
                 SET firstname = @Firstname, lastname = @Lastname, address = @Address, age = @Age, gender = @Gender
                 WHERE ID = @Id
                 """;
-
             var affectedRows = connection.Execute(sql, request);
 
             return affectedRows == 0 ? Result<UpdateMemberResponse>.NotFoundError("Member not found.") : Result<UpdateMemberResponse>.Success(

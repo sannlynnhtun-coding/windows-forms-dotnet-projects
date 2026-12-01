@@ -155,7 +155,6 @@ namespace HumanResourceManagementSystem
 
         private HRMS_DBDataSet HRMS_DBDataSet;
 
-
         private System.Windows.Forms.TextBox txtEmpid;
 
         private System.Windows.Forms.Button button1;

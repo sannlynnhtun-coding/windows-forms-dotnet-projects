@@ -1,6 +1,6 @@
 # Windows Forms projects — .NET 10
 
-All 13 applications now target `net10.0-windows` with SDK-style project files. Project files, project directories, solutions, assembly names, and application namespaces use the names below.
+All 14 applications now target `net10.0-windows` with SDK-style project files. Project files, project directories, solutions, assembly names, and application namespaces use the names below.
 
 Open [WindowsFormsSystem.slnx](WindowsFormsSystem.slnx) to work with all applications, or open an application's individual solution.
 
@@ -22,11 +22,11 @@ Open [WindowsFormsSystem.slnx](WindowsFormsSystem.slnx) to work with all applica
 
 ## Architecture
 
-The global complete-workflow rules apply to existing code in all 13 applications and to future changes. Read [rules.md](rules.md) and the [architecture guide](architecture/README.md). The original action-per-folder specification is preserved as historical material at [SKILL.md](architecture/micro-feature-vertical-slice/SKILL.md).
+The global complete-workflow rules apply to existing code in all 14 applications and to future changes. Read [rules.md](rules.md) and the [architecture guide](architecture/README.md). The original action-per-folder specification is preserved as historical material at [SKILL.md](architecture/micro-feature-vertical-slice/SKILL.md).
 
 Business actions live directly under `Features/<Group>/<Workflow>/` as `<Workflow><Action>Service.cs`, with immutable contracts in `<Workflow>Models.cs`, explicit action registrations, and thin WinForms entry points. Shared capabilities have one owner under `Shared/`. `Shared/AppServices.cs` composes each application. Form resources and designer layouts retain their original identities.
 
-All 13 applications pass the [architecture inventory](architecture/migration-status.json): no SQL or EF access remains in form handlers, and no legacy horizontal business/data layers remain in use. Existing ADO.NET and EF6 providers are retained; EF Core has not been introduced.
+All 14 applications pass the [architecture inventory](architecture/migration-status.json): no SQL or EF access remains in form handlers, and no legacy horizontal business/data layers remain in use. Each application owns its Turso database configuration and uses Dapper for data access.
 
 ## Build and run
 
@@ -57,9 +57,11 @@ HumanResourceManagementSystem uses ReportViewerCore.WinForms for its existing RD
 
 ## Databases
 
-Most applications still use their original database technologies, schemas, and connection settings. Queries now belong to feature services, use parameters, and use transactions for related writes. Configure the corresponding database services before using database features:
+All 14 applications use their own Turso databases with Dapper. The setup guides describe how to open an embedded database or configure hosted Turso where supported.
 
-- Payroll and enrollment use the MySQL connection factories in each application’s `Shared/DatabaseConnections.cs`. The old `sslMode=none` spelling was changed to `sslMode=Disabled` for the updated connector.
+- Enrollment uses Dapper with Turso. See [Enrollment database setup](EnrollmentSystem/README.md) to import an existing MySQL database.
+- Billing and Pizza Ordering seed their original prices into independent catalogs. See [Billing setup](BillingSystem/README.md) and [Pizza Ordering setup](PizzaOrderingSystem/README.md).
+- Business Practice uses an embedded database for each workspace. See [Business Practice setup](BusinessPracticeSystem/README.md).
 - Payroll uses Dapper with Turso. See [Payroll database setup](PayrollSystem/README.md) to import an existing MySQL database.
 - Library Management uses Dapper with Turso. See [Library Management database setup](LibraryManagementSystem/README.md) to import an existing MySQL database.
 - School Library uses Dapper with Turso. See [School Library database setup](SchoolLibrarySystem/README.md) to import an existing MySQL database.
@@ -73,7 +75,6 @@ Most applications still use their original database technologies, schemas, and c
 
 Existing database, image, and report assets that previously lived only under `bin/Debug` have been copied into source directories and configured for deployment. The original build folders remain available.
 
-The existing SQL Server connection strings explicitly use `Encrypt=Optional` to preserve their previous connection policy after the driver migration. Database server names and credentials are unchanged.
 
 ## Architecture verification
 
@@ -88,7 +89,7 @@ python validate_runtime.py
 python build_all.py --solutions --rebuild
 ```
 
-The 387 existing actions are owned by 113 complete menu workflows under `Features/<Group>/<Workflow>/`, with shared capabilities under one shared owner. See the [ownership map](architecture/workflow-ownership.json) and [architecture guide](architecture/README.md). Receiver helpers live in each owning project’s `Shared/DevCode.cs`.
+Application actions are owned by complete menu workflows under `Features/<Group>/<Workflow>/`, with shared capabilities under one shared owner. See the [ownership map](architecture/workflow-ownership.json) and [architecture guide](architecture/README.md). Receiver helpers live in each owning project’s `Shared/DevCode.cs`.
 
 The feature checks verify result statuses, immutable feature models, service boundaries, authentication parameter binding and failures, calculations, and transaction behavior. SQLite member CRUD and Real Estate accounting workflows run against disposable databases. Four populated Real Estate Crystal reports are exported to verify their data bindings, including the receipt template’s `Plotdetail` table name.
 
@@ -97,12 +98,10 @@ Bakery Inventory feature checks use embedded Turso for stock transactions and re
 ## Validation
 
 - The combined Debug and Release solutions build with zero warnings and zero errors.
-- All 13 individual Release solutions pass full rebuilds with warnings treated as errors.
-- Resource-loading, startup-form construction, and database-connection configuration checks pass for all 13 applications.
+- All 14 individual Release solutions pass full rebuilds with warnings treated as errors.
+- Resource-loading, startup-form construction, and database-connection configuration checks pass for all 14 applications.
 - Additional human-resources main-menu and report-form construction checks pass.
 - All three typed datasets pass populated XML round-trip and typed-clone checks after obsolete formatter constructors were removed.
-- Human-resources table adapters use the modern SQL provider and retain their configured connection strings.
-- The cafe's embedded EF6 model generates SQL with the modern provider without connecting to a database.
 - All 74 Crystal report templates load successfully using the installed Crystal runtime.
 - A payroll publish check confirms that its report helper and report templates are deployed, including with `--no-build`.
 

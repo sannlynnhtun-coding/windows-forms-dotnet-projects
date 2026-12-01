@@ -347,8 +347,11 @@ internal static class BusinessPracticeFoundationChecks
             using var transaction = connection.BeginTransaction();
 
             connection.Apply(transaction, "DELETE FROM SchemaVersion WHERE Version=5");
+
             connection.Apply(transaction, "DROP TABLE SyncConflict");
+
             connection.Apply(transaction, "DROP TABLE CatalogRevision");
+
             connection.Apply(transaction, "DROP TABLE BranchEvent");
 
             transaction.Commit();

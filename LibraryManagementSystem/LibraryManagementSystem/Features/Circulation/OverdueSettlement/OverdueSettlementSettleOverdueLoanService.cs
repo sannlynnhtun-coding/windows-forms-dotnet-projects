@@ -45,7 +45,8 @@ public sealed class OverdueSettlementSettleOverdueLoanService(IDatabaseConnectio
             string accession, borrower, status;
             TimeSpan duration;
 
-            using (var reader = connection.ExecuteReader(connection.Sql(
+            using (var reader = connection.ExecuteReader(
+                connection.Sql(
                 transaction,
                 "SELECT AccessionNo,BorrowerId,Status,MAX(-3020399,MIN(3020399,unixepoch('now','localtime')-unixepoch(DueDate))) FROM tblborrow WHERE BorrowId=@id",
                 ("@id", id))))
@@ -81,7 +82,8 @@ public sealed class OverdueSettlementSettleOverdueLoanService(IDatabaseConnectio
                         fee.Data.Total,
                         fee.Data.Change));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblpayment (BorrowId,Payment,`Change`,DatePayed,BorrowerId,Remarks) VALUES (@id,@total,@change,datetime('now','localtime'),@borrower,'Settled')",
                 ("@id", id),
@@ -89,17 +91,20 @@ public sealed class OverdueSettlementSettleOverdueLoanService(IDatabaseConnectio
                 ("@change", fee.Data.Change),
                 ("@borrower", borrower)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblreturn (BorrowId,NoCopies,DateReturned,Remarks) VALUES (@id,1,datetime('now','localtime'),'Returned')",
                 ("@id", id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblbooks SET Status='Available' WHERE AccessionNo=@id",
                 ("@id", accession)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblborrow SET Status='Returned',Due=0 WHERE BorrowId=@id",
                 ("@id", id)));

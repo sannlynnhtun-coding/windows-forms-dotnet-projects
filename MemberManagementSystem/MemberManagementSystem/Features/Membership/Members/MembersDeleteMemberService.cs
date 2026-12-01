@@ -20,7 +20,6 @@ public sealed class MembersDeleteMemberService(MemberDatabase database)
         {
             using var connection = database.OpenConnection();
             const string sql = "DELETE FROM member WHERE ID = @Id";
-
             var affectedRows = connection.Execute(sql, request);
 
             return affectedRows == 0 ? Result<DeleteMemberResponse>.NotFoundError("Member not found.") : Result<DeleteMemberResponse>.Success(

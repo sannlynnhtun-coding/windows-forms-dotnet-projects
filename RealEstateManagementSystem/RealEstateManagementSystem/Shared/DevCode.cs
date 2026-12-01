@@ -229,6 +229,7 @@ this System.Data.Common.DbConnection connection,
             foreach (DataColumn column in report.Columns)
             {
                 var value = row[column.ColumnName];
+
                 output[column] = value is DBNull || column.DataType.IsInstanceOfType(value)
                     ? value
                     : Convert.ChangeType(value, column.DataType, System.Globalization.CultureInfo.InvariantCulture);

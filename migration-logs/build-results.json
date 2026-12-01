@@ -89,5 +89,12 @@
     "configuration": "Release",
     "target": "CafePointOfSaleSystem/CafePointOfSaleSystem.slnx",
     "rebuild": true
+  },
+  {
+    "name": "BusinessPracticeSystem",
+    "success": true,
+    "configuration": "Release",
+    "target": "BusinessPracticeSystem/BusinessPracticeSystem.slnx",
+    "rebuild": true
   }
 ]

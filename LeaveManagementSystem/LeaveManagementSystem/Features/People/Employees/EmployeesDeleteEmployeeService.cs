@@ -27,12 +27,14 @@ public sealed class EmployeesDeleteEmployeeService(IDatabaseConnections connecti
 
             using var transaction = connection.BeginTransaction();
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM employee_workinfo WHERE EMPID=@id",
                 ("@id", request.Id)));
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM employee WHERE EMPID=@id",
                 ("@id", request.Id))) == 0)

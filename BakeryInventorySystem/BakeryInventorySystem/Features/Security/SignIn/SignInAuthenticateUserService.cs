@@ -20,6 +20,7 @@ public sealed class SignInAuthenticateUserService(IDatabaseConnections connectio
         try
         {
             using var connection = connections.CreateConnection();
+
             connection.Open();
 
             var username = connection.QueryFirstOrDefault<string>(

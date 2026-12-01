@@ -53,7 +53,8 @@ public sealed class StudentRecordsUpdateStudentService(IDatabaseConnections conn
 
             using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
 
-            if (connection.Execute(connection.Sql(
+            if (connection.Execute(
+                connection.Sql(
                 transaction,
                 "UPDATE tblstudent SET FNAME=@first,LNAME=@last,MNAME=@middle,SEX=@gender,BDAY=@birth,BPLACE=@place,AGE=@age,HOME_ADD=@address,GUARDIAN=@guardian,GUARDIAN_ADD=@guardianaddress,GUARDIAN_TEL=@phone,LASTSCHOOLATTEND=@school,HEIGTH=@height,WEIGTH=@weight WHERE IDNO=@id",
                 ("@id", request.Id),
@@ -73,12 +74,14 @@ public sealed class StudentRecordsUpdateStudentService(IDatabaseConnections conn
                 ("@weight", weight))) == 0)
                 return Result<UpdateStudentResponse>.NotFoundError("Student not found.");
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "DELETE FROM tblrequirements WHERE IDNO=@id",
                 ("@id", request.Id)));
 
-            connection.Execute(connection.Sql(
+            connection.Execute(
+                connection.Sql(
                 transaction,
                 "INSERT INTO tblrequirements(IDNO,NSO,PICID,REPORTCARD,CERTIFICATE_OF_TRANSFER) VALUES(@id,@birth,@picture,@report,@transfer)",
                 ("@id", request.Id),

@@ -422,7 +422,9 @@ internal static partial class FeatureChecks
         #region Apply operation changes
 
         Require(
-            !insert.Sql.Contains("O'Brien") && insert.Sql.Contains("@code") && insert.Parameters.Values.Contains("O'Brien")
+            !insert.Sql.Contains("O'Brien") && insert.Sql.Contains("@code")
+                && insert.Parameters.Values.Contains(
+                "O'Brien")
                 && insert.Parameters.Values.Contains(7.5m),
             "Dapper named parameters and total");
 

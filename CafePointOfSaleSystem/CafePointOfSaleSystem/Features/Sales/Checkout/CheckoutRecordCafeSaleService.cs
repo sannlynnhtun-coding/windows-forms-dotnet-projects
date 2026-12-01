@@ -45,11 +45,12 @@ public sealed class CheckoutRecordCafeSaleService(IDatabaseConnections connectio
 
             connection.Execute(
                 "INSERT INTO tblTransactionItem (transactionId, productId) VALUES (@TransactionId, @ProductId)",
-                request.Items.Select(item => new
-                {
-                    TransactionId = id,
-                    item.ProductId
-                }),
+                request.Items.Select(
+                    item => new
+                    {
+                        TransactionId = id,
+                        item.ProductId
+                    }),
                 transaction);
 
             transaction.Commit();
