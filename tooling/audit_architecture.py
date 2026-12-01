@@ -24,15 +24,23 @@ for project in MANIFEST["projects"]:
     workflows.update(f["directory"] for f in project["forms"].values() if f["directory"].startswith("Features/"))
     violations, legacy_sql, legacy_ef = [], [], []
     declarations = defaultdict(list)
-    expected_services = {parent / a["directory"] / (a["serviceType"].split(".")[-1] + ".cs")
-                         for a in project["actions"] if a["serviceType"]}
+    action_folder_dirs = {a["directory"] + "/" + a["action"]
+                          for a in project["actions"] if a.get("actionFolder", project.get("layout") == "action-folder")}
+    expected_services = {
+        (parent / a["directory"] / a["action"] if a.get("actionFolder", project.get("layout") == "action-folder") else parent / a["directory"])
+        / (a["serviceType"].split(".")[-1] + ".cs")
+        for a in project["actions"] if a["serviceType"]
+    }
 
     for path, source in sources.items():
         local = path.relative_to(parent)
         if path.name.endswith("Service.cs") and path not in expected_services:
             violations.append(f"{local.as_posix()}: action service has no declared owner")
-        if local.parts[0] == "Features" and (len(local.parts) != 4 or "/".join(local.parts[:3]) not in workflows):
-            violations.append(f"{local.as_posix()}: expected flat Features/<Group>/<Workflow>/ ownership")
+        if local.parts[0] == "Features":
+            in_flat = len(local.parts) == 4 and "/".join(local.parts[:3]) in workflows
+            in_action = len(local.parts) >= 5 and "/".join(local.parts[:4]) in action_folder_dirs
+            if not (in_flat or in_action):
+                violations.append(f"{local.as_posix()}: expected flat Features/<Group>/<Workflow>/ or action-folder ownership")
         if path.name.lower().endswith(".designer.cs"):
             continue  # Preserve framework-required generated members.
         text = re.sub(r"(?m)^\s*//.*$", "", source)

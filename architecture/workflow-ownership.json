@@ -5985,7 +5985,8 @@
           "directory": "Features/Catalog/CatalogMaintenance",
           "serviceType": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance.CatalogMaintenanceGetPracticeProductsService",
           "entryMethod": "GetPracticeProducts",
-          "registration": "AddGetPracticeProductsFeature"
+          "registration": "AddGetPracticeProductsFeature",
+          "actionFolder": true
         },
         {
           "action": "SavePracticeBarcode",
@@ -5996,7 +5997,8 @@
           "directory": "Features/Catalog/CatalogMaintenance",
           "serviceType": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance.CatalogMaintenanceSavePracticeBarcodeService",
           "entryMethod": "SavePracticeBarcode",
-          "registration": "AddSavePracticeBarcodeFeature"
+          "registration": "AddSavePracticeBarcodeFeature",
+          "actionFolder": true
         },
         {
           "action": "SavePracticeProduct",
@@ -6007,7 +6009,8 @@
           "directory": "Features/Catalog/CatalogMaintenance",
           "serviceType": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance.CatalogMaintenanceSavePracticeProductService",
           "entryMethod": "SavePracticeProduct",
-          "registration": "AddSavePracticeProductFeature"
+          "registration": "AddSavePracticeProductFeature",
+          "actionFolder": true
         },
         {
           "action": "ShowCatalogMaintenance",
@@ -6018,7 +6021,8 @@
           "directory": "Features/Catalog/CatalogMaintenance",
           "serviceType": "BusinessPracticeSystem.Features.Catalog.CatalogMaintenance.CatalogMaintenanceShowCatalogMaintenanceService",
           "entryMethod": "ShowCatalogMaintenance",
-          "registration": "AddShowCatalogMaintenanceFeature"
+          "registration": "AddShowCatalogMaintenanceFeature",
+          "actionFolder": true
         },
         {
           "action": "GetPracticeParties",
@@ -6029,7 +6033,8 @@
           "directory": "Features/Catalog/PartyMaintenance",
           "serviceType": "BusinessPracticeSystem.Features.Catalog.PartyMaintenance.PartyMaintenanceGetPracticePartiesService",
           "entryMethod": "GetPracticeParties",
-          "registration": "AddGetPracticePartiesFeature"
+          "registration": "AddGetPracticePartiesFeature",
+          "actionFolder": true
         },
         {
           "action": "SavePracticeParty",
@@ -6040,7 +6045,8 @@
           "directory": "Features/Catalog/PartyMaintenance",
           "serviceType": "BusinessPracticeSystem.Features.Catalog.PartyMaintenance.PartyMaintenanceSavePracticePartyService",
           "entryMethod": "SavePracticeParty",
-          "registration": "AddSavePracticePartyFeature"
+          "registration": "AddSavePracticePartyFeature",
+          "actionFolder": true
         },
         {
           "action": "ShowCollectionHome",
@@ -6051,7 +6057,8 @@
           "directory": "Features/Home/CollectionHome",
           "serviceType": "BusinessPracticeSystem.Features.Home.CollectionHome.CollectionHomeShowCollectionHomeService",
           "entryMethod": "ShowCollectionHome",
-          "registration": "AddShowCollectionHomeFeature"
+          "registration": "AddShowCollectionHomeFeature",
+          "actionFolder": true
         },
         {
           "action": "CreatePracticeWorkspace",
@@ -6062,7 +6069,8 @@
           "directory": "Features/Practice/PracticeSetup",
           "serviceType": "BusinessPracticeSystem.Features.Practice.PracticeSetup.PracticeSetupCreatePracticeWorkspaceService",
           "entryMethod": "CreatePracticeWorkspace",
-          "registration": "AddCreatePracticeWorkspaceFeature"
+          "registration": "AddCreatePracticeWorkspaceFeature",
+          "actionFolder": true
         },
         {
           "action": "ResetPracticeWorkspace",
@@ -6073,7 +6081,8 @@
           "directory": "Features/Practice/PracticeSetup",
           "serviceType": "BusinessPracticeSystem.Features.Practice.PracticeSetup.PracticeSetupResetPracticeWorkspaceService",
           "entryMethod": "ResetPracticeWorkspace",
-          "registration": "AddResetPracticeWorkspaceFeature"
+          "registration": "AddResetPracticeWorkspaceFeature",
+          "actionFolder": true
         },
         {
           "action": "ShowPracticeSetup",
@@ -6084,7 +6093,8 @@
           "directory": "Features/Practice/PracticeSetup",
           "serviceType": "BusinessPracticeSystem.Features.Practice.PracticeSetup.PracticeSetupShowPracticeSetupService",
           "entryMethod": "ShowPracticeSetup",
-          "registration": "AddShowPracticeSetupFeature"
+          "registration": "AddShowPracticeSetupFeature",
+          "actionFolder": true
         }
       ],
       "forms": {
