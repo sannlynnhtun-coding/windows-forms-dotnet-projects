@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region CourierParcelDelivery workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<CourierParcelDeliveryForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<CourierParcelDeliveryShowCourierParcelDeliveryService>();
         services.AddTransient<CourierParcelDeliveryTask>();
         services.AddTransient<CourierParcelDeliveryExecuteCourierParcelDeliveryService>();

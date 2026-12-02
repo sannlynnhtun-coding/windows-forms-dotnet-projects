@@ -13,7 +13,7 @@ internal static class Program
         services.AddFeatures();
 
         using var provider = services.BuildServiceProvider();
-        var form = provider.GetRequiredService<MinesweeperForm>();
+        var form = provider.GetRequiredService<LoginForm>();
         Application.Run(form);
     }
 }

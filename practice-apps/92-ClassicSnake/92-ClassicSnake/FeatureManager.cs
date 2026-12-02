@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region ClassicSnake workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<ClassicSnakeForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<ClassicSnakeShowClassicSnakeService>();
         services.AddTransient<ClassicSnakeTask>();
         services.AddTransient<ClassicSnakeExecuteClassicSnakeService>();

@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region LibraryManagementBook workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<LibraryManagementBookForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<LibraryManagementBookShowLibraryManagementBookService>();
         services.AddTransient<LibraryManagementBookTask>();
         services.AddTransient<LibraryManagementBookExecuteLibraryManagementBookService>();

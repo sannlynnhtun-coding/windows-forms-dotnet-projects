@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region PettyCashReimbursement workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<PettyCashReimbursementForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<PettyCashReimbursementShowPettyCashReimbursementService>();
         services.AddTransient<PettyCashReimbursementTask>();
         services.AddTransient<PettyCashReimbursementExecutePettyCashReimbursementService>();

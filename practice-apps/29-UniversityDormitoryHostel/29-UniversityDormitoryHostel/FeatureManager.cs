@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region UniversityDormitoryHostel workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<UniversityDormitoryHostelForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<UniversityDormitoryHostelShowUniversityDormitoryHostelService>();
         services.AddTransient<UniversityDormitoryHostelTask>();
         services.AddTransient<UniversityDormitoryHostelExecuteUniversityDormitoryHostelService>();

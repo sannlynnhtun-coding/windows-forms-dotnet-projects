@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region AirlineTicketReservation workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<AirlineTicketReservationForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<AirlineTicketReservationShowAirlineTicketReservationService>();
         services.AddTransient<AirlineTicketReservationTask>();
         services.AddTransient<AirlineTicketReservationExecuteAirlineTicketReservationService>();

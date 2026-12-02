@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region BrickBreakerArkanoid workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<BrickBreakerArkanoidForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<BrickBreakerArkanoidShowBrickBreakerArkanoidService>();
         services.AddTransient<BrickBreakerArkanoidTask>();
         services.AddTransient<BrickBreakerArkanoidExecuteBrickBreakerArkanoidService>();

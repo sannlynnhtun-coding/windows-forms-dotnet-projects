@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region PomodoroFocusTimer workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<PomodoroFocusTimerForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<PomodoroFocusTimerShowPomodoroFocusTimerService>();
         services.AddTransient<PomodoroFocusTimerTask>();
         services.AddTransient<PomodoroFocusTimerExecutePomodoroFocusTimerService>();

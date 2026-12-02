@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region HangmanWordGuessing workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<HangmanWordGuessingForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<HangmanWordGuessingShowHangmanWordGuessingService>();
         services.AddTransient<HangmanWordGuessingTask>();
         services.AddTransient<HangmanWordGuessingExecuteHangmanWordGuessingService>();

@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region HealthInsuranceClaim workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<HealthInsuranceClaimForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<HealthInsuranceClaimShowHealthInsuranceClaimService>();
         services.AddTransient<HealthInsuranceClaimTask>();
         services.AddTransient<HealthInsuranceClaimExecuteHealthInsuranceClaimService>();

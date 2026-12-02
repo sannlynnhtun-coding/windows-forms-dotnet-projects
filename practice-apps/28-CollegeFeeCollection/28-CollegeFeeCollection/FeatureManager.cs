@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region CollegeFeeCollection workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<CollegeFeeCollectionForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<CollegeFeeCollectionShowCollegeFeeCollectionService>();
         services.AddTransient<CollegeFeeCollectionTask>();
         services.AddTransient<CollegeFeeCollectionExecuteCollegeFeeCollectionService>();

@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region BasicImageEditor workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<BasicImageEditorForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<BasicImageEditorShowBasicImageEditorService>();
         services.AddTransient<BasicImageEditorTask>();
         services.AddTransient<BasicImageEditorExecuteBasicImageEditorService>();

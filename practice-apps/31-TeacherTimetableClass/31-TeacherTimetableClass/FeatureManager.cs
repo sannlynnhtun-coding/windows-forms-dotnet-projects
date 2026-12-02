@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region TeacherTimetableClass workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<TeacherTimetableClassForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<TeacherTimetableClassShowTeacherTimetableClassService>();
         services.AddTransient<TeacherTimetableClassTask>();
         services.AddTransient<TeacherTimetableClassExecuteTeacherTimetableClassService>();

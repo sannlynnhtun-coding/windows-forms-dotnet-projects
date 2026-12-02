@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region SalonBeautyParlor workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<SalonBeautyParlorForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<SalonBeautyParlorShowSalonBeautyParlorService>();
         services.AddTransient<SalonBeautyParlorTask>();
         services.AddTransient<SalonBeautyParlorExecuteSalonBeautyParlorService>();

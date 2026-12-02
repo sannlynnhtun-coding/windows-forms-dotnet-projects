@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region AutomatedExamQuiz workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<AutomatedExamQuizForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<AutomatedExamQuizShowAutomatedExamQuizService>();
         services.AddTransient<AutomatedExamQuizTask>();
         services.AddTransient<AutomatedExamQuizExecuteAutomatedExamQuizService>();

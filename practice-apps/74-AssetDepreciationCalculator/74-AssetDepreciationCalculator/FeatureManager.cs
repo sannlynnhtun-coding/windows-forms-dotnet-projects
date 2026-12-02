@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region AssetDepreciationCalculator workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<AssetDepreciationCalculatorForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<AssetDepreciationCalculatorShowAssetDepreciationCalculatorService>();
         services.AddTransient<AssetDepreciationCalculatorTask>();
         services.AddTransient<AssetDepreciationCalculatorExecuteAssetDepreciationCalculatorService>();

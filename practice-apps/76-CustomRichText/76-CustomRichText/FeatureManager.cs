@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region CustomRichText workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<CustomRichTextForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<CustomRichTextShowCustomRichTextService>();
         services.AddTransient<CustomRichTextTask>();
         services.AddTransient<CustomRichTextExecuteCustomRichTextService>();

@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region DentalClinicAppointment workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<DentalClinicAppointmentForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<DentalClinicAppointmentShowDentalClinicAppointmentService>();
         services.AddTransient<DentalClinicAppointmentTask>();
         services.AddTransient<DentalClinicAppointmentExecuteDentalClinicAppointmentService>();

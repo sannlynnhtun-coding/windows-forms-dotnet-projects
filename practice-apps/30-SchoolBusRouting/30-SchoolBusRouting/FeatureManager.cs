@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region SchoolBusRouting workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<SchoolBusRoutingForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<SchoolBusRoutingShowSchoolBusRoutingService>();
         services.AddTransient<SchoolBusRoutingTask>();
         services.AddTransient<SchoolBusRoutingExecuteSchoolBusRoutingService>();

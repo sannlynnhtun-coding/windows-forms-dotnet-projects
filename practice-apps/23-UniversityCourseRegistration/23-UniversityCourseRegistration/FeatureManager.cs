@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region UniversityCourseRegistration workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<UniversityCourseRegistrationForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<UniversityCourseRegistrationShowUniversityCourseRegistrationService>();
         services.AddTransient<UniversityCourseRegistrationTask>();
         services.AddTransient<UniversityCourseRegistrationExecuteUniversityCourseRegistrationService>();

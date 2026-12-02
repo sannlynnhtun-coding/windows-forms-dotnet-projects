@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region VaccinationImmunizationTracker workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<VaccinationImmunizationTrackerForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<VaccinationImmunizationTrackerShowVaccinationImmunizationTrackerService>();
         services.AddTransient<VaccinationImmunizationTrackerTask>();
         services.AddTransient<VaccinationImmunizationTrackerExecuteVaccinationImmunizationTrackerService>();

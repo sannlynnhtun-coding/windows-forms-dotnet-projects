@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region PersonalExpenseBudget workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<PersonalExpenseBudgetForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<PersonalExpenseBudgetShowPersonalExpenseBudgetService>();
         services.AddTransient<PersonalExpenseBudgetTask>();
         services.AddTransient<PersonalExpenseBudgetExecutePersonalExpenseBudgetService>();

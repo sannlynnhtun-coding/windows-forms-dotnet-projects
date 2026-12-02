@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region EyeClinicOptical workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<EyeClinicOpticalForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<EyeClinicOpticalShowEyeClinicOpticalService>();
         services.AddTransient<EyeClinicOpticalTask>();
         services.AddTransient<EyeClinicOpticalExecuteEyeClinicOpticalService>();

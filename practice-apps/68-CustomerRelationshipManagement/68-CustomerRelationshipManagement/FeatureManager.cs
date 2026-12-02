@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region CustomerRelationshipManagement workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<CustomerRelationshipManagementForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<CustomerRelationshipManagementShowCustomerRelationshipManagementService>();
         services.AddTransient<CustomerRelationshipManagementTask>();
         services.AddTransient<CustomerRelationshipManagementExecuteCustomerRelationshipManagementService>();

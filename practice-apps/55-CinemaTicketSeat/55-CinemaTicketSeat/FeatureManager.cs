@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region CinemaTicketSeat workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<CinemaTicketSeatForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<CinemaTicketSeatShowCinemaTicketSeatService>();
         services.AddTransient<CinemaTicketSeatTask>();
         services.AddTransient<CinemaTicketSeatExecuteCinemaTicketSeatService>();

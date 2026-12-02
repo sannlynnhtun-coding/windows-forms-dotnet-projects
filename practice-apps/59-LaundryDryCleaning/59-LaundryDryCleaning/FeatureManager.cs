@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region LaundryDryCleaning workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<LaundryDryCleaningForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<LaundryDryCleaningShowLaundryDryCleaningService>();
         services.AddTransient<LaundryDryCleaningTask>();
         services.AddTransient<LaundryDryCleaningExecuteLaundryDryCleaningService>();

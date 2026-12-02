@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region DoctorPrescriptionDosage workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<DoctorPrescriptionDosageForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<DoctorPrescriptionDosageShowDoctorPrescriptionDosageService>();
         services.AddTransient<DoctorPrescriptionDosageTask>();
         services.AddTransient<DoctorPrescriptionDosageExecuteDoctorPrescriptionDosageService>();

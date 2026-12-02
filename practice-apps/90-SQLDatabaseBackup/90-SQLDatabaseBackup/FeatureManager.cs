@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region SQLDatabaseBackup workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<SQLDatabaseBackupForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<SQLDatabaseBackupShowSQLDatabaseBackupService>();
         services.AddTransient<SQLDatabaseBackupTask>();
         services.AddTransient<SQLDatabaseBackupExecuteSQLDatabaseBackupService>();

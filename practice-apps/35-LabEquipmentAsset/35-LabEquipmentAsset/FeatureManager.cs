@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region LabEquipmentAsset workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<LabEquipmentAssetForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<LabEquipmentAssetShowLabEquipmentAssetService>();
         services.AddTransient<LabEquipmentAssetTask>();
         services.AddTransient<LabEquipmentAssetExecuteLabEquipmentAssetService>();

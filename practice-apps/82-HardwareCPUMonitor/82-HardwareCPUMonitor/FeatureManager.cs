@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region HardwareCPUMonitor workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<HardwareCPUMonitorForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<HardwareCPUMonitorShowHardwareCPUMonitorService>();
         services.AddTransient<HardwareCPUMonitorTask>();
         services.AddTransient<HardwareCPUMonitorExecuteHardwareCPUMonitorService>();

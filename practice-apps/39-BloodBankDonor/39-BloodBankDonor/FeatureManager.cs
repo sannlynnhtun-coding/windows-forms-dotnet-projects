@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region BloodBankDonor workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<BloodBankDonorForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<BloodBankDonorShowBloodBankDonorService>();
         services.AddTransient<BloodBankDonorTask>();
         services.AddTransient<BloodBankDonorExecuteBloodBankDonorService>();

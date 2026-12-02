@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region Minesweeper workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<MinesweeperForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<MinesweeperShowMinesweeperService>();
         services.AddTransient<MinesweeperTask>();
         services.AddTransient<MinesweeperExecuteMinesweeperService>();

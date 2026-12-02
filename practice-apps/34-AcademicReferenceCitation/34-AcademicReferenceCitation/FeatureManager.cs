@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region AcademicReferenceCitation workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<AcademicReferenceCitationForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<AcademicReferenceCitationShowAcademicReferenceCitationService>();
         services.AddTransient<AcademicReferenceCitationTask>();
         services.AddTransient<AcademicReferenceCitationExecuteAcademicReferenceCitationService>();

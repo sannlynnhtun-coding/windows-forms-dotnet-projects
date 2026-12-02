@@ -13,7 +13,7 @@ internal static class Program
         services.AddFeatures();
 
         using var provider = services.BuildServiceProvider();
-        var form = provider.GetRequiredService<LoanEMICalculatorForm>();
+        var form = provider.GetRequiredService<LoginForm>();
         Application.Run(form);
     }
 }

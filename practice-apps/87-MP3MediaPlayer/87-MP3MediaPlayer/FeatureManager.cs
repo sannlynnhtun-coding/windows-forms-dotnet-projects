@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region MP3MediaPlayer workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<MP3MediaPlayerForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<MP3MediaPlayerShowMP3MediaPlayerService>();
         services.AddTransient<MP3MediaPlayerTask>();
         services.AddTransient<MP3MediaPlayerExecuteMP3MediaPlayerService>();

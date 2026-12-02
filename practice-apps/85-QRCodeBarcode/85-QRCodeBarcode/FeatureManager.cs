@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region QRCodeBarcode workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<QRCodeBarcodeForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<QRCodeBarcodeShowQRCodeBarcodeService>();
         services.AddTransient<QRCodeBarcodeTask>();
         services.AddTransient<QRCodeBarcodeExecuteQRCodeBarcodeService>();

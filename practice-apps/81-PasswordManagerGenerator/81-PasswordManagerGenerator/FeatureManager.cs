@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region PasswordManagerGenerator workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<PasswordManagerGeneratorForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<PasswordManagerGeneratorShowPasswordManagerGeneratorService>();
         services.AddTransient<PasswordManagerGeneratorTask>();
         services.AddTransient<PasswordManagerGeneratorExecutePasswordManagerGeneratorService>();

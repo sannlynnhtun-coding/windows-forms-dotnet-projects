@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region AccountingLedgerBookkeeping workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<AccountingLedgerBookkeepingForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<AccountingLedgerBookkeepingShowAccountingLedgerBookkeepingService>();
         services.AddTransient<AccountingLedgerBookkeepingTask>();
         services.AddTransient<AccountingLedgerBookkeepingExecuteAccountingLedgerBookkeepingService>();

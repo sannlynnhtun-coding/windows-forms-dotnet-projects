@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region AlumniDirectoryEvent workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<AlumniDirectoryEventForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<AlumniDirectoryEventShowAlumniDirectoryEventService>();
         services.AddTransient<AlumniDirectoryEventTask>();
         services.AddTransient<AlumniDirectoryEventExecuteAlumniDirectoryEventService>();

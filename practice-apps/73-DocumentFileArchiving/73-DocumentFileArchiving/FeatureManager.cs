@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region DocumentFileArchiving workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<DocumentFileArchivingForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<DocumentFileArchivingShowDocumentFileArchivingService>();
         services.AddTransient<DocumentFileArchivingTask>();
         services.AddTransient<DocumentFileArchivingExecuteDocumentFileArchivingService>();

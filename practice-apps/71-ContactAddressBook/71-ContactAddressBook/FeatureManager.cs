@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region ContactAddressBook workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<ContactAddressBookForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<ContactAddressBookShowContactAddressBookService>();
         services.AddTransient<ContactAddressBookTask>();
         services.AddTransient<ContactAddressBookExecuteContactAddressBookService>();

@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region ScreenRecorderScreenshot workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<ScreenRecorderScreenshotForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<ScreenRecorderScreenshotShowScreenRecorderScreenshotService>();
         services.AddTransient<ScreenRecorderScreenshotTask>();
         services.AddTransient<ScreenRecorderScreenshotExecuteScreenRecorderScreenshotService>();

@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region LocalFileEncryption workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<LocalFileEncryptionForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<LocalFileEncryptionShowLocalFileEncryptionService>();
         services.AddTransient<LocalFileEncryptionTask>();
         services.AddTransient<LocalFileEncryptionExecuteLocalFileEncryptionService>();

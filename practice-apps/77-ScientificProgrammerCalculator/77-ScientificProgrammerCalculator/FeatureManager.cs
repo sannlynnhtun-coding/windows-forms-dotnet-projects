@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region ScientificProgrammerCalculator workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<ScientificProgrammerCalculatorForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<ScientificProgrammerCalculatorShowScientificProgrammerCalculatorService>();
         services.AddTransient<ScientificProgrammerCalculatorTask>();
         services.AddTransient<ScientificProgrammerCalculatorExecuteScientificProgrammerCalculatorService>();

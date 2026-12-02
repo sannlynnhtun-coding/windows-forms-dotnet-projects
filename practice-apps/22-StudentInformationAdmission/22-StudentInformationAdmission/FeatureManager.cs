@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region StudentInformationAdmission workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<StudentInformationAdmissionForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<StudentInformationAdmissionShowStudentInformationAdmissionService>();
         services.AddTransient<StudentInformationAdmissionTask>();
         services.AddTransient<StudentInformationAdmissionExecuteStudentInformationAdmissionService>();

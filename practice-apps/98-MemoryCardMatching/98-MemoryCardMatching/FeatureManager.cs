@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region MemoryCardMatching workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<MemoryCardMatchingForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<MemoryCardMatchingShowMemoryCardMatchingService>();
         services.AddTransient<MemoryCardMatchingTask>();
         services.AddTransient<MemoryCardMatchingExecuteMemoryCardMatchingService>();

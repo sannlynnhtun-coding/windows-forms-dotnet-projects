@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region HospitalPatientManagement workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<HospitalPatientManagementForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<HospitalPatientManagementShowHospitalPatientManagementService>();
         services.AddTransient<HospitalPatientManagementTask>();
         services.AddTransient<HospitalPatientManagementExecuteHospitalPatientManagementService>();

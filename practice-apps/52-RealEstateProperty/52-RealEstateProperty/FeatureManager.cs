@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region RealEstateProperty workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<RealEstatePropertyForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<RealEstatePropertyShowRealEstatePropertyService>();
         services.AddTransient<RealEstatePropertyTask>();
         services.AddTransient<RealEstatePropertyExecuteRealEstatePropertyService>();

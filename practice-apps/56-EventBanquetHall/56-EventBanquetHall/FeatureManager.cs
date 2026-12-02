@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region EventBanquetHall workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<EventBanquetHallForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<EventBanquetHallShowEventBanquetHallService>();
         services.AddTransient<EventBanquetHallTask>();
         services.AddTransient<EventBanquetHallExecuteEventBanquetHallService>();

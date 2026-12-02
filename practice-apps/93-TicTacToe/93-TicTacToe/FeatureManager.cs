@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region TicTacToe workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<TicTacToeForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<TicTacToeShowTicTacToeService>();
         services.AddTransient<TicTacToeTask>();
         services.AddTransient<TicTacToeExecuteTicTacToeService>();

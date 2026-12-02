@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region BusTicketBooking workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<BusTicketBookingForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<BusTicketBookingShowBusTicketBookingService>();
         services.AddTransient<BusTicketBookingTask>();
         services.AddTransient<BusTicketBookingExecuteBusTicketBookingService>();

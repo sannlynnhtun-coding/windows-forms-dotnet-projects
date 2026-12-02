@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region DiagnosticLabPathology workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<DiagnosticLabPathologyForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<DiagnosticLabPathologyShowDiagnosticLabPathologyService>();
         services.AddTransient<DiagnosticLabPathologyTask>();
         services.AddTransient<DiagnosticLabPathologyExecuteDiagnosticLabPathologyService>();

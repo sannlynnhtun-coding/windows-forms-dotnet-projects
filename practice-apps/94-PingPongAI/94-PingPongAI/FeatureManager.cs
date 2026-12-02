@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region PingPongAI workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<PingPongAIForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<PingPongAIShowPingPongAIService>();
         services.AddTransient<PingPongAITask>();
         services.AddTransient<PingPongAIExecutePingPongAIService>();

@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region UnitCurrencyTimezone workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<UnitCurrencyTimezoneForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<UnitCurrencyTimezoneShowUnitCurrencyTimezoneService>();
         services.AddTransient<UnitCurrencyTimezoneTask>();
         services.AddTransient<UnitCurrencyTimezoneExecuteUnitCurrencyTimezoneService>();

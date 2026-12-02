@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region ApartmentTenantRent workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<ApartmentTenantRentForm>();
+        services.AddTransient<HistoryReportForm>();
         services.AddTransient<ApartmentTenantRentShowApartmentTenantRentService>();
         services.AddTransient<ApartmentTenantRentTask>();
         services.AddTransient<ApartmentTenantRentExecuteApartmentTenantRentService>();
