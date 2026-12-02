@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region EcommerceFulfillment workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<EcommerceFulfillmentForm>();
+        services.AddTransient<PackingSlipsForm>();
         services.AddTransient<EcommerceFulfillmentShowEcommerceFulfillmentService>();
         services.AddTransient<EcommerceFulfillmentTask>();
         services.AddTransient<EcommerceFulfillmentExecuteEcommerceFulfillmentService>();
