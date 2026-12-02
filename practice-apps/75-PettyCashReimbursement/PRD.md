@@ -1,22 +1,76 @@
-# MVP Product Requirements Document (PRD): 75 — Petty Cash & Reimbursement Tracker
+# Petty Cash & Reimbursement Tracker – MVP Product Requirements Document
 
-**Project**: `75-PettyCashReimbursement` | **Milestone**: `M5` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Petty Cash & Reimbursement Tracker** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Track petty cash expenses and employee reimbursement claims.
+
+**In Scope:**
+- Petty cash fund
+- Expense vouchers
+- Reimbursement requests
+- Approval basic
+- Balance reports
+
+**Out of Scope:**
+- Full accounting integration
+- Receipt OCR
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Cashiers
+- Employees
+- Finance approvers
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Maintain petty cash balance.
+- Record petty cash expenses.
+- Submit reimbursement claim.
+- Approve and pay.
+- View balances and history.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE PettyCash (
+    TransId INTEGER PRIMARY KEY,
+    TransDate TEXT,
+    Type TEXT, -- Receipt, Expense
+    Amount REAL,
+    Description TEXT,
+    BalanceAfter REAL
+);
+CREATE TABLE Reimbursements (
+    ClaimId INTEGER PRIMARY KEY,
+    EmployeeName TEXT,
+    ClaimDate TEXT,
+    Amount REAL,
+    Description TEXT,
+    Status TEXT, -- Pending, Approved, Paid
+    PaidDate TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- PettyCashEntryForm
+- ReimbursementClaimForm
+- ApprovalForm
+- BalanceReportForm
+- Dashboard
+
+## 6. Acceptance Criteria
+
+1. Petty cash transactions update balance.
+2. Claims submitted with status.
+3. Approval and payment recorded.
+4. Balance always accurate.
+5. History reports available.
+6. Cannot go negative without warning.
+
+---
+*End of PRD – Petty Cash & Reimbursement Tracker*

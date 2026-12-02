@@ -1,22 +1,86 @@
-# MVP Product Requirements Document (PRD): 23 — University Course Registration App
+# University Course Registration App – MVP Product Requirements Document
 
-**Project**: `23-UniversityCourseRegistration` | **Milestone**: `M2` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **University Course Registration App** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Allow university students (via staff-assisted desktop) or admin staff to register for courses within seat limits and prerequisites (basic).
+
+**In Scope:**
+- Course catalog
+- Student registration
+- Seat availability
+- Basic prerequisite check
+- Registration confirmation
+
+**Out of Scope:**
+- Online self-service portal
+- Complex degree audit
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Registration office staff
+- Academic advisors
+- Students (assisted)
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Maintain course list with capacity.
+- Student selects courses.
+- System checks capacity and basic prerequisites.
+- Confirm registration and generate registration slip.
+- Drop course (before deadline).
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Courses (
+    CourseId INTEGER PRIMARY KEY,
+    CourseCode TEXT UNIQUE,
+    CourseName TEXT,
+    Credits INTEGER,
+    Capacity INTEGER,
+    Enrolled INTEGER DEFAULT 0,
+    Department TEXT
+);
+CREATE TABLE Prerequisites (
+    CourseId INTEGER,
+    PrereqCourseId INTEGER
+);
+CREATE TABLE Students (
+    StudentId INTEGER PRIMARY KEY,
+    StudentNo TEXT UNIQUE,
+    Name TEXT,
+    Program TEXT
+);
+CREATE TABLE Registrations (
+    RegId INTEGER PRIMARY KEY,
+    StudentId INTEGER,
+    CourseId INTEGER,
+    Semester TEXT,
+    Status TEXT, -- Registered, Dropped
+    RegDate TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- CourseCatalogForm (DataGridView)
+- StudentSearchForm
+- RegistrationForm (available courses list, add/remove buttons, capacity display)
+- ConfirmationForm / Slip preview
+- ReportsForm (course-wise enrollment)
+
+## 6. Acceptance Criteria
+
+1. Courses with capacity can be created.
+2. Student can register only if seats available.
+3. Basic prerequisite blocks registration when not met.
+4. Enrolled count updates correctly.
+5. Registration slip can be printed.
+6. Drop reduces enrolled count.
+
+---
+*End of PRD – University Course Registration App*

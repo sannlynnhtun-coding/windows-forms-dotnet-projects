@@ -1,22 +1,62 @@
-# MVP Product Requirements Document (PRD): 96 — Space Invaders / Jet Fighter Shooter
+# Space Invaders / Jet Fighter Shooter – MVP Product Requirements Document
 
-**Project**: `96-SpaceInvadersJet` | **Milestone**: `M7` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Space Invaders / Jet Fighter Shooter** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Classic space shooter with player ship, enemies, and shooting, plus high scores.
+
+**In Scope:**
+- Player movement and shooting
+- Enemy waves
+- Collision
+- Score and lives
+- High score
+
+**Out of Scope:**
+- Bosses complex
+- Power-ups many
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Casual and retro gamers
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Move ship and shoot.
+- Destroy enemies.
+- Avoid enemy fire or collision.
+- Increase score.
+- Game over and high score.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE HighScores (
+    ScoreId INTEGER PRIMARY KEY,
+    PlayerName TEXT,
+    Score INTEGER,
+    PlayDate TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- GameForm (sprite paint or simple shapes, Timer)
+- Keyboard controls
+- Score display
+- Start/GameOver
+
+## 6. Acceptance Criteria
+
+1. Player moves and shoots.
+2. Enemies move and can be destroyed.
+3. Collisions detected.
+4. Score and lives work.
+5. Waves or continuous enemies.
+6. High score persisted.
+
+---
+*End of PRD – Space Invaders / Jet Fighter Shooter*

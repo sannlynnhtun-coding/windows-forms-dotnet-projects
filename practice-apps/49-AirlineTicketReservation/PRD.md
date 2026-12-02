@@ -1,22 +1,79 @@
-# MVP Product Requirements Document (PRD): 49 — Airline Ticket Reservation Desktop App
+# Airline Ticket Reservation Desktop App – MVP Product Requirements Document
 
-**Project**: `49-AirlineTicketReservation` | **Milestone**: `M4` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Airline Ticket Reservation Desktop App** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Desktop tool for travel agents to manage flight inventory (manual) and issue tickets.
+
+**In Scope:**
+- Flight master (route, date, seats, fare)
+- Passenger booking
+- Seat selection basic
+- Ticket generation
+- Payment recording
+
+**Out of Scope:**
+- GDS / live airline API
+- E-ticket regulatory full
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Travel agents
+- Ticketing staff
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Add flights with available seats.
+- Search flights by route and date.
+- Book passenger and assign seat.
+- Generate ticket.
+- Record payment.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Flights (
+    FlightId INTEGER PRIMARY KEY,
+    FlightNo TEXT,
+    FromCity TEXT, ToCity TEXT,
+    DepartDate TEXT, DepartTime TEXT,
+    TotalSeats INTEGER, AvailableSeats INTEGER,
+    Fare REAL
+);
+CREATE TABLE Passengers (
+    PassengerId INTEGER PRIMARY KEY,
+    Name TEXT, Phone TEXT, IDNo TEXT
+);
+CREATE TABLE Bookings (
+    BookingId INTEGER PRIMARY KEY,
+    FlightId INTEGER,
+    PassengerId INTEGER,
+    SeatNo TEXT,
+    BookingDate TEXT,
+    Status TEXT,
+    PNR TEXT UNIQUE
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- FlightMasterForm
+- FlightSearchForm
+- BookingForm (passenger details + seat)
+- TicketPreviewForm
+- Reports
+
+## 6. Acceptance Criteria
+
+1. Flights added with seat count.
+2. Booking reduces available seats.
+3. Unique PNR generated.
+4. Ticket printable.
+5. Cannot book more than available seats.
+6. Search by route/date works.
+
+---
+*End of PRD – Airline Ticket Reservation Desktop App*

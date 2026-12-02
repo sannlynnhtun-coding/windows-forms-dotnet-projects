@@ -1,22 +1,67 @@
-# MVP Product Requirements Document (PRD): 86 — Basic Image Editor & Paint App
+# Basic Image Editor & Paint App – MVP Product Requirements Document
 
-**Project**: `86-BasicImageEditor` | **Milestone**: `M6` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Basic Image Editor & Paint App** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Simple paint and image editing tool for drawing, basic edits, and saving projects.
+
+**In Scope:**
+- Canvas drawing (pen, shapes, fill)
+- Open and save images
+- Basic tools (crop, resize, color adjust simple)
+- Undo
+- Project save optional to DB metadata
+
+**Out of Scope:**
+- Layers advanced
+- Filters professional
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Students
+- Casual users
+- Quick mockup creators
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- New canvas or open image.
+- Draw with tools.
+- Apply basic edits.
+- Save image.
+- Undo actions.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Projects (
+    ProjectId INTEGER PRIMARY KEY,
+    ProjectName TEXT,
+    FilePath TEXT,
+    LastModified TEXT,
+    Width INTEGER,
+    Height INTEGER
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- MainCanvasForm (PictureBox or custom control, ToolStrip tools)
+- ColorDialog
+- Tool options panel
+- File menu (New, Open, Save)
+- Undo button
+
+## 6. Acceptance Criteria
+
+1. Drawing tools work on canvas.
+2. Images open and save correctly.
+3. Basic shapes and pen functional.
+4. Undo available.
+5. Projects listable if saved.
+6. No crashes on common operations.
+
+---
+*End of PRD – Basic Image Editor & Paint App*

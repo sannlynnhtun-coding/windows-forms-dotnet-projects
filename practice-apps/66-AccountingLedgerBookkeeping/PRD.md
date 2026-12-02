@@ -1,22 +1,80 @@
-# MVP Product Requirements Document (PRD): 66 — Accounting Ledger & Bookkeeping App
+# Accounting Ledger & Bookkeeping App – MVP Product Requirements Document
 
-**Project**: `66-AccountingLedgerBookkeeping` | **Milestone**: `M5` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Accounting Ledger & Bookkeeping App** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Simple double-entry bookkeeping for small businesses with chart of accounts and basic reports.
+
+**In Scope:**
+- Chart of accounts
+- Journal entries
+- Ledger view
+- Trial balance
+- Profit & Loss simple
+
+**Out of Scope:**
+- Full GST/tax filing
+- Inventory integration
+- Multi-company advanced
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Small business owners
+- Bookkeepers
+- Accountants
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Create accounts (assets, liabilities, income, expense).
+- Enter journal vouchers (debit = credit).
+- View ledger for an account.
+- Generate trial balance.
+- Basic P&L.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Accounts (
+    AccountId INTEGER PRIMARY KEY,
+    AccountCode TEXT,
+    AccountName TEXT,
+    AccountType TEXT, -- Asset, Liability, Income, Expense, Equity
+    OpeningBalance REAL
+);
+CREATE TABLE JournalEntries (
+    EntryId INTEGER PRIMARY KEY,
+    EntryDate TEXT,
+    Narration TEXT
+);
+CREATE TABLE JournalLines (
+    LineId INTEGER PRIMARY KEY,
+    EntryId INTEGER,
+    AccountId INTEGER,
+    Debit REAL,
+    Credit REAL
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- ChartOfAccountsForm
+- JournalEntryForm (grid with debit/credit, balance check)
+- LedgerViewForm
+- TrialBalanceForm
+- ProfitLossForm
+- Dashboard
+
+## 6. Acceptance Criteria
+
+1. Accounts created by type.
+2. Journal entry enforces debit = credit.
+3. Ledger shows running balance.
+4. Trial balance totals match.
+5. P&L calculates income – expense.
+6. Data consistent after multiple entries.
+
+---
+*End of PRD – Accounting Ledger & Bookkeeping App*

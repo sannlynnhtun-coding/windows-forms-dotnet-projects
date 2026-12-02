@@ -1,22 +1,83 @@
-# MVP Product Requirements Document (PRD): 40 — Eye Clinic & Optical Shop Management
+# Eye Clinic & Optical Shop Management – MVP Product Requirements Document
 
-**Project**: `40-EyeClinicOptical` | **Milestone**: `M3` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Eye Clinic & Optical Shop Management** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Manage eye clinic appointments, prescriptions, and optical shop sales (frames, lenses) in one desktop system.
+
+**In Scope:**
+- Patient registration and eye exam notes
+- Spectacle prescription recording
+- Optical product inventory (frames, lenses)
+- Sales billing for glasses
+- Appointment scheduling
+
+**Out of Scope:**
+- Advanced refraction calculation tools
+- Insurance
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Optometrists
+- Optical shop staff
+- Receptionists
+- Clinic owners
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Register patient and book appointment.
+- Record prescription (SPH, CYL, AXIS for both eyes).
+- Sell frames and lenses linked to prescription.
+- Manage frame stock.
+- Generate invoice.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Patients (...);
+CREATE TABLE Prescriptions (
+    PrescId INTEGER PRIMARY KEY,
+    PatientId INTEGER,
+    ExamDate TEXT,
+    RE_SPH REAL, RE_CYL REAL, RE_AXIS INTEGER,
+    LE_SPH REAL, LE_CYL REAL, LE_AXIS INTEGER,
+    Notes TEXT
+);
+CREATE TABLE Frames (
+    FrameId INTEGER PRIMARY KEY,
+    Model TEXT, Brand TEXT, Price REAL, StockQty INTEGER
+);
+CREATE TABLE Sales (
+    SaleId INTEGER PRIMARY KEY,
+    PatientId INTEGER,
+    PrescId INTEGER,
+    FrameId INTEGER,
+    LensPrice REAL,
+    Total REAL,
+    SaleDate TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- PatientForm
+- AppointmentForm
+- PrescriptionForm (numeric fields for power)
+- OpticalInventoryForm
+- BillingForm (select frame + lens charges)
+- Reports
+
+## 6. Acceptance Criteria
+
+1. Patients and prescriptions recorded accurately.
+2. Frame stock managed.
+3. Sale linked to prescription and reduces frame stock.
+4. Invoice generated with prescription details.
+5. Appointment list available.
+6. Search patient history including past prescriptions.
+
+---
+*End of PRD – Eye Clinic & Optical Shop Management*

@@ -1,22 +1,93 @@
-# MVP Product Requirements Document (PRD): 26 — Automated Exam & Quiz Application
+# Automated Exam & Quiz Application – MVP Product Requirements Document
 
-**Project**: `26-AutomatedExamQuiz` | **Milestone**: `M2` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Automated Exam & Quiz Application** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Desktop application for teachers to create quizzes/exams and for students (or lab) to take timed multiple-choice tests with auto-grading.
+
+**In Scope:**
+- Question bank (MCQ)
+- Exam creation with time limit
+- Student exam taking interface
+- Auto scoring
+- Result view
+
+**Out of Scope:**
+- Essay questions
+- Online remote proctoring
+- Complex question types
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Teachers (create exams)
+- Students (take exams in lab)
+- Exam administrators
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Teacher adds questions with options and correct answer.
+- Create exam by selecting questions and set duration.
+- Student logs in / selects exam → starts timer → answers.
+- Auto-submit on time end or manual submit.
+- Instant score display and review.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Questions (
+    QuestionId INTEGER PRIMARY KEY,
+    QuestionText TEXT,
+    OptionA TEXT, OptionB TEXT, OptionC TEXT, OptionD TEXT,
+    CorrectOption TEXT, -- A/B/C/D
+    Marks INTEGER DEFAULT 1,
+    Subject TEXT
+);
+CREATE TABLE Exams (
+    ExamId INTEGER PRIMARY KEY,
+    ExamName TEXT,
+    DurationMinutes INTEGER,
+    TotalMarks INTEGER,
+    CreatedBy INTEGER
+);
+CREATE TABLE ExamQuestions (
+    ExamId INTEGER, QuestionId INTEGER
+);
+CREATE TABLE ExamAttempts (
+    AttemptId INTEGER PRIMARY KEY,
+    ExamId INTEGER,
+    StudentId INTEGER,
+    StartTime TEXT,
+    EndTime TEXT,
+    Score REAL,
+    Status TEXT
+);
+CREATE TABLE Answers (
+    AnswerId INTEGER PRIMARY KEY,
+    AttemptId INTEGER,
+    QuestionId INTEGER,
+    SelectedOption TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- QuestionBankForm (DataGridView + edit form)
+- ExamBuilderForm (select questions)
+- StudentExamForm (question display, radio buttons, timer Label, Next/Submit)
+- ResultForm
+- TeacherResultViewForm
+
+## 6. Acceptance Criteria
+
+1. Questions can be added with correct answer.
+2. Exam created with selected questions and time limit.
+3. Student can take exam; timer works.
+4. Auto-grading calculates score correctly.
+5. Results stored and viewable.
+6. Cannot retake same exam (or configurable).
+
+---
+*End of PRD – Automated Exam & Quiz Application*

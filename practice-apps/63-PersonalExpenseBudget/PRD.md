@@ -1,22 +1,78 @@
-# MVP Product Requirements Document (PRD): 63 — Personal Expense & Budget Tracker
+# Personal Expense & Budget Tracker – MVP Product Requirements Document
 
-**Project**: `63-PersonalExpenseBudget` | **Milestone**: `M5` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Personal Expense & Budget Tracker** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Track personal or household expenses against monthly budgets by category.
+
+**In Scope:**
+- Category master
+- Expense entry
+- Monthly budget setting
+- Budget vs actual reports
+- Simple charts data
+
+**Out of Scope:**
+- Bank sync
+- Multi-user sharing
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Individuals
+- Household managers
+- Freelancers
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Create expense categories.
+- Set monthly budget per category.
+- Add daily expenses.
+- View spending vs budget.
+- Monthly summary.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Categories (
+    CategoryId INTEGER PRIMARY KEY,
+    Name TEXT, Type TEXT -- Expense/Income
+);
+CREATE TABLE Budgets (
+    BudgetId INTEGER PRIMARY KEY,
+    CategoryId INTEGER,
+    MonthYear TEXT,
+    BudgetAmount REAL
+);
+CREATE TABLE Transactions (
+    TransId INTEGER PRIMARY KEY,
+    CategoryId INTEGER,
+    Amount REAL,
+    TransDate TEXT,
+    Description TEXT,
+    Type TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- CategoryForm
+- BudgetSetForm
+- ExpenseEntryForm
+- BudgetVsActualForm (DataGridView with progress)
+- MonthlySummaryForm
+- Dashboard
+
+## 6. Acceptance Criteria
+
+1. Categories and budgets defined.
+2. Expenses recorded correctly.
+3. Budget vs actual calculated accurately.
+4. Over-budget categories highlighted.
+5. Monthly reports available.
+6. Data filterable by date.
+
+---
+*End of PRD – Personal Expense & Budget Tracker*

@@ -1,22 +1,68 @@
-# MVP Product Requirements Document (PRD): 79 — Screen Recorder & Screenshot Tool
+# Screen Recorder & Screenshot Tool – MVP Product Requirements Document
 
-**Project**: `79-ScreenRecorderScreenshot` | **Milestone**: `M6` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Screen Recorder & Screenshot Tool** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Capture screenshots and record screen sessions, with basic annotation and file management.
+
+**In Scope:**
+- Full screen or region screenshot
+- Screen recording (using available .NET or libraries)
+- Save to folder
+- Simple annotation (text, arrow)
+- History of captures
+
+**Out of Scope:**
+- Advanced video editing
+- Webcam overlay complex
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Support staff
+- Trainers
+- Content creators
+- General users
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Capture screenshot (hotkey or button).
+- Select region.
+- Annotate lightly.
+- Start/stop screen recording.
+- Save and view history.
+- Open file location.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Captures (
+    CaptureId INTEGER PRIMARY KEY,
+    FilePath TEXT,
+    CaptureType TEXT, -- Screenshot, Recording
+    CaptureDate TEXT,
+    Notes TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- MainToolForm (Capture, Record buttons)
+- RegionSelector (overlay)
+- AnnotationForm (simple drawing)
+- HistoryListForm
+- Settings (save path, hotkeys)
+
+## 6. Acceptance Criteria
+
+1. Screenshot captured and saved.
+2. Region selection works.
+3. Recording starts and stops, file playable.
+4. History lists captures.
+5. Files openable from app.
+6. Basic annotation possible.
+
+---
+*End of PRD – Screen Recorder & Screenshot Tool*

@@ -1,22 +1,77 @@
-# MVP Product Requirements Document (PRD): 51 — Car Rental & Fleet Management System
+# Car Rental & Fleet Management System – MVP Product Requirements Document
 
-**Project**: `51-CarRentalFleet` | **Milestone**: `M4` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Car Rental & Fleet Management System** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Manage rental car fleet, bookings, and basic maintenance reminders.
+
+**In Scope:**
+- Vehicle master
+- Customer booking
+- Check-out / check-in with condition notes
+- Billing (daily rate)
+- Availability
+
+**Out of Scope:**
+- GPS tracking
+- Insurance claims complex
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Rental agency staff
+- Fleet managers
+- Owners
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Add vehicles with daily rate.
+- Book vehicle for dates.
+- Check-out with odometer and notes.
+- Check-in and calculate charges.
+- View available fleet.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Vehicles (
+    VehicleId INTEGER PRIMARY KEY,
+    RegNo TEXT UNIQUE,
+    Model TEXT, Type TEXT,
+    DailyRate REAL,
+    Status TEXT -- Available, Rented, Maintenance
+);
+CREATE TABLE Rentals (
+    RentalId INTEGER PRIMARY KEY,
+    VehicleId INTEGER,
+    CustomerName TEXT, Phone TEXT,
+    StartDate TEXT, EndDate TEXT,
+    StartOdometer INTEGER,
+    EndOdometer INTEGER,
+    TotalCharge REAL,
+    Status TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- VehicleMasterForm
+- BookingForm
+- CheckOutForm
+- CheckInForm (charge calculation)
+- AvailabilityForm
+- Reports
+
+## 6. Acceptance Criteria
+
+1. Vehicles added and status tracked.
+2. Booking prevents overlap.
+3. Check-out and check-in recorded with odometer.
+4. Charges calculated based on days.
+5. Availability accurate.
+6. Rental history maintained.
+
+---
+*End of PRD – Car Rental & Fleet Management System*

@@ -1,22 +1,66 @@
-# MVP Product Requirements Document (PRD): 93 — Tic-Tac-Toe (Single & Two Player)
+# Tic-Tac-Toe (Single & Two Player) – MVP Product Requirements Document
 
-**Project**: `93-TicTacToe` | **Milestone**: `M7` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Tic-Tac-Toe (Single & Two Player)** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Classic Tic-Tac-Toe with two-player local and single-player vs simple AI, plus win statistics.
+
+**In Scope:**
+- 3x3 board
+- Two-player mode
+- Single-player vs AI (basic)
+- Win/draw detection
+- Score tracking
+
+**Out of Scope:**
+- Online multiplayer
+- Advanced AI
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Casual players
+- Families
+- Students
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Choose mode.
+- Play turns on board.
+- Detect winner or draw.
+- Restart game.
+- View stats.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE GameStats (
+    StatId INTEGER PRIMARY KEY,
+    Mode TEXT,
+    WinsX INTEGER,
+    WinsO INTEGER,
+    Draws INTEGER
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- GameForm (9 buttons grid)
+- Mode select
+- Status Label
+- Restart button
+- StatsForm
+
+## 6. Acceptance Criteria
+
+1. Moves placed correctly.
+2. Win conditions detected (rows, columns, diagonals).
+3. Draw detected.
+4. AI makes valid moves in single player.
+5. Stats updated.
+6. Restart clears board.
+
+---
+*End of PRD – Tic-Tac-Toe*

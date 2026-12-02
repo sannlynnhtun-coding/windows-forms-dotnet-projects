@@ -1,22 +1,75 @@
-# MVP Product Requirements Document (PRD): 78 — Batch File Renamer & Folder Organizer
+# Batch File Renamer & Folder Organizer – MVP Product Requirements Document
 
-**Project**: `78-BatchFileRenamer` | **Milestone**: `M6` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Batch File Renamer & Folder Organizer** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Batch rename files using patterns and organize folders with rules, with operation history.
+
+**In Scope:**
+- Select folder
+- Rename patterns (prefix, suffix, numbering, replace)
+- Preview changes
+- Execute rename
+- Simple organize (by extension or date)
+- Undo log
+
+**Out of Scope:**
+- Advanced regex full
+- Cloud folders
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Power users
+- Photographers
+- Developers
+- Office staff
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Browse and select files.
+- Define rename rule.
+- Preview new names.
+- Apply rename.
+- Organize into subfolders.
+- View operation history.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE RenameOperations (
+    OpId INTEGER PRIMARY KEY,
+    OperationDate TEXT,
+    FolderPath TEXT,
+    RuleDescription TEXT,
+    FilesAffected INTEGER
+);
+CREATE TABLE RenameLog (
+    LogId INTEGER PRIMARY KEY,
+    OpId INTEGER,
+    OldName TEXT,
+    NewName TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- FolderBrowser + FileList (ListView)
+- RuleBuilderForm (TextBoxes for pattern)
+- PreviewGrid
+- Execute button
+- HistoryForm
+
+## 6. Acceptance Criteria
+
+1. Files listed from selected folder.
+2. Preview shows correct new names.
+3. Rename executed safely.
+4. Log saved for undo reference.
+5. Organize by extension works.
+6. No data loss on cancel.
+
+---
+*End of PRD – Batch File Renamer & Folder Organizer*

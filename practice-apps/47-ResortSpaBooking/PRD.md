@@ -1,22 +1,78 @@
-# MVP Product Requirements Document (PRD): 47 — Resort & Spa Booking Manager
+# Resort & Spa Booking Manager – MVP Product Requirements Document
 
-**Project**: `47-ResortSpaBooking` | **Milestone**: `M4` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Resort & Spa Booking Manager** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Handle room and spa/activity bookings for resorts with package options.
+
+**In Scope:**
+- Room and spa service catalog
+- Booking creation
+- Package bundling simple
+- Guest check-in
+- Billing
+
+**Out of Scope:**
+- Online booking engine
+- Staff scheduling complex
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Resort front office
+- Spa reception
+- Managers
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Define rooms and spa treatments.
+- Create booking (room + optional spa).
+- Check-in guest.
+- Add services during stay.
+- Generate final bill.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Rooms (...);
+CREATE TABLE SpaServices (
+    ServiceId INTEGER PRIMARY KEY,
+    Name TEXT, DurationMinutes INTEGER, Price REAL
+);
+CREATE TABLE Bookings (
+    BookingId INTEGER PRIMARY KEY,
+    GuestName TEXT, Phone TEXT,
+    CheckIn TEXT, CheckOut TEXT,
+    RoomId INTEGER,
+    Total REAL, Status TEXT
+);
+CREATE TABLE BookingServices (
+    BSId INTEGER PRIMARY KEY,
+    BookingId INTEGER,
+    ServiceId INTEGER,
+    ServiceDate TEXT, Price REAL
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- ServiceCatalogForm
+- BookingForm
+- CheckInForm
+- AddServiceForm
+- BillingForm
+- CalendarViewForm (simple)
+
+## 6. Acceptance Criteria
+
+1. Rooms and services defined.
+2. Bookings created with optional services.
+3. Services addable during stay.
+4. Final bill includes room + services.
+5. Status tracked (Booked, CheckedIn, Completed).
+6. No double room booking.
+
+---
+*End of PRD – Resort & Spa Booking Manager*

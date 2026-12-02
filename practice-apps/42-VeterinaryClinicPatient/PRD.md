@@ -1,22 +1,80 @@
-# MVP Product Requirements Document (PRD): 42 — Veterinary Clinic Patient Records
+# Veterinary Clinic Patient Records – MVP Product Requirements Document
 
-**Project**: `42-VeterinaryClinicPatient` | **Milestone**: `M3` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Veterinary Clinic Patient Records** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Maintain pet and owner records, appointments, and visit notes for veterinary clinics.
+
+**In Scope:**
+- Owner and pet registration
+- Appointment booking
+- Visit / treatment notes
+- Vaccination reminders basic
+- Simple billing
+
+**Out of Scope:**
+- Full medical imaging
+- Inventory of medicines complex
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Veterinarians
+- Reception staff
+- Clinic owners
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Register owner and their pets.
+- Book appointment for a pet.
+- Record visit notes, diagnosis, and treatment.
+- View pet history.
+- Generate consultation bill.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Owners (
+    OwnerId INTEGER PRIMARY KEY,
+    Name TEXT, Phone TEXT, Address TEXT
+);
+CREATE TABLE Pets (
+    PetId INTEGER PRIMARY KEY,
+    OwnerId INTEGER,
+    Name TEXT, Species TEXT, Breed TEXT,
+    DOB TEXT, Gender TEXT, Color TEXT
+);
+CREATE TABLE Appointments (
+    ApptId INTEGER PRIMARY KEY,
+    PetId INTEGER,
+    ApptDate TEXT, TimeSlot TEXT, Reason TEXT, Status TEXT
+);
+CREATE TABLE Visits (
+    VisitId INTEGER PRIMARY KEY,
+    ApptId INTEGER,
+    Notes TEXT, Diagnosis TEXT, Treatment TEXT, VisitDate TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- OwnerPetRegistrationForm
+- AppointmentForm
+- VisitNotesForm
+- PetHistoryForm (timeline or list)
+- BillingForm
+- Dashboard (today’s appointments)
+
+## 6. Acceptance Criteria
+
+1. Owners and multiple pets registered.
+2. Appointments booked for specific pets.
+3. Visit notes saved and linked to pet.
+4. Full history viewable per pet.
+5. Simple bill generated.
+6. Search by owner name or pet name works.
+
+---
+*End of PRD – Veterinary Clinic Patient Records*

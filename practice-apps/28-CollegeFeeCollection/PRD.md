@@ -1,22 +1,81 @@
-# MVP Product Requirements Document (PRD): 28 — College Fee Collection Management
+# College Fee Collection Management – MVP Product Requirements Document
 
-**Project**: `28-CollegeFeeCollection` | **Milestone**: `M2` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **College Fee Collection Management** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Manage fee structures, generate fee demands, collect payments, and track outstanding fees for colleges or schools.
+
+**In Scope:**
+- Fee head master (tuition, exam, hostel etc.)
+- Fee structure by program/year
+- Demand generation
+- Receipt generation on payment
+- Outstanding reports
+
+**Out of Scope:**
+- Online payment gateway
+- Scholarship auto-adjustment (manual)
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Accounts / Fee counter staff
+- Administrators
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Define fee heads and structures.
+- Generate fee demand for student or batch.
+- Accept payment (cash/cheque/online manual) and issue receipt.
+- View student ledger and outstanding.
+- Daily collection report.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE FeeHeads (FeeHeadId INTEGER PRIMARY KEY, HeadName TEXT);
+CREATE TABLE FeeStructures (
+    StructureId INTEGER PRIMARY KEY,
+    Program TEXT, Year TEXT, FeeHeadId INTEGER, Amount REAL
+);
+CREATE TABLE FeeDemands (
+    DemandId INTEGER PRIMARY KEY,
+    StudentId INTEGER,
+    FeeHeadId INTEGER,
+    Amount REAL,
+    DueDate TEXT,
+    Status TEXT -- Pending, Partial, Paid
+);
+CREATE TABLE Payments (
+    PaymentId INTEGER PRIMARY KEY,
+    StudentId INTEGER,
+    DemandId INTEGER,
+    AmountPaid REAL,
+    PaymentDate TEXT,
+    ReceiptNo TEXT UNIQUE,
+    Mode TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- FeeStructureForm
+- DemandGenerationForm
+- FeeCollectionForm (student search, outstanding grid, payment entry, receipt print)
+- StudentLedgerForm
+- CollectionReportForm
+- OutstandingReportForm
+
+## 6. Acceptance Criteria
+
+1. Fee structure defined and applied to students.
+2. Demands generated correctly.
+3. Payment reduces outstanding and generates unique receipt number.
+4. Partial payments supported.
+5. Outstanding and daily collection reports accurate.
+6. Receipt printable with student and fee details.
+
+---
+*End of PRD – College Fee Collection Management*

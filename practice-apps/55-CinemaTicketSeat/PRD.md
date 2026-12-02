@@ -1,22 +1,82 @@
-# MVP Product Requirements Document (PRD): 55 — Cinema Ticket & Seat Booking App
+# Cinema Ticket & Seat Booking App – MVP Product Requirements Document
 
-**Project**: `55-CinemaTicketSeat` | **Milestone**: `M4` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Cinema Ticket & Seat Booking App** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Book cinema tickets with seat selection for movie shows.
+
+**In Scope:**
+- Movie and show master
+- Screen seat layout
+- Seat booking
+- Ticket generation
+- Show occupancy
+
+**Out of Scope:**
+- Online booking portal
+- Food ordering
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Cinema counter staff
+- Booking agents
+- Managers
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Add movies and shows.
+- Define seat layout.
+- Select seats for a show.
+- Book and print tickets.
+- View available seats.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Movies (
+    MovieId INTEGER PRIMARY KEY,
+    Title TEXT, Duration INTEGER, Language TEXT
+);
+CREATE TABLE Shows (
+    ShowId INTEGER PRIMARY KEY,
+    MovieId INTEGER,
+    ShowDate TEXT, ShowTime TEXT,
+    ScreenNo TEXT, Price REAL
+);
+CREATE TABLE Seats (
+    SeatId INTEGER PRIMARY KEY,
+    ShowId INTEGER,
+    SeatNo TEXT, RowName TEXT,
+    Status TEXT -- Available, Booked
+);
+CREATE TABLE Bookings (
+    BookingId INTEGER PRIMARY KEY,
+    ShowId INTEGER,
+    SeatId INTEGER,
+    CustomerName TEXT,
+    BookingTime TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- MovieShowForm
+- SeatMapForm (button grid colored)
+- BookingForm
+- TicketPrintForm
+- Reports
+
+## 6. Acceptance Criteria
+
+1. Shows created with seats.
+2. Seat map updates on booking.
+3. Tickets generated with seat numbers.
+4. Cannot book booked seats.
+5. Occupancy per show accurate.
+6. Multiple seats bookable in one transaction.
+
+---
+*End of PRD – Cinema Ticket & Seat Booking App*

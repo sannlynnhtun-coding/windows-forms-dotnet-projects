@@ -1,22 +1,64 @@
-# MVP Product Requirements Document (PRD): 97 — Top-Down Car Racing Game
+# Top-Down Car Racing Game – MVP Product Requirements Document
 
-**Project**: `97-TopDownCar` | **Milestone**: `M7` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Top-Down Car Racing Game** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Simple top-down racing game with obstacles or AI cars, lap or distance scoring.
+
+**In Scope:**
+- Car control (steer, accelerate)
+- Track or endless road
+- Obstacles/AI
+- Score or time
+- High score
+
+**Out of Scope:**
+- 3D
+- Multiplayer
+- Complex physics
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Casual gamers
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Start race.
+- Control car.
+- Avoid crashes.
+- Score based on distance or laps.
+- Game over on crash.
+- Save best score.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE HighScores (
+    ScoreId INTEGER PRIMARY KEY,
+    PlayerName TEXT,
+    Score INTEGER, -- distance or time
+    PlayDate TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- GameForm (top-down render)
+- Keyboard controls
+- Speed/Score display
+- Restart
+
+## 6. Acceptance Criteria
+
+1. Car controllable.
+2. Movement and collision work.
+3. Scoring progresses.
+4. Crash ends game.
+5. High score saved.
+6. Playable loop.
+
+---
+*End of PRD – Top-Down Car Racing Game*

@@ -1,22 +1,86 @@
-# MVP Product Requirements Document (PRD): 22 — Student Information & Admission System
+# Student Information & Admission System – MVP Product Requirements Document
 
-**Project**: `22-StudentInformationAdmission` | **Milestone**: `M2` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Student Information & Admission System** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Streamline student admissions and maintain a clean digital student information system (SIS) for schools or colleges.
+
+**In Scope:**
+- Online/offline admission form capture
+- Document checklist
+- Admission status workflow (Applied → Approved → Enrolled)
+- Student profile with photo path
+- Search and reports
+
+**Out of Scope:**
+- Full payment gateway
+- Document OCR
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Admission office staff
+- Administrators
+- Data entry operators
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Enter new admission application.
+- Track required documents.
+- Approve or reject application.
+- Convert approved application to enrolled student.
+- Search students by name, admission number, or status.
+- Generate admission reports.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Applications (
+    AppId INTEGER PRIMARY KEY,
+    AppNo TEXT UNIQUE,
+    FirstName TEXT, LastName TEXT,
+    DOB TEXT, Gender TEXT,
+    AppliedClass TEXT,
+    ParentName TEXT, Phone TEXT, Email TEXT,
+    Address TEXT,
+    Status TEXT, -- Applied, Approved, Rejected, Enrolled
+    AppliedDate TEXT,
+    PhotoPath TEXT
+);
+CREATE TABLE Documents (
+    DocId INTEGER PRIMARY KEY,
+    AppId INTEGER,
+    DocName TEXT,
+    IsSubmitted INTEGER DEFAULT 0
+);
+CREATE TABLE Students ( -- created on enrollment
+    StudentId INTEGER PRIMARY KEY,
+    AppId INTEGER,
+    AdmissionNo TEXT UNIQUE,
+    ...
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- ApplicationEntryForm (multi-section form)
+- ApplicationListForm (DataGridView with status filter)
+- DocumentChecklistForm
+- ApprovalForm
+- StudentProfileForm
+- SearchForm
+- ReportsForm
+
+## 6. Acceptance Criteria
+
+1. New application can be created with all basic details.
+2. Document checklist can be updated.
+3. Status changes are tracked.
+4. Approved application converts to student record with unique admission number.
+5. Search returns correct results.
+6. Admission report by status and class works.
+
+---
+*End of PRD – Student Information & Admission System*

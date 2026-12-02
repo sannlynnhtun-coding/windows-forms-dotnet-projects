@@ -1,22 +1,76 @@
-# MVP Product Requirements Document (PRD): 70 — Visitor Gate Pass & Security Log
+# Visitor Gate Pass & Security Log – MVP Product Requirements Document
 
-**Project**: `70-VisitorGatePass` | **Milestone**: `M5` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Visitor Gate Pass & Security Log** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Issue visitor gate passes and maintain entry/exit security logs for offices or buildings.
+
+**In Scope:**
+- Visitor registration
+- Gate pass generation
+- Check-in and check-out
+- Host notification basic
+- Daily visitor log
+
+**Out of Scope:**
+- Biometric
+- Badge printing hardware complex
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Security guards
+- Receptionists
+- Administrators
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Register visitor with purpose and host.
+- Issue gate pass number.
+- Record entry time.
+- Record exit time.
+- Search past visitors.
+- Daily report.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Visitors (
+    VisitorId INTEGER PRIMARY KEY,
+    Name TEXT, Phone TEXT, Company TEXT,
+    IDProof TEXT, PhotoPath TEXT
+);
+CREATE TABLE Visits (
+    VisitId INTEGER PRIMARY KEY,
+    VisitorId INTEGER,
+    HostName TEXT,
+    Purpose TEXT,
+    GatePassNo TEXT UNIQUE,
+    EntryTime TEXT,
+    ExitTime TEXT,
+    Status TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- VisitorRegistrationForm
+- GatePassForm
+- CheckInOutForm
+- DailyLogForm (DataGridView)
+- SearchForm
+- Reports
+
+## 6. Acceptance Criteria
+
+1. Visitors registered.
+2. Unique gate pass issued.
+3. Entry and exit times recorded.
+4. Currently inside visitors listed.
+5. Daily log accurate.
+6. Search by name or pass number works.
+
+---
+*End of PRD – Visitor Gate Pass & Security Log*

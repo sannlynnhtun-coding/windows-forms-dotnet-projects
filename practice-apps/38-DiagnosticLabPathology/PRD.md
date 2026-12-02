@@ -1,22 +1,82 @@
-# MVP Product Requirements Document (PRD): 38 — Diagnostic Lab & Pathology Report System
+# Diagnostic Lab & Pathology Report System – MVP Product Requirements Document
 
-**Project**: `38-DiagnosticLabPathology` | **Milestone**: `M3` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Diagnostic Lab & Pathology Report System** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Manage lab test orders, sample tracking, result entry, and report generation for diagnostic labs.
+
+**In Scope:**
+- Test master with normal ranges
+- Patient order entry
+- Result entry
+- Report PDF generation
+- Status tracking (Ordered → Sampled → Resulted → Reported)
+
+**Out of Scope:**
+- Analyzer machine integration
+- Complex multi-parameter formulas
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Lab reception
+- Technicians
+- Pathologists
+- Lab managers
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Create patient order with selected tests.
+- Enter results against normal range.
+- Flag abnormal values.
+- Generate printable/PDF report.
+- Track order status.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Tests (
+    TestId INTEGER PRIMARY KEY,
+    TestName TEXT,
+    NormalRange TEXT,
+    Unit TEXT,
+    Price REAL
+);
+CREATE TABLE Orders (
+    OrderId INTEGER PRIMARY KEY,
+    PatientId INTEGER,
+    OrderDate TEXT,
+    Status TEXT
+);
+CREATE TABLE OrderTests (
+    OTId INTEGER PRIMARY KEY,
+    OrderId INTEGER,
+    TestId INTEGER,
+    ResultValue TEXT,
+    IsAbnormal INTEGER,
+    Remarks TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- TestMasterForm
+- OrderEntryForm (patient + multi-select tests)
+- ResultEntryForm (grid with normal range display)
+- ReportPreviewForm
+- OrderStatusForm
+- Dashboard
+
+## 6. Acceptance Criteria
+
+1. Tests defined with ranges.
+2. Order created with multiple tests.
+3. Results entered and abnormal flagged.
+4. Report generated with patient details, results, and ranges.
+5. Status updates through workflow.
+6. Search by patient or order number.
+
+---
+*End of PRD – Diagnostic Lab & Pathology Report System*

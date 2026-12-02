@@ -1,22 +1,75 @@
-# MVP Product Requirements Document (PRD): 73 — Document & File Archiving System
+# Document & File Archiving System – MVP Product Requirements Document
 
-**Project**: `73-DocumentFileArchiving` | **Milestone**: `M5` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Document & File Archiving System** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Catalog and archive documents/files with metadata, tags, and search for offices or personal use.
+
+**In Scope:**
+- Document metadata entry
+- File path or attachment reference
+- Tags and categories
+- Search
+- Version notes basic
+
+**Out of Scope:**
+- Full-text OCR
+- Cloud storage sync
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Office administrators
+- Archivists
+- Individuals
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Add document record with title, date, category.
+- Attach or link file path.
+- Tag documents.
+- Search by metadata or tags.
+- View history.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Documents (
+    DocId INTEGER PRIMARY KEY,
+    Title TEXT,
+    Category TEXT,
+    DocDate TEXT,
+    FilePath TEXT,
+    Description TEXT,
+    AddedDate TEXT
+);
+CREATE TABLE Tags (
+    TagId INTEGER PRIMARY KEY,
+    TagName TEXT
+);
+CREATE TABLE DocTags (
+    DocId INTEGER, TagId INTEGER
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- DocumentListForm (search)
+- DocumentEntryForm (file browse button)
+- TagManagerForm
+- SearchForm
+- Preview notes
+
+## 6. Acceptance Criteria
+
+1. Documents cataloged with metadata.
+2. File paths stored and openable.
+3. Tags assignable and searchable.
+4. Search returns correct results.
+5. Categories filterable.
+6. Data persistent.
+
+---
+*End of PRD – Document & File Archiving System*

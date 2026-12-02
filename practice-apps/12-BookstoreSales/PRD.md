@@ -1,28 +1,66 @@
 # Bookstore Management System – MVP Product Requirements Document
 
-**Technology Stack**: `.NET 10 Windows Forms` + `Turso SQLite (libSQL)` | **Version**: `1.0 MVP`
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
 ## 1. Product Vision & Scope
-- **Vision**: Manage book inventory by ISBN, authors, and process sales.
-- **In Scope (MVP)**: Book catalog (ISBN, title, author, price, stock), billing, sales reports.
+
+**Vision:** Manage book inventory by ISBN, authors, and process sales.
+
+**In Scope:**
+- Book master (ISBN, title, author, publisher, price, stock)
+- Billing
+- Author/publisher filters
+- Sales reports
+
+**Out of Scope:**
+- Library lending
+- Online catalog
 
 ## 2. Target Users
-Bookstore staff, Owners.
+
+- Bookstore staff
+- Owners
 
 ## 3. Core End-User Workflows & Features
-1. Login & Dashboard.
-2. Add books to catalog.
-3. Sell books and deduct copy counts atomically.
+
+- Add books by ISBN.
+- Search by title/author/ISBN.
+- Bill books.
+- Stock reports.
 
 ## 4. Turso SQLite Database Tables
-`PracticeItem`, `PracticeOperation`.
 
-## 5. WinForms UI Screens & Controls (Split Forms)
-- `LoginForm.cs`
-- `DashboardForm.cs`
-- `BookstoreSalesForm.cs`
-- `BookCatalogForm.cs`
+```sql
+CREATE TABLE Books (
+    BookId INTEGER PRIMARY KEY,
+    ISBN TEXT UNIQUE,
+    Title TEXT NOT NULL,
+    Author TEXT,
+    Publisher TEXT,
+    Price REAL,
+    StockQty INTEGER,
+    Category TEXT
+);
+CREATE TABLE Sales (...);
+CREATE TABLE SaleItems (... BookId);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- BookListForm (search by multiple fields)
+- BookEditForm
+- BillingForm
+- ReportsForm
 
 ## 6. Acceptance Criteria
-- Book sales reduce remaining copy counts atomically.
-- `dotnet build` passes with 0 warnings and 0 errors.
+
+1. ISBN unique.
+2. Search works across fields.
+3. Sales reduce stock.
+4. Reports by author/category.
+5. Billing simple and fast.
+
+---
+*End of PRD – Bookstore Management*

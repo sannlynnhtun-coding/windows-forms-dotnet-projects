@@ -1,28 +1,53 @@
 # Stationery Store Inventory System – MVP Product Requirements Document
 
-**Technology Stack**: `.NET 10 Windows Forms` + `Turso SQLite (libSQL)` | **Version**: `1.0 MVP`
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
 ## 1. Product Vision & Scope
-- **Vision**: Simple inventory and billing for stationery items (pens, notebooks, etc.) with low-stock alerts.
-- **In Scope (MVP)**: Product catalog, stock issue/billing, low-stock reorder alerts.
+
+**Vision:** Simple inventory and billing for stationery items (pens, notebooks, etc.).
+
+**In Scope:**
+- Product catalog
+- Billing
+- Stock tracking
+- Low stock alerts
+- Basic reports
+
+**Out of Scope:**
+- School bulk orders complex
 
 ## 2. Target Users
-Shop owners, Staff.
+
+- Shop owners
+- Staff
 
 ## 3. Core End-User Workflows & Features
-1. Login & Dashboard.
-2. Issue stationery stock atomically without overdrawing.
-3. Review low-stock items.
+
+- Add stationery products.
+- Fast billing.
+- Stock updates.
+- Alerts.
 
 ## 4. Turso SQLite Database Tables
-`PracticeItem`, `PracticeOperation`.
 
-## 5. WinForms UI Screens & Controls (Split Forms)
-- `LoginForm.cs`
-- `DashboardForm.cs`
-- `StationeryStockForm.cs`
-- `StockAlertForm.cs`
+Standard Products, Sales, SaleItems, Categories similar to supermarket.
+
+## 5. WinForms UI Screens & Controls
+
+- ProductForm
+- BillingForm (barcode optional)
+- StockAlertForm
+- Reports
 
 ## 6. Acceptance Criteria
-- Issues cannot overdraw stock; low-stock items highlighted.
-- `dotnet build` passes with 0 warnings and 0 errors.
+
+1. Products managed easily.
+2. Billing reduces stock.
+3. Low stock highlighted.
+4. Reports available.
+5. Simple for small shop.
+
+---
+*End of PRD – Stationery Store Inventory*

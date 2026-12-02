@@ -1,28 +1,55 @@
 # Grocery Store Barcode Scanner App – MVP Product Requirements Document
 
-**Technology Stack**: `.NET 10 Windows Forms` + `Turso SQLite (libSQL)` | **Version**: `1.0 MVP`
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
 ## 1. Product Vision & Scope
-- **Vision**: Barcode-focused POS for grocery stores emphasizing speed of scanning.
-- **In Scope (MVP)**: Product with barcode, fast scan billing, inventory, daily summary.
+
+**Vision:** Barcode-focused POS for grocery stores emphasizing speed of scanning.
+
+**In Scope:**
+- Product with barcode
+- Fast scan billing
+- Inventory
+- Weight items optional (manual)
+- Reports
+
+**Out of Scope:**
+- Scale integration
 
 ## 2. Target Users
-Cashiers, Managers.
+
+- Cashiers
+- Managers
 
 ## 3. Core End-User Workflows & Features
-1. Login & Dashboard.
-2. Manage barcode catalog.
-3. Scan/select item and complete sale atomically.
+
+- Focused barcode TextBox.
+- Instant add on scan (Enter).
+- Stock and price lookup.
+- Daily close.
 
 ## 4. Turso SQLite Database Tables
-`PracticeItem`, `PracticeOperation`.
 
-## 5. WinForms UI Screens & Controls (Split Forms)
-- `LoginForm.cs`
-- `DashboardForm.cs`
-- `GroceryScannerForm.cs`
-- `BarcodeCatalogForm.cs`
+Similar to Supermarket POS, with emphasis on Barcode index.
+
+## 5. WinForms UI Screens & Controls
+
+- BillingForm (large barcode input, auto-focus after each add)
+- ProductForm
+- Reports
+- Dashboard
+
+**Special:** Sound feedback on successful scan (optional Beep).
 
 ## 6. Acceptance Criteria
-- Barcode scan/selection deducts stock atomically.
-- `dotnet build` passes with 0 warnings and 0 errors.
+
+1. Barcode scan adds item instantly.
+2. Unknown barcode prompts to add product.
+3. Multiple scans of same item increase qty.
+4. Stock updates.
+5. Fast for high volume.
+
+---
+*End of PRD – Grocery Barcode Scanner*

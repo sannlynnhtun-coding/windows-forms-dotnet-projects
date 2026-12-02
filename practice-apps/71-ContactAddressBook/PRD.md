@@ -1,22 +1,73 @@
-# MVP Product Requirements Document (PRD): 71 — Contact & Address Book Manager
+# Contact & Address Book Manager – MVP Product Requirements Document
 
-**Project**: `71-ContactAddressBook` | **Milestone**: `M5` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Contact & Address Book Manager** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Personal or business contact manager with groups, search, and basic notes.
+
+**In Scope:**
+- Contact CRUD
+- Groups / categories
+- Search and filter
+- Birthday reminders basic
+- Export simple
+
+**Out of Scope:**
+- Sync with phone
+- Email client integration
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Individuals
+- Small business users
+- Sales people
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Add contact with multiple fields.
+- Assign to groups.
+- Search by name, phone, company.
+- View upcoming birthdays.
+- Edit and delete.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Contacts (
+    ContactId INTEGER PRIMARY KEY,
+    FirstName TEXT, LastName TEXT,
+    Phone TEXT, Email TEXT,
+    Company TEXT, Address TEXT,
+    Birthday TEXT, Notes TEXT
+);
+CREATE TABLE Groups (
+    GroupId INTEGER PRIMARY KEY,
+    GroupName TEXT
+);
+CREATE TABLE ContactGroups (
+    ContactId INTEGER, GroupId INTEGER
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- ContactListForm (search TextBox, DataGridView)
+- ContactEditForm
+- GroupManagerForm
+- BirthdayReminderForm
+- Dashboard
+
+## 6. Acceptance Criteria
+
+1. Contacts added with all fields.
+2. Groups assignable.
+3. Search works across fields.
+4. Birthdays listed for current month.
+5. Data editable and deletable.
+6. Persistence confirmed.
+
+---
+*End of PRD – Contact & Address Book Manager*

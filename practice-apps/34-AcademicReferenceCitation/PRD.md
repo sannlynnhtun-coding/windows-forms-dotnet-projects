@@ -1,22 +1,79 @@
-# MVP Product Requirements Document (PRD): 34 — Academic Reference & Citation Manager
+# Academic Reference & Citation Manager – MVP Product Requirements Document
 
-**Project**: `34-AcademicReferenceCitation` | **Milestone**: `M2` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Academic Reference & Citation Manager** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Personal or departmental desktop tool to store academic references (books, papers) and generate formatted citations.
+
+**In Scope:**
+- Reference entry (author, title, year, journal, DOI etc.)
+- Categories / tags
+- Search
+- Citation generation in common styles (APA, MLA basic)
+- Export list
+
+**Out of Scope:**
+- Full Zotero-like browser plugin
+- PDF annotation
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Students
+- Researchers
+- Faculty
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Add reference with bibliographic fields.
+- Tag or categorize.
+- Search by author/title/keyword.
+- Generate citation in selected style.
+- Export bibliography.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE References (
+    RefId INTEGER PRIMARY KEY,
+    Type TEXT, -- Book, Journal, Website
+    Authors TEXT,
+    Title TEXT,
+    Year INTEGER,
+    Journal TEXT,
+    Volume TEXT, Issue TEXT, Pages TEXT,
+    Publisher TEXT,
+    DOI TEXT,
+    URL TEXT,
+    Notes TEXT
+);
+CREATE TABLE Tags (
+    TagId INTEGER PRIMARY KEY,
+    TagName TEXT
+);
+CREATE TABLE RefTags (
+    RefId INTEGER, TagId INTEGER
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- ReferenceListForm (search TextBox, DataGridView)
+- ReferenceEditForm (fields according to type)
+- CitationPreviewForm (style ComboBox, generated text)
+- TagManagerForm
+- ExportForm
+
+## 6. Acceptance Criteria
+
+1. References can be added with key fields.
+2. Search works across title and authors.
+3. Citation generated in at least APA and MLA style correctly.
+4. Tags assignable and filterable.
+5. Bibliography list exportable (text or simple).
+6. Data persisted.
+
+---
+*End of PRD – Academic Reference & Citation Manager*

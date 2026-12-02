@@ -1,29 +1,83 @@
 # Bakery Shop Management System – MVP Product Requirements Document
 
-**Technology Stack**: `.NET 10 Windows Forms` + `Turso SQLite (libSQL)` | **Version**: `1.0 MVP`
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
 ## 1. Product Vision & Scope
-- **Vision**: Manage bakery production, inventory of finished goods, and daily counter sales.
-- **In Scope (MVP)**: Finished product catalog, daily production entry, counter billing/POS, daily sales & production summary.
+
+**Vision:** Manage bakery production, inventory of raw materials and finished goods, and daily sales.
+
+**In Scope:**
+- Finished product catalog (cakes, breads, pastries)
+- Simple production entry (produced qty)
+- Billing / POS
+- Basic raw material stock (flour, sugar etc.)
+- Daily sales and production reports
+
+**Out of Scope:**
+- Recipe costing engine
+- Online orders
+- Multi-location
 
 ## 2. Target Users
-Bakery owners, Counter staff, Production staff.
+
+- Bakery owners
+- Counter staff
+- Production staff
 
 ## 3. Core End-User Workflows & Features
-1. Login & Dashboard (today's sales, orders, finished goods).
-2. Record daily production (increases stock).
-3. Counter billing / sales (decreases stock atomically).
+
+- Add products with shelf life notes.
+- Record daily production (increases stock).
+- Sell products (decreases stock).
+- Track raw materials consumption (manual entry for MVP).
+- Reports: Sales, production, wastage.
 
 ## 4. Turso SQLite Database Tables
-`PracticeItem`, `PracticeOperation`.
 
-## 5. WinForms UI Screens & Controls (Split Forms)
-- `LoginForm.cs`
-- `DashboardForm.cs`
-- `BakeryShopForm.cs`
-- `ProductionEntryForm.cs`
+```sql
+CREATE TABLE Products (
+    ProductId INTEGER PRIMARY KEY,
+    Name TEXT,
+    Category TEXT, -- Bread, Cake, Pastry
+    Price REAL,
+    StockQty REAL,
+    ShelfLifeDays INTEGER
+);
+CREATE TABLE RawMaterials (
+    MaterialId INTEGER PRIMARY KEY,
+    Name TEXT,
+    Unit TEXT,
+    StockQty REAL
+);
+CREATE TABLE Production (
+    ProdId INTEGER PRIMARY KEY,
+    ProductId INTEGER,
+    Qty REAL,
+    ProdDate TEXT,
+    UserId INTEGER
+);
+CREATE TABLE Sales (...);
+CREATE TABLE SaleItems (...);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- Dashboard (today production & sales)
+- ProductForm
+- ProductionEntryForm (product ComboBox, qty)
+- BillingForm
+- RawMaterialForm
+- ReportsForm
 
 ## 6. Acceptance Criteria
-- Production entry increases product stock.
-- Sales decrease stock atomically.
-- `dotnet build` passes with 0 warnings and 0 errors.
+
+1. Production entry increases product stock.
+2. Sales decrease stock.
+3. Can record raw material stock.
+4. Daily production report shows quantities.
+5. Billing works for bakery items.
+
+---
+*End of PRD – Bakery Shop Management*

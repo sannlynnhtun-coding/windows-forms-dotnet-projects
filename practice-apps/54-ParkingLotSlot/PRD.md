@@ -1,22 +1,80 @@
-# MVP Product Requirements Document (PRD): 54 — Parking Lot Slot & Fee Management
+# Parking Lot Slot & Fee Management – MVP Product Requirements Document
 
-**Project**: `54-ParkingLotSlot` | **Milestone**: `M4` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Parking Lot Slot & Fee Management** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Manage parking slots, vehicle entry/exit, and fee calculation for parking lots.
+
+**In Scope:**
+- Slot master
+- Vehicle entry with time
+- Exit and fee calculation
+- Receipt
+- Occupancy view
+
+**Out of Scope:**
+- ANPR camera integration
+- Monthly pass complex billing
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Parking attendants
+- Lot managers
+- Owners
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Define slots.
+- Record vehicle entry (number, time, slot).
+- On exit calculate fee based on duration.
+- Generate receipt.
+- View available slots.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Slots (
+    SlotId INTEGER PRIMARY KEY,
+    SlotNo TEXT UNIQUE,
+    Status TEXT -- Available, Occupied
+);
+CREATE TABLE ParkingEntries (
+    EntryId INTEGER PRIMARY KEY,
+    SlotId INTEGER,
+    VehicleNo TEXT,
+    EntryTime TEXT,
+    ExitTime TEXT,
+    DurationMinutes INTEGER,
+    FeeAmount REAL,
+    Status TEXT -- Parked, Exited
+);
+CREATE TABLE FeeRates (
+    RateId INTEGER PRIMARY KEY,
+    VehicleType TEXT,
+    RatePerHour REAL
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- SlotMasterForm
+- EntryForm (vehicle no, slot assign)
+- ExitForm (fee calculation Label)
+- ReceiptForm
+- OccupancyDashboard
+- Reports
+
+## 6. Acceptance Criteria
+
+1. Slots tracked as available/occupied.
+2. Entry assigns slot.
+3. Exit calculates fee correctly by duration.
+4. Receipt generated.
+5. Slot freed on exit.
+6. Occupancy view accurate.
+
+---
+*End of PRD – Parking Lot Slot & Fee Management*

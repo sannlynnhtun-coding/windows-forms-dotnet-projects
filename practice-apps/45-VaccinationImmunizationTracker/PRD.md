@@ -1,22 +1,74 @@
-# MVP Product Requirements Document (PRD): 45 — Vaccination & Immunization Tracker
+# Vaccination & Immunization Tracker – MVP Product Requirements Document
 
-**Project**: `45-VaccinationImmunizationTracker` | **Milestone**: `M3` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Vaccination & Immunization Tracker** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Track vaccination schedules and administration records for children or general patients.
+
+**In Scope:**
+- Vaccine master
+- Patient immunization schedule
+- Record dose given
+- Due / overdue alerts
+- Certificate generation basic
+
+**Out of Scope:**
+- National registry integration
+- Cold chain monitoring
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Clinic nurses
+- Pediatricians
+- Health workers
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Define vaccines and recommended schedule.
+- Register patient and generate schedule.
+- Record administered dose with date and batch.
+- View due and overdue vaccines.
+- Print immunization record.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Vaccines (
+    VaccineId INTEGER PRIMARY KEY,
+    Name TEXT, RecommendedAgeMonths INTEGER, DosesRequired INTEGER
+);
+CREATE TABLE Patients (...);
+CREATE TABLE Immunizations (
+    ImmId INTEGER PRIMARY KEY,
+    PatientId INTEGER,
+    VaccineId INTEGER,
+    DoseNumber INTEGER,
+    GivenDate TEXT,
+    BatchNo TEXT,
+    NextDueDate TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- VaccineMasterForm
+- PatientScheduleForm
+- RecordDoseForm
+- DueOverdueForm (DataGridView with color)
+- CertificatePreviewForm
+- Dashboard
+
+## 6. Acceptance Criteria
+
+1. Vaccines and schedules defined.
+2. Doses recorded with date and batch.
+3. Next due date calculated or set.
+4. Due/overdue list accurate.
+5. Immunization record printable.
+6. History complete per patient.
+
+---
+*End of PRD – Vaccination & Immunization Tracker*

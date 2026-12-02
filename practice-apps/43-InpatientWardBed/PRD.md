@@ -1,22 +1,79 @@
-# MVP Product Requirements Document (PRD): 43 — Inpatient Ward & Bed Allocation App
+# Inpatient Ward & Bed Allocation App – MVP Product Requirements Document
 
-**Project**: `43-InpatientWardBed` | **Milestone**: `M3` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Inpatient Ward & Bed Allocation App** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Allocate and track hospital beds in wards for inpatients, including admission and discharge.
+
+**In Scope:**
+- Ward and bed master
+- Patient admission
+- Bed allocation
+- Transfer between beds/wards
+- Discharge
+- Occupancy dashboard
+
+**Out of Scope:**
+- Nursing notes detailed
+- Billing integration full
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Admission desk staff
+- Ward nurses / in-charge
+- Hospital administrators
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Define wards and beds with status.
+- Admit patient and assign available bed.
+- Transfer patient to another bed.
+- Discharge patient and free bed.
+- View real-time occupancy.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Wards (
+    WardId INTEGER PRIMARY KEY,
+    WardName TEXT, WardType TEXT -- General, ICU, Private
+);
+CREATE TABLE Beds (
+    BedId INTEGER PRIMARY KEY,
+    WardId INTEGER,
+    BedNo TEXT,
+    Status TEXT -- Available, Occupied, Maintenance
+);
+CREATE TABLE Admissions (
+    AdmissionId INTEGER PRIMARY KEY,
+    PatientId INTEGER,
+    BedId INTEGER,
+    AdmitDate TEXT,
+    DischargeDate TEXT,
+    Status TEXT -- Admitted, Discharged
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- WardBedMasterForm
+- AdmissionForm (patient select + available beds grid)
+- TransferForm
+- DischargeForm
+- OccupancyDashboard (colored bed grid or DataGridView)
+- Reports
+
+## 6. Acceptance Criteria
+
+1. Beds created and status tracked.
+2. Admission assigns bed and marks Occupied.
+3. Cannot assign occupied bed.
+4. Discharge frees the bed.
+5. Transfer updates bed status correctly.
+6. Occupancy view accurate.
+
+---
+*End of PRD – Inpatient Ward & Bed Allocation App*

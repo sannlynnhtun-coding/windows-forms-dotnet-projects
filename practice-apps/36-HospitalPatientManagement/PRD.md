@@ -1,22 +1,88 @@
-# MVP Product Requirements Document (PRD): 36 — Hospital Patient Management System
+# Hospital Patient Management System – MVP Product Requirements Document
 
-**Project**: `36-HospitalPatientManagement` | **Milestone**: `M3` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Hospital Patient Management System** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Basic patient registration, appointment, and visit recording for small clinics or hospital OPDs.
+
+**In Scope:**
+- Patient master (demographics)
+- Appointment booking
+- Visit / consultation notes (simple)
+- Doctor list
+- Basic billing for consultation
+
+**Out of Scope:**
+- Inpatient ward management
+- Full EMR with labs
+- Insurance claims
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Reception staff
+- Doctors
+- Clinic administrators
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Register new patient.
+- Book appointment with doctor and time slot.
+- Mark visit completed and add notes.
+- Generate simple consultation bill.
+- Search patient history.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Patients (
+    PatientId INTEGER PRIMARY KEY,
+    PatientNo TEXT UNIQUE,
+    Name TEXT,
+    DOB TEXT, Gender TEXT,
+    Phone TEXT, Address TEXT,
+    RegistrationDate TEXT
+);
+CREATE TABLE Doctors (
+    DoctorId INTEGER PRIMARY KEY,
+    Name TEXT, Specialty TEXT
+);
+CREATE TABLE Appointments (
+    ApptId INTEGER PRIMARY KEY,
+    PatientId INTEGER,
+    DoctorId INTEGER,
+    ApptDate TEXT,
+    TimeSlot TEXT,
+    Status TEXT -- Booked, Completed, Cancelled
+);
+CREATE TABLE Visits (
+    VisitId INTEGER PRIMARY KEY,
+    ApptId INTEGER,
+    Notes TEXT,
+    Diagnosis TEXT,
+    VisitDate TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- PatientRegistrationForm
+- AppointmentBookingForm (calendar or date + slot ComboBox)
+- VisitNotesForm
+- PatientHistoryForm
+- BillingForm (consultation fee)
+- Dashboard (today’s appointments)
+
+## 6. Acceptance Criteria
+
+1. Patient registered with unique number.
+2. Appointment booked without double-booking same slot (basic).
+3. Visit notes saved against appointment.
+4. Patient history viewable.
+5. Simple bill generated.
+6. Search by name or phone works.
+
+---
+*End of PRD – Hospital Patient Management System*

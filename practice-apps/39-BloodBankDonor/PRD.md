@@ -1,22 +1,77 @@
-# MVP Product Requirements Document (PRD): 39 — Blood Bank Donor & Inventory Tracker
+# Blood Bank Donor & Inventory Tracker – MVP Product Requirements Document
 
-**Project**: `39-BloodBankDonor` | **Milestone**: `M3` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Blood Bank Donor & Inventory Tracker** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Track blood donors, donation history, and blood unit inventory by blood group and expiry.
+
+**In Scope:**
+- Donor registration
+- Donation recording
+- Blood unit inventory (bag number, group, expiry)
+- Issue to hospital/patient
+- Expiry and stock alerts
+
+**Out of Scope:**
+- Cross-matching detailed
+- Component separation tracking complex
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Blood bank technicians
+- Donor coordinators
+- Administrators
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Register donor with blood group.
+- Record donation and create blood unit.
+- Search available units by group.
+- Issue unit (mark as issued).
+- Alert for near-expiry units.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Donors (
+    DonorId INTEGER PRIMARY KEY,
+    Name TEXT,
+    BloodGroup TEXT,
+    Phone TEXT,
+    LastDonationDate TEXT
+);
+CREATE TABLE BloodUnits (
+    UnitId INTEGER PRIMARY KEY,
+    BagNo TEXT UNIQUE,
+    DonorId INTEGER,
+    BloodGroup TEXT,
+    CollectionDate TEXT,
+    ExpiryDate TEXT,
+    Status TEXT, -- Available, Issued, Expired, Discarded
+    IssuedTo TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- DonorRegistrationForm
+- DonationEntryForm
+- InventoryForm (filter by group and status, DataGridView)
+- IssueForm
+- ExpiryAlertForm
+- ReportsForm
+
+## 6. Acceptance Criteria
+
+1. Donors registered with blood group.
+2. Donation creates unique blood unit with expiry.
+3. Inventory shows available units by group.
+4. Issue changes status and records recipient.
+5. Near-expiry units highlighted.
+6. Donor history viewable.
+
+---
+*End of PRD – Blood Bank Donor & Inventory Tracker*

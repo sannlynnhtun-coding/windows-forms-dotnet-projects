@@ -1,22 +1,84 @@
-# MVP Product Requirements Document (PRD): 53 — Apartment Tenant & Rent Tracker
+# Apartment Tenant & Rent Tracker – MVP Product Requirements Document
 
-**Project**: `53-ApartmentTenantRent` | **Milestone**: `M4` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Apartment Tenant & Rent Tracker** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Manage apartment units, tenants, lease agreements, and monthly rent collection.
+
+**In Scope:**
+- Unit master
+- Tenant registration and lease
+- Monthly rent demand
+- Payment recording
+- Outstanding reports
+
+**Out of Scope:**
+- Maintenance requests complex
+- Online payment
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Property owners
+- Building managers
+- Accounts staff
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Add units.
+- Assign tenant with lease start/end and rent amount.
+- Generate monthly rent dues.
+- Record payments.
+- View outstanding and tenant history.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Units (
+    UnitId INTEGER PRIMARY KEY,
+    UnitNo TEXT, Floor TEXT, RentAmount REAL, Status TEXT
+);
+CREATE TABLE Tenants (
+    TenantId INTEGER PRIMARY KEY,
+    Name TEXT, Phone TEXT, IDProof TEXT
+);
+CREATE TABLE Leases (
+    LeaseId INTEGER PRIMARY KEY,
+    UnitId INTEGER,
+    TenantId INTEGER,
+    StartDate TEXT, EndDate TEXT,
+    MonthlyRent REAL, Status TEXT
+);
+CREATE TABLE RentPayments (
+    PaymentId INTEGER PRIMARY KEY,
+    LeaseId INTEGER,
+    MonthYear TEXT,
+    AmountDue REAL,
+    AmountPaid REAL,
+    PaymentDate TEXT,
+    Status TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- UnitMasterForm
+- TenantLeaseForm
+- RentCollectionForm
+- OutstandingReportForm
+- TenantHistoryForm
+- Dashboard
+
+## 6. Acceptance Criteria
+
+1. Units and tenants managed.
+2. Lease links tenant to unit.
+3. Monthly dues generated.
+4. Payments reduce outstanding.
+5. Outstanding report accurate.
+6. Lease history maintained.
+
+---
+*End of PRD – Apartment Tenant & Rent Tracker*

@@ -1,22 +1,92 @@
-# MVP Product Requirements Document (PRD): 21 — School Management System
+# School Management System – MVP Product Requirements Document
 
-**Project**: `21-SchoolManagement` | **Milestone**: `M2` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **School Management System** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Provide a single desktop system for small-to-medium schools to manage students, classes, basic attendance, fees overview, and teacher records in one place.
+
+**In Scope (MVP):**
+- Student master (admission details)
+- Class / Section management
+- Teacher master
+- Basic attendance marking
+- Fee structure overview and collection summary
+- Simple reports (student list, class strength)
+
+**Out of Scope:**
+- Full online portal
+- Complex timetable generation
+- Payroll
+- Parent mobile app
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- School administrators
+- Class teachers
+- Principals / Office staff
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Add academic year, classes, and sections.
+- Admit student and assign to class/section.
+- Mark daily attendance by class.
+- Record fee payments (summary level).
+- View class-wise student lists and attendance percentage.
+- Dashboard with total students, today’s attendance, pending fees summary.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE AcademicYears (YearId INTEGER PRIMARY KEY, YearName TEXT, IsActive INTEGER);
+CREATE TABLE Classes (ClassId INTEGER PRIMARY KEY, ClassName TEXT, YearId INTEGER);
+CREATE TABLE Sections (SectionId INTEGER PRIMARY KEY, ClassId INTEGER, SectionName TEXT);
+CREATE TABLE Students (
+    StudentId INTEGER PRIMARY KEY,
+    AdmissionNo TEXT UNIQUE,
+    FirstName TEXT, LastName TEXT,
+    DOB TEXT, Gender TEXT,
+    ClassId INTEGER, SectionId INTEGER,
+    ParentName TEXT, Phone TEXT,
+    Address TEXT, AdmissionDate TEXT, IsActive INTEGER DEFAULT 1
+);
+CREATE TABLE Teachers (
+    TeacherId INTEGER PRIMARY KEY,
+    Name TEXT, Phone TEXT, Subject TEXT, IsActive INTEGER
+);
+CREATE TABLE Attendance (
+    AttId INTEGER PRIMARY KEY,
+    StudentId INTEGER, AttDate TEXT, Status TEXT, -- Present/Absent
+    ClassId INTEGER
+);
+CREATE TABLE FeePayments (
+    PaymentId INTEGER PRIMARY KEY,
+    StudentId INTEGER, Amount REAL, PaymentDate TEXT, Remarks TEXT
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- LoginForm + MainDashboard (stats Labels, navigation buttons)
+- StudentListForm (DataGridView, search, filter by class)
+- StudentAdmissionForm (TextBoxes, ComboBoxes for class/section)
+- ClassSectionForm
+- AttendanceMarkingForm (class ComboBox, date picker, DataGridView with Present/Absent checkboxes)
+- FeeSummaryForm
+- TeacherForm
+- ReportsForm
+
+## 6. Acceptance Criteria
+
+1. Students can be admitted and assigned to class/section.
+2. Attendance can be marked for a class on a given date and saved.
+3. Attendance percentage calculable per student.
+4. Fee payments recorded against students.
+5. Class-wise student list report generates correctly.
+6. Data persists and is searchable.
+7. Basic role separation (Admin vs Teacher view).
+
+---
+*End of PRD – School Management System*

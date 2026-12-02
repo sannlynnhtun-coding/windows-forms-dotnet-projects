@@ -1,22 +1,75 @@
-# MVP Product Requirements Document (PRD): 58 — Salon & Beauty Parlor Appointment App
+# Salon & Beauty Parlor Appointment App – MVP Product Requirements Document
 
-**Project**: `58-SalonBeautyParlor` | **Milestone**: `M4` | **Target**: End-User Ready Desktop MVP (`net10.0-windows` + Turso SQLite)
+**Technology Stack:** .NET 10 Windows Forms + Turso SQLite (libSQL)  
+**Version:** 1.0 MVP  
+**Date:** December 2026
 
-## 1. Product Vision & End-User Scope
-Deliver a standalone, end-user ready Windows Forms desktop application for **Salon & Beauty Parlor Appointment App** backed by local Turso SQLite persistence (`shared/TursoDatabase`). An end user can launch the application immediately with seeded sample data, search/filter records, add new records, execute the primary domain action with atomic validation, and review committed activity logs.
+## 1. Product Vision & Scope
+
+**Vision:** Schedule appointments for salon services and manage basic billing.
+
+**In Scope:**
+- Service catalog
+- Staff / stylist list
+- Appointment booking
+- Service completion and billing
+- Daily schedule
+
+**Out of Scope:**
+- Inventory of products complex
+- Loyalty program
 
 ## 2. Target Users
-- **Primary Operator**: Manages daily records, inventory/units, and executes transactions.
-- **Reviewer / Auditor**: Inspects committed operation logs and balances.
 
-## 3. Core End-User Workflows (MVP)
-1. **Browse & Filter Records**: Load all records from Turso SQLite on startup; filter live by ID or name.
-2. **Add New Record**: Create a new domain record (Name, Value/Price in minor units, Initial Units/Quantity) with input validation.
-3. **Execute Primary Action**: Select a record, specify units/quantity, validate availability, commit the operation + unit deduction atomically in a Turso transaction, and display the receipt/log ID.
-4. **View Activity Log**: Inspect committed operations with timestamps and totals.
+- Salon receptionists
+- Stylists
+- Owners
 
-## 4. Technical & Architectural Requirements
-- **UI**: Modern `Segoe UI` WinForms layout (Slate-900 header, `DataGridView` with live search, Add Record & Execute Action panel, Emerald/Rose status feedback).
-- **Architecture**: `FeatureManager.AddFeatures`, `GlobalUsings.cs`, `Shared/Result.cs`, `Shared/DevCode.cs`, action-folder/`Tasks/` services.
-- **Database**: `TursoDb.BuildConnectionString` + `TursoDb.CreateConnection` with parameterized SQL and atomic transactions.
-- **Quality Gate**: `dotnet build` with 0 warnings and 0 errors.
+## 3. Core End-User Workflows & Features
+
+- Define services and prices.
+- Book appointment with stylist and time.
+- View daily schedule.
+- Mark completed and generate bill.
+- Customer history.
+
+## 4. Turso SQLite Database Tables
+
+```sql
+CREATE TABLE Services (
+    ServiceId INTEGER PRIMARY KEY,
+    Name TEXT, DurationMinutes INTEGER, Price REAL
+);
+CREATE TABLE Staff (
+    StaffId INTEGER PRIMARY KEY,
+    Name TEXT, Specialty TEXT
+);
+CREATE TABLE Appointments (
+    ApptId INTEGER PRIMARY KEY,
+    CustomerName TEXT, Phone TEXT,
+    StaffId INTEGER,
+    ApptDate TEXT, TimeSlot TEXT,
+    ServiceId INTEGER,
+    Status TEXT, Total REAL
+);
+```
+
+## 5. WinForms UI Screens & Controls
+
+- ServiceMasterForm
+- AppointmentBookForm
+- DailyScheduleForm
+- BillingForm
+- CustomerHistoryForm
+
+## 6. Acceptance Criteria
+
+1. Services and staff defined.
+2. Appointments booked without double-booking stylist.
+3. Daily schedule viewable.
+4. Bill generated on completion.
+5. Status updated.
+6. Customer contact stored.
+
+---
+*End of PRD – Salon & Beauty Parlor Appointment App*
