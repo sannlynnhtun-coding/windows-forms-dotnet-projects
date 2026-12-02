@@ -62,6 +62,10 @@ public sealed class DashboardForm : Form
         serialBtn.Click += (_, _) => _services.GetRequiredService<SerialEntryForm>().ShowDialog(this);
 
         Controls.AddRange(new Control[] { header, _salesKpi, _unitsKpi, _skusKpi, posBtn, serialBtn });
+        var settingsBtn = CreateNavButton("Settings", new Point(24, 260), Color.FromArgb(51, 65, 85));
+        settingsBtn.Click += (_, _) => _services.GetRequiredService<SettingsForm>().ShowDialog(this);
+        Controls.Add(settingsBtn);
+
         Activated += (_, _) => RefreshKpis();
     }
 

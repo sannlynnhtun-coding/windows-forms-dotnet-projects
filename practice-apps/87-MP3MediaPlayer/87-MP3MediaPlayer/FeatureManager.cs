@@ -17,6 +17,7 @@ public static class FeatureManager
 
         services.AddTransient<LoginForm>();
         services.AddTransient<DashboardForm>();
+        services.AddTransient<SettingsForm>();
         services.AddTransient<MP3MediaPlayerForm>();
         services.AddTransient<HistoryReportForm>();
         services.AddTransient<MP3MediaPlayerShowMP3MediaPlayerService>();

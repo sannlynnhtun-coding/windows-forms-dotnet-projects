@@ -134,4 +134,36 @@ public sealed class CustomRichTextDatabase
             return (reader.GetInt64(0), reader.GetInt64(1), reader.GetInt32(2));
         return (0, 0, 0);
     }
+
+    public Dictionary<string, string> GetSettings()
+    {
+        using var connection = Open();
+        using (var createCmd = connection.CreateCommand())
+        {
+            createCmd.CommandText = "CREATE TABLE IF NOT EXISTS AppSettings (Key TEXT PRIMARY KEY, Value TEXT NOT NULL);";
+            createCmd.ExecuteNonQuery();
+        }
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = "SELECT Key, Value FROM AppSettings;";
+        var dict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        using var reader = cmd.ExecuteReader();
+        while (reader.Read())
+            dict[reader.GetString(0)] = reader.GetString(1);
+        return dict;
+    }
+
+    public void SaveSetting(string key, string value)
+    {
+        using var connection = Open();
+        using (var createCmd = connection.CreateCommand())
+        {
+            createCmd.CommandText = "CREATE TABLE IF NOT EXISTS AppSettings (Key TEXT PRIMARY KEY, Value TEXT NOT NULL);";
+            createCmd.ExecuteNonQuery();
+        }
+        using var cmd = connection.CreateCommand();
+        cmd.CommandText = "INSERT INTO AppSettings (Key, Value) VALUES ($k, $v) ON CONFLICT(Key) DO UPDATE SET Value = $v;";
+        var pk = cmd.CreateParameter(); pk.ParameterName = "$k"; pk.Value = key; cmd.Parameters.Add(pk);
+        var pv = cmd.CreateParameter(); pv.ParameterName = "$v"; pv.Value = value; cmd.Parameters.Add(pv);
+        cmd.ExecuteNonQuery();
+    }
 }

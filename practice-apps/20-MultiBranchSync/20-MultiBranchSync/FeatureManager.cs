@@ -17,6 +17,7 @@ public static class FeatureManager
 
         services.AddTransient<LoginForm>();
         services.AddTransient<DashboardForm>();
+        services.AddTransient<SettingsForm>();
         services.AddTransient<MultiBranchSyncForm>();
         services.AddTransient<ConsolidatedReportForm>();
         services.AddTransient<MultiBranchSyncShowMultiBranchSyncService>();

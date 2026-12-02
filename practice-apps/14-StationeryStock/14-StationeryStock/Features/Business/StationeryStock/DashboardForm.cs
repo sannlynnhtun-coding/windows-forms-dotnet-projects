@@ -62,6 +62,10 @@ public sealed class DashboardForm : Form
         alertBtn.Click += (_, _) => _services.GetRequiredService<StockAlertForm>().ShowDialog(this);
 
         Controls.AddRange(new Control[] { header, _salesKpi, _issuesKpi, _lowStockKpi, posBtn, alertBtn });
+        var settingsBtn = CreateNavButton("Settings", new Point(24, 260), Color.FromArgb(51, 65, 85));
+        settingsBtn.Click += (_, _) => _services.GetRequiredService<SettingsForm>().ShowDialog(this);
+        Controls.Add(settingsBtn);
+
         Activated += (_, _) => RefreshKpis();
     }
 

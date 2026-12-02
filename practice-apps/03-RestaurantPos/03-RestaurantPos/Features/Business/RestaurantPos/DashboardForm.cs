@@ -65,6 +65,10 @@ public sealed class DashboardForm : Form
         kdsBtn.Click += (_, _) => _services.GetRequiredService<KitchenDisplayForm>().ShowDialog(this);
 
         Controls.AddRange(new Control[] { header, _salesKpi, _ordersKpi, _menuKpi, posBtn, menuBtn, kdsBtn });
+        var settingsBtn = CreateNavButton("Settings", new Point(24, 260), Color.FromArgb(51, 65, 85));
+        settingsBtn.Click += (_, _) => _services.GetRequiredService<SettingsForm>().ShowDialog(this);
+        Controls.Add(settingsBtn);
+
         Activated += (_, _) => RefreshKpis();
     }
 

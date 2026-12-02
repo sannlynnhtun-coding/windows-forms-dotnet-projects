@@ -62,6 +62,10 @@ public sealed class DashboardForm : Form
         rateBtn.Click += (_, _) => _services.GetRequiredService<MetalRateForm>().ShowDialog(this);
 
         Controls.AddRange(new Control[] { header, _salesKpi, _invoicesKpi, _itemsKpi, posBtn, rateBtn });
+        var settingsBtn = CreateNavButton("Settings", new Point(24, 260), Color.FromArgb(51, 65, 85));
+        settingsBtn.Click += (_, _) => _services.GetRequiredService<SettingsForm>().ShowDialog(this);
+        Controls.Add(settingsBtn);
+
         Activated += (_, _) => RefreshKpis();
     }
 
