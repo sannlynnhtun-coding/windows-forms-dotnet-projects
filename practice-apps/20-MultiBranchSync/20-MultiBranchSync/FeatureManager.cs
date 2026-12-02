@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region MultiBranchSync workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<MultiBranchSyncForm>();
+        services.AddTransient<ConsolidatedReportForm>();
         services.AddTransient<MultiBranchSyncShowMultiBranchSyncService>();
         services.AddTransient<MultiBranchSyncTask>();
         services.AddTransient<MultiBranchSyncExecuteMultiBranchSyncService>();
