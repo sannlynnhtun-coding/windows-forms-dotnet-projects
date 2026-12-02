@@ -15,7 +15,10 @@ public static class FeatureManager
 
         #region InvoiceGenerator workflow
 
+        services.AddTransient<LoginForm>();
+        services.AddTransient<DashboardForm>();
         services.AddTransient<InvoiceGeneratorForm>();
+        services.AddTransient<InvoiceHistoryForm>();
         services.AddTransient<InvoiceGeneratorShowInvoiceGeneratorService>();
         services.AddTransient<InvoiceGeneratorTask>();
         services.AddTransient<InvoiceGeneratorExecuteInvoiceGeneratorService>();
