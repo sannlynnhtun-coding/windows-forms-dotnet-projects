@@ -1,0 +1,11 @@
+global using Dapper;
+global using Microsoft.Extensions.DependencyInjection;
+global using RestaurantPos;
+global using RestaurantPos.Features.Business.RestaurantPos;
+global using RestaurantPos.Features.Catalog.Menu;
+global using RestaurantPos.Features.Reports.Sales;
+global using RestaurantPos.Features.Service.Kitchen;
+global using RestaurantPos.Features.Service.Orders;
+global using RestaurantPos.Shared;
+global using RestaurantPos.Shared.Database;
+global using Shared;

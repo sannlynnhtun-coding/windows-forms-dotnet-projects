@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bistro — Restaurant POS design preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    :root{font-family:Segoe UI,Arial,sans-serif;color:#20352b;background:#f5f3ec}body{margin:0}button{cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid #b76545;outline-offset:3px}button:disabled{opacity:.4;cursor:not-allowed}.nav.active{background:#254c3a;color:white}.card{background:#fffefb;border:1px solid #dedfd5;border-radius:16px}.primary{background:#254c3a;color:white;border-radius:10px;padding:12px 20px}.secondary{border:1px solid #b7c5b9;border-radius:10px;padding:10px 16px}.muted{color:#6f786e}.chip{border:1px solid #dddcd2;border-radius:24px;padding:8px 18px}.chip.active{background:#254c3a;color:white}.menu-item:hover,.table-tile:hover{border-color:#254c3a}.table-tile.selected{border:2px solid #254c3a}input,select{min-height:44px;padding:10px;border:1px solid #cbd0c5;border-radius:8px;background:white}dialog{border:0;border-radius:20px;padding:28px;width:420px}dialog::backdrop{background:#13291e88}.money{font-variant-numeric:tabular-nums}.section{display:none}.section.active{display:block}
+  </style>
+</head>
+<body>
+  <div class="flex min-h-screen">
+    <aside class="w-56 shrink-0 bg-[#eaece2] p-6 flex flex-col border-r border-[#d8dcce]">
+      <div class="text-3xl font-semibold tracking-tight">bistro<span class="text-[#b76545]">.</span></div><div class="muted text-sm mt-1">A good service starts here</div>
+      <div class="text-xs uppercase tracking-widest muted mt-12 mb-3">Workspace</div>
+      <nav class="space-y-2"><button class="nav active w-full text-left rounded-xl px-4" data-page="orders">Tables & orders</button><button class="nav w-full text-left rounded-xl px-4" data-page="kitchen">Kitchen queue</button><button class="nav w-full text-left rounded-xl px-4" data-page="menu">Menu management</button><button class="nav w-full text-left rounded-xl px-4" data-page="reports">Daily report</button></nav>
+      <div class="mt-auto pt-12 text-sm"><strong>Alex · Manager</strong><p class="muted mt-2">Design preview<br>Disposable sample data</p><button id="reset" class="underline mt-3">Reset demo</button></div>
+    </aside>
+    <main class="flex-1 p-8 min-w-0">
+      <header class="flex justify-between items-start mb-6"><div><p class="text-xs uppercase tracking-[.18em] muted mb-2">BISTRO / SERVICE DESK</p><h1 id="page-title" class="text-3xl font-semibold">Tables & orders</h1></div><div class="text-right text-sm muted">Saturday, 05 December 2026<br><span class="text-[#254c3a]">● Local prototype session</span></div></header>
+      <div role="status" aria-live="polite" id="status" class="mb-6 rounded-xl bg-[#e6ecdf] p-3 text-sm">Select a table, or start a counter order. Prices shown in demo currency units.</div>
+      <section id="orders" class="section active">
+        <div class="flex gap-6 flex-col xl:flex-row">
+          <div class="flex-1 min-w-0"><div class="flex items-center justify-between mb-3"><h2 class="font-semibold">Your floor</h2><button id="counter" class="secondary text-sm">+ Counter order</button></div><div id="tables" class="grid grid-cols-4 gap-3 mb-7"></div>
+          <div class="flex justify-between items-center mb-4"><h2 class="font-semibold text-xl">Something for everyone</h2><input id="search" type="search" aria-label="Search menu" placeholder="Search menu…" class="w-52"></div>
+          <div id="categories" class="flex gap-2 mb-4 flex-wrap"></div><div id="items" class="grid grid-cols-2 lg:grid-cols-3 gap-3"></div></div>
+          <aside class="card p-5 w-full xl:w-80 shrink-0 self-start"><div class="flex justify-between items-center border-b pb-4"><div><h2 id="order-title" class="text-xl font-semibold">No order selected</h2><p class="muted text-xs mt-1">Draft items stay editable</p></div><span class="text-[#b76545] text-lg">●</span></div><div id="lines" class="py-5 min-h-56"></div><div class="border-t pt-4 space-y-2"><div class="flex justify-between"><span class="muted">Subtotal</span><span id="subtotal" class="money">0.00</span></div><div class="flex justify-between text-sm muted"><span>Tax · MVP default 0%</span><span>0.00</span></div><div class="flex justify-between text-xl font-semibold pt-3"><span>Total</span><span id="total" class="money">0.00</span></div></div><button id="send" class="secondary w-full mt-6">Send new items to kitchen</button><button id="bill" class="primary w-full mt-3">Review & take payment</button></aside>
+        </div>
+      </section>
+      <section id="kitchen" class="section"><p class="muted mb-5">Only sent items appear here. Draft additions stay at the counter.</p><div id="queue" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div></section>
+      <section id="menu" class="section"><div class="card p-5"><h2 class="text-xl font-semibold mb-4">Today's menu availability</h2><p class="muted mb-4">Manager preview: pause an item to prevent new order additions.</p><div id="management"></div></div></section>
+      <section id="reports" class="section"><p class="muted mb-6">Settled cash payments only · Asia/Rangoon business day</p><div class="grid grid-cols-3 gap-5 mb-6"><div class="card p-6"><p class="muted">Net sales</p><strong id="sales" class="text-3xl money">0.00</strong></div><div class="card p-6"><p class="muted">Paid orders</p><strong id="paid-count" class="text-3xl">0</strong></div><div class="card p-6"><p class="muted">Open tables</p><strong id="open-count" class="text-3xl">0</strong></div></div><div id="receipts" class="card p-5"></div></section>
+    </main>
+  </div>
+  <dialog id="payment"><div class="flex justify-between mb-6"><h2 class="text-2xl font-semibold">Settle the bill</h2><button class="close" aria-label="Close payment">✕</button></div><p class="muted">Cash payment · no card processing</p><div class="flex justify-between text-xl font-semibold my-5"><span>Total due</span><span id="due"></span></div><label for="cash">Cash received</label><input id="cash" type="number" min="0" step="0.01" class="block w-full mt-2"><p id="change" role="status" class="my-4"></p><button id="pay" class="primary w-full">Confirm cash payment</button><button class="close secondary w-full mt-3">Back to order</button></dialog>
+  <script>
+    $(function(){
+      const menu=[{id:1,name:'Garden salad',category:'Starters',price:650,available:true},{id:2,name:'Roast chicken',category:'Mains',price:1450,available:true},{id:3,name:'Mushroom pasta',category:'Mains',price:1200,available:true},{id:4,name:'Bistro burger',category:'Mains',price:1100,available:true},{id:5,name:'Iced tea',category:'Drinks',price:350,available:true},{id:6,name:'Lemon tart',category:'Desserts',price:550,available:true}];
+      const orders={},archived={},receipts=[];let current=null,category='All',counter=0;
+      const money=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+      const esc=s=>$('<span>').text(s).html();const order=()=>orders[current];const total=o=>o?o.lines.reduce((s,l)=>s+l.price*l.qty,0):0;
+      const notify=s=>$('#status').text(s);
+      function render(){
+        $('#tables').html([1,2,3,4].map(id=>{const o=orders['Table '+id];return `<button data-table="${id}" class="table-tile card p-4 text-left ${current==='Table '+id?'selected':''}"><span class="block text-xl font-semibold">Table ${id}</span><span class="text-xs ${o?'text-[#b76545]':'muted'}">${o?'● Open · '+money(total(o)):'○ Available'}</span></button>`;}).join(''));
+        $('#categories').html(['All','Starters','Mains','Drinks','Desserts'].map(c=>`<button class="chip text-sm ${c===category?'active':''}" data-category="${c}">${c}</button>`).join(''));
+        const q=$('#search').val().toLowerCase();$('#items').html(menu.filter(m=>(category==='All'||m.category===category)&&m.name.toLowerCase().includes(q)).map(m=>`<button class="menu-item card p-5 text-left" data-item="${m.id}" ${!m.available?'disabled':''}><span class="text-xs uppercase tracking-wider muted">${m.category}</span><strong class="block text-base mt-3 mb-4">${m.name}</strong><span class="flex justify-between"><span class="money">${money(m.price)}</span><span>${m.available?'+ Add':'Unavailable'}</span></span></button>`).join('')||'<p class="muted">No menu items match your search.</p>');
+        $('#order-title').text(current||'No order selected');const o=order();$('#lines').html(o&&o.lines.length?o.lines.map((l,i)=>`<div class="border-b py-3"><div class="flex justify-between"><strong>${esc(l.name)}</strong><span class="money">${money(l.price*l.qty)}</span></div><p class="text-xs muted mt-1">${l.state} · ${esc(l.note||'No notes')}</p><div class="flex items-center gap-3 mt-2"><button data-qty="${i}" data-delta="-1" aria-label="Decrease ${esc(l.name)}" class="secondary" ${l.state!=='Draft'?'disabled':''}>−</button><span>${l.qty}</span><button data-qty="${i}" data-delta="1" aria-label="Increase ${esc(l.name)}" class="secondary" ${l.state!=='Draft'?'disabled':''}>+</button><button data-note="${i}" class="text-sm underline" ${l.state!=='Draft'?'disabled':''}>Note</button></div></div>`).join(''):'<p class="muted text-sm">Your order is empty.<br>Add something from the menu.</p>');
+        $('#subtotal,#total').text(money(total(o)));$('#send').prop('disabled',!o||!o.lines.some(l=>l.state==='Draft'));$('#bill').prop('disabled',!o||!o.lines.length||o.lines.some(l=>l.state==='Draft'));
+        const tickets=Object.entries({...orders,...archived}).flatMap(([name,o])=>o.lines.filter(l=>l.state!=='Draft'&&l.state!=='Served').map(l=>({name,l,i:o.lines.indexOf(l)})));$('#queue').html(tickets.map(t=>`<article class="card p-5"><p class="muted text-sm">${esc(t.name)}</p><h2 class="text-xl font-semibold mt-2">${t.l.qty} × ${esc(t.l.name)}</h2><p class="my-4">${esc(t.l.note||'No special instructions')}</p><p class="text-sm muted mb-4">${t.l.state}</p><button class="primary" data-kitchen="${esc(t.name)}" data-index="${t.i}">Mark ${t.l.state==='Sent'?'Preparing':t.l.state==='Preparing'?'Ready':'Served'}</button></article>`).join('')||'<p class="muted">All caught up. No kitchen tickets waiting.</p>');
+        $('#management').html(menu.map(m=>`<div class="flex justify-between items-center py-3 border-b"><span>${esc(m.name)} · ${money(m.price)}</span><button class="secondary" data-toggle="${m.id}">${m.available?'Available — pause':'Paused — enable'}</button></div>`).join(''));
+        $('#sales').text(money(receipts.reduce((s,r)=>s+r.total,0)));$('#paid-count').text(receipts.length);$('#open-count').text(Object.keys(orders).filter(k=>k.startsWith('Table')).length);$('#receipts').html(receipts.length?receipts.map(r=>`<div class="flex justify-between border-b py-3"><span>${r.id} · ${esc(r.name)}</span><strong>${money(r.total)}</strong></div>`).join(''):'No settled payments yet. Complete a sale to see a receipt here.');
+      }
+      $(document).on('click','[data-table]',function(){current='Table '+$(this).data('table');orders[current]??={lines:[]};render();notify(current+' selected. Add available menu items.');});
+      $('#counter').on('click',()=>{current='Counter '+(++counter);orders[current]={lines:[]};render();notify('New counter order ready.');});
+      $(document).on('click','[data-category]',function(){category=$(this).data('category');render();});$('#search').on('input',render);
+      $(document).on('click','[data-item]',function(){if(!order())return notify('Select a table or start a counter order first.');const m=menu.find(m=>m.id===$(this).data('item'));order().lines.push({...m,qty:1,note:'',state:'Draft'});render();});
+      $(document).on('click','[data-qty]',function(){const i=$(this).data('qty'),l=order().lines[i];l.qty+=$(this).data('delta');if(l.qty<=0)order().lines.splice(i,1);render();});
+      $(document).on('click','[data-note]',function(){const l=order().lines[$(this).data('note')],n=prompt('Kitchen note (max 200 characters)',l.note);if(n!==null)l.note=n.slice(0,200);render();});
+      $('#send').on('click',()=>{order().lines.filter(l=>l.state==='Draft').forEach(l=>l.state='Sent');render();notify('New items sent to kitchen. Previously sent items were not duplicated.');});
+      $(document).on('click','[data-kitchen]',function(){const l=(orders[$(this).data('kitchen')]||archived[$(this).data('kitchen')]).lines[$(this).data('index')];l.state=l.state==='Sent'?'Preparing':l.state==='Preparing'?'Ready':'Served';render();notify('Kitchen item updated.');});
+      $(document).on('click','[data-toggle]',function(){const m=menu.find(m=>m.id===$(this).data('toggle'));m.available=!m.available;render();});
+      $('.nav').on('click',function(){$('.nav,.section').removeClass('active');$(this).addClass('active');$('#'+$(this).data('page')).addClass('active');$('#page-title').text($(this).text());render();});
+      $('#bill').on('click',()=>{$('#due').text(money(total(order())));$('#cash').val('');$('#change').text('Enter the cash received.');$('#pay').prop('disabled',true);document.getElementById('payment').showModal();});
+      $('.close').on('click',()=>document.getElementById('payment').close());$('#cash').on('input',function(){const cash=Math.round(Number($(this).val())*100),due=total(order());$('#change').text(cash>=due?'Change: '+money(cash-due):'Insufficient cash — '+money(due-cash)+' still due.');$('#pay').prop('disabled',!Number.isFinite(cash)||cash<due);});
+      $('#pay').on('click',function(){if(!order())return;const paid={id:'R-'+String(receipts.length+1).padStart(4,'0'),name:current,total:total(order())};receipts.push(paid);archived[paid.id+' / '+current]=orders[current];delete orders[current];current=null;document.getElementById('payment').close();render();notify('Payment recorded · '+paid.id+' · Table released. View the receipt in Daily report.');});
+      $('#reset').on('click',()=>location.reload());render();
+    });
+  </script>
+</body>
+</html>
