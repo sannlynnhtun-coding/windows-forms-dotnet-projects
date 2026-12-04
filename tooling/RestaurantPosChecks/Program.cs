@@ -88,7 +88,9 @@ internal static class Program
         }
 
         Check(database.GetSettings()["ShopName"] == "Legacy bistro", "Settings reads must preserve existing values.");
+
         database.SaveSetting("OrgName", "Checked bistro");
+
         Check(database.GetSettings()["OrgName"] == "Checked bistro", "Settings writes must round-trip through Turso.");
 
         var open = provider.GetRequiredService<OrdersOpenOrderService>();
