@@ -46,6 +46,11 @@ internal static class BusinessPracticeStartupChecks
             "Setup action creates a new marked fixture");
 
         var before = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(database.Paths.DatabasePath)));
+        var markerBefore = File.ReadAllText(database.Paths.MarkerPath);
+        var journalPath = database.Paths.DatabasePath + "-wal";
+        var journalBefore = File.Exists(journalPath)
+            ? Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(journalPath)))
+            : null;
 
         BusinessPracticeFixture.Require(
             create.CreatePracticeWorkspace(new()).IsDuplicateRecord,
@@ -77,12 +82,43 @@ internal static class BusinessPracticeStartupChecks
         var confirmed = reset.ResetPracticeWorkspace(new(preview.Data.ConfirmationToken, true));
 
         BusinessPracticeFixture.Require(
-            confirmed.IsSuccess && !string.IsNullOrWhiteSpace(confirmed.Data.BackupPath)
-            && File.Exists(confirmed.Data.BackupPath),
-            "Confirmed reset retains backup file");
+            confirmed.IsSuccess,
+            "Confirmed reset succeeds: " + confirmed.Message);
+
+        var backupPath = confirmed.Data.BackupPath;
+
+        BusinessPracticeFixture.Require(
+            Directory.Exists(backupPath) && backupPath != database.Paths.DirectoryPath
+            && Path.GetDirectoryName(backupPath) == Path.GetDirectoryName(database.Paths.DirectoryPath),
+            "Confirmed reset retains a separate backup workspace directory");
+
+        var backupDatabasePath = Path.Combine(backupPath, Path.GetFileName(database.Paths.DatabasePath));
+        var backupMarkerPath = Path.Combine(backupPath, Path.GetFileName(database.Paths.MarkerPath));
+
+        BusinessPracticeFixture.Require(
+            File.Exists(backupDatabasePath)
+            && Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(backupDatabasePath))) == before
+            && File.Exists(backupMarkerPath)
+                && File.ReadAllText(backupMarkerPath) == markerBefore,
+            "Backup preserves the original database and practice marker");
+
+        var backupJournalPath = backupDatabasePath + "-wal";
+
+        if (journalBefore is not null)
+            BusinessPracticeFixture.Require(
+                File.Exists(backupJournalPath)
+                && Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(backupJournalPath))) == journalBefore,
+                "Backup preserves the original write-ahead log");
+
+        BusinessPracticeFixture.Require(
+            confirmed.Data.Path == database.Paths.DirectoryPath && File.Exists(database.Paths.DatabasePath)
+            && File.Exists(database.Paths.MarkerPath),
+            "Reset creates a marked replacement at the original workspace path");
 
         var unmarkedRoot = Path.Combine(Path.GetTempPath(), "bps-unmarked-" + Guid.NewGuid().ToString("N"));
+
         Directory.CreateDirectory(unmarkedRoot);
+
         try
         {
             var unmarkedContext = new PracticeContext(unmarkedRoot, "default", new DateOnly(2026, 11, 23), "practice");
