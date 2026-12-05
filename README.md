@@ -4,6 +4,8 @@ All 14 applications now target `net10.0-windows` with SDK-style project files. P
 
 Open [WindowsFormsSystem.slnx](WindowsFormsSystem.slnx) to work with all applications, or open an application's individual solution.
 
+Each of the 100 practice apps has its own `.slnx` next to its PRD. For example, open [03-RestaurantPos.slnx](practice-apps/03-RestaurantPos/03-RestaurantPos.slnx) to work on Bistro POS. The shared library, report viewer, and tooling projects also have a `.slnx` in their respective project folders.
+
 | Application | Individual solution |
 | --- | --- |
 | PayrollSystem | [PayrollSystem.slnx](PayrollSystem/PayrollSystem.slnx) |
@@ -19,6 +21,7 @@ Open [WindowsFormsSystem.slnx](WindowsFormsSystem.slnx) to work with all applica
 | BillingSystem | [BillingSystem.slnx](BillingSystem/BillingSystem.slnx) |
 | MemberManagementSystem | [MemberManagementSystem.slnx](MemberManagementSystem/MemberManagementSystem.slnx) |
 | CafePointOfSaleSystem | [CafePointOfSaleSystem.slnx](CafePointOfSaleSystem/CafePointOfSaleSystem.slnx) |
+| BusinessPracticeSystem | [BusinessPracticeSystem.slnx](BusinessPracticeSystem/BusinessPracticeSystem.slnx) |
 
 ## Architecture
 
