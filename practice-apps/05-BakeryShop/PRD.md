@@ -1,6 +1,6 @@
 # GoldenCrust Bakery
 
-Version 1.1 · December 6, 2026 · Design review
+Version 1.1 · December 6, 2026 · Design approved
 
 [Grok PRD and prototype brief](https://grok.com/c/23148fc8-4085-41ec-8ef8-67a51484eafe) · [Interactive prototype](prototype/index.html)
 
@@ -12,7 +12,7 @@ The local practice release uses one cash tender, zero tax, and zero starting flo
 
 ## Roles and screens
 
-Both demo roles can record production, cash sales, waste, and ingredient movements. The Owner can also maintain the catalog and close the drawer. The web preview starts in the Owner demo and includes a role switcher. Native WinForms will retain the demo sign-in and map each screen to a dedicated form.
+Both demo roles can record production, cash sales, waste, and ingredient movements. The Owner can also maintain the catalog and close the drawer. The web preview starts in the Owner demo and includes a role switcher. WinForms retains the demo sign-in and uses a dedicated form for each screen.
 
 | Screen | Behavior |
 | --- | --- |
@@ -25,7 +25,7 @@ Both demo roles can record production, cash sales, waste, and ingredient movemen
 | Reports | Show the current business day’s production, sales, waste, material movements and recorded close. Staff can read the ledger for the day. |
 | Day close | Owner compares expected cash against counted cash, reviews the signed difference and confirms the close. A saved close locks new sales for the date. |
 
-After approval, use the preview as the design reference for the native screens. Cream surfaces, forest green actions and harvest accents distinguish workspace navigation, available stock and locked payment states. The preview uses HTML, Tailwind CSS and jQuery, with in-memory demo data.
+The approved prototype is the design reference for WinForms. Cream surfaces, forest green actions and harvest accents distinguish workspace navigation, available stock and locked payment states. The preview uses HTML, Tailwind CSS and jQuery, with in-memory demo data.
 
 ## Stock, cash and audit rules
 
@@ -35,6 +35,28 @@ After approval, use the preview as the design reference for the native screens. 
 - Commit a sale header, lines and finished-stock deductions together. Commit each production, waste or ingredient movement and its balance update together. Preserve the names, units, prices and quantities used at the time. Ledger records include the actor, business date and UTC timestamp.
 - Use a unique request ID and normalized payload for each submitted movement or checkout. An exact retry returns the saved result, including after day close. A different payload using the same ID fails. Use database constraints and transactions to prevent negative balances and duplicate writes.
 - Use Asia/Rangoon (UTC+06:30) business dates and half-open UTC bounds for daily totals. Expected drawer cash is settled sales for the date. A close stores expected cash, counted cash, counted minus expected, operator and UTC timestamp. Recalculate expected cash inside the transaction and require a new confirmation when the preview is stale. Enforce one close per business date. Repeat of the identical close returns the existing result.
+
+```mermaid
+flowchart LR
+    Baker --> Operations["Bake, sell, record waste and ingredient movements"]
+    Owner --> Operations
+    Owner --> Catalog["Maintain product catalog"]
+    Owner --> Close["Reconcile cash and close drawer"]
+    Operations --> Reports["Review daily activity"]
+    Close --> Reports
+```
+
+```mermaid
+flowchart TD
+    Cart["Select products and enter cash"] --> Check{"Open drawer, sufficient stock and valid payment?"}
+    Check -->|No| Review["Show the issue and keep the sale available for review"]
+    Review --> Cart
+    Check -->|Yes| Receipt["Save the sale and deduct stock in one transaction"]
+    Receipt --> Count["Owner enters and confirms counted cash"]
+    Count --> Totals{"Does expected cash still match the preview?"}
+    Totals -->|No| Count
+    Totals -->|Yes| Locked["Save the close and lock new sales for the date"]
+```
 
 ## Native application and data
 
@@ -54,7 +76,17 @@ After approval, use the preview as the design reference for the native screens. 
 | Enter 14.00 counted cash and confirm Day close | Expected cash is 14.25. The drawer saves a −0.25 difference and disables new sales. |
 | Switch to Baker demo | Products and Day close are unavailable. Production and stock movements remain available after close. |
 
-Future native checks also cover stock races, atomic rollback after an injected write failure, a duplicate or changed retry, stale close previews, local midnight boundaries, and legacy data retention.
+The native service checks also cover stock races, atomic rollback after an injected write failure, exact and changed retries, stale close previews, local midnight boundaries, and legacy data retention.
+
+## WinForms verification
+
+```powershell
+dotnet build practice-apps/05-BakeryShop/05-BakeryShop.slnx -c Release
+dotnet run --project tooling/BakeryShopChecks -c Release
+dotnet run --project tooling/BakeryShopChecks -c Release -- --ui
+```
+
+The last command opens a disposable GoldenCrust session as the demo owner with the prototype's opening stock. The program removes its temporary database when the session exits.
 
 ## Preview
 

@@ -1,82 +1,87 @@
-using BakeryShop.Shared.Database;
-
 namespace BakeryShop.Features.Business.BakeryShop;
 
 public sealed class LoginForm : Form
 {
-    private readonly BakeryShopDatabase _database;
-    private readonly IServiceProvider _services;
-    private readonly TextBox _usernameBox = new();
-    private readonly TextBox _passwordBox = new();
-    private readonly Button _loginButton = new();
-    private readonly Label _errorLabel = new();
+    private readonly BakerySession _session;
 
-    public LoginForm(BakeryShopDatabase database, IServiceProvider services)
+    private readonly IServiceScopeFactory _scopes;
+
+    private readonly TextBox _username = new();
+
+    private readonly TextBox _password = new()
     {
-        _database = database;
-        _services = services;
+        UseSystemPasswordChar = true
+    };
 
-        Text = "GoldenCrust Bakery — Sign In";
-        Width = 420;
-        Height = 320;
-        FormBorderStyle = FormBorderStyle.FixedDialog;
-        MaximizeBox = false;
+    private readonly Label _feedback = BakeryUi.Feedback();
+
+    public LoginForm(BakerySession session, IServiceScopeFactory scopes)
+    {
+        #region Present the GoldenCrust sign-in
+
+        _session = session;
+
+        _scopes = scopes;
+
+        var panel = BakeryUi.Fields();
+
+        panel.AddField("Username", _username);
+
+        panel.AddField("Password", _password);
+
+        var login = BakeryUi.Button("Sign in", (_, _) => SignIn(), true);
+
+        _feedback.ForeColor = BakeryUi.Error;
+
+        panel.Controls.AddRange([login, _feedback]);
+
+        AcceptButton = login;
+
+        BakeryUi.Page(this, "GoldenCrust Bakery", panel, new Size(560, 455));
+
         StartPosition = FormStartPosition.CenterScreen;
-        BackColor = Color.FromArgb(248, 250, 252);
-        Font = new Font("Segoe UI", 9.5f);
 
-        var header = new Panel { Dock = DockStyle.Top, Height = 68, BackColor = Color.FromArgb(15, 23, 42) };
-        var title = new Label
-        {
-            Text = "GoldenCrust Bakery POS",
-            ForeColor = Color.White,
-            Font = new Font("Segoe UI", 12f, FontStyle.Bold),
-            AutoSize = true,
-            Location = new Point(24, 18)
-        };
-        header.Controls.Add(title);
+        _username.Select();
 
-        _usernameBox.PlaceholderText = "Username (baker or owner)";
-        _usernameBox.Text = "baker";
-        _usernameBox.Location = new Point(24, 92);
-        _usernameBox.Width = 356;
-
-        _passwordBox.PlaceholderText = "Password";
-        _passwordBox.Text = "bakery123";
-        _passwordBox.UseSystemPasswordChar = true;
-        _passwordBox.Location = new Point(24, 130);
-        _passwordBox.Width = 356;
-
-        _loginButton.Text = "Sign In to Dashboard";
-        _loginButton.Location = new Point(24, 174);
-        _loginButton.Size = new Size(356, 38);
-        _loginButton.FlatStyle = FlatStyle.Flat;
-        _loginButton.FlatAppearance.BorderSize = 0;
-        _loginButton.BackColor = Color.FromArgb(5, 150, 105);
-        _loginButton.ForeColor = Color.White;
-        _loginButton.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
-        _loginButton.Click += (_, _) => OnLogin();
-
-        _errorLabel.Location = new Point(24, 224);
-        _errorLabel.Size = new Size(356, 36);
-        _errorLabel.ForeColor = Color.FromArgb(190, 18, 60);
-
-        Controls.AddRange(new Control[] { header, _usernameBox, _passwordBox, _loginButton, _errorLabel });
+        #endregion
     }
 
-    private void OnLogin()
+    private void SignIn()
     {
-        var auth = _database.Authenticate(_usernameBox.Text.Trim(), _passwordBox.Text);
-        if (!auth.Success)
+        #region Open the bakery only after practice sign-in succeeds
+
+        if (!_session.TrySignIn(_username.Text.Trim(), _password.Text))
         {
-            _errorLabel.Text = "Invalid username or password.";
+            _feedback.Text = "Invalid username or password.";
+
+            _password.SelectAll();
+
+            _password.Focus();
+
             return;
         }
 
+        _feedback.Text = "";
+
+        _password.Clear();
+
         Hide();
-        var dashboard = _services.GetRequiredService<DashboardForm>();
-        dashboard.SetOperator(auth.FullName, auth.Role);
-        dashboard.FormClosed += (_, _) => Close();
-        dashboard.Show();
+
+        try
+        {
+            using var scope = _scopes.CreateScope();
+
+            scope.ServiceProvider.GetRequiredService<DashboardForm>().ShowDialog();
+        }
+        finally
+        {
+            _session.SignOut();
+
+            Show();
+
+            _username.Focus();
+        }
+
+        #endregion
     }
 }

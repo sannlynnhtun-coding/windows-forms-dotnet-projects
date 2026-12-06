@@ -1,0 +1,14 @@
+global using BakeryShop;
+global using BakeryShop.Features.Business.BakeryShop;
+global using BakeryShop.Features.Catalog.Products;
+global using BakeryShop.Features.Counter.Billing;
+global using BakeryShop.Features.Inventory.Stock;
+global using BakeryShop.Features.Owner.DayClose;
+global using BakeryShop.Features.Production.Batch;
+global using BakeryShop.Features.Reports.Daily;
+global using BakeryShop.Shared;
+global using BakeryShop.Shared.Database;
+global using Dapper;
+global using Microsoft.Extensions.DependencyInjection;
+global using Shared;
+global using TursoDatabase;
