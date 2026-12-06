@@ -11,6 +11,10 @@ A local WinForms practice workspace for Warehouse Stock Control System. The curr
 
 In Solution Explorer, open [Features → Login → SignIn](07-WarehouseControl/Features/Login/SignIn) for the form and sign-in workflow. Open [Features → Home → Overview](07-WarehouseControl/Features/Home/Overview) for the dashboard and its load workflow. See the [PRD](PRD.md) for the project scope.
 
+## Dockline design preview
+
+The [PRD](PRD.md#interactive-prototype) includes the preview command. In the [browser prototype](prototype/index.html), start with **Receive goods**, transfer the goods from the dock to a storage bin, then issue units and reconcile the balance with **Cycle count**.
+
 ## Demo sign-in
 
 | Role | Username | Password |

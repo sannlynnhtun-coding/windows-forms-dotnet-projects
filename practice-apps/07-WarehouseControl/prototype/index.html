@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dockline Warehouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><strong>DOCKLINE</strong><span>Warehouse control</span></div></div>
+      <nav aria-label="Warehouse navigation">
+        <button type="button" data-screen="overview" aria-current="page">Overview</button>
+        <div class="nav-section">Movements</div>
+        <button type="button" data-screen="receive">Receive goods</button>
+        <button type="button" data-screen="transfer">Transfer stock</button>
+        <button type="button" data-screen="issue">Issue stock</button>
+        <button type="button" data-screen="count" data-manager>Cycle count</button>
+        <div class="nav-section">Inventory</div>
+        <button type="button" data-screen="stock">Stock by location</button>
+        <button type="button" data-screen="history">Movement history</button>
+        <button type="button" data-screen="products" data-manager>Products</button>
+        <button type="button" data-screen="locations" data-manager>Locations</button>
+      </nav>
+      <div class="site-label"><span aria-hidden="true"></span><div><strong>Main warehouse</strong><small>Local demo workspace</small></div></div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Warehouse</span><span aria-hidden="true">/</span><strong id="current-screen">Overview</strong></div>
+        <div class="top-actions"><time datetime="2026-12-06">06 DEC 2026</time><label for="preview-role">Preview role</label><select id="preview-role"><option>Manager</option><option>Storekeeper</option></select></div>
+      </header>
+      <main>
+        <section class="view" id="overview" aria-labelledby="overview-title">
+          <header class="hero">
+            <div class="hero-copy"><h1 id="overview-title">Warehouse overview</h1><p>See what’s on hand and where to move it next.</p>
+              <div class="flex flex-wrap gap-2"><button type="button" class="primary" data-open="receive">Receive goods</button><button type="button" class="hero-action" data-open="transfer">Transfer stock</button></div>
+            </div>
+          </header>
+          <div class="metrics" id="metrics"></div>
+          <div class="overview-columns">
+            <section class="panel" aria-labelledby="balances-title">
+              <div class="panel-head"><div><h2 id="balances-title">Stock by location</h2><p>Current units on the warehouse floor</p></div><button type="button" class="text-action" data-open="stock">View all stock <span aria-hidden="true">→</span></button></div>
+              <div class="table-scroll"><table><thead><tr><th>Location</th><th>Product</th><th class="number">On hand</th></tr></thead><tbody id="overview-balances"></tbody></table></div>
+            </section>
+            <div class="overview-aside">
+              <section class="panel" aria-labelledby="recent-title">
+                <div class="panel-head"><div><h2 id="recent-title">Recent movements</h2><p>Most recent warehouse postings</p></div><button type="button" class="text-action" data-open="history">History <span aria-hidden="true">→</span></button></div>
+                <div id="recent-movements"></div>
+              </section>
+              <section class="panel" aria-labelledby="low-stock-title">
+                <div class="panel-head"><div><h2 id="low-stock-title">Low stock</h2><p>Products at or below their reorder threshold</p></div></div>
+                <ul class="recent-list" id="low-stock"></ul>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="movement" aria-labelledby="movement-title" hidden>
+          <header class="page-head"><h1 id="movement-title"></h1><p id="movement-description"></p></header>
+          <div class="operation-columns">
+            <form class="panel form-panel" id="movement-form" novalidate>
+              <h2 id="movement-form-title"></h2>
+              <label class="field" for="move-product">Product<select id="move-product" required></select></label>
+              <div class="fields grid gap-3 sm:grid-cols-2">
+                <label class="field" id="from-field" for="move-from"><span id="from-label">From location</span><select id="move-from"></select></label>
+                <label class="field" id="to-field" for="move-to">To location<select id="move-to"></select></label>
+                <label class="field" for="move-quantity"><span id="quantity-label">Quantity</span><input id="move-quantity" inputmode="numeric" autocomplete="off" placeholder="0"></label>
+                <label class="field" id="receipt-type-field" for="receipt-type">Receipt type<select id="receipt-type"><option>Purchase order</option><option>Direct receipt</option></select></label>
+              </div>
+              <label class="field" id="reference-field" for="move-reference"><span id="reference-label">Reference</span><input id="move-reference" maxlength="40" autocomplete="off"></label>
+              <label class="field" id="reason-field" for="count-reason">Adjustment reason<textarea id="count-reason" rows="3" maxlength="140" placeholder="Explain the discrepancy"></textarea></label>
+              <p class="feedback" id="move-feedback" role="status"></p>
+              <div><button type="submit" class="primary" id="review-movement">Review movement</button></div>
+            </form>
+            <section class="panel" aria-labelledby="location-preview-title">
+              <div class="panel-head"><div><h2 id="location-preview-title">Balance preview</h2><p id="preview-product"></p></div></div>
+              <div class="table-scroll"><table><thead><tr><th>Location</th><th class="number">On hand</th><th class="number">After posting</th></tr></thead><tbody id="preview-balances"></tbody></table></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="stock" aria-labelledby="stock-title" hidden>
+          <header class="page-head"><h1 id="stock-title">Stock by location</h1><p>Find current on-hand quantities for each SKU and bin.</p></header>
+          <section class="panel report">
+            <div class="panel-head"><div><h2>Inventory balances</h2><p id="stock-summary" aria-live="polite"></p></div></div>
+            <div class="filters grid gap-3 sm:grid-cols-2">
+              <label class="field" for="stock-search">Find product<input type="search" id="stock-search" placeholder="Search product or SKU"></label>
+              <label class="field" for="stock-location">Location<select id="stock-location"></select></label>
+            </div>
+            <div class="table-scroll"><table><thead><tr><th>Location</th><th>Product</th><th class="number">On hand</th><th>Stock status</th></tr></thead><tbody id="stock-rows"></tbody></table></div>
+          </section>
+        </section>
+
+        <section class="view" id="history" aria-labelledby="history-title" hidden>
+          <header class="page-head"><h1 id="history-title">Movement history</h1><p>Review posted changes by product, reference or movement type.</p></header>
+          <section class="panel report">
+            <div class="panel-head"><div><h2>Transaction ledger</h2><p id="history-summary" aria-live="polite"></p></div></div>
+            <div class="filters grid gap-3 sm:grid-cols-2">
+              <label class="field" for="history-search">Find movement<input type="search" id="history-search" placeholder="Search reference, product, location or ID"></label>
+              <label class="field" for="history-kind">Movement type<select id="history-kind"><option value="">All movements</option><option value="receive">Receipt</option><option value="transfer">Transfer</option><option value="issue">Issue</option><option value="count">Cycle count</option></select></label>
+            </div>
+            <div class="table-scroll"><table><thead><tr><th>Movement</th><th>Product</th><th>Location balances</th><th class="number">Quantity</th><th>Reference / reason</th><th>Operator</th></tr></thead><tbody id="history-rows"></tbody></table></div>
+          </section>
+        </section>
+
+        <section class="view" id="master" aria-labelledby="master-title" hidden>
+          <header class="page-head"><h1 id="master-title"></h1><p id="master-description"></p></header>
+          <section class="panel">
+            <div class="panel-head"><h2 id="master-table-title"></h2><button type="button" class="primary" id="add-record"></button></div>
+            <div class="table-scroll"><table><thead id="master-head"></thead><tbody id="master-rows"></tbody></table></div>
+          </section>
+        </section>
+      </main>
+      <footer class="workspace-footer"><span>Prototype · Sample data resets on refresh</span><button type="button" class="text-action" id="reset-demo">Reset demo data</button></footer>
+    </div>
+  </div>
+
+  <dialog id="movement-dialog" aria-labelledby="review-title">
+    <form id="post-form" class="dialog-body">
+      <header><h2 id="review-title"></h2><p id="review-product" class="muted"></p></header>
+      <dl id="review-detail"></dl>
+      <p class="feedback" id="post-feedback" role="status"></p>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close>Back</button><button type="submit" class="primary" id="post-movement"></button></div>
+    </form>
+  </dialog>
+  <dialog id="master-dialog" aria-labelledby="edit-title">
+    <form id="master-form" class="dialog-body" novalidate>
+      <h2 id="edit-title"></h2>
+      <label class="field" for="edit-code"><span id="edit-code-label"></span><input id="edit-code" maxlength="18"></label>
+      <label class="field" for="edit-name"><span id="edit-name-label"></span><input id="edit-name" maxlength="60"></label>
+      <label class="field" id="threshold-field" for="edit-threshold">Low-stock threshold<input id="edit-threshold" inputmode="numeric"></label>
+      <label class="checkbox"><input type="checkbox" id="edit-active"> Active for new movements</label>
+      <p class="feedback" id="edit-feedback" role="status"></p>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit" class="primary" id="save-record"></button></div>
+    </form>
+  </dialog>
+</body>
+</html>
