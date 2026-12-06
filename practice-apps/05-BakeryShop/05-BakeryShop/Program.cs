@@ -10,10 +10,12 @@ internal static class Program
         ApplicationConfiguration.Initialize();
 
         var services = new ServiceCollection();
+
         services.AddFeatures();
 
         using var provider = services.BuildServiceProvider();
         var form = provider.GetRequiredService<LoginForm>();
+
         Application.Run(form);
     }
 }

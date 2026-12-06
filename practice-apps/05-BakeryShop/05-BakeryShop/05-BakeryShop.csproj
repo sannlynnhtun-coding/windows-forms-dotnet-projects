@@ -15,4 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\shared\TursoDatabase\TursoDatabase.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\prototype\bakery-counter.jpg" LogicalName="GoldenCrust.BakeryCounter" />
+  </ItemGroup>
 </Project>
