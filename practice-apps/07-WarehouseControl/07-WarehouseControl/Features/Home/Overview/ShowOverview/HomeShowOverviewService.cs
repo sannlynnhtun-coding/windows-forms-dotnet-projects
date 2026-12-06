@@ -1,16 +1,22 @@
-using WarehouseControl.Shared.Database;
-
 namespace WarehouseControl.Features.Home.Overview;
 
-public sealed class HomeShowOverviewService(WarehouseControlDatabase database)
+public sealed class HomeShowOverviewService(InventoryCatalog inventory, MovementHistory ledger)
 {
     public Result<OverviewResponse> ShowOverview()
     {
-        #region Load the existing dashboard totals
+        #region Read balances and recent warehouse activity
 
-        var summary = database.GetDailySummary();
+        var stock = inventory.Read();
 
-        return Result<OverviewResponse>.Success(new(summary.MovementsCount, summary.TotalValueMinor, summary.SkusCount));
+        if (stock.Data is not { } snapshot)
+            return Result<OverviewResponse>.Failure(stock.Error!.Code, stock.Error.Reason);
+
+        var history = ledger.Read(limit: 5);
+
+        if (history.Data is not { } movements)
+            return Result<OverviewResponse>.Failure(history.Error!.Code, history.Error.Reason);
+
+        return Result<OverviewResponse>.Success(new(snapshot, movements));
 
         #endregion
     }

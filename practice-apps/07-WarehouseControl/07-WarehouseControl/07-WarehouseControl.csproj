@@ -14,5 +14,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\shared\TursoDatabase\TursoDatabase.csproj" />
+    <EmbeddedResource Include="..\prototype\dockline-warehouse.jpg" LogicalName="WarehouseControl.Dockline.jpg" />
   </ItemGroup>
 </Project>

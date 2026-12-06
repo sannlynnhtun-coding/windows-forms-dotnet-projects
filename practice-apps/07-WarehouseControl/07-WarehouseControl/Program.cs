@@ -1,5 +1,3 @@
-using WarehouseControl.Features.Business.WarehouseControl;
-
 namespace WarehouseControl;
 
 internal static class Program
@@ -10,10 +8,12 @@ internal static class Program
         ApplicationConfiguration.Initialize();
 
         var services = new ServiceCollection();
+
         services.AddFeatures();
 
         using var provider = services.BuildServiceProvider();
         var form = provider.GetRequiredService<LoginForm>();
+
         Application.Run(form);
     }
 }

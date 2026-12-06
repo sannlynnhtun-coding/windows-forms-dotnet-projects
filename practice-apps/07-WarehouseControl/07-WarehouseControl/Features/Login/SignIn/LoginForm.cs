@@ -1,5 +1,3 @@
-using WarehouseControl.Features.Login.SignIn;
-
 namespace WarehouseControl.Features.Business.WarehouseControl;
 
 public sealed class LoginForm : Form
@@ -8,103 +6,104 @@ public sealed class LoginForm : Form
 
     private readonly IServiceProvider _services;
 
-    private readonly TextBox _usernameBox = new();
+    private readonly WarehouseSession _session;
 
-    private readonly TextBox _passwordBox = new();
-
-    private readonly Button _loginButton = new();
-
-    private readonly Label _errorLabel = new();
-
-    public LoginForm(LoginSignInService signIn, IServiceProvider services)
+    private readonly TextBox _username = new()
     {
+        PlaceholderText = "Enter username"
+    };
+
+    private readonly TextBox _password = new()
+    {
+        UseSystemPasswordChar = true
+    };
+
+    private readonly Label _error = DocklineUi.Text("");
+
+    public LoginForm(LoginSignInService signIn, IServiceProvider services, WarehouseSession session)
+    {
+        #region Build the dedicated native sign-in screen
+
         _signIn = signIn;
 
         _services = services;
 
-        Text = "LogiCore WMS — Sign In";
+        _session = session;
 
-        Width = 420;
+        DocklineUi.Theme(this, "Sign in", new(500, 390));
 
-        Height = 320;
+        StartPosition = FormStartPosition.CenterScreen;
 
         FormBorderStyle = FormBorderStyle.FixedDialog;
 
         MaximizeBox = false;
 
-        StartPosition = FormStartPosition.CenterScreen;
+        var form = DocklineUi.Stack(card: true);
 
-        BackColor = Color.FromArgb(248, 250, 252);
+        DocklineUi.AddRow(
+            form,
+            new DocklineBanner("Dockline Warehouse", "Sign in to the warehouse workspace."),
+            SizeType.Absolute,
+            130);
 
-        Font = new Font("Segoe UI", 9.5f);
+        DocklineUi.AddRow(form, DocklineUi.Field("Username", _username));
 
-        var header = new Panel
-        {
-            Dock = DockStyle.Top,
-            Height = 68,
-            BackColor = Color.FromArgb(15, 23, 42)
-        };
-        var title = new Label
-        {
-            Text = "LogiCore Warehouse WMS",
-            ForeColor = Color.White,
-            Font = new Font("Segoe UI", 12f, FontStyle.Bold),
-            AutoSize = true,
-            Location = new Point(24, 18)
-        };
+        DocklineUi.AddRow(form, DocklineUi.Field("Password", _password));
 
-        header.Controls.Add(title);
+        var enter = DocklineUi.Button("Sign in", primary: true);
+        enter.Dock = DockStyle.Fill;
+        enter.Click += (_, _) => SignIn();
 
-        _usernameBox.PlaceholderText = "Username (keeper or manager)";
-        _usernameBox.Text = "keeper";
-        _usernameBox.Location = new Point(24, 92);
-        _usernameBox.Width = 356;
+        AcceptButton = enter;
 
-        _passwordBox.PlaceholderText = "Password";
-        _passwordBox.Text = "wms123";
-        _passwordBox.UseSystemPasswordChar = true;
-        _passwordBox.Location = new Point(24, 130);
-        _passwordBox.Width = 356;
+        DocklineUi.AddRow(form, enter);
 
-        _loginButton.Text = "Sign In to Dashboard";
-        _loginButton.Location = new Point(24, 174);
-        _loginButton.Size = new Size(356, 38);
-        _loginButton.FlatStyle = FlatStyle.Flat;
+        DocklineUi.AddRow(form, _error);
 
-        _loginButton.FlatAppearance.BorderSize = 0;
+        Controls.Add(form);
 
-        _loginButton.BackColor = Color.FromArgb(5, 150, 105);
-        _loginButton.ForeColor = Color.White;
-        _loginButton.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
-        _loginButton.Click += (_, _) => OnLogin();
-
-        _errorLabel.Location = new Point(24, 224);
-        _errorLabel.Size = new Size(356, 36);
-        _errorLabel.ForeColor = Color.FromArgb(190, 18, 60);
-
-        Controls.AddRange(new Control[] { header, _usernameBox, _passwordBox, _loginButton, _errorLabel });
+        #endregion
     }
 
-    private void OnLogin()
+    private void SignIn()
     {
-        var result = _signIn.SignIn(new(_usernameBox.Text.Trim(), _passwordBox.Text));
-        var auth = result.Data;
+        #region Authenticate the practice account and start its warehouse session
 
-        if (!result.IsSuccess || auth is null)
+        var result = _signIn.SignIn(new(_username.Text.Trim(), _password.Text));
+
+        if (result.Data is not { } operatorDetails)
         {
-            _errorLabel.Text = result.Error?.Reason ?? "Invalid username or password.";
+            DocklineUi.Status(_error, result.Error!.Reason, true);
 
             return;
         }
 
-        Hide();
-
         var dashboard = _services.GetRequiredService<DashboardForm>();
 
-        dashboard.SetOperator(auth.FullName, auth.Role);
+        dashboard.SetOperator(operatorDetails.FullName, operatorDetails.Role);
 
-        dashboard.FormClosed += (_, _) => Close();
+        dashboard.FormClosed += (_, _) =>
+        {
+            _session.SignOut();
+
+            if (dashboard.SignOutRequested)
+            {
+                _password.Clear();
+
+                DocklineUi.Status(_error, "");
+
+                Show();
+
+                _username.Focus();
+            }
+            else
+                Close();
+        };
+
+        Hide();
 
         dashboard.Show();
+
+        #endregion
     }
 }

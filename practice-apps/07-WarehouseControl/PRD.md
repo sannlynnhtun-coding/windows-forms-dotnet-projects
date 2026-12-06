@@ -1,6 +1,6 @@
 # Dockline Warehouse product requirements
 
-**Project** 07-WarehouseControl · **Platform** .NET 10 Windows Forms · **Status** Design review · **Date** 6 December 2026
+**Project** 07-WarehouseControl · **Platform** .NET 10 Windows Forms · **Status** Approved design implemented · **Date** 6 December 2026
 
 Dockline records what came in, where each SKU is stored, and what left the warehouse. Operators can trace changes from the receiving dock to a storage bin and out on a dispatch order. Managers can reconcile the ledger against a physical count.
 
@@ -63,14 +63,14 @@ The release covers one warehouse and single-SKU receipt and dispatch entries. Ba
 - Normalize SKU and bin codes with trim and invariant uppercase. Accept letters, digits, and hyphens, with a leading letter or digit and a maximum of 18 characters. Keep inactive records available for historical display.
 - Accept positive whole numbers for receipt, issue, and transfer. A cycle count can be zero. Limit the entered quantity and reorder threshold to 1,000,000 pieces. Store quantities as integers.
 - Require active products and locations when posting. Reject a same-bin transfer and reject attempts to debit more than the source bin holds. A reference is required for PO receipt and issue, and optional for direct receipt and transfer.
-- Snapshot balances on review. Recheck them at commit and ask the operator to review again if anything changed. Apply conditional balance updates and append the history in one transaction. Both legs of a transfer must succeed together.
-- Keep movement history append-only. Native checkout uses a unique operation retry key separate from purchase-order and dispatch references. A replay with the same key and payload returns the original movement. The same key with a different payload fails.
+- Snapshot balances and bin revisions on review. Recheck them at commit and ask the operator to review again if either changed. Apply conditional balance updates and append history in one transaction. Both legs of a transfer must succeed together.
+- Keep movement history append-only. Native posting uses a unique operation retry key separate from purchase-order and dispatch references. A replay with the same key and payload returns the original movement. The same key with a different payload fails.
 - Keep the database path and connection setup in the WarehouseControl adapter. Call the [shared Turso library](../../shared/TursoDatabase/README.md) from that adapter and feature services. Add tables and preserve `PracticeItem`, `PracticeOperation`, and `AppSettings`.
 - Keep the prototype in memory with synthetic records. Use a disposable database for native acceptance tests after approval.
 
 ## Acceptance scenarios
 
-Use the demo business date 6 December 2026. Packing Tape (`SEAL-48`) begins with 12 pieces at A-01, 8 at B-04, and zero at RCV-01. Follow the scenarios in order.
+Use 6 December 2026 as the prototype and validation business date. The native app uses the current Yangon business date. On a fresh database, Packing Tape (`SEAL-48`) begins with 12 pieces at A-01, 8 at B-04, and zero at RCV-01. Follow the scenarios in order.
 
 | Scenario | Expected result |
 | --- | --- |

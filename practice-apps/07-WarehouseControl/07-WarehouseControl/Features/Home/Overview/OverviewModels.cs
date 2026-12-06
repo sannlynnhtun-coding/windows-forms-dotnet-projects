@@ -1,7 +1,7 @@
 namespace WarehouseControl.Features.Home.Overview;
 
-#region Data contracts
+#region Overview contracts
 
-public sealed record OverviewResponse(long MovementsCount, long TotalValueMinor, int SkusCount);
+public sealed record OverviewResponse(InventorySnapshot Stock, IReadOnlyList<PostedMovement> Recent);
 
 #endregion
