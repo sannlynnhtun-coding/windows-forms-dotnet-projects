@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoldenCrust Bakery · UI prototype</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner flex flex-wrap items-center justify-between gap-4">
+      <a class="brand flex items-center gap-3" href="#counter" data-screen="counter" aria-label="GoldenCrust Bakery counter">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GoldenCrust <span class="brand-detail">Bakery</span></span>
+      </a>
+      <div class="session flex flex-wrap items-center gap-3">
+        <span class="business-date">Sun, 6 Dec 2026</span>
+        <label class="sr-only" for="role">Demo role</label>
+        <select id="role" class="role">
+          <option value="owner">Owner demo</option>
+          <option value="baker">Baker demo</option>
+        </select>
+      </div>
+    </div>
+    <nav class="shell workspace" aria-label="Bakery workspace">
+      <button data-screen="overview">Overview</button>
+      <button data-screen="counter" aria-current="page">Counter</button>
+      <button data-screen="production">Production</button>
+      <button data-screen="stock">Stock &amp; waste</button>
+      <button data-screen="products" data-owner>Products</button>
+      <button data-screen="reports">Reports</button>
+      <button data-screen="close" data-owner>Day close</button>
+    </nav>
+  </header>
+
+  <main class="shell main">
+    <noscript><p class="notice">Enable JavaScript to try the bakery workflows.</p></noscript>
+    <section class="screen" id="screen-counter" aria-labelledby="counter-heading">
+      <div class="counter-layout">
+        <div class="min-w-0">
+          <div class="counter-hero">
+            <div class="hero-copy">
+              <span class="state-chip" id="shop-state">Drawer open</span>
+              <h1 id="counter-heading">Bakery <em>counter</em></h1>
+              <p>Pick from today’s available goods.</p>
+            </div>
+          </div>
+          <div class="catalog-bar flex flex-wrap items-end justify-between gap-3">
+            <h2>Finished goods</h2>
+            <label class="search">
+              <span class="sr-only">Search finished goods</span>
+              <input id="search" type="search" placeholder="Search finished goods">
+            </label>
+          </div>
+          <p id="locked-notice" class="notice" hidden>Sales are closed for this date. Production and stock entries are still open.</p>
+          <div class="filters flex flex-wrap gap-2" aria-label="Product categories">
+            <button type="button" class="filter" data-category="All" aria-pressed="true">All goods</button>
+            <button type="button" class="filter" data-category="Bread" aria-pressed="false">Bread</button>
+            <button type="button" class="filter" data-category="Pastry" aria-pressed="false">Pastry</button>
+            <button type="button" class="filter" data-category="Cake" aria-pressed="false">Cake</button>
+          </div>
+          <div id="catalog" class="product-grid"></div>
+        </div>
+        <aside class="card sale-card" aria-labelledby="cart-heading">
+          <div class="card-heading">
+            <h2 id="cart-heading">Current sale</h2>
+            <span id="cart-count" class="pill">0 items</span>
+          </div>
+          <div id="cart"></div>
+          <div class="sale-total">
+            <span>Total due</span><strong id="cart-total">0.00</strong>
+          </div>
+          <p class="status" id="sale-status" role="status"></p>
+          <button type="button" class="primary w-full" id="review-payment" disabled>Review cash payment <span aria-hidden="true">→</span></button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-overview" aria-labelledby="overview-heading" hidden>
+      <h1 id="overview-heading">Bakery overview</h1>
+      <div id="overview-totals" class="metrics"></div>
+      <div class="split">
+        <section class="card">
+          <div class="card-heading"><h2>Stock to review</h2><button class="secondary" data-screen="stock">View stock</button></div>
+          <div id="low-stock"></div>
+        </section>
+        <section class="card">
+          <div class="card-heading"><h2>Recent activity</h2><button class="secondary" data-screen="reports">View reports</button></div>
+          <div id="recent-activity"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-production" aria-labelledby="production-heading" hidden>
+      <h1 id="production-heading">Production</h1>
+      <div class="split">
+        <form class="card form-stack" id="production-form">
+          <h2>Record a bake</h2>
+          <label for="bake-product">Finished product</label><select id="bake-product" required></select>
+          <label for="bake-quantity">Units baked</label><input id="bake-quantity" type="number" min="1" max="1000000" required>
+          <button class="primary" type="submit">Record production</button>
+          <p role="status" id="production-status" class="status"></p>
+        </form>
+        <section class="card">
+          <h2>Today’s production</h2>
+          <div id="production-log"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-stock" aria-labelledby="stock-heading" hidden>
+      <h1 id="stock-heading">Stock <em>&amp; waste</em></h1>
+      <div class="split">
+        <section class="card"><h2>Finished goods on hand</h2><div id="finished-stock"></div></section>
+        <section class="card"><h2>Ingredients on hand</h2><div id="ingredient-stock"></div></section>
+      </div>
+      <div class="split">
+        <form class="card form-stack" id="waste-form">
+          <h2>Record waste</h2>
+          <label for="waste-product">Finished product</label><select id="waste-product" required></select>
+          <label for="waste-quantity">Units wasted</label><input id="waste-quantity" type="number" min="1" max="1000000" required>
+          <label for="waste-reason">Reason</label><input id="waste-reason" maxlength="80" placeholder="e.g. Damaged loaf" required>
+          <button class="primary" type="submit">Record waste</button>
+          <p role="status" id="waste-status" class="status"></p>
+        </form>
+        <form class="card form-stack" id="ingredient-form">
+          <h2>Record ingredient stock</h2>
+          <label for="ingredient">Ingredient</label><select id="ingredient" required></select>
+          <label for="ingredient-action">Movement</label><select id="ingredient-action"><option value="usage">Used</option><option value="received">Received</option></select>
+          <label for="ingredient-quantity" id="ingredient-label">Quantity (g)</label><input id="ingredient-quantity" type="number" min="1" max="1000000" required>
+          <button class="primary" type="submit">Record ingredient movement</button>
+          <p role="status" id="ingredient-status" class="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-products" aria-labelledby="products-heading" hidden>
+      <h1 id="products-heading">Products</h1>
+      <div class="split products-layout">
+        <section class="card">
+          <div class="card-heading"><h2>Catalog</h2><button class="secondary" id="new-product">New product</button></div>
+          <div id="product-list"></div>
+        </section>
+        <form class="card form-stack" id="product-form">
+          <h2 id="product-form-heading">New product</h2>
+          <input type="hidden" id="product-id">
+          <label for="product-name">Product name</label><input id="product-name" maxlength="60" required>
+          <label for="product-category">Category</label><select id="product-category"><option>Bread</option><option>Pastry</option><option>Cake</option></select>
+          <label for="product-price">Unit price</label><input id="product-price" inputmode="decimal" placeholder="0.00" required>
+          <label for="product-shelf">Shelf-life note</label><input id="product-shelf" maxlength="80" placeholder="e.g. Best within 2 days" required>
+          <label class="checkbox"><input type="checkbox" id="product-active" checked> Available for sale</label>
+          <button class="primary" type="submit">Save product</button>
+          <p role="status" id="product-status" class="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-reports" aria-labelledby="reports-heading" hidden>
+      <h1 id="reports-heading">Daily reports</h1>
+      <div id="report-totals" class="metrics"></div>
+      <section class="card"><h2>Activity ledger</h2><div id="report-log"></div></section>
+    </section>
+
+    <section class="screen" id="screen-close" aria-labelledby="close-heading" hidden>
+      <h1 id="close-heading">Day close</h1>
+      <form class="card form-stack close-card" id="drawer-form">
+        <div class="card-heading"><h2>Cash drawer</h2><span class="pill" id="drawer-chip">Open</span></div>
+        <div class="drawer-numbers">
+          <p>Expected cash<strong id="expected">0.00</strong></p>
+          <p>Difference<strong id="variance" role="status">—</strong></p>
+        </div>
+        <label for="counted">Counted cash</label><input id="counted" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+        <p id="drawer-status" class="muted">Closing locks new sales for this date.</p>
+        <button type="submit" class="primary" id="review-close" disabled>Review day close</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="shell preview-footer flex flex-wrap items-center justify-between gap-3">
+    <span>Interactive prototype · Demo data for 6 Dec 2026</span>
+    <button class="text-button" type="button" id="reset-demo">Reset demo data</button>
+  </footer>
+
+  <dialog id="cash-dialog" aria-labelledby="cash-heading">
+    <form class="form-stack" id="cash-form">
+      <h2 id="cash-heading">Cash payment</h2>
+      <div class="dialog-total">Total due <strong id="cash-due">0.00</strong></div>
+      <label for="tender">Cash received</label><input id="tender" inputmode="decimal" autocomplete="off" placeholder="0.00" required>
+      <p class="status" id="change" role="status">Enter cash received.</p>
+      <div class="actions">
+        <button type="button" class="secondary" data-dismiss="cash-dialog">Back to sale</button>
+        <button type="submit" class="primary" id="complete-sale" disabled>Record cash sale</button>
+      </div>
+    </form>
+    <section id="receipt" aria-labelledby="receipt-heading" hidden>
+      <h2 id="receipt-heading" tabindex="-1">Sale recorded</h2>
+      <p id="receipt-number" class="muted"></p>
+      <div id="receipt-lines"></div>
+      <div id="receipt-details"></div>
+      <button type="button" class="primary w-full" data-dismiss="cash-dialog">Done</button>
+    </section>
+  </dialog>
+
+  <dialog id="close-dialog" aria-labelledby="confirm-heading">
+    <form id="confirm-close" class="form-stack">
+      <h2 id="confirm-heading">Confirm drawer close</h2>
+      <p id="close-summary"></p>
+      <p class="muted">New sales will be locked for 6 Dec 2026.</p>
+      <div class="actions">
+        <button type="button" class="secondary" data-dismiss="close-dialog" autofocus>Back</button>
+        <button type="submit" class="primary">Confirm day close</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
