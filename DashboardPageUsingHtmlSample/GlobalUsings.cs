@@ -7,4 +7,4 @@ global using System.IO;
 global using System.Linq;
 global using System.Text.Json;
 global using System.Windows.Forms;
-global using WindowsFormsHtmlDashboardSample.Dashboard;
+global using DashboardPageUsingHtmlSample.Dashboard;

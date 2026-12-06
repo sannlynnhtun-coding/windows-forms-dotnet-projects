@@ -1,4 +1,4 @@
-namespace WindowsFormsHtmlDashboardSample.Dashboard
+namespace DashboardPageUsingHtmlSample.Dashboard
 {
     public sealed class PosMemoryDatabase
     {

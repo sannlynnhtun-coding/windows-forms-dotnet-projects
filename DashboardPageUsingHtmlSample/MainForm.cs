@@ -1,4 +1,4 @@
-namespace WindowsFormsHtmlDashboardSample
+namespace DashboardPageUsingHtmlSample
 {
     public sealed class MainForm : Form
     {

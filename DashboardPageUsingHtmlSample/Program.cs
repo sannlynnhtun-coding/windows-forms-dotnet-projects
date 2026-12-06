@@ -1,4 +1,4 @@
-namespace WindowsFormsHtmlDashboardSample
+namespace DashboardPageUsingHtmlSample
 {
     internal static class Program
     {
@@ -13,7 +13,7 @@ namespace WindowsFormsHtmlDashboardSample
             {
                 CachePath = Path.Combine(
                     Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                    "WindowsFormsHtmlDashboardSample",
+                    "DashboardPageUsingHtmlSample",
                     "CefSharp",
                     "Cache"),
                 LogSeverity = LogSeverity.Warning

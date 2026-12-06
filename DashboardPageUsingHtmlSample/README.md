@@ -1,4 +1,4 @@
-# Windows Forms HTML Dashboard Sample
+# Dashboard Page Using HTML Sample
 
 This sample is a .NET 10 Windows Forms POS-style dashboard. It uses:
 
@@ -9,14 +9,16 @@ This sample is a .NET 10 Windows Forms POS-style dashboard. It uses:
 
 ## Build
 
+Open `DashboardPageUsingHtmlSample.slnx` in Visual Studio and press F5 with `Debug | x64` selected. To build from PowerShell, run the command below.
+
 ```powershell
-dotnet build .\WindowsFormsHtmlDashboardSample.slnx -c Debug
+dotnet build .\DashboardPageUsingHtmlSample.slnx -c Debug
 ```
 
 ## Run
 
 ```powershell
-.\bin\Debug\net10.0-windows\win-x64\WindowsFormsHtmlDashboardSample.exe
+.\bin\x64\Debug\net10.0-windows\win-x64\DashboardPageUsingHtmlSample.exe
 ```
 
 The WinForms host reads the in-memory database, converts the dashboard snapshot to JSON, injects it into the C# HTML/JavaScript template, and writes/replaces `dashboard.html` in the EXE folder. CefSharp loads that generated static file. `Vendor\highcharts.js` is copied to the same EXE folder as `highcharts.js`, so the charts do not depend on CefSharp loading the Highcharts CDN.

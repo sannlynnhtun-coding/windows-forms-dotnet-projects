@@ -28,7 +28,7 @@ Each of the 100 practice apps has its own `.slnx` next to its PRD. For example, 
 | Project | Individual solution | Storage |
 | --- | --- | --- |
 | Fitness Tracking System | [FitnessTrackingSystem.slnx](FitnessTrackingSystem/FitnessTrackingSystem.slnx) | Local SQLite through the shared Turso library, with optional MySQL |
-| Windows Forms HTML Dashboard Sample | [WindowsFormsHtmlDashboardSample.slnx](WindowsFormsHtmlDashboardSample/WindowsFormsHtmlDashboardSample.slnx) | In-memory POS demo data |
+| Dashboard Page Using HTML Sample | [DashboardPageUsingHtmlSample.slnx](DashboardPageUsingHtmlSample/DashboardPageUsingHtmlSample.slnx) | In-memory POS demo data |
 
 Both projects target .NET 10 and are included in [WindowsFormsSystem.slnx](WindowsFormsSystem.slnx).
 
