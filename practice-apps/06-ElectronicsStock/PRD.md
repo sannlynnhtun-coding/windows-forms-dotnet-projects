@@ -1,6 +1,6 @@
 # TechHub Electronics product requirements
 
-**Project** 06-ElectronicsStock · **Platform** .NET 10 Windows Forms · **Status** Design review · **Date** 6 December 2026
+**Project** 06-ElectronicsStock · **Platform** .NET 10 Windows Forms · **Status** Approved design implemented · **Date** 6 December 2026
 
 Track electronics inventory by SKU, capture device serials or IMEIs during intake, and assign the exact unit at cash checkout. Staff can look up what happened to a device and confirm the warranty dates from its sale.
 
@@ -65,7 +65,7 @@ Refunds, repairs, service-center workflows, customer records, day close, marketp
 
 ## Acceptance scenarios
 
-Use 6 December 2026 as the demo business date. Pulse X1 starts with two available IMEIs and costs 349.00. USB-C Cable starts with 16 units and costs 12.00.
+Use 6 December 2026 as the fixed prototype and validation business date. The native app derives its business date from the current clock. On a fresh database, Pulse X1 starts with two available IMEIs and costs 349.00. USB-C Cable starts with 16 units and costs 12.00.
 
 | Scenario | Expected result |
 | --- | --- |

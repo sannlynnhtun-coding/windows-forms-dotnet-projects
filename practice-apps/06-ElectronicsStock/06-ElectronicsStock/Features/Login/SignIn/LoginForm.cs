@@ -1,5 +1,3 @@
-using ElectronicsStock.Features.Login.SignIn;
-
 namespace ElectronicsStock.Features.Business.ElectronicsStock;
 
 public sealed class LoginForm : Form
@@ -8,103 +6,107 @@ public sealed class LoginForm : Form
 
     private readonly IServiceProvider _services;
 
-    private readonly TextBox _usernameBox = new();
+    private readonly TechHubSession _session;
 
-    private readonly TextBox _passwordBox = new();
-
-    private readonly Button _loginButton = new();
-
-    private readonly Label _errorLabel = new();
-
-    public LoginForm(LoginSignInService signIn, IServiceProvider services)
+    private readonly TextBox _username = new()
     {
+        PlaceholderText = "Username"
+    };
+
+    private readonly TextBox _password = new()
+    {
+        UseSystemPasswordChar = true,
+        PlaceholderText = "Password"
+    };
+
+    private readonly Label _error = TechHubUi.Status();
+
+    public LoginForm(LoginSignInService signIn, IServiceProvider services, TechHubSession session)
+    {
+        #region Build the native sign-in screen
+
         _signIn = signIn;
 
         _services = services;
 
-        Text = "TechHub Electronics — Sign In";
+        _session = session;
 
-        Width = 420;
+        TechHubUi.SetTheme(this, "Sign in", new(508, 410));
 
-        Height = 320;
+        StartPosition = FormStartPosition.CenterScreen;
 
         FormBorderStyle = FormBorderStyle.FixedDialog;
 
         MaximizeBox = false;
 
-        StartPosition = FormStartPosition.CenterScreen;
+        var body = TechHubUi.Stack(card: true);
 
-        BackColor = Color.FromArgb(248, 250, 252);
+        TechHubUi.AddRow(
+            body,
+            new TechHubBanner("TechHub Electronics", "Stock and sales workspace"),
+            SizeType.Absolute,
+            126);
 
-        Font = new Font("Segoe UI", 9.5f);
+        TechHubUi.AddField(body, "Username", _username);
 
-        var header = new Panel
-        {
-            Dock = DockStyle.Top,
-            Height = 68,
-            BackColor = Color.FromArgb(15, 23, 42)
-        };
-        var title = new Label
-        {
-            Text = "TechHub Electronics POS",
-            ForeColor = Color.White,
-            Font = new Font("Segoe UI", 12f, FontStyle.Bold),
-            AutoSize = true,
-            Location = new Point(24, 18)
-        };
+        TechHubUi.AddField(body, "Password", _password);
 
-        header.Controls.Add(title);
+        var button = TechHubUi.Button("Sign in", primary: true);
+        button.Dock = DockStyle.Fill;
+        button.Click += (_, _) => SignIn();
 
-        _usernameBox.PlaceholderText = "Username (staff or manager)";
-        _usernameBox.Text = "staff";
-        _usernameBox.Location = new Point(24, 92);
-        _usernameBox.Width = 356;
+        AcceptButton = button;
 
-        _passwordBox.PlaceholderText = "Password";
-        _passwordBox.Text = "tech123";
-        _passwordBox.UseSystemPasswordChar = true;
-        _passwordBox.Location = new Point(24, 130);
-        _passwordBox.Width = 356;
+        TechHubUi.AddRow(body, button);
 
-        _loginButton.Text = "Sign In to Dashboard";
-        _loginButton.Location = new Point(24, 174);
-        _loginButton.Size = new Size(356, 38);
-        _loginButton.FlatStyle = FlatStyle.Flat;
+        TechHubUi.AddRow(body, _error);
 
-        _loginButton.FlatAppearance.BorderSize = 0;
+        Controls.Add(body);
 
-        _loginButton.BackColor = Color.FromArgb(5, 150, 105);
-        _loginButton.ForeColor = Color.White;
-        _loginButton.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
-        _loginButton.Click += (_, _) => OnLogin();
-
-        _errorLabel.Location = new Point(24, 224);
-        _errorLabel.Size = new Size(356, 36);
-        _errorLabel.ForeColor = Color.FromArgb(190, 18, 60);
-
-        Controls.AddRange(new Control[] { header, _usernameBox, _passwordBox, _loginButton, _errorLabel });
+        #endregion
     }
 
-    private void OnLogin()
+    private void SignIn()
     {
-        var result = _signIn.SignIn(new(_usernameBox.Text.Trim(), _passwordBox.Text));
-        var auth = result.Data;
+        #region Authenticate, then open the operator's workspace
 
-        if (!result.IsSuccess || auth is null)
+        var result = _signIn.SignIn(new(_username.Text.Trim(), _password.Text));
+
+        if (result.Data is not { } auth)
         {
-            _errorLabel.Text = result.Error?.Reason ?? "Invalid username or password.";
+            TechHubUi.SetStatus(_error, result.Error?.Reason ?? "Invalid username or password.", true);
 
             return;
         }
-
-        Hide();
 
         var dashboard = _services.GetRequiredService<DashboardForm>();
 
         dashboard.SetOperator(auth.FullName, auth.Role);
 
-        dashboard.FormClosed += (_, _) => Close();
+        dashboard.FormClosed += (_, _) =>
+        {
+            _session.SignOut();
+
+            if (dashboard.SignOutRequested)
+            {
+                _password.Clear();
+
+                TechHubUi.SetStatus(_error, "");
+
+                Show();
+
+                _username.Focus();
+            }
+            else
+            {
+                Close();
+            }
+        };
+
+        Hide();
 
         dashboard.Show();
+
+        #endregion
     }
 }
