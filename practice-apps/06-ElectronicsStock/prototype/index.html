@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechHub Electronics · Stock &amp; Sales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">T<span>H</span></span><div><strong>TechHub</strong><small>Electronics</small></div></div>
+      <nav class="nav" aria-label="Workspace">
+        <button type="button" data-screen="overview">Overview</button>
+        <button type="button" data-screen="checkout" aria-current="page">Checkout</button>
+        <button type="button" data-screen="receive">Receive stock</button>
+        <button type="button" data-screen="lookup">Serial lookup</button>
+        <button type="button" data-screen="products" id="products-nav">Products</button>
+        <button type="button" data-screen="reports">Reports</button>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Local practice workspace</div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="location"><span>Workspace</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong id="screen-name">Checkout</strong></div>
+        <div class="top-actions"><time datetime="2026-12-06">06 Dec 2026</time><label for="role">Preview role</label><select id="role"><option>Manager</option><option>Staff</option></select></div>
+      </header>
+
+      <main>
+        <section id="checkout" class="screen" aria-labelledby="checkout-heading">
+          <header class="hero">
+            <div class="hero-copy"><h1 id="checkout-heading">Serial checkout</h1><span>Assign the device identifier, then collect payment.</span></div>
+          </header>
+          <div class="checkout-layout">
+            <section class="panel catalog" aria-labelledby="catalog-heading">
+              <div class="panel-head"><div><h2 id="catalog-heading">Product catalog</h2><p>Browse available stock by product, model or SKU.</p></div><span class="count" id="catalog-count"></span></div>
+              <div class="filters grid gap-3 sm:grid-cols-[1fr_auto]">
+                <label class="field" for="catalog-search">Find product<input id="catalog-search" type="search" placeholder="Search name, model or SKU"></label>
+                <label class="field" for="category">Category<select id="category"><option>All categories</option><option>Phones</option><option>Audio</option><option>Computers</option><option>Accessories</option></select></label>
+              </div>
+              <div class="table-scroll"><table><thead><tr><th>Product</th><th>Available</th><th>Price</th><th><span class="sr-only">Action</span></th></tr></thead><tbody id="catalog-rows"></tbody></table></div>
+            </section>
+            <section class="panel sale" aria-labelledby="sale-heading">
+              <div class="panel-head"><div><h2 id="sale-heading">Current sale</h2><p id="cart-count" aria-live="polite"></p></div></div>
+              <div id="cart-items" class="cart-items"></div>
+              <div class="sale-total"><span>Total due</span><output id="total" aria-label="Total due">0.00</output></div>
+              <button type="button" id="take-payment" class="primary wide" disabled>Take cash payment</button>
+              <p class="payment-note">Cash payments only</p>
+            </section>
+          </div>
+        </section>
+
+        <section id="overview" class="screen" aria-labelledby="overview-heading" hidden>
+          <header class="page-head"><h1 id="overview-heading">Store overview</h1><p>See today’s sales and check stock before opening an order.</p></header>
+          <div id="overview-metrics" class="metrics"></div>
+          <section class="panel"><div class="panel-head"><h2>Recent activity</h2></div><ul class="activity" id="overview-activity"></ul></section>
+        </section>
+
+        <section id="receive" class="screen" aria-labelledby="receive-heading" hidden>
+          <header class="page-head"><h1 id="receive-heading">Receive stock</h1><p>Record incoming units and capture device identifiers when required.</p></header>
+          <div class="split-layout">
+            <form class="panel form-panel" id="receive-form">
+              <h2>New stock entry</h2>
+              <label class="field" for="receive-product">Product<select id="receive-product" required></select></label>
+              <div id="receive-identifiers"><label class="field" for="receive-values">Device identifiers<textarea id="receive-values" rows="5" aria-describedby="identifier-help" placeholder="One identifier per line"></textarea></label><p class="support" id="identifier-help"></p></div>
+              <label class="field" id="receive-quantity-field" for="receive-quantity" hidden>Quantity<input id="receive-quantity" type="number" min="1" step="1" value="1"></label>
+              <p id="receive-message" class="feedback" role="status"></p>
+              <button type="submit" class="primary">Save stock entry</button>
+            </form>
+            <section class="panel"><div class="panel-head"><h2>Recent stock entries</h2></div><ul id="receive-history" class="activity"></ul></section>
+          </div>
+        </section>
+
+        <section id="lookup" class="screen" aria-labelledby="lookup-heading" hidden>
+          <header class="page-head"><h1 id="lookup-heading">Serial lookup</h1><p>Find a unit’s stock status, sale receipt and warranty dates.</p></header>
+          <form class="panel form-panel lookup-form" id="lookup-form">
+            <label class="field" for="lookup-type">Identifier type<select id="lookup-type"><option>IMEI</option><option>Serial</option></select></label>
+            <label class="field" for="lookup-value">Serial or IMEI<input id="lookup-value" required placeholder="Enter the complete identifier"></label>
+            <button type="submit" class="primary">Find unit</button>
+          </form>
+          <div id="lookup-result" class="lookup-result" aria-live="polite"></div>
+        </section>
+
+        <section id="products" class="screen" aria-labelledby="products-heading" hidden>
+          <header class="page-head"><h1 id="products-heading">Products</h1><p>Manage catalog details, prices and warranty terms for future sales.</p></header>
+          <section class="panel"><div class="panel-head"><h2>Catalog management</h2><button type="button" id="new-product" class="primary">Add product</button></div><div class="table-scroll"><table><thead><tr><th>Product</th><th>Tracking</th><th>Warranty</th><th>Price</th><th>Status</th><th><span class="sr-only">Action</span></th></tr></thead><tbody id="product-rows"></tbody></table></div></section>
+        </section>
+
+        <section id="reports" class="screen" aria-labelledby="reports-heading" hidden>
+          <header class="page-head"><h1 id="reports-heading">Reports</h1><p>Review available inventory and cash receipts for 06 Dec 2026.</p></header>
+          <div id="report-metrics" class="metrics"></div>
+          <div class="split-layout">
+            <section class="panel"><div class="panel-head"><h2>Inventory on hand</h2></div><div class="table-scroll"><table><thead><tr><th>Product</th><th>Available</th></tr></thead><tbody id="stock-rows"></tbody></table></div></section>
+            <section class="panel"><div class="panel-head"><h2>Cash receipts</h2></div><ul class="activity" id="report-receipts"></ul></section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="workspace-footer"><span>Interactive prototype · Sample inventory resets on refresh</span><button type="button" id="reset-preview" class="text-button">Reset demo data</button></footer>
+    </div>
+  </div>
+
+  <dialog id="assign-dialog" aria-labelledby="assign-heading"><form id="assign-form" class="dialog-content">
+    <h2 id="assign-heading">Assign device</h2><p id="assign-product" class="support"></p>
+    <label class="field" for="assign-value">Available device<select id="assign-value" required></select></label>
+    <p id="assign-message" class="feedback" role="status"></p>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button id="confirm-assignment" type="submit" class="primary">Add device to sale</button></div>
+  </form></dialog>
+
+  <dialog id="payment-dialog" aria-labelledby="payment-heading"><form id="payment-form" class="dialog-content">
+    <h2 id="payment-heading">Cash payment</h2>
+    <div class="figure-row"><span>Amount due</span><output id="payment-due" aria-label="Amount due"></output></div>
+    <label class="field" for="cash">Cash received<input id="cash" inputmode="decimal" placeholder="0.00" autocomplete="off" required></label>
+    <div class="figure-row"><span>Change due</span><output id="change" aria-label="Change due">0.00</output></div>
+    <p id="payment-message" class="feedback" role="status"></p>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button id="confirm-payment" type="submit" class="primary" disabled>Complete sale</button></div>
+  </form></dialog>
+
+  <dialog id="receipt-dialog" aria-labelledby="receipt-heading"><div class="dialog-content">
+    <span class="tag available">Payment recorded</span><h2 id="receipt-heading">Sale complete</h2>
+    <div id="receipt-detail"></div><div class="dialog-actions"><button type="button" class="primary" data-close>Done</button></div>
+  </div></dialog>
+
+  <dialog id="product-dialog" aria-labelledby="product-heading"><form id="product-form" class="dialog-content">
+    <h2 id="product-heading">Add product</h2>
+    <div class="product-fields grid gap-3 sm:grid-cols-2">
+      <label class="field" for="product-name">Product name<input id="product-name" required maxlength="60"></label>
+      <label class="field" for="product-sku">SKU<input id="product-sku" required maxlength="24"></label>
+      <label class="field" for="product-brand">Brand<input id="product-brand" required maxlength="40"></label>
+      <label class="field" for="product-model">Model<input id="product-model" required maxlength="40"></label>
+      <label class="field" for="product-category">Category<select id="product-category"><option>Phones</option><option>Audio</option><option>Computers</option><option>Accessories</option></select></label>
+      <label class="field" for="product-type">Identifier type<select id="product-type"><option>None</option><option>IMEI</option><option>Serial</option></select></label>
+      <label class="field" for="product-price">Unit price<input id="product-price" inputmode="decimal" required></label>
+      <label class="field" for="product-warranty">Warranty months<input type="number" id="product-warranty" min="0" max="120" step="1" required></label>
+    </div>
+    <label class="checkbox" for="product-active"><input type="checkbox" id="product-active" checked> Available for intake and sales</label>
+    <p id="product-message" class="feedback" role="status"></p>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close>Cancel</button><button type="submit" class="primary">Save product</button></div>
+  </form></dialog>
+</body>
+</html>

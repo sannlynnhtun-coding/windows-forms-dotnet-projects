@@ -11,6 +11,10 @@ A local WinForms practice workspace for Electronics Store Inventory Tracker. The
 
 In Solution Explorer, open [Features → Login → SignIn](06-ElectronicsStock/Features/Login/SignIn) for the form and sign-in workflow. Open [Features → Home → Overview](06-ElectronicsStock/Features/Home/Overview) for the dashboard and its load workflow. See the [PRD](PRD.md) for the project scope.
 
+## TechHub design preview
+
+The [PRD](PRD.md#clickable-prototype) has the command to serve the [interactive prototype](prototype/index.html). Start with **Receive stock**, then check out the new device and use **Serial lookup** to see its receipt and warranty.
+
 ## Demo sign-in
 
 | Role | Username | Password |
