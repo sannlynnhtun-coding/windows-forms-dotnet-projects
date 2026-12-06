@@ -1,4 +1,5 @@
 using BakeryShop.Features.Catalog.Products;
+using BakeryShop.Features.Home.Overview;
 using BakeryShop.Features.Inventory.Stock;
 using BakeryShop.Features.Owner.DayClose;
 using BakeryShop.Features.Reports.Daily;
@@ -7,7 +8,7 @@ namespace BakeryShop.Features.Business.BakeryShop;
 
 public sealed class DashboardForm : Form
 {
-    private readonly DailyShowDailyReportService _report;
+    private readonly HomeShowOverviewService _overview;
 
     private readonly IServiceScopeFactory _scopes;
 
@@ -19,11 +20,11 @@ public sealed class DashboardForm : Form
 
     private readonly DataGridView _activity = BakeryUi.Grid("Recent activity");
 
-    public DashboardForm(DailyShowDailyReportService report, BakerySession session, IServiceScopeFactory scopes)
+    public DashboardForm(HomeShowOverviewService overview, BakerySession session, IServiceScopeFactory scopes)
     {
         #region Show the overview with direct navigation to separate workflow screens
 
-        _report = report;
+        _overview = overview;
 
         _scopes = scopes;
 
@@ -74,7 +75,7 @@ public sealed class DashboardForm : Form
 
         view.Controls.Add(panels, 0, 3);
 
-        Load += (_, _) => RefreshReport();
+        Load += (_, _) => RefreshOverview();
 
         BakeryUi.Page(this, "Bakery overview", view);
 
@@ -92,31 +93,31 @@ public sealed class DashboardForm : Form
 
         form.ShowDialog(this);
 
-        RefreshReport();
+        RefreshOverview();
 
         #endregion
     }
 
-    private void RefreshReport()
+    private void RefreshOverview()
     {
         #region Display daily metrics, low stock and the latest movements
 
-        var result = _report.ShowDailyReport();
+        var result = _overview.ShowOverview();
 
         if (this.ShowFailure(result))
             return;
 
-        var report = result.RequireData();
+        var overview = result.RequireData();
 
-        Text = "GoldenCrust Bakery — Bakery overview · " + report.Day;
+        Text = "GoldenCrust Bakery — Bakery overview · " + overview.Day;
 
         while (_totals.Controls.Count > 0)
             _totals.Controls[0].Dispose();
 
         var cells = new[]
         {
-            "Sales  " + report.SalesMinor.Money(), $"Receipts  {report.ReceiptCount:N0}",
-            $"Baked  {report.BakedUnits:N0}", $"Waste  {report.WasteUnits:N0}"
+            "Sales  " + overview.SalesMinor.Money(), $"Receipts  {overview.ReceiptCount:N0}",
+            $"Baked  {overview.BakedUnits:N0}", $"Waste  {overview.WasteUnits:N0}"
         };
 
         for (var index = 0; index < cells.Length; index++)
@@ -128,12 +129,12 @@ public sealed class DashboardForm : Form
             _totals.Controls.Add(label, index, 0);
         }
 
-        _low.DataSource = report.LowStock.ToList();
+        _low.DataSource = overview.LowStock.ToList();
 
         if (_low.Columns["OnHand"] is { } onHand)
             onHand.HeaderText = "On hand";
 
-        _activity.DataSource = report.Activity.Take(5).Select(row => new RecentRow(row.Kind, row.Detail)).ToList();
+        _activity.DataSource = overview.RecentActivity.ToList();
 
         if (_activity.Columns["Detail"] is { } detail)
             detail.FillWeight = 175;
@@ -141,5 +142,4 @@ public sealed class DashboardForm : Form
         #endregion
     }
 
-    private sealed record RecentRow(string Activity, string Detail);
 }

@@ -21,8 +21,18 @@ internal static class Program
                 clock)
                 .BuildServiceProvider();
             var session = provider.GetRequiredService<BakerySession>();
+            var signIn = provider.GetRequiredService<LoginSignInService>();
+            var overview = provider.GetRequiredService<HomeShowOverviewService>();
 
-            Check(session.TrySignIn("owner", "owner123"), "Owner demo must sign in.");
+            CheckFailure(signIn.SignIn(new("owner", "incorrect")), "INVALID_CREDENTIALS");
+
+            CheckFailure(overview.ShowOverview(), "SIGN_IN_REQUIRED");
+
+            var owner = signIn.SignIn(new(" OWNER ", "owner123")).RequireData();
+
+            Check(session.IsOwner && session.Name == owner.Name, "Valid sign-in must open the Owner session.");
+
+            Console.WriteLine("PASS Login rejects invalid credentials and Home requires a signed-in session.");
 
             if (args is ["--ui"])
             {
@@ -49,7 +59,8 @@ internal static class Program
     {
         #region Record production, exact cash, waste and ingredient usage
 
-        var session = provider.GetRequiredService<BakerySession>();
+        var signIn = provider.GetRequiredService<LoginSignInService>();
+        var home = provider.GetRequiredService<HomeShowOverviewService>();
         var production = provider.GetRequiredService<ProductionRecordProductionService>();
         var checkout = provider.GetRequiredService<BillingCheckoutService>();
         var stock = provider.GetRequiredService<StockShowStockService>();
@@ -166,7 +177,7 @@ internal static class Program
 
         CheckFailure(close.CloseDay(request with { ExpectedMinor = 1000 }), "SALES_CHANGED");
 
-        Check(session.TrySignIn("baker", "bakery123"), "Baker demo must sign in.");
+        signIn.SignIn(new("baker", "bakery123")).RequireData();
 
         CheckFailure(close.CloseDay(request), "OWNER_REQUIRED");
 
@@ -174,7 +185,7 @@ internal static class Program
 
         CheckFailure(catalog.SaveProduct(new(null, "Baker product", "Bread", 500, "Today", true)), "OWNER_REQUIRED");
 
-        Check(session.TrySignIn("owner", "owner123"), "Owner demo must sign in again.");
+        signIn.SignIn(new("owner", "owner123")).RequireData();
 
         var closing = close.CloseDay(request).RequireData();
 
@@ -194,7 +205,7 @@ internal static class Program
 
         Check(menu.ShowCounter().RequireData().IsClosed, "The counter must show the day as closed.");
 
-        Check(session.TrySignIn("baker", "bakery123"), "Baker demo must reopen.");
+        signIn.SignIn(new("baker", "bakery123")).RequireData();
 
         production.RecordProduction(new(Guid.NewGuid(), 1, 1)).RequireData();
 
@@ -206,6 +217,20 @@ internal static class Program
             report.SalesMinor == 1425 && report.ReceiptCount == 1 && report.BakedUnits == 7 && report.WasteUnits == 1
             && report.Activity.Any(row => row.Kind == "Drawer closed"),
             "The ledger must show the full day, including post-close stock movements.");
+
+        var overview = home.ShowOverview().RequireData();
+
+        Check(
+            (overview.Day, overview.SalesMinor, overview.ReceiptCount, overview.BakedUnits, overview.WasteUnits)
+                == (report.Day, report.SalesMinor, report.ReceiptCount, report.BakedUnits, report.WasteUnits)
+            && report.Activity.Count > 5
+            && overview.RecentActivity.SequenceEqual(
+                report.Activity.Take(5).Select(row => new OverviewActivityRow(row.Kind, row.Detail)))
+            && overview.LowStock.SequenceEqual(
+                report.LowStock.Select(row => new OverviewStockRow(row.Item, row.OnHand))),
+            "Home must preserve the daily totals, recent activity and stock alerts.");
+
+        Console.WriteLine("PASS Home shows the same totals and stock alerts as Reports with five recent entries.");
 
         Console.WriteLine("PASS Atomic rollback, product snapshots, role restrictions and drawer close.");
 

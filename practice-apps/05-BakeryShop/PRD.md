@@ -60,6 +60,7 @@ flowchart TD
 
 ## Native application and data
 
+- In Solution Explorer, expand **Features → Login → SignIn** for [LoginForm](05-BakeryShop/Features/Login/SignIn/LoginForm.cs) and the sign-in workflow. Expand **Features → Home → Overview** for [DashboardForm](05-BakeryShop/Features/Home/Overview/DashboardForm.cs) and its **ShowOverview** workflow.
 - Keep the existing app-specific local database configuration and use the shared [TursoDatabase class library](../../shared/TursoDatabase/TursoDatabase.csproj). Forms call feature services. The database adapter owns connection configuration. Feature services or their database tasks own business SQL and transactions.
 - Install additive bakery tables for products, ingredients, stock movements, sale headers and lines, and day close records. Seed the demo catalog and opening quantities only with a new demo fixture, without sales or closes. Keep existing `PracticeItem`, `PracticeOperation`, and `AppSettings` data. Legacy stock and sample operations require an explicit mapping before inclusion in bakery totals.
 - Apply the WinForms design after approval. Verify the app’s own solution, run service checks against a disposable database, then exercise the native sale and close screens.

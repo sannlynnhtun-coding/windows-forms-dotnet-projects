@@ -1,8 +1,12 @@
+using BakeryShop.Features.Login.SignIn;
+
 namespace BakeryShop.Features.Business.BakeryShop;
 
 public sealed class LoginForm : Form
 {
     private readonly BakerySession _session;
+
+    private readonly LoginSignInService _signIn;
 
     private readonly IServiceScopeFactory _scopes;
 
@@ -15,11 +19,13 @@ public sealed class LoginForm : Form
 
     private readonly Label _feedback = BakeryUi.Feedback();
 
-    public LoginForm(BakerySession session, IServiceScopeFactory scopes)
+    public LoginForm(LoginSignInService signIn, BakerySession session, IServiceScopeFactory scopes)
     {
         #region Present the GoldenCrust sign-in
 
         _session = session;
+
+        _signIn = signIn;
 
         _scopes = scopes;
 
@@ -50,9 +56,11 @@ public sealed class LoginForm : Form
     {
         #region Open the bakery only after practice sign-in succeeds
 
-        if (!_session.TrySignIn(_username.Text.Trim(), _password.Text))
+        var result = _signIn.SignIn(new(_username.Text, _password.Text));
+
+        if (result.IsFailure)
         {
-            _feedback.Text = "Invalid username or password.";
+            _feedback.Text = result.Error.Reason;
 
             _password.SelectAll();
 
