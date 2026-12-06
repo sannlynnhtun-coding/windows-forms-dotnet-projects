@@ -1,0 +1,15 @@
+global using Dapper;
+global using FitnessTrackingApp.Models;
+global using FitnessTrackingApp.Shared;
+global using System;
+global using System.Collections.Generic;
+global using System.Configuration;
+global using System.Data;
+global using System.Data.Common;
+global using System.Diagnostics;
+global using System.Drawing;
+global using System.Globalization;
+global using System.IO;
+global using System.Linq;
+global using System.Windows.Forms;
+global using System.Windows.Forms.DataVisualization.Charting;

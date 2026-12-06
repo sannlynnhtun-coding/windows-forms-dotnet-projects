@@ -22,6 +22,9 @@
   <Folder Name="/LeaveManagementSystem/">
     <Project Path="LeaveManagementSystem/LeaveManagementSystem/LeaveManagementSystem.csproj" />
   </Folder>
+  <Folder Name="/FitnessTrackingSystem/">
+    <Project Path="FitnessTrackingSystem/FitnessTrackingSystem/FitnessTrackingSystem.csproj" />
+  </Folder>
   <Folder Name="/HumanResourceManagementSystem/">
     <Project Path="HumanResourceManagementSystem/HumanResourceManagementSystem/HumanResourceManagementSystem.csproj" />
   </Folder>
@@ -153,5 +156,10 @@
     <Project Path="practice-apps/98-MemoryCardMatching/98-MemoryCardMatching/98-MemoryCardMatching.csproj" />
     <Project Path="practice-apps/99-Minesweeper/99-Minesweeper/99-Minesweeper.csproj" />
     <Project Path="practice-apps/100-HangmanWordGuessing/100-HangmanWordGuessing/100-HangmanWordGuessing.csproj" />
+  </Folder>
+  <Folder Name="/WindowsFormsHtmlDashboardSample/">
+    <Project Path="WindowsFormsHtmlDashboardSample/WindowsFormsHtmlDashboardSample.csproj">
+      <Platform Project="x64" />
+    </Project>
   </Folder>
 </Solution>

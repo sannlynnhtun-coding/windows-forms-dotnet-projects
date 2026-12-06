@@ -23,6 +23,15 @@ Each of the 100 practice apps has its own `.slnx` next to its PRD. For example, 
 | CafePointOfSaleSystem | [CafePointOfSaleSystem.slnx](CafePointOfSaleSystem/CafePointOfSaleSystem.slnx) |
 | BusinessPracticeSystem | [BusinessPracticeSystem.slnx](BusinessPracticeSystem/BusinessPracticeSystem.slnx) |
 
+## Imported projects
+
+| Project | Individual solution | Storage |
+| --- | --- | --- |
+| Fitness Tracking System | [FitnessTrackingSystem.slnx](FitnessTrackingSystem/FitnessTrackingSystem.slnx) | Local SQLite through the shared Turso library, with optional MySQL |
+| Windows Forms HTML Dashboard Sample | [WindowsFormsHtmlDashboardSample.slnx](WindowsFormsHtmlDashboardSample/WindowsFormsHtmlDashboardSample.slnx) | In-memory POS demo data |
+
+Both projects target .NET 10 and are included in [WindowsFormsSystem.slnx](WindowsFormsSystem.slnx).
+
 ## Architecture
 
 The global complete-workflow rules apply to existing code in all 14 applications and to future changes. Read [rules.md](rules.md) and the [architecture guide](architecture/README.md). The original action-per-folder specification is preserved as historical material at [SKILL.md](architecture/micro-feature-vertical-slice/SKILL.md).
