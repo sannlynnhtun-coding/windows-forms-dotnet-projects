@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoastHouse Café — Counter preview</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", sans-serif; color: #34242b; background: #f7f0e5; }
+    h1 { font-family: Georgia, serif; }
+    button, input, select { font: inherit; }
+    button { min-height: 44px; }
+    button:disabled { opacity: .46; cursor: not-allowed; }
+    :focus-visible { outline: 3px solid #944a63; outline-offset: 3px; }
+    .panel { background: #fffaf3; border: 1px solid #e4d7ca; border-radius: 16px; }
+    .quiet { color: #6a565e; }
+    .primary { background: #623653; color: white; border-radius: 8px; padding: 8px 16px; font-weight: 600; }
+    .choice { border: 1px solid #d5c3c0; padding: 6px 12px; border-radius: 8px; background: #fffaf3; }
+    .selected { color: #522b46; background: #f4dbca; border-color: #b68274; }
+    input, select { min-height: 44px; border: 1px solid #d5c3c0; border-radius: 8px; background: #fffdf9; padding: 8px 12px; }
+    dialog { width: min(460px, 90vw); border-radius: 16px; padding: 24px; }
+    dialog::backdrop { background: #34242b80; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="mx-auto max-w-[1500px] px-5 py-5 lg:px-9">
+    <header class="flex flex-wrap items-center justify-between gap-4 border-b border-[#e4d7ca] pb-4">
+      <div>
+        <p class="text-xl font-bold">RoastHouse Café</p>
+        <p class="quiet text-sm">Interactive preview · Demo data resets on reload</p>
+      </div>
+      <nav aria-label="Workspace" class="flex flex-wrap gap-2">
+        <button class="choice selected" data-page="counter" aria-current="page">Counter</button>
+        <button class="choice" data-page="sales">Daily sales</button>
+        <button class="choice" data-page="products">Products</button>
+        <button class="choice" data-page="close">Day close</button>
+      </nav>
+    </header>
+    <main class="pt-6">
+      <h1 id="page-title" class="mb-3 text-4xl">Counter billing</h1>
+      <p id="status" role="status" class="quiet mb-5 min-h-6">Choose an item and size to start a sale.</p>
+      <section id="counter" class="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div>
+          <div class="mb-4 flex flex-wrap items-center gap-2">
+            <label class="sr-only" for="search">Search menu</label>
+            <input id="search" type="search" placeholder="Search menu" class="w-48">
+            <div id="categories" class="flex flex-wrap gap-2" aria-label="Categories"></div>
+          </div>
+          <div id="menu" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+        </div>
+        <aside class="panel p-5">
+          <h2 class="text-xl font-semibold">Current sale</h2>
+          <div id="cart" class="mt-4 min-h-28"></div>
+          <div class="my-4 flex justify-between border-t border-[#e4d7ca] pt-4 text-xl font-bold"><span>Total</span><span id="total">0.00</span></div>
+          <button id="review" class="primary w-full" disabled>Review cash payment</button>
+        </aside>
+      </section>
+      <section id="sales" hidden>
+        <div id="summary" class="panel mb-4 p-5"></div>
+        <div id="receipts" class="panel p-5"></div>
+      </section>
+      <section id="products" hidden>
+        <p class="quiet mb-4">Owner view · Choose a price and availability for each size.</p>
+        <div id="product-list" class="panel divide-y divide-[#e4d7ca] px-5"></div>
+      </section>
+      <section id="close" hidden>
+        <div class="panel max-w-xl p-5">
+          <p>Expected drawer cash <strong id="expected" class="float-right">0.00</strong></p>
+          <p class="quiet mt-2 text-sm">Settled sales today · Asia/Rangoon · No opening float</p>
+          <label for="counted" class="mb-2 mt-5 block font-semibold">Counted cash</label>
+          <input id="counted" type="number" min="0" step="0.01" class="w-full">
+          <p id="variance" class="my-4" aria-live="polite"></p>
+          <button id="confirm-close" class="primary" disabled>Confirm day close</button>
+          <p id="closed" class="my-3 font-semibold" hidden>Day closed. New sales are locked.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="payment" aria-labelledby="payment-title">
+    <h2 id="payment-title" class="text-2xl font-semibold">Cash payment</h2>
+    <p class="my-4 flex justify-between"><span>Total due</span><strong id="due"></strong></p>
+    <label for="cash">Cash received</label>
+    <input id="cash" type="number" min="0" step="0.01" class="my-2 block w-full">
+    <p id="change" role="status" class="mb-4 min-h-6"></p>
+    <div class="flex justify-end gap-2">
+      <button id="back" class="choice">Back to sale</button>
+      <button id="pay" class="primary" disabled>Record cash sale</button>
+    </div>
+  </dialog>
+  <script>
+    $(function () {
+      const menu = [
+        { name: 'Latte', category: 'Coffee', sizes: [['Small', 350], ['Medium', 450], ['Large', 550]] },
+        { name: 'Americano', category: 'Coffee', sizes: [['Small', 250], ['Medium', 350], ['Large', 450]] },
+        { name: 'Mocha', category: 'Coffee', sizes: [['Small', 450], ['Medium', 550], ['Large', 650]] },
+        { name: 'Iced tea', category: 'Tea', sizes: [['Small', 250], ['Medium', 350], ['Large', 450]] },
+        { name: 'Croissant', category: 'Snacks', sizes: [['Regular', 250]] },
+        { name: 'Banana bread', category: 'Snacks', sizes: [['Regular', 300]] }
+      ];
+      const cart = new Map(), receipts = [];
+      let category = 'All', close = null;
+      const money = minor => (minor / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const due = () => [...cart.values()].reduce((sum, line) => sum + line.qty * line.price, 0);
+      const expected = () => receipts.reduce((sum, receipt) => sum + receipt.total, 0);
+      const minor = input => {
+        const value = input.val();
+        return /^\d{1,10}(\.\d{1,2})?$/.test(value) ? Math.round(Number(value) * 100) : null;
+      };
+      const dialog = $('#payment')[0];
+
+      function renderMenu() {
+        const query = $('#search').val().trim().toLowerCase();
+        $('#categories').html(['All', 'Coffee', 'Tea', 'Snacks'].map(name =>
+          `<button class="choice ${name === category ? 'selected' : ''}" aria-pressed="${name === category}" data-category="${name}">${name}</button>`).join(''));
+        const cards = menu.map((item, index) => {
+          if ((category !== 'All' && item.category !== category) || !item.name.toLowerCase().includes(query)) return '';
+          const sizes = item.sizes.map(([size, price, paused], sizeIndex) =>
+            `<button class="choice text-sm" data-item="${index}" data-size="${sizeIndex}" ${close || paused ? 'disabled' : ''}>${size} · ${money(price)}</button>`).join('');
+          return `<article class="panel p-4"><p class="quiet text-sm">${item.category}</p><h2 class="mb-4 text-lg font-semibold">${item.name}</h2><div class="flex flex-wrap gap-2">${sizes}</div></article>`;
+        }).join('');
+        $('#menu').html(cards || '<p class="quiet">No items match this search.</p>');
+      }
+
+      function renderCart() {
+        $('#cart').html([...cart.entries()].map(([key, line]) =>
+          `<div class="border-b border-[#e4d7ca] py-3"><strong>${line.name} · ${line.size}</strong><div class="mt-2 flex items-center justify-between gap-2"><button class="choice" data-qty="${key}" data-step="-1" aria-label="Decrease ${line.name} ${line.size}">−</button><span>${line.qty}</span><button class="choice" data-qty="${key}" data-step="1" aria-label="Increase ${line.name} ${line.size}">+</button><span class="ml-auto">${money(line.price * line.qty)}</span></div></div>`).join('')
+          || '<p class="quiet">No items in the current sale.</p>');
+        $('#total').text(money(due()));
+        $('#review').prop('disabled', !cart.size || !!close);
+      }
+
+      function renderDay() {
+        const units = new Map();
+        for (const receipt of receipts)
+          for (const line of receipt.lines) units.set(line.name, (units.get(line.name) || 0) + line.qty);
+        const popular = [...units.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        $('#summary').text(`Settled sales ${money(expected())} · ${receipts.length} receipts · Top item: ${popular[0]?.[0] || '—'}`);
+        $('#receipts').html(receipts.map(receipt =>
+          `<p class="border-b border-[#e4d7ca] py-2">${receipt.id} · Paid ${money(receipt.total)} · Change ${money(receipt.change)}</p>`).join('')
+          || '<p class="quiet">No settled sales today.</p>');
+        $('#expected').text(money(close ? close.expected : expected()));
+        const counted = close ? close.actual : minor($('#counted'));
+        $('#variance').text(counted === null ? 'Enter the amount counted in the drawer.' :
+          `Difference: ${money(counted - (close ? close.expected : expected()))}`);
+        $('#counted').prop('disabled', !!close);
+        $('#confirm-close').prop('disabled', !!close || counted === null);
+        $('#closed').prop('hidden', !close);
+      }
+
+      function renderProducts() {
+        $('#product-list').html(menu.map((item, index) => item.sizes.map(([size, price, paused], sizeIndex) =>
+          `<div class="flex flex-wrap items-center gap-3 py-3"><strong class="mr-auto">${item.name} · ${size}</strong><input id="price-${index}-${sizeIndex}" type="number" min="0.01" step="0.01" class="w-28" value="${(price / 100).toFixed(2)}" aria-label="${item.name} ${size} price"><label><input id="pause-${index}-${sizeIndex}" type="checkbox" ${paused ? 'checked' : ''}> Paused</label><button class="choice" data-save="${index}" data-variant="${sizeIndex}">Save ${item.name} ${size}</button></div>`).join('')).join(''));
+      }
+
+      $(document).on('click', '[data-page]', function () {
+        $('[data-page]').removeClass('selected').removeAttr('aria-current');
+        $(this).addClass('selected').attr('aria-current', 'page');
+        $('main > section').prop('hidden', true);
+        $('#' + $(this).data('page')).prop('hidden', false);
+        $('#page-title').text({ counter: 'Counter billing', sales: 'Daily sales', products: 'Products', close: 'Day close' }[$(this).data('page')]);
+        $('#status').text(close ? 'The business day is closed.' : '');
+        renderDay();
+      });
+      $(document).on('click', '[data-category]', function () { category = $(this).data('category'); renderMenu(); });
+      $('#search').on('input', renderMenu);
+      $(document).on('click', '[data-item]', function () {
+        const itemIndex = $(this).data('item'), sizeIndex = $(this).data('size'), key = itemIndex + '-' + sizeIndex;
+        const item = menu[itemIndex], [size, price] = item.sizes[sizeIndex];
+        const line = cart.get(key) || { name: item.name, size, price, qty: 0 };
+        line.qty = Math.min(line.qty + 1, 1000);
+        cart.set(key, line);
+        renderCart();
+      });
+      $(document).on('click', '[data-qty]', function () {
+        const key = $(this).data('qty'), line = cart.get(key);
+        line.qty = Math.min(line.qty + $(this).data('step'), 1000);
+        if (line.qty < 1) cart.delete(key);
+        renderCart();
+      });
+      $(document).on('click', '[data-save]', function () {
+        const index = $(this).data('save'), variant = $(this).data('variant');
+        const suffix = index + '-' + variant, price = minor($('#price-' + suffix));
+        if (!price || price > 100000000) { $('#status').text('Enter a price from 0.01 to 1,000,000.00.'); return; }
+        menu[index].sizes[variant][1] = price;
+        menu[index].sizes[variant][2] = $('#pause-' + suffix).is(':checked');
+        if (cart.delete(suffix)) $('#status').text('Catalog saved. Add the edited item again at its current price.');
+        else $('#status').text('Catalog saved.');
+        renderMenu();
+        renderCart();
+      });
+      $('#review').on('click', () => {
+        $('#due').text(money(due()));
+        $('#cash').val('').trigger('input');
+        dialog.showModal();
+      });
+      $('#back').on('click', () => dialog.close());
+      $('#cash').on('input', () => {
+        const tender = minor($('#cash')), amount = due();
+        $('#change').text(tender === null ? 'Enter cash received.' : tender < amount
+          ? 'Cash shortfall: ' + money(amount - tender) : 'Change: ' + money(tender - amount));
+        $('#pay').prop('disabled', tender === null || tender < amount);
+      });
+      $('#pay').on('click', () => {
+        const tender = minor($('#cash')), total = due();
+        if (close || !cart.size || tender === null || tender < total) return;
+        const id = 'C-' + String(receipts.length + 1).padStart(4, '0');
+        receipts.push({ id, total, change: tender - total, lines: [...cart.values()] });
+        cart.clear();
+        dialog.close();
+        renderCart();
+        renderDay();
+        $('#status').text(`Receipt ${id} recorded. Change: ${money(tender - total)}.`);
+      });
+      $('#counted').on('input', renderDay);
+      $('#confirm-close').on('click', () => {
+        const actual = minor($('#counted'));
+        if (close || actual === null || !window.confirm('Close this demo day and lock new sales?')) return;
+        close = { expected: expected(), actual };
+        renderDay();
+        renderCart();
+        renderMenu();
+      });
+      renderMenu();
+      renderCart();
+      renderProducts();
+      renderDay();
+    });
+  </script>
+</body>
+</html>

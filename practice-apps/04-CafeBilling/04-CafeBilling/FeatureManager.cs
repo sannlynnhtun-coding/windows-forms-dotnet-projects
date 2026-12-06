@@ -1,3 +1,7 @@
+using CafeBilling.Features.Catalog.Products;
+using CafeBilling.Features.Counter.Billing;
+using CafeBilling.Features.Owner.DayClose;
+using CafeBilling.Features.Reports.Sales;
 using CafeBilling.Features.Business.CafeBilling;
 using CafeBilling.Shared.Database;
 
@@ -16,13 +20,48 @@ public static class FeatureManager
         #region CafeBilling workflow
 
         services.AddTransient<LoginForm>();
+
         services.AddTransient<DashboardForm>();
+
         services.AddTransient<SettingsForm>();
+
+        services.AddTransient<CafeSettingsService>();
+
         services.AddTransient<CafeBillingForm>();
+
         services.AddTransient<DayCloseForm>();
-        services.AddTransient<CafeBillingShowCafeBillingService>();
-        services.AddTransient<CafeBillingTask>();
-        services.AddTransient<CafeBillingExecuteCafeBillingService>();
+
+        services.AddTransient<CashPaymentForm>();
+
+        services.AddTransient<ProductsForm>();
+
+        #endregion
+
+        #region Café billing, catalog and day close
+
+        services.AddSingleton<CafeSession>();
+
+        services.AddSingleton<TimeProvider>(TimeProvider.System);
+
+        services.AddTransient<BillingShowBillingService>();
+
+        services.AddTransient<BillingCheckoutTask>();
+
+        services.AddTransient<BillingCheckoutService>();
+
+        services.AddTransient<ProductsShowProductsService>();
+
+        services.AddTransient<ProductsSaveVariantTask>();
+
+        services.AddTransient<ProductsSaveVariantService>();
+
+        services.AddTransient<SalesShowDailySalesService>();
+
+        services.AddTransient<DayCloseShowDayCloseService>();
+
+        services.AddTransient<DayCloseCloseDayTask>();
+
+        services.AddTransient<DayCloseCloseDayService>();
 
         #endregion
 

@@ -1,0 +1,12 @@
+global using CafeBilling;
+global using CafeBilling.Features.Business.CafeBilling;
+global using CafeBilling.Features.Catalog.Products;
+global using CafeBilling.Features.Counter.Billing;
+global using CafeBilling.Features.Owner.DayClose;
+global using CafeBilling.Features.Reports.Sales;
+global using CafeBilling.Shared;
+global using CafeBilling.Shared.Database;
+global using Dapper;
+global using Microsoft.Extensions.DependencyInjection;
+global using Shared;
+global using TursoDatabase;

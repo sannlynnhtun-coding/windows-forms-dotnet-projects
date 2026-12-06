@@ -10,160 +10,93 @@ public sealed class CafeBillingDatabase
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "WindowsFormsPractice",
             "04-CafeBilling");
-        Directory.CreateDirectory(baseDir);
 
         _databasePath = databasePath ?? Path.Combine(baseDir, "cafebilling.db");
+
+        var parent = Path.GetDirectoryName(Path.GetFullPath(_databasePath));
+
+        if (parent is not null)
+            Directory.CreateDirectory(parent);
     }
 
     public string DatabasePath => _databasePath;
 
-    public IDbConnection Open()
+    public IDbConnection OpenCafe()
     {
+        #region Open local café storage through the common Turso library
+
         var connectionString = TursoDb.BuildConnectionString(
             _databasePath,
             null,
             null,
-            "Turso auth token is required for remote sync.");
-        var connection = TursoDb.CreateConnection(connectionString);
-        connection.Open();
-        EnsureSchema(connection);
-        return connection;
-    }
+            "Turso auth token is required for remote sync.",
+            pooling: false,
+            foreignKeys: true);
+        var connection = TursoDb.OpenConnection(connectionString);
 
-    private static void EnsureSchema(IDbConnection connection)
-    {
-        #region Create tables if missing
-
-        using (var cmd = connection.CreateCommand())
+        try
         {
-            cmd.CommandText = """
-                CREATE TABLE IF NOT EXISTS PracticeItem (
-                    ItemId TEXT PRIMARY KEY,
-                    Name TEXT NOT NULL,
-                    UnitPriceMinor INTEGER NOT NULL,
-                    Quantity INTEGER NOT NULL
-                );
+            CafeSchema.Ensure(connection);
 
-                CREATE TABLE IF NOT EXISTS PracticeOperation (
-                    OperationId TEXT PRIMARY KEY,
-                    ItemId TEXT NOT NULL,
-                    Quantity INTEGER NOT NULL,
-                    TotalMinor INTEGER NOT NULL,
-                    CreatedAtUtc TEXT NOT NULL
-                );
-                """;
-            cmd.ExecuteNonQuery();
+            return connection;
         }
-
-        #endregion
-
-        #region Seed initial sample records when empty
-
-        long count;
-        using (var countCmd = connection.CreateCommand())
+        catch
         {
-            countCmd.CommandText = "SELECT COUNT(*) FROM PracticeItem;";
-            count = Convert.ToInt64(countCmd.ExecuteScalar());
-        }
+            connection.Dispose();
 
-        if (count == 0)
-        {
-            using var seedCmd = connection.CreateCommand();
-            seedCmd.CommandText = """
-                INSERT INTO PracticeItem (ItemId, Name, UnitPriceMinor, Quantity)
-                VALUES
-                    ('item-01', 'Cafe Billing Dashboard Sample A', 250, 25),
-                    ('item-02', 'Cafe Billing Dashboard Sample B', 400, 15);
-                """;
-            seedCmd.ExecuteNonQuery();
+            throw;
         }
 
         #endregion
     }
 
-    public void AddRecord(string name, long valueMinor, int units)
+    internal string ReadStoreName()
     {
-        using var connection = Open();
-        using var cmd = connection.CreateCommand();
-        cmd.CommandText = """
-            INSERT INTO PracticeItem (ItemId, Name, UnitPriceMinor, Quantity)
-                VALUES ($id, $name, $val, $qty);
-            """;
-        var pId = cmd.CreateParameter(); pId.ParameterName = "$id"; pId.Value = "rec-" + Guid.NewGuid().ToString("N")[..6]; cmd.Parameters.Add(pId);
-        var pName = cmd.CreateParameter(); pName.ParameterName = "$name"; pName.Value = name; cmd.Parameters.Add(pName);
-        var pVal = cmd.CreateParameter(); pVal.ParameterName = "$val"; pVal.Value = valueMinor; cmd.Parameters.Add(pVal);
-        var pQty = cmd.CreateParameter(); pQty.ParameterName = "$qty"; pQty.Value = units; cmd.Parameters.Add(pQty);
-        cmd.ExecuteNonQuery();
+        #region Read the existing store-name preference
+
+        using var connection = OpenSettings();
+
+        return connection.QuerySingleOrDefault<string>("SELECT Value FROM AppSettings WHERE Key = 'OrgName'")
+            ?? "RoastHouse Café";
+
+        #endregion
     }
 
-    public IReadOnlyList<(string LogId, string RecordId, int Units, long TotalMinor, string CreatedAtUtc)> GetRecentLogs()
+    internal void SaveStoreName(string name)
     {
-        using var connection = Open();
-        using var cmd = connection.CreateCommand();
-        cmd.CommandText = "SELECT OperationId, ItemId, Quantity, TotalMinor, CreatedAtUtc FROM PracticeOperation ORDER BY CreatedAtUtc DESC LIMIT 10;";
-        var logs = new List<(string, string, int, long, string)>();
-        using var reader = cmd.ExecuteReader();
-        while (reader.Read())
+        #region Update the preference without changing other legacy settings
+
+        using var connection = OpenSettings();
+
+        connection.Execute(
+            "INSERT INTO AppSettings (Key, Value) VALUES ('OrgName', @Name) ON CONFLICT(Key) DO UPDATE SET Value = excluded.Value",
+            new
+            {
+                Name = name
+            });
+
+        #endregion
+    }
+
+    private IDbConnection OpenSettings()
+    {
+        #region Keep the existing settings table compatible with older databases
+
+        var connection = OpenCafe();
+
+        try
         {
-            logs.Add((reader.GetString(0), reader.GetString(1), reader.GetInt32(2), reader.GetInt64(3), reader.GetString(4)));
+            connection.Execute("CREATE TABLE IF NOT EXISTS AppSettings (Key TEXT PRIMARY KEY, Value TEXT NOT NULL)");
+
+            return connection;
         }
-        return logs;
-    }
-
-    public (bool Success, string Role, string FullName) Authenticate(string username, string password)
-    {
-        if (username.Equals("owner", StringComparison.OrdinalIgnoreCase) && password == "owner123")
-            return (true, "Owner", "Cafe Owner");
-        if (username.Equals("barista", StringComparison.OrdinalIgnoreCase) && password == "cafe123")
-            return (true, "Barista", "Lead Barista");
-        return (false, string.Empty, string.Empty);
-    }
-
-    public (long OrdersCount, long TotalRevenueMinor, int MenuItemsCount) GetDailySummary()
-    {
-        using var connection = Open();
-        using var cmd = connection.CreateCommand();
-        cmd.CommandText = """
-            SELECT
-                (SELECT COUNT(*) FROM PracticeOperation),
-                (SELECT COALESCE(SUM(TotalMinor), 0) FROM PracticeOperation),
-                (SELECT COUNT(*) FROM PracticeItem);
-            """;
-        using var reader = cmd.ExecuteReader();
-        if (reader.Read())
-            return (reader.GetInt64(0), reader.GetInt64(1), reader.GetInt32(2));
-        return (0, 0, 0);
-    }
-
-    public Dictionary<string, string> GetSettings()
-    {
-        using var connection = Open();
-        using (var createCmd = connection.CreateCommand())
+        catch
         {
-            createCmd.CommandText = "CREATE TABLE IF NOT EXISTS AppSettings (Key TEXT PRIMARY KEY, Value TEXT NOT NULL);";
-            createCmd.ExecuteNonQuery();
-        }
-        using var cmd = connection.CreateCommand();
-        cmd.CommandText = "SELECT Key, Value FROM AppSettings;";
-        var dict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        using var reader = cmd.ExecuteReader();
-        while (reader.Read())
-            dict[reader.GetString(0)] = reader.GetString(1);
-        return dict;
-    }
+            connection.Dispose();
 
-    public void SaveSetting(string key, string value)
-    {
-        using var connection = Open();
-        using (var createCmd = connection.CreateCommand())
-        {
-            createCmd.CommandText = "CREATE TABLE IF NOT EXISTS AppSettings (Key TEXT PRIMARY KEY, Value TEXT NOT NULL);";
-            createCmd.ExecuteNonQuery();
+            throw;
         }
-        using var cmd = connection.CreateCommand();
-        cmd.CommandText = "INSERT INTO AppSettings (Key, Value) VALUES ($k, $v) ON CONFLICT(Key) DO UPDATE SET Value = $v;";
-        var pk = cmd.CreateParameter(); pk.ParameterName = "$k"; pk.Value = key; cmd.Parameters.Add(pk);
-        var pv = cmd.CreateParameter(); pv.ParameterName = "$v"; pv.Value = value; cmd.Parameters.Add(pv);
-        cmd.ExecuteNonQuery();
+
+        #endregion
     }
 }

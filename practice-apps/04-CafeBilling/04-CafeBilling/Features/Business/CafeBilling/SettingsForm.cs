@@ -1,65 +1,61 @@
-using CafeBilling.Shared.Database;
-
 namespace CafeBilling.Features.Business.CafeBilling;
 
 public sealed class SettingsForm : Form
 {
-    private readonly CafeBillingDatabase _database;
-    private readonly TextBox _orgNameBox = new();
-    private readonly NumericUpDown _taxRateInput = new();
-    private readonly Button _saveButton = new();
-    private readonly Label _statusLabel = new();
+    private readonly CafeSettingsService _settings;
 
-    public SettingsForm(CafeBillingDatabase database)
+    private readonly TextBox _storeName = new()
     {
-        _database = database;
+        Width = 330,
+        AccessibleName = "Store name"
+    };
 
-        Text = "04-CafeBilling — Settings";
-        Width = 460;
-        Height = 280;
-        StartPosition = FormStartPosition.CenterParent;
-        BackColor = Color.FromArgb(248, 250, 252);
-        Font = new Font("Segoe UI", 9.5f);
+    private readonly Label _status = new()
+    {
+        AutoSize = true
+    };
 
-        _orgNameBox.PlaceholderText = "Organization / Store Name";
-        _orgNameBox.Location = new Point(24, 28);
-        _orgNameBox.Width = 390;
+    public SettingsForm(CafeSettingsService settings)
+    {
+        #region Present the café's store-name preference
 
-        _taxRateInput.DecimalPlaces = 2;
-        _taxRateInput.Minimum = 0;
-        _taxRateInput.Maximum = 50;
-        _taxRateInput.Location = new Point(24, 72);
-        _taxRateInput.Width = 390;
+        _settings = settings;
 
-        _saveButton.Text = "Save Settings";
-        _saveButton.Location = new Point(24, 118);
-        _saveButton.Size = new Size(390, 36);
-        _saveButton.FlatStyle = FlatStyle.Flat;
-        _saveButton.FlatAppearance.BorderSize = 0;
-        _saveButton.BackColor = Color.FromArgb(5, 150, 105);
-        _saveButton.ForeColor = Color.White;
-        _saveButton.Click += (_, _) => OnSave();
+        var panel = CafeLook.Flow();
+        panel.FlowDirection = FlowDirection.TopDown;
+        panel.WrapContents = false;
 
-        _statusLabel.Location = new Point(24, 170);
-        _statusLabel.Size = new Size(390, 36);
-        _statusLabel.ForeColor = Color.FromArgb(4, 120, 87);
+        panel.Controls.AddRange(
+            [
+            new Label
+            {
+                Text = "Store name",
+                AutoSize = true
+            }, _storeName,
+            new Label
+            {
+                Text = "Sales tax 0.00%",
+                AutoSize = true
+            },
+            CafeLook.Button("Save settings", (_, _) => Save(), true), _status
+        ]);
 
-        Controls.AddRange(new Control[] { _orgNameBox, _taxRateInput, _saveButton, _statusLabel });
-        Load += (_, _) => LoadSettings();
+        Load += (_, _) => _storeName.Text = _settings.ReadStoreName().RequireData();
+
+        CafeLook.Apply(this, "Settings", panel, new Size(510, 360));
+
+        #endregion
     }
 
-    private void LoadSettings()
+    private void Save()
     {
-        var settings = _database.GetSettings();
-        _orgNameBox.Text = settings.TryGetValue("OrgName", out var org) ? org : "04-CafeBilling";
-        if (settings.TryGetValue("TaxRate", out var tax) && decimal.TryParse(tax, out var rate))
-            _taxRateInput.Value = rate;
-    }
+        #region Save a validated setting through the feature service
 
-    private void OnSave()
-    {
-        _database.SaveSetting("OrgName", _orgNameBox.Text.Trim());
-        _database.SaveSetting("TaxRate", _taxRateInput.Value.ToString("0.00"));
-        _statusLabel.Text = "Settings saved to Turso SQLite.";
+        var result = _settings.SaveStoreName(_storeName.Text.Trim());
+
+        if (!this.ShowCafeFailure(result))
+            _status.Text = "Store name saved.";
+
+        #endregion
     }
 }

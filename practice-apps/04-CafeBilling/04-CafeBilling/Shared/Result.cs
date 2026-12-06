@@ -7,17 +7,29 @@ public sealed class Result<T>
     private Result(bool isSuccess, T? data, ResultError? error)
     {
         IsSuccess = isSuccess;
+
         Data = data;
+
         Error = error;
     }
 
-    public bool IsSuccess { get; }
+    public bool IsSuccess
+    {
+        get;
+    }
 
+    [System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(Error))]
     public bool IsFailure => !IsSuccess;
 
-    public T? Data { get; }
+    public T? Data
+    {
+        get;
+    }
 
-    public ResultError? Error { get; }
+    public ResultError? Error
+    {
+        get;
+    }
 
     public static Result<T> Success(T data) => new(true, data, null);
 

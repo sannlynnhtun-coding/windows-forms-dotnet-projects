@@ -1,82 +1,103 @@
-using CafeBilling.Shared.Database;
-
 namespace CafeBilling.Features.Business.CafeBilling;
 
 public sealed class LoginForm : Form
 {
-    private readonly CafeBillingDatabase _database;
-    private readonly IServiceProvider _services;
-    private readonly TextBox _usernameBox = new();
-    private readonly TextBox _passwordBox = new();
-    private readonly Button _loginButton = new();
-    private readonly Label _errorLabel = new();
+    private readonly CafeSession _session;
 
-    public LoginForm(CafeBillingDatabase database, IServiceProvider services)
+    private readonly IServiceProvider _services;
+
+    private readonly TextBox _username = new()
     {
-        _database = database;
+        Width = 270,
+        AccessibleName = "Username"
+    };
+
+    private readonly TextBox _password = new()
+    {
+        Width = 270,
+        AccessibleName = "Password",
+        UseSystemPasswordChar = true
+    };
+
+    private readonly Label _feedback = new()
+    {
+        AutoSize = true
+    };
+
+    public LoginForm(CafeSession session, IServiceProvider services)
+    {
+        #region Present role-based demo sign-in
+
+        _session = session;
+
         _services = services;
 
-        Text = "RoastHouse Cafe — Sign In";
-        Width = 420;
-        Height = 320;
-        FormBorderStyle = FormBorderStyle.FixedDialog;
-        MaximizeBox = false;
+        var panel = CafeLook.Flow();
+        panel.FlowDirection = FlowDirection.TopDown;
+        panel.WrapContents = false;
+
+        var signIn = CafeLook.Button("Sign in", (_, _) => SignIn(), true);
+
+        panel.Controls.AddRange(
+            [
+            new Label
+            {
+                Text = "Username",
+                AutoSize = true
+            }, _username,
+            new Label
+            {
+                Text = "Password",
+                AutoSize = true
+            }, _password,
+            signIn, _feedback
+        ]);
+
+        AcceptButton = signIn;
+
+        CafeLook.Apply(this, "RoastHouse Café sign-in", panel, new Size(490, 370));
+
         StartPosition = FormStartPosition.CenterScreen;
-        BackColor = Color.FromArgb(248, 250, 252);
-        Font = new Font("Segoe UI", 9.5f);
 
-        var header = new Panel { Dock = DockStyle.Top, Height = 68, BackColor = Color.FromArgb(15, 23, 42) };
-        var title = new Label
-        {
-            Text = "RoastHouse Cafe POS",
-            ForeColor = Color.White,
-            Font = new Font("Segoe UI", 12f, FontStyle.Bold),
-            AutoSize = true,
-            Location = new Point(24, 18)
-        };
-        header.Controls.Add(title);
-
-        _usernameBox.PlaceholderText = "Username (barista or owner)";
-        _usernameBox.Text = "barista";
-        _usernameBox.Location = new Point(24, 92);
-        _usernameBox.Width = 356;
-
-        _passwordBox.PlaceholderText = "Password";
-        _passwordBox.Text = "cafe123";
-        _passwordBox.UseSystemPasswordChar = true;
-        _passwordBox.Location = new Point(24, 130);
-        _passwordBox.Width = 356;
-
-        _loginButton.Text = "Sign In to Dashboard";
-        _loginButton.Location = new Point(24, 174);
-        _loginButton.Size = new Size(356, 38);
-        _loginButton.FlatStyle = FlatStyle.Flat;
-        _loginButton.FlatAppearance.BorderSize = 0;
-        _loginButton.BackColor = Color.FromArgb(5, 150, 105);
-        _loginButton.ForeColor = Color.White;
-        _loginButton.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
-        _loginButton.Click += (_, _) => OnLogin();
-
-        _errorLabel.Location = new Point(24, 224);
-        _errorLabel.Size = new Size(356, 36);
-        _errorLabel.ForeColor = Color.FromArgb(190, 18, 60);
-
-        Controls.AddRange(new Control[] { header, _usernameBox, _passwordBox, _loginButton, _errorLabel });
+        #endregion
     }
 
-    private void OnLogin()
+    private void SignIn()
     {
-        var auth = _database.Authenticate(_usernameBox.Text.Trim(), _passwordBox.Text);
-        if (!auth.Success)
+        #region Start the selected café session
+
+        if (!_session.TrySignIn(_username.Text.Trim(), _password.Text))
         {
-            _errorLabel.Text = "Invalid username or password.";
+            _feedback.Text = "Invalid username or password.";
+
+            _password.SelectAll();
+
+            _password.Focus();
+
             return;
         }
 
+        _feedback.Text = "";
+
+        _password.Clear();
+
         Hide();
-        var dashboard = _services.GetRequiredService<DashboardForm>();
-        dashboard.SetOperator(auth.FullName, auth.Role);
-        dashboard.FormClosed += (_, _) => Close();
-        dashboard.Show();
+
+        try
+        {
+            using var dashboard = _services.GetRequiredService<DashboardForm>();
+
+            dashboard.ShowDialog();
+        }
+        finally
+        {
+            _session.SignIn("", "");
+
+            Show();
+
+            _username.Focus();
+        }
+
+        #endregion
     }
 }
