@@ -1,7 +1,9 @@
 using BakeryShop.Features.Business.BakeryShop;
 using BakeryShop.Features.Catalog.Products;
 using BakeryShop.Features.Counter.Billing;
+using BakeryShop.Features.Home.Overview;
 using BakeryShop.Features.Inventory.Stock;
+using BakeryShop.Features.Login.SignIn;
 using BakeryShop.Features.Owner.DayClose;
 using BakeryShop.Features.Production.Batch;
 using BakeryShop.Features.Reports.Daily;
@@ -22,7 +24,19 @@ public static class FeatureManager
 
         services.AddSingleton<BakeryStockLedger>();
 
+        services.AddSingleton<BakeryDailyActivityReader>();
+
+        #endregion
+
+        #region Login and Home workflows
+
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<LoginSignInService>();
+
+        services.AddTransient<DashboardForm>();
+
+        services.AddTransient<HomeShowOverviewService>();
 
         #endregion
 
@@ -76,9 +90,7 @@ public static class FeatureManager
 
         #endregion
 
-        #region Overview, reports and settings
-
-        services.AddTransient<DashboardForm>();
+        #region Reports and settings
 
         services.AddTransient<ReportsForm>();
 

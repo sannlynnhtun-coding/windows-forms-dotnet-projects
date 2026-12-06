@@ -2,6 +2,7 @@ global using BakeryShop.Shared;
 global using BakeryShop.Shared.Catalog;
 global using BakeryShop.Shared.Database;
 global using BakeryShop.Shared.Presentation;
+global using BakeryShop.Shared.Reporting;
 global using BakeryShop.Shared.Stock;
 global using Dapper;
 global using Microsoft.Extensions.DependencyInjection;
