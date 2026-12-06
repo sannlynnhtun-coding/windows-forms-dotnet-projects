@@ -16,12 +16,23 @@ public static class FeatureManager
         #region EcommerceFulfillment workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<EcommerceFulfillment.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<EcommerceFulfillment.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<EcommerceFulfillmentForm>();
+
         services.AddTransient<PackingSlipsForm>();
+
         services.AddTransient<EcommerceFulfillmentShowEcommerceFulfillmentService>();
+
         services.AddTransient<EcommerceFulfillmentTask>();
+
         services.AddTransient<EcommerceFulfillmentExecuteEcommerceFulfillmentService>();
 
         #endregion

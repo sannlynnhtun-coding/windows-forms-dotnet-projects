@@ -16,12 +16,23 @@ public static class FeatureManager
         #region InpatientWardBed workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<InpatientWardBed.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<InpatientWardBed.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<InpatientWardBedForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<InpatientWardBedShowInpatientWardBedService>();
+
         services.AddTransient<InpatientWardBedTask>();
+
         services.AddTransient<InpatientWardBedExecuteInpatientWardBedService>();
 
         #endregion

@@ -1,5 +1,17 @@
 # Pizza Ordering database
 
+## Application overview
+
+Choose pizza options and quantities on the order screen and review the total. Open [PizzaOrderingSystem.slnx](PizzaOrderingSystem.slnx) in Visual Studio.
+
+## Workflow locations
+
+In Solution Explorer, expand **Features → Home** and open the [PizzaOrders workflow](PizzaOrderingSystem/Features/Home/PizzaOrders) to find [Form1](PizzaOrderingSystem/Features/Home/PizzaOrders/Form1.cs).
+
+## Sign-in
+
+Username and password are not required. The application opens Home directly.
+
 Pizza Ordering reads menu prices through Dapper from its own Turso database. By
 default it creates an embedded database at
 `%LOCALAPPDATA%\PizzaOrderingSystem\pizza.db`.

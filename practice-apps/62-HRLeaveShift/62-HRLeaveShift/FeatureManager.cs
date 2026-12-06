@@ -16,12 +16,23 @@ public static class FeatureManager
         #region HRLeaveShift workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<HRLeaveShift.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<HRLeaveShift.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<HRLeaveShiftForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<HRLeaveShiftShowHRLeaveShiftService>();
+
         services.AddTransient<HRLeaveShiftTask>();
+
         services.AddTransient<HRLeaveShiftExecuteHRLeaveShiftService>();
 
         #endregion

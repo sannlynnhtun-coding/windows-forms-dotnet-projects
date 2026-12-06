@@ -1,5 +1,17 @@
 # Bakery Inventory database
 
+## Application overview
+
+Track bakery items, purchases, and stock issues. Use Home to open stock and inventory reports. Open [BakeryInventorySystem.slnx](BakeryInventorySystem.slnx) in Visual Studio.
+
+## Workflow locations
+
+In Solution Explorer, expand **Features → Home** and open the [Dashboard workflow](BakeryInventorySystem/Features/Home/Dashboard) to find [Form1](BakeryInventorySystem/Features/Home/Dashboard/Form1.cs). [Login → SignIn](BakeryInventorySystem/Features/Login/SignIn) contains the sign-in form and authentication action.
+
+## Sign-in
+
+Username and password come from the selected or imported database. Use an account assigned in that database.
+
 Bakery Inventory uses its own Turso database through Dapper. To convert an
 existing Access database, use Python 3, JDK 17 or later, and a directory with
 the following JARs from Maven Central:

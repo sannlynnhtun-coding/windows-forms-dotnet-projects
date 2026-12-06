@@ -16,7 +16,7 @@
   <ItemGroup>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Features\Membership\Members\Main.resx">
+    <EmbeddedResource Include="Features\Home\Members\Main.resx">
       <DependentUpon>Main.cs</DependentUpon>
       <LogicalName>MemberManagementSystem.Main.resources</LogicalName>
     </EmbeddedResource>
@@ -59,10 +59,10 @@
     <Compile Include="Features\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\Membership\Members\Main.cs">
+    <Compile Update="Features\Home\Members\Main.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\Membership\Members\Main.Designer.cs">
+    <Compile Update="Features\Home\Members\Main.Designer.cs">
       <DependentUpon>Main.cs</DependentUpon>
     </Compile>
   </ItemGroup>

@@ -161,50 +161,7 @@ internal static class Program
             if (options.Length != 2)
                 throw new ArgumentException("Invalid report request.");
 
-            using (var data = new DataSet())
-            using (var report = new ReportDocument())
-            using (var window = new Form
-            {
-                Text = Path.GetFileNameWithoutExtension(options[0]),
-                Width = 1100,
-                Height = 800,
-                StartPosition = FormStartPosition.CenterScreen
-            }
-
-            )
-            using (var viewer = new CrystalReportViewer
-            {
-                Dock = DockStyle.Fill
-            }
-
-            )
-            {
-                var settings = new XmlReaderSettings
-                {
-                    DtdProcessing = DtdProcessing.Prohibit,
-                    XmlResolver = null
-                };
-
-                using (var reader = XmlReader.Create(Path.Combine(request, "data.xml"), settings))
-                    data.ReadXml(reader, XmlReadMode.ReadSchema);
-
-                report.Load(options[0]);
-
-                if (options[1] == "table")
-                    report.SetDataSource(data.Tables[0]);
-                else
-                    report.SetDataSource(data);
-
-                viewer.ReportSource = report;
-
-                window.Controls.Add(viewer);
-
-                Application.Run(window);
-
-                viewer.ReportSource = null;
-
-                report.Close();
-            }
+            OpenReport.Show(request, options[0], options[1]);
         }
         catch (Exception ex)
         {

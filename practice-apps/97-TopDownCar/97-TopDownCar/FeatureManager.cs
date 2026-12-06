@@ -16,12 +16,23 @@ public static class FeatureManager
         #region TopDownCar workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<TopDownCar.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<TopDownCar.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<TopDownCarForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<TopDownCarShowTopDownCarService>();
+
         services.AddTransient<TopDownCarTask>();
+
         services.AddTransient<TopDownCarExecuteTopDownCarService>();
 
         #endregion

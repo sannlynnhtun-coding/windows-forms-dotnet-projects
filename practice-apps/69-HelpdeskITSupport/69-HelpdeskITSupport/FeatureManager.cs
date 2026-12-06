@@ -16,12 +16,23 @@ public static class FeatureManager
         #region HelpdeskITSupport workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<HelpdeskITSupport.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<HelpdeskITSupport.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<HelpdeskITSupportForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<HelpdeskITSupportShowHelpdeskITSupportService>();
+
         services.AddTransient<HelpdeskITSupportTask>();
+
         services.AddTransient<HelpdeskITSupportExecuteHelpdeskITSupportService>();
 
         #endregion

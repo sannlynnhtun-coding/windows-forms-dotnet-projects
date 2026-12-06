@@ -16,12 +16,23 @@ public static class FeatureManager
         #region ScholarshipFinancialAid workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<ScholarshipFinancialAid.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<ScholarshipFinancialAid.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<ScholarshipFinancialAidForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<ScholarshipFinancialAidShowScholarshipFinancialAidService>();
+
         services.AddTransient<ScholarshipFinancialAidTask>();
+
         services.AddTransient<ScholarshipFinancialAidExecuteScholarshipFinancialAidService>();
 
         #endregion

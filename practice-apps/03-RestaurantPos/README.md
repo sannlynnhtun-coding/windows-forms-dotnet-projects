@@ -1,6 +1,21 @@
 # Bistro POS — 03-RestaurantPos
 
+## Overview
+
 A .NET 10 Windows Forms restaurant practice application using the repository's common Turso class library. [PRD](PRD.md) · [Grok requirements conversation](https://grok.com/c/451386fe-ac28-4b38-ba53-53830d5604e2) · [Approved HTML prototype](prototype/index.html)
+
+## Workflow locations
+
+In Solution Explorer, open [Features → Login → SignIn](03-RestaurantPos/Features/Login/SignIn) for the login form and sign-in workflow. Open [Features → Home → Overview](03-RestaurantPos/Features/Home/Overview) for the dashboard and its load workflow.
+
+## Demo sign-in
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Manager | `manager` | `manager123` |
+| Waiter | `waiter` | `waiter123` |
+
+These accounts are for the local practice app.
 
 ## Run
 
@@ -10,7 +25,7 @@ From the repository root:
 dotnet run --project practice-apps/03-RestaurantPos/03-RestaurantPos -c Release
 ```
 
-Existing local demo accounts are `waiter` / `waiter123` and `manager` / `manager123`. These are practice role switches, not production security. The default data file is `%LOCALAPPDATA%/WindowsFormsPractice/03-RestaurantPos/restaurantpos.db`. Starting the app creates the additive restaurant schema and seeds its initial menu/tables once. Back up valuable data with the app closed before first use.
+The default data file is `%LOCALAPPDATA%/WindowsFormsPractice/03-RestaurantPos/restaurantpos.db`. Starting the app creates the additive restaurant schema and seeds its initial menu/tables once. Back up valuable data with the app closed before first use.
 
 1. Open **Tables & orders**, select a table, or start a counter order. Occupied tables resume their existing order.
 2. Search/filter the menu, choose quantity and an optional kitchen note, then add items. The order preserves name/price snapshots.

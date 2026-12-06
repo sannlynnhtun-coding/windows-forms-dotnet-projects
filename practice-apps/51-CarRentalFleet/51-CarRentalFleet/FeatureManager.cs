@@ -16,12 +16,23 @@ public static class FeatureManager
         #region CarRentalFleet workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<CarRentalFleet.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<CarRentalFleet.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<CarRentalFleetForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<CarRentalFleetShowCarRentalFleetService>();
+
         services.AddTransient<CarRentalFleetTask>();
+
         services.AddTransient<CarRentalFleetExecuteCarRentalFleetService>();
 
         #endregion

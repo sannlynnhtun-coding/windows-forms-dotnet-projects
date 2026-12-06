@@ -1,8 +1,8 @@
-using RestaurantPos.Shared.Database;
+using RestaurantPos.Shared.Reporting;
 
 namespace RestaurantPos.Features.Reports.Sales;
 
-public sealed class SalesShowDailySalesService(RestaurantPosDatabase database)
+public sealed class SalesShowDailySalesService(DailySalesReader dailySales)
 {
     public Result<DailySales> ShowDailySales(DateOnly day)
     {
@@ -11,19 +11,7 @@ public sealed class SalesShowDailySalesService(RestaurantPosDatabase database)
         if (day == DateOnly.MaxValue || day == DateOnly.MinValue)
             return Result<DailySales>.Failure("INVALID_DAY", "Choose a supported report date.");
 
-        var localStart = new DateTimeOffset(day.ToDateTime(TimeOnly.MinValue), TimeSpan.FromMinutes(390));
-        var start = localStart.ToUniversalTime().ToString("O");
-        var end = localStart.AddDays(1).ToUniversalTime().ToString("O");
-        using var connection = database.OpenRestaurant();
-        var receipts = connection
-            .Query<ReceiptRow>(
-            "SELECT * FROM RestaurantPayment WHERE PaidAt>=@start AND PaidAt<@end ORDER BY PaidAt,Id",
-            new
-            {
-                start,
-                end
-            })
-            .ToList();
+        var receipts = dailySales.ReadReceipts(day);
 
         return Result<DailySales>.Success(new(day, receipts, receipts.Sum(receipt => receipt.TotalMinor)));
 

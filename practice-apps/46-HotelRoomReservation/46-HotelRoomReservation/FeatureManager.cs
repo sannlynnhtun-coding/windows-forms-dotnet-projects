@@ -16,12 +16,23 @@ public static class FeatureManager
         #region HotelRoomReservation workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<HotelRoomReservation.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<HotelRoomReservation.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<HotelRoomReservationForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<HotelRoomReservationShowHotelRoomReservationService>();
+
         services.AddTransient<HotelRoomReservationTask>();
+
         services.AddTransient<HotelRoomReservationExecuteHotelRoomReservationService>();
 
         #endregion

@@ -1,4 +1,10 @@
 <Project>
+  <ItemGroup Condition="'$(UseWindowsForms)' == 'true' and '$(OutputType)' == 'WinExe'
+                       and Exists('$(MSBuildProjectDirectory)/../README.md')
+                       and !Exists('$(MSBuildProjectDirectory)/README.md')">
+    <None Include="$(MSBuildProjectDirectory)/../README.md" Link="README.md" />
+  </ItemGroup>
+
   <Target Name="FilterTursoNativeAssetsForWindows"
           BeforeTargets="ResolveLockFileCopyLocalFiles"
           DependsOnTargets="ResolvePackageAssets"

@@ -16,12 +16,23 @@ public static class FeatureManager
         #region AirlineTicketReservation workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<AirlineTicketReservation.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<AirlineTicketReservation.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<AirlineTicketReservationForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<AirlineTicketReservationShowAirlineTicketReservationService>();
+
         services.AddTransient<AirlineTicketReservationTask>();
+
         services.AddTransient<AirlineTicketReservationExecuteAirlineTicketReservationService>();
 
         #endregion

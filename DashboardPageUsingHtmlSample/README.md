@@ -1,6 +1,18 @@
 # Dashboard Page Using HTML Sample
 
-This sample is a .NET 10 Windows Forms POS-style dashboard. It uses:
+## Overview
+
+This .NET 10 Windows Forms sample renders a POS dashboard from in-memory sales data.
+
+## Workflow locations
+
+Expand [Features → Home → Overview](Features/Home/Overview) in Solution Explorer. `MainForm` opens the dashboard and refreshes it when the in-memory demo sales change. The folder also contains the snapshot, HTML rendering, and demo data.
+
+## Sign-in
+
+Username and password are not required. The dashboard opens directly.
+
+## Dashboard components
 
 - CefSharp WinForms for the Chromium-based web view
 - A local `Vendor\highcharts.js` copy for chart rendering

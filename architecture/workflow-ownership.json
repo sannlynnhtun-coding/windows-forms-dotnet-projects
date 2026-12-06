@@ -14,7 +14,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "PayrollSystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "PayrollSystem.Features.Security.SignIn.SignInAuthenticateUserService",
           "entryMethod": "AuthenticateUser",
           "registration": "AddAuthenticateUserFeature"
@@ -220,8 +220,8 @@
       ],
       "forms": {
         "frm_login": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "frm_Employees": {
           "directory": "Features/People/Employees",
@@ -263,7 +263,7 @@
           "dependentUpon": "frm_Employees.cs"
         },
         {
-          "path": "Features/Security/SignIn/frm_login.resx",
+          "path": "Features/Login/SignIn/frm_login.resx",
           "logicalName": "PayrollSystem.frm_login.resources",
           "dependentUpon": "frm_login.cs"
         },
@@ -299,7 +299,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "InventorySystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "InventorySystem.Features.Security.SignIn.SignInAuthenticateUserService",
           "entryMethod": "AuthenticateUser",
           "registration": "AddAuthenticateUserFeature"
@@ -681,8 +681,8 @@
       ],
       "forms": {
         "frmLogin": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "frmSettings": {
           "directory": "Features/Administration/Settings",
@@ -753,7 +753,7 @@
           "dependentUpon": "frmListStockout.cs"
         },
         {
-          "path": "Features/Security/SignIn/frmLogin.resx",
+          "path": "Features/Login/SignIn/frmLogin.resx",
           "logicalName": "InventorySystem.frmLogin.resources",
           "dependentUpon": "frmLogin.cs"
         },
@@ -799,7 +799,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "EnrollmentSystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "EnrollmentSystem.Features.Security.SignIn.SignInAuthenticateUserService",
           "entryMethod": "AuthenticateUser",
           "registration": "AddAuthenticateUserFeature"
@@ -1236,8 +1236,8 @@
       ],
       "forms": {
         "frmLogin": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "frmAddStudent": {
           "directory": "Features/Students/StudentRecords",
@@ -1371,7 +1371,7 @@
           "dependentUpon": "frmListofSubject.cs"
         },
         {
-          "path": "Features/Security/SignIn/frmLogin.resx",
+          "path": "Features/Login/SignIn/frmLogin.resx",
           "logicalName": "EnrollmentSystem.frmLogin.resources",
           "dependentUpon": "frmLogin.cs"
         },
@@ -1422,7 +1422,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "SchoolLibrarySystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "SchoolLibrarySystem.Features.Security.SignIn.SignInAuthenticateUserService",
           "entryMethod": "AuthenticateUser",
           "registration": "AddAuthenticateUserFeature"
@@ -1837,8 +1837,8 @@
       ],
       "forms": {
         "frmLogin": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "frmBorrow": {
           "directory": "Features/Circulation/Borrowing",
@@ -1935,7 +1935,7 @@
           "dependentUpon": "frmCategories.cs"
         },
         {
-          "path": "Features/Security/SignIn/frmLogin.resx",
+          "path": "Features/Login/SignIn/frmLogin.resx",
           "logicalName": "SchoolLibrarySystem.frmLogin.resources",
           "dependentUpon": "frmLogin.cs"
         },
@@ -1981,7 +1981,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "BakeryInventorySystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "BakeryInventorySystem.Features.Security.SignIn.SignInAuthenticateUserService",
           "entryMethod": "AuthenticateUser",
           "registration": "AddAuthenticateUserFeature"
@@ -2275,8 +2275,8 @@
       ],
       "forms": {
         "frmLogin": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "frmStockin": {
           "directory": "Features/Stock/StockReceipts",
@@ -2362,7 +2362,7 @@
           "dependentUpon": "frmListStockout.cs"
         },
         {
-          "path": "Features/Security/SignIn/frmLogin.resx",
+          "path": "Features/Login/SignIn/frmLogin.resx",
           "logicalName": "BakeryInventorySystem.frmLogin.resources",
           "dependentUpon": "frmLogin.cs"
         },
@@ -2419,7 +2419,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "LeaveManagementSystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "LeaveManagementSystem.Features.Security.SignIn.SignInAuthenticateUserService",
           "entryMethod": "AuthenticateUser",
           "registration": "AddAuthenticateUserFeature"
@@ -2757,8 +2757,8 @@
       ],
       "forms": {
         "frmLogin": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "frmApplyLeave": {
           "directory": "Features/Leave/LeaveApplications",
@@ -2834,7 +2834,7 @@
           "dependentUpon": "frmListofEmployee.cs"
         },
         {
-          "path": "Features/Security/SignIn/frmLogin.resx",
+          "path": "Features/Login/SignIn/frmLogin.resx",
           "logicalName": "LeaveManagementSystem.frmLogin.resources",
           "dependentUpon": "frmLogin.cs"
         },
@@ -2875,7 +2875,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "HumanResourceManagementSystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "HumanResourceManagementSystem.Features.Security.SignIn.SignInAuthenticateUserService",
           "entryMethod": "AuthenticateUser",
           "registration": "AddAuthenticateUserFeature"
@@ -3433,8 +3433,8 @@
       ],
       "forms": {
         "Login": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "Payment_Details": {
           "directory": "Features/Payroll/Payments",
@@ -3525,7 +3525,7 @@
           "dependentUpon": "Leave_Details.cs"
         },
         {
-          "path": "Features/Security/SignIn/Login.resx",
+          "path": "Features/Login/SignIn/Login.resx",
           "logicalName": "HumanResourceManagementSystem.Login.resources",
           "dependentUpon": "Login.cs"
         },
@@ -3592,7 +3592,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "RealEstateManagementSystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "RealEstateManagementSystem.Features.Security.SignIn.SignInAuthenticateUserService",
           "entryMethod": "AuthenticateUser",
           "registration": "AddAuthenticateUserFeature"
@@ -3647,7 +3647,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "RealEstateManagementSystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "RealEstateManagementSystem.Features.Security.SignIn.SignInCheckApplicationLicenseService",
           "entryMethod": "CheckApplicationLicense",
           "registration": "AddCheckApplicationLicenseFeature"
@@ -4532,8 +4532,8 @@
           "owner": "Plots/PlotSales"
         },
         "Login": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "frmBackup": {
           "directory": "Features/Administration/DatabaseBackup",
@@ -4727,7 +4727,7 @@
           "dependentUpon": "LEDGERAM.cs"
         },
         {
-          "path": "Features/Security/SignIn/Login.resx",
+          "path": "Features/Login/SignIn/Login.resx",
           "logicalName": "RealEstateManagementSystem.Login.resources",
           "dependentUpon": "Login.cs"
         },
@@ -4869,7 +4869,7 @@
           "workflow": "PizzaOrders",
           "kind": "workflow",
           "namespace": "PizzaOrderingSystem.Features.Ordering.PizzaOrders",
-          "directory": "Features/Ordering/PizzaOrders",
+          "directory": "Features/Home/PizzaOrders",
           "serviceType": "PizzaOrderingSystem.Features.Ordering.PizzaOrders.PizzaOrdersQuotePizzaOrderService",
           "entryMethod": "QuotePizzaOrder",
           "registration": "AddQuotePizzaOrderFeature"
@@ -4880,7 +4880,7 @@
           "workflow": "PizzaOrders",
           "kind": "workflow",
           "namespace": "PizzaOrderingSystem.Features.Ordering.PizzaOrders",
-          "directory": "Features/Ordering/PizzaOrders",
+          "directory": "Features/Home/PizzaOrders",
           "serviceType": null,
           "entryMethod": null,
           "registration": "AddShowPizzaOrderScreenFeature"
@@ -4891,7 +4891,7 @@
           "workflow": "PizzaOrders",
           "kind": "workflow",
           "namespace": "PizzaOrderingSystem.Features.Ordering.PizzaOrders",
-          "directory": "Features/Ordering/PizzaOrders",
+          "directory": "Features/Home/PizzaOrders",
           "serviceType": "PizzaOrderingSystem.Features.Ordering.PizzaOrders.PizzaOrdersTakePizzaPaymentService",
           "entryMethod": "TakePizzaPayment",
           "registration": "AddTakePizzaPaymentFeature"
@@ -4899,15 +4899,15 @@
       ],
       "forms": {
         "Form1": {
-          "directory": "Features/Ordering/PizzaOrders",
-          "owner": "Ordering/PizzaOrders"
+          "directory": "Features/Home/PizzaOrders",
+          "owner": "Home/PizzaOrders"
         }
       },
       "domainPolicyOwners": [],
       "screenRegistrations": [],
       "resourceIdentities": [
         {
-          "path": "Features/Ordering/PizzaOrders/Form1.resx",
+          "path": "Features/Home/PizzaOrders/Form1.resx",
           "logicalName": "PizzaOrderingSystem.Form1.resources",
           "dependentUpon": "Form1.cs"
         },
@@ -4928,7 +4928,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "LibraryManagementSystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "LibraryManagementSystem.Features.Security.SignIn.SignInAuthenticateUserService",
           "entryMethod": "AuthenticateUser",
           "registration": "AddAuthenticateUserFeature"
@@ -5343,12 +5343,12 @@
       ],
       "forms": {
         "frmLogin": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "frm_login": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "frmBorrow": {
           "directory": "Features/Circulation/Borrowing",
@@ -5452,7 +5452,7 @@
           "dependentUpon": "frmCategories.cs"
         },
         {
-          "path": "Features/Security/SignIn/frmLogin.resx",
+          "path": "Features/Login/SignIn/frmLogin.resx",
           "logicalName": "LibraryManagementSystem.frmLogin.resources",
           "dependentUpon": "frmLogin.cs"
         },
@@ -5482,7 +5482,7 @@
           "dependentUpon": "frmUser.cs"
         },
         {
-          "path": "Features/Security/SignIn/frm_login.resx",
+          "path": "Features/Login/SignIn/frm_login.resx",
           "logicalName": "LibraryManagementSystem.frm_login.resources",
           "dependentUpon": "frm_login.cs"
         },
@@ -5503,7 +5503,7 @@
           "workflow": "Billing",
           "kind": "workflow",
           "namespace": "BillingSystem.Features.Sales.Billing",
-          "directory": "Features/Sales/Billing",
+          "directory": "Features/Home/Billing",
           "serviceType": "BillingSystem.Features.Sales.Billing.BillingCalculateBillService",
           "entryMethod": "CalculateBill",
           "registration": "AddCalculateBillFeature"
@@ -5514,7 +5514,7 @@
           "workflow": "Billing",
           "kind": "workflow",
           "namespace": "BillingSystem.Features.Sales.Billing",
-          "directory": "Features/Sales/Billing",
+          "directory": "Features/Home/Billing",
           "serviceType": null,
           "entryMethod": null,
           "registration": "AddShowBillingScreenFeature"
@@ -5522,15 +5522,15 @@
       ],
       "forms": {
         "Form1": {
-          "directory": "Features/Sales/Billing",
-          "owner": "Sales/Billing"
+          "directory": "Features/Home/Billing",
+          "owner": "Home/Billing"
         }
       },
       "domainPolicyOwners": [],
       "screenRegistrations": [],
       "resourceIdentities": [
         {
-          "path": "Features/Sales/Billing/Form1.resx",
+          "path": "Features/Home/Billing/Form1.resx",
           "logicalName": "BillingSystem.Form1.resources",
           "dependentUpon": "Form1.cs"
         },
@@ -5551,7 +5551,7 @@
           "workflow": "Members",
           "kind": "workflow",
           "namespace": "MemberManagementSystem.Features.Membership.Members",
-          "directory": "Features/Membership/Members",
+          "directory": "Features/Home/Members",
           "serviceType": "MemberManagementSystem.Features.Membership.Members.MembersCreateMemberService",
           "entryMethod": "CreateMember",
           "registration": "AddCreateMemberFeature"
@@ -5562,7 +5562,7 @@
           "workflow": "Members",
           "kind": "workflow",
           "namespace": "MemberManagementSystem.Features.Membership.Members",
-          "directory": "Features/Membership/Members",
+          "directory": "Features/Home/Members",
           "serviceType": "MemberManagementSystem.Features.Membership.Members.MembersDeleteMemberService",
           "entryMethod": "DeleteMember",
           "registration": "AddDeleteMemberFeature"
@@ -5573,7 +5573,7 @@
           "workflow": "Members",
           "kind": "workflow",
           "namespace": "MemberManagementSystem.Features.Membership.Members",
-          "directory": "Features/Membership/Members",
+          "directory": "Features/Home/Members",
           "serviceType": "MemberManagementSystem.Features.Membership.Members.MembersGetMembersService",
           "entryMethod": "GetMembers",
           "registration": "AddGetMembersFeature"
@@ -5595,7 +5595,7 @@
           "workflow": "Members",
           "kind": "workflow",
           "namespace": "MemberManagementSystem.Features.Membership.Members",
-          "directory": "Features/Membership/Members",
+          "directory": "Features/Home/Members",
           "serviceType": "MemberManagementSystem.Features.Membership.Members.MembersUpdateMemberService",
           "entryMethod": "UpdateMember",
           "registration": "AddUpdateMemberFeature"
@@ -5603,15 +5603,15 @@
       ],
       "forms": {
         "Main": {
-          "directory": "Features/Membership/Members",
-          "owner": "Membership/Members"
+          "directory": "Features/Home/Members",
+          "owner": "Home/Members"
         }
       },
       "domainPolicyOwners": [],
       "screenRegistrations": [],
       "resourceIdentities": [
         {
-          "path": "Features/Membership/Members/Main.resx",
+          "path": "Features/Home/Members/Main.resx",
           "logicalName": "MemberManagementSystem.Main.resources",
           "dependentUpon": "Main.cs"
         },
@@ -5632,7 +5632,7 @@
           "workflow": "Checkout",
           "kind": "workflow",
           "namespace": "CafePointOfSaleSystem.Features.Sales.Checkout",
-          "directory": "Features/Sales/Checkout",
+          "directory": "Features/Home/Checkout",
           "serviceType": "CafePointOfSaleSystem.Features.Sales.Checkout.CheckoutAddCartItemService",
           "entryMethod": "AddCartItem",
           "registration": "AddAddCartItemFeature"
@@ -5643,7 +5643,7 @@
           "workflow": "SignIn",
           "kind": "workflow",
           "namespace": "CafePointOfSaleSystem.Features.Security.SignIn",
-          "directory": "Features/Security/SignIn",
+          "directory": "Features/Login/SignIn",
           "serviceType": "CafePointOfSaleSystem.Features.Security.SignIn.SignInAuthenticateUserService",
           "entryMethod": "AuthenticateUser",
           "registration": "AddAuthenticateUserFeature"
@@ -5698,7 +5698,7 @@
           "workflow": "Checkout",
           "kind": "workflow",
           "namespace": "CafePointOfSaleSystem.Features.Sales.Checkout",
-          "directory": "Features/Sales/Checkout",
+          "directory": "Features/Home/Checkout",
           "serviceType": "CafePointOfSaleSystem.Features.Sales.Checkout.CheckoutRecordCafeSaleService",
           "entryMethod": "RecordCafeSale",
           "registration": "AddRecordCafeSaleFeature"
@@ -5720,7 +5720,7 @@
           "workflow": "Checkout",
           "kind": "workflow",
           "namespace": "CafePointOfSaleSystem.Features.Sales.Checkout",
-          "directory": "Features/Sales/Checkout",
+          "directory": "Features/Home/Checkout",
           "serviceType": "CafePointOfSaleSystem.Features.Sales.Checkout.CheckoutRemoveCartItemService",
           "entryMethod": "RemoveCartItem",
           "registration": "AddRemoveCartItemFeature"
@@ -5731,7 +5731,7 @@
           "workflow": "Checkout",
           "kind": "workflow",
           "namespace": "CafePointOfSaleSystem.Features.Sales.Checkout",
-          "directory": "Features/Sales/Checkout",
+          "directory": "Features/Home/Checkout",
           "serviceType": null,
           "entryMethod": null,
           "registration": "AddShowCafeSaleScreenFeature"
@@ -5742,7 +5742,7 @@
           "workflow": "Checkout",
           "kind": "workflow",
           "namespace": "CafePointOfSaleSystem.Features.Sales.Checkout",
-          "directory": "Features/Sales/Checkout",
+          "directory": "Features/Home/Checkout",
           "serviceType": "CafePointOfSaleSystem.Features.Sales.Checkout.CheckoutTakeCafePaymentService",
           "entryMethod": "TakeCafePayment",
           "registration": "AddTakeCafePaymentFeature"
@@ -5750,16 +5750,16 @@
       ],
       "forms": {
         "Form1": {
-          "directory": "Features/Sales/Checkout",
-          "owner": "Sales/Checkout"
+          "directory": "Features/Home/Checkout",
+          "owner": "Home/Checkout"
         },
         "PayForm": {
-          "directory": "Features/Sales/Checkout",
-          "owner": "Sales/Checkout"
+          "directory": "Features/Home/Checkout",
+          "owner": "Home/Checkout"
         },
         "LoginForm": {
-          "directory": "Features/Security/SignIn",
-          "owner": "Security/SignIn"
+          "directory": "Features/Login/SignIn",
+          "owner": "Login/SignIn"
         },
         "ViewProductsForm": {
           "directory": "Features/Catalog/Products",
@@ -5773,7 +5773,7 @@
       "domainPolicyOwners": [
         {
           "type": "CafeCart",
-          "file": "Features/Sales/Checkout/CafeCart.cs"
+          "file": "Features/Home/Checkout/CafeCart.cs"
         }
       ],
       "screenRegistrations": [
@@ -5787,17 +5787,17 @@
       ],
       "resourceIdentities": [
         {
-          "path": "Features/Sales/Checkout/Form1.resx",
+          "path": "Features/Home/Checkout/Form1.resx",
           "logicalName": "CafePointOfSaleSystem.Form1.resources",
           "dependentUpon": "Form1.cs"
         },
         {
-          "path": "Features/Security/SignIn/LoginForm.resx",
+          "path": "Features/Login/SignIn/LoginForm.resx",
           "logicalName": "CafePointOfSaleSystem.LoginForm.resources",
           "dependentUpon": "LoginForm.cs"
         },
         {
-          "path": "Features/Sales/Checkout/PayForm.resx",
+          "path": "Features/Home/Checkout/PayForm.resx",
           "logicalName": "CafePointOfSaleSystem.PayForm.resources",
           "dependentUpon": "PayForm.cs"
         },

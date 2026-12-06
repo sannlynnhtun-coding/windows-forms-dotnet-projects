@@ -16,12 +16,23 @@ public static class FeatureManager
         #region StationeryStock workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<StationeryStock.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<StationeryStock.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<StationeryStockForm>();
+
         services.AddTransient<StockAlertForm>();
+
         services.AddTransient<StationeryStockShowStationeryStockService>();
+
         services.AddTransient<StationeryStockTask>();
+
         services.AddTransient<StationeryStockExecuteStationeryStockService>();
 
         #endregion

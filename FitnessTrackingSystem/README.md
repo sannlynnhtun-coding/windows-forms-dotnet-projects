@@ -1,5 +1,17 @@
 # Fitness Tracking App (Windows Forms)
 
+## Application overview
+
+Sign in or register, record fitness activity, and view progress, goals, and activity history. Open [FitnessTrackingSystem.slnx](FitnessTrackingSystem.slnx) in Visual Studio.
+
+## Workflow locations
+
+In Solution Explorer, expand **Features → Home** and open the [Overview workflow](FitnessTrackingSystem/Features/Home/Overview) to find [frmMain](FitnessTrackingSystem/Features/Home/Overview/frmMain.cs). [Login → SignIn](FitnessTrackingSystem/Features/Login/SignIn) contains the sign-in form and authentication action.
+
+## Sign-in
+
+The bundled MySQL sample uses username `test` and password `test`. The default local database starts without an account. Use **Register** to create a local username and password.
+
 ## Project Overview
 Fitness Tracking App is a Windows Forms desktop application for tracking calories burned from workouts.
 

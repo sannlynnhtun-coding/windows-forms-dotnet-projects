@@ -16,12 +16,23 @@ public static class FeatureManager
         #region BatchFileRenamer workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<BatchFileRenamer.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<BatchFileRenamer.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<BatchFileRenamerForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<BatchFileRenamerShowBatchFileRenamerService>();
+
         services.AddTransient<BatchFileRenamerTask>();
+
         services.AddTransient<BatchFileRenamerExecuteBatchFileRenamerService>();
 
         #endregion

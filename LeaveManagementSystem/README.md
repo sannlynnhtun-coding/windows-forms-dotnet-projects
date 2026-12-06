@@ -1,5 +1,17 @@
 # Leave Management database
 
+## Application overview
+
+Manage employees, leave entitlements and requests, and review leave reports from Home. Open [LeaveManagementSystem.slnx](LeaveManagementSystem.slnx) in Visual Studio.
+
+## Workflow locations
+
+In Solution Explorer, expand **Features → Home** and open the [Dashboard workflow](LeaveManagementSystem/Features/Home/Dashboard) to find [Form1](LeaveManagementSystem/Features/Home/Dashboard/Form1.cs). [Login → SignIn](LeaveManagementSystem/Features/Login/SignIn) contains the sign-in form and authentication action.
+
+## Sign-in
+
+The bundled SQL sample account uses username `admin` and password `admin` after the sample is imported. For any other database, use the credentials assigned there.
+
 Leave Management uses its own Turso database through Dapper. For local use,
 export the existing Leave Management database as a UTF-8 phpMyAdmin SQL dump
 with complete INSERT statements, then run this from the repository root:

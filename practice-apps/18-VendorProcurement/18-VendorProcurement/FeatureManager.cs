@@ -16,12 +16,23 @@ public static class FeatureManager
         #region VendorProcurement workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<VendorProcurement.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<VendorProcurement.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<VendorProcurementForm>();
+
         services.AddTransient<PurchaseOrderForm>();
+
         services.AddTransient<VendorProcurementShowVendorProcurementService>();
+
         services.AddTransient<VendorProcurementTask>();
+
         services.AddTransient<VendorProcurementExecuteVendorProcurementService>();
 
         #endregion

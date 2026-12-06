@@ -16,12 +16,23 @@ public static class FeatureManager
         #region MeetingRoomBooking workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<MeetingRoomBooking.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<MeetingRoomBooking.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<MeetingRoomBookingForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<MeetingRoomBookingShowMeetingRoomBookingService>();
+
         services.AddTransient<MeetingRoomBookingTask>();
+
         services.AddTransient<MeetingRoomBookingExecuteMeetingRoomBookingService>();
 
         #endregion

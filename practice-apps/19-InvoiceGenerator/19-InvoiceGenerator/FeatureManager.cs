@@ -16,12 +16,23 @@ public static class FeatureManager
         #region InvoiceGenerator workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<InvoiceGenerator.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<InvoiceGenerator.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<InvoiceGeneratorForm>();
+
         services.AddTransient<InvoiceHistoryForm>();
+
         services.AddTransient<InvoiceGeneratorShowInvoiceGeneratorService>();
+
         services.AddTransient<InvoiceGeneratorTask>();
+
         services.AddTransient<InvoiceGeneratorExecuteInvoiceGeneratorService>();
 
         #endregion

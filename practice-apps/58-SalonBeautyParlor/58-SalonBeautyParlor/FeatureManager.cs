@@ -16,12 +16,23 @@ public static class FeatureManager
         #region SalonBeautyParlor workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<SalonBeautyParlor.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<SalonBeautyParlor.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<SalonBeautyParlorForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<SalonBeautyParlorShowSalonBeautyParlorService>();
+
         services.AddTransient<SalonBeautyParlorTask>();
+
         services.AddTransient<SalonBeautyParlorExecuteSalonBeautyParlorService>();
 
         #endregion

@@ -16,12 +16,23 @@ public static class FeatureManager
         #region GymFitnessClub workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<GymFitnessClub.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<GymFitnessClub.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<GymFitnessClubForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<GymFitnessClubShowGymFitnessClubService>();
+
         services.AddTransient<GymFitnessClubTask>();
+
         services.AddTransient<GymFitnessClubExecuteGymFitnessClubService>();
 
         #endregion

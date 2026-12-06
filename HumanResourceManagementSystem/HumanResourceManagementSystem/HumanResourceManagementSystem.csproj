@@ -61,7 +61,7 @@
       <DependentUpon>Leave_Details.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.Leave_Details.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\Security\SignIn\Login.resx">
+    <EmbeddedResource Include="Features\Login\SignIn\Login.resx">
       <DependentUpon>Login.cs</DependentUpon>
       <LogicalName>HumanResourceManagementSystem.Login.resources</LogicalName>
     </EmbeddedResource>
@@ -177,12 +177,12 @@
     <Compile Include="Shared\DatabaseConnections.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\Security\SignIn\Login.cs">
+    <Compile Update="Features\Login\SignIn\Login.cs">
       <SubType>Form</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\Security\SignIn\Login.Designer.cs">
+    <Compile Update="Features\Login\SignIn\Login.Designer.cs">
       <DependentUpon>Login.cs</DependentUpon>
     </Compile>
   </ItemGroup>

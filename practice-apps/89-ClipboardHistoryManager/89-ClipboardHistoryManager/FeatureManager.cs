@@ -16,12 +16,23 @@ public static class FeatureManager
         #region ClipboardHistoryManager workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<ClipboardHistoryManager.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<ClipboardHistoryManager.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<ClipboardHistoryManagerForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<ClipboardHistoryManagerShowClipboardHistoryManagerService>();
+
         services.AddTransient<ClipboardHistoryManagerTask>();
+
         services.AddTransient<ClipboardHistoryManagerExecuteClipboardHistoryManagerService>();
 
         #endregion

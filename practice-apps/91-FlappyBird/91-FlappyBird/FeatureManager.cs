@@ -16,12 +16,23 @@ public static class FeatureManager
         #region FlappyBird workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<FlappyBird.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<FlappyBird.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<FlappyBirdForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<FlappyBirdShowFlappyBirdService>();
+
         services.AddTransient<FlappyBirdTask>();
+
         services.AddTransient<FlappyBirdExecuteFlappyBirdService>();
 
         #endregion

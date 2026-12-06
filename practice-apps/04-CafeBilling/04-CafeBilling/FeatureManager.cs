@@ -21,7 +21,13 @@ public static class FeatureManager
 
         services.AddTransient<LoginForm>();
 
+        services.AddTransient<CafeBilling.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<CafeBilling.Features.Home.Overview.HomeShowOverviewService>();
+
+        services.AddTransient<CafeBilling.Shared.Reporting.DailySalesReader>();
 
         services.AddTransient<SettingsForm>();
 

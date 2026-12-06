@@ -16,12 +16,23 @@ public static class FeatureManager
         #region ContactAddressBook workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<ContactAddressBook.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<ContactAddressBook.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<ContactAddressBookForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<ContactAddressBookShowContactAddressBookService>();
+
         services.AddTransient<ContactAddressBookTask>();
+
         services.AddTransient<ContactAddressBookExecuteContactAddressBookService>();
 
         #endregion

@@ -16,12 +16,23 @@ public static class FeatureManager
         #region SchoolManagement workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<SchoolManagement.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<SchoolManagement.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<SchoolManagementForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<SchoolManagementShowSchoolManagementService>();
+
         services.AddTransient<SchoolManagementTask>();
+
         services.AddTransient<SchoolManagementExecuteSchoolManagementService>();
 
         #endregion

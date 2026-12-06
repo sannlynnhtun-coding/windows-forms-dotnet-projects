@@ -16,12 +16,23 @@ public static class FeatureManager
         #region ParkingLotSlot workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<ParkingLotSlot.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<ParkingLotSlot.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<ParkingLotSlotForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<ParkingLotSlotShowParkingLotSlotService>();
+
         services.AddTransient<ParkingLotSlotTask>();
+
         services.AddTransient<ParkingLotSlotExecuteParkingLotSlotService>();
 
         #endregion

@@ -16,12 +16,23 @@ public static class FeatureManager
         #region VeterinaryClinicPatient workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<VeterinaryClinicPatient.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<VeterinaryClinicPatient.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<VeterinaryClinicPatientForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<VeterinaryClinicPatientShowVeterinaryClinicPatientService>();
+
         services.AddTransient<VeterinaryClinicPatientTask>();
+
         services.AddTransient<VeterinaryClinicPatientExecuteVeterinaryClinicPatientService>();
 
         #endregion

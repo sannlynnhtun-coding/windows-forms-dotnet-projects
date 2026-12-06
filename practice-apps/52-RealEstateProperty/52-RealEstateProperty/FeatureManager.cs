@@ -16,12 +16,23 @@ public static class FeatureManager
         #region RealEstateProperty workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<RealEstateProperty.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<RealEstateProperty.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<RealEstatePropertyForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<RealEstatePropertyShowRealEstatePropertyService>();
+
         services.AddTransient<RealEstatePropertyTask>();
+
         services.AddTransient<RealEstatePropertyExecuteRealEstatePropertyService>();
 
         #endregion

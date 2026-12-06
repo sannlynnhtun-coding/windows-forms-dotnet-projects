@@ -16,12 +16,23 @@ public static class FeatureManager
         #region VisitorGatePass workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<VisitorGatePass.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<VisitorGatePass.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<VisitorGatePassForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<VisitorGatePassShowVisitorGatePassService>();
+
         services.AddTransient<VisitorGatePassTask>();
+
         services.AddTransient<VisitorGatePassExecuteVisitorGatePassService>();
 
         #endregion

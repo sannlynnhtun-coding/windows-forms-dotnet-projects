@@ -16,12 +16,23 @@ public static class FeatureManager
         #region TravelAgencyTour workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<TravelAgencyTour.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<TravelAgencyTour.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<TravelAgencyTourForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<TravelAgencyTourShowTravelAgencyTourService>();
+
         services.AddTransient<TravelAgencyTourTask>();
+
         services.AddTransient<TravelAgencyTourExecuteTravelAgencyTourService>();
 
         #endregion

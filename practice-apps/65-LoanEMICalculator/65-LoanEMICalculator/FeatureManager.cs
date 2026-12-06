@@ -16,12 +16,23 @@ public static class FeatureManager
         #region LoanEMICalculator workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<LoanEMICalculator.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<LoanEMICalculator.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<LoanEMICalculatorForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<LoanEMICalculatorShowLoanEMICalculatorService>();
+
         services.AddTransient<LoanEMICalculatorTask>();
+
         services.AddTransient<LoanEMICalculatorExecuteLoanEMICalculatorService>();
 
         #endregion

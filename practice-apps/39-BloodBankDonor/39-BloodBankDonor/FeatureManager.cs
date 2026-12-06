@@ -16,12 +16,23 @@ public static class FeatureManager
         #region BloodBankDonor workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<BloodBankDonor.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<BloodBankDonor.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<BloodBankDonorForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<BloodBankDonorShowBloodBankDonorService>();
+
         services.AddTransient<BloodBankDonorTask>();
+
         services.AddTransient<BloodBankDonorExecuteBloodBankDonorService>();
 
         #endregion

@@ -16,12 +16,23 @@ public static class FeatureManager
         #region AccountingLedgerBookkeeping workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<AccountingLedgerBookkeeping.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<AccountingLedgerBookkeeping.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<AccountingLedgerBookkeepingForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<AccountingLedgerBookkeepingShowAccountingLedgerBookkeepingService>();
+
         services.AddTransient<AccountingLedgerBookkeepingTask>();
+
         services.AddTransient<AccountingLedgerBookkeepingExecuteAccountingLedgerBookkeepingService>();
 
         #endregion

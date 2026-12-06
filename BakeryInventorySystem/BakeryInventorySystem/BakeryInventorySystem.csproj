@@ -39,7 +39,7 @@
       <DependentUpon>frmListStockout.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmListStockout.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\Security\SignIn\frmLogin.resx">
+    <EmbeddedResource Include="Features\Login\SignIn\frmLogin.resx">
       <DependentUpon>frmLogin.cs</DependentUpon>
       <LogicalName>BakeryInventorySystem.frmLogin.resources</LogicalName>
     </EmbeddedResource>
@@ -131,10 +131,10 @@
     <Compile Include="Shared\DatabaseConnections.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\Security\SignIn\frmLogin.cs">
+    <Compile Update="Features\Login\SignIn\frmLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\Security\SignIn\frmLogin.Designer.cs">
+    <Compile Update="Features\Login\SignIn\frmLogin.Designer.cs">
       <DependentUpon>frmLogin.cs</DependentUpon>
     </Compile>
   </ItemGroup>

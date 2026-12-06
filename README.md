@@ -6,6 +6,8 @@ Open [WindowsFormsSystem.slnx](WindowsFormsSystem.slnx) to work with all applica
 
 Each of the 100 practice apps has its own `.slnx` next to its PRD. For example, open [03-RestaurantPos.slnx](practice-apps/03-RestaurantPos/03-RestaurantPos.slnx) to work on Bistro POS. The shared library, report viewer, and tooling projects also have a `.slnx` in their respective project folders.
 
+Each WinForms project has a README with its overview, workflow locations, and sign-in instructions. In Solution Explorer, look under **Features → Login** for sign-in and **Features → Home** for the startup dashboard or main workspace.
+
 | Application | Individual solution |
 | --- | --- |
 | PayrollSystem | [PayrollSystem.slnx](PayrollSystem/PayrollSystem.slnx) |

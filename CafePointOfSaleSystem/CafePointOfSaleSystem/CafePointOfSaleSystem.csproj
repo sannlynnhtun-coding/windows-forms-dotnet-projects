@@ -16,15 +16,15 @@
     <Compile Include="Program.cs" />
     <Compile Include="GlobalUsings.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="Features\Sales\Checkout\Form1.resx">
+    <EmbeddedResource Include="Features\Home\Checkout\Form1.resx">
       <DependentUpon>Form1.cs</DependentUpon>
       <LogicalName>CafePointOfSaleSystem.Form1.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\Security\SignIn\LoginForm.resx">
+    <EmbeddedResource Include="Features\Login\SignIn\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
       <LogicalName>CafePointOfSaleSystem.LoginForm.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\Sales\Checkout\PayForm.resx">
+    <EmbeddedResource Include="Features\Home\Checkout\PayForm.resx">
       <DependentUpon>PayForm.cs</DependentUpon>
       <LogicalName>CafePointOfSaleSystem.PayForm.resources</LogicalName>
     </EmbeddedResource>
@@ -71,10 +71,10 @@
     <Compile Include="Features\**\*.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\Security\SignIn\LoginForm.cs">
+    <Compile Update="Features\Login\SignIn\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\Security\SignIn\LoginForm.Designer.cs">
+    <Compile Update="Features\Login\SignIn\LoginForm.Designer.cs">
       <DependentUpon>LoginForm.cs</DependentUpon>
     </Compile>
   </ItemGroup>
@@ -82,10 +82,10 @@
   <ItemGroup>
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\Sales\Checkout\Form1.cs">
+    <Compile Update="Features\Home\Checkout\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\Sales\Checkout\Form1.Designer.cs">
+    <Compile Update="Features\Home\Checkout\Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
     <Compile Update="Features\Catalog\Products\ViewProductsForm.cs">
@@ -100,10 +100,10 @@
     <Compile Update="Features\Security\Registration\RegisterForm.Designer.cs">
       <DependentUpon>RegisterForm.cs</DependentUpon>
     </Compile>
-    <Compile Update="Features\Sales\Checkout\PayForm.cs">
+    <Compile Update="Features\Home\Checkout\PayForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\Sales\Checkout\PayForm.Designer.cs">
+    <Compile Update="Features\Home\Checkout\PayForm.Designer.cs">
       <DependentUpon>PayForm.cs</DependentUpon>
     </Compile>
   </ItemGroup>
@@ -111,7 +111,7 @@
     <Compile Include="Shared\DevCode.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs;Features\Sales\Checkout\CafeCart.cs;Shared\DevCode.cs" />
+    <Compile Include="Shared\**\*.cs" Exclude="Shared\Result.cs;Shared\AppServices.cs;Features\Home\Checkout\CafeCart.cs;Shared\DevCode.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\shared\TursoDatabase\TursoDatabase.csproj" />

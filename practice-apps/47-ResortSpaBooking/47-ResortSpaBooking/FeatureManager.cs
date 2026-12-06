@@ -16,12 +16,23 @@ public static class FeatureManager
         #region ResortSpaBooking workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<ResortSpaBooking.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<ResortSpaBooking.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<ResortSpaBookingForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<ResortSpaBookingShowResortSpaBookingService>();
+
         services.AddTransient<ResortSpaBookingTask>();
+
         services.AddTransient<ResortSpaBookingExecuteResortSpaBookingService>();
 
         #endregion

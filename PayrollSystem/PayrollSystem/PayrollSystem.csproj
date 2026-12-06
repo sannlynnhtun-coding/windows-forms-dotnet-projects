@@ -23,7 +23,7 @@
       <DependentUpon>frm_Employees.cs</DependentUpon>
       <LogicalName>PayrollSystem.frm_Employees.resources</LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Features\Security\SignIn\frm_login.resx">
+    <EmbeddedResource Include="Features\Login\SignIn\frm_login.resx">
       <DependentUpon>frm_login.cs</DependentUpon>
       <LogicalName>PayrollSystem.frm_login.resources</LogicalName>
     </EmbeddedResource>
@@ -96,10 +96,10 @@
     <Compile Include="Shared\DatabaseConnections.cs" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Features\Security\SignIn\frm_login.cs">
+    <Compile Update="Features\Login\SignIn\frm_login.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="Features\Security\SignIn\frm_login.Designer.cs">
+    <Compile Update="Features\Login\SignIn\frm_login.Designer.cs">
       <DependentUpon>frm_login.cs</DependentUpon>
     </Compile>
   </ItemGroup>

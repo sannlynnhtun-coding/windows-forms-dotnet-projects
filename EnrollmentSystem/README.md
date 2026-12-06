@@ -1,5 +1,17 @@
 # Enrollment database
 
+## Application overview
+
+Manage student enrollment, programs, subjects, and class records from the main menu. Open [EnrollmentSystem.slnx](EnrollmentSystem.slnx) in Visual Studio.
+
+## Workflow locations
+
+In Solution Explorer, expand **Features → Home** and open the [Dashboard workflow](EnrollmentSystem/Features/Home/Dashboard) to find [Form1](EnrollmentSystem/Features/Home/Dashboard/Form1.cs). [Login → SignIn](EnrollmentSystem/Features/Login/SignIn) contains the sign-in form and authentication action.
+
+## Sign-in
+
+The bundled SQL sample account uses username `admin` and password `admin` after the sample is imported. For any other database, use the credentials assigned there.
+
 Enrollment uses a dedicated Turso database through Dapper. To migrate an existing
 installation, export a UTF-8 phpMyAdmin SQL dump with complete INSERT statements.
 Run this from the repository root:

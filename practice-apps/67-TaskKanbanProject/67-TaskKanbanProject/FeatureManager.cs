@@ -16,12 +16,23 @@ public static class FeatureManager
         #region TaskKanbanProject workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<TaskKanbanProject.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<TaskKanbanProject.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<TaskKanbanProjectForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<TaskKanbanProjectShowTaskKanbanProjectService>();
+
         services.AddTransient<TaskKanbanProjectTask>();
+
         services.AddTransient<TaskKanbanProjectExecuteTaskKanbanProjectService>();
 
         #endregion

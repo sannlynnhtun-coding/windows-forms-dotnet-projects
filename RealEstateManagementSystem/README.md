@@ -1,5 +1,17 @@
 # Real Estate database
 
+## Application overview
+
+Select a company, sign in, then use the main menu for property, accounts, and reports. Open [RealEstateManagementSystem.slnx](RealEstateManagementSystem.slnx) in Visual Studio.
+
+## Workflow locations
+
+In Solution Explorer, expand **Features → Home** and open the [Dashboard workflow](RealEstateManagementSystem/Features/Home/Dashboard) to find [MAINFORM](RealEstateManagementSystem/Features/Home/Dashboard/MAINFORM.cs). [Login → SignIn](RealEstateManagementSystem/Features/Login/SignIn) contains the sign-in form and authentication action.
+
+## Sign-in
+
+Username and password come from the selected or imported database. Use an account assigned in that database. The sign-in form suggests username `admin`. Its password comes from the selected company database.
+
 Real Estate uses Dapper with embedded Turso. The Windows app runs as x64.
 The company registry and each company have their own SQLite database file.
 

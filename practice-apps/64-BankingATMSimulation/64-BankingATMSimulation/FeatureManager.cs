@@ -16,12 +16,23 @@ public static class FeatureManager
         #region BankingATMSimulation workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<BankingATMSimulation.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<BankingATMSimulation.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<BankingATMSimulationForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<BankingATMSimulationShowBankingATMSimulationService>();
+
         services.AddTransient<BankingATMSimulationTask>();
+
         services.AddTransient<BankingATMSimulationExecuteBankingATMSimulationService>();
 
         #endregion

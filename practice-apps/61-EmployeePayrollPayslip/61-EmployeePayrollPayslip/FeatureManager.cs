@@ -16,12 +16,23 @@ public static class FeatureManager
         #region EmployeePayrollPayslip workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<EmployeePayrollPayslip.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<EmployeePayrollPayslip.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<EmployeePayrollPayslipForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<EmployeePayrollPayslipShowEmployeePayrollPayslipService>();
+
         services.AddTransient<EmployeePayrollPayslipTask>();
+
         services.AddTransient<EmployeePayrollPayslipExecuteEmployeePayrollPayslipService>();
 
         #endregion

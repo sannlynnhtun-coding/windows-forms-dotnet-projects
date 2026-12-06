@@ -16,12 +16,23 @@ public static class FeatureManager
         #region LANChatFile workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<LANChatFile.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<LANChatFile.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<LANChatFileForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<LANChatFileShowLANChatFileService>();
+
         services.AddTransient<LANChatFileTask>();
+
         services.AddTransient<LANChatFileExecuteLANChatFileService>();
 
         #endregion

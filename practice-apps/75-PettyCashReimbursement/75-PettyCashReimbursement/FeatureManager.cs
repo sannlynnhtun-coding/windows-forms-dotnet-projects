@@ -16,12 +16,23 @@ public static class FeatureManager
         #region PettyCashReimbursement workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<PettyCashReimbursement.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<PettyCashReimbursement.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<PettyCashReimbursementForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<PettyCashReimbursementShowPettyCashReimbursementService>();
+
         services.AddTransient<PettyCashReimbursementTask>();
+
         services.AddTransient<PettyCashReimbursementExecutePettyCashReimbursementService>();
 
         #endregion

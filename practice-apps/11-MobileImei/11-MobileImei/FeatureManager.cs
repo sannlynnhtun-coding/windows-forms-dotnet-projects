@@ -16,12 +16,23 @@ public static class FeatureManager
         #region MobileImei workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<MobileImei.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<MobileImei.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<MobileImeiForm>();
+
         services.AddTransient<ImeiEntryForm>();
+
         services.AddTransient<MobileImeiShowMobileImeiService>();
+
         services.AddTransient<MobileImeiTask>();
+
         services.AddTransient<MobileImeiExecuteMobileImeiService>();
 
         #endregion

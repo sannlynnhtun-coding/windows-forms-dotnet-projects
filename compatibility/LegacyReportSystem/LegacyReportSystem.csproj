@@ -11,6 +11,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="Features\Home\ReportViewer\ReportViewerForm.cs" />
+    <Compile Include="Features\Home\ReportViewer\OpenReport.cs" />
+    <None Include="Features\Login\README.md" />
+    <None Include="README.md" />
     <Reference Include="CrystalDecisions.CrystalReports.Engine">
       <HintPath>lib\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
     </Reference>

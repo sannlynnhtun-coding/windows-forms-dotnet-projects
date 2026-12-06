@@ -16,12 +16,23 @@ public static class FeatureManager
         #region StudentAttendanceTracker workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<StudentAttendanceTracker.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<StudentAttendanceTracker.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<StudentAttendanceTrackerForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<StudentAttendanceTrackerShowStudentAttendanceTrackerService>();
+
         services.AddTransient<StudentAttendanceTrackerTask>();
+
         services.AddTransient<StudentAttendanceTrackerExecuteStudentAttendanceTrackerService>();
 
         #endregion

@@ -16,12 +16,23 @@ public static class FeatureManager
         #region StudentGradingReport workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<StudentGradingReport.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<StudentGradingReport.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<StudentGradingReportForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<StudentGradingReportShowStudentGradingReportService>();
+
         services.AddTransient<StudentGradingReportTask>();
+
         services.AddTransient<StudentGradingReportExecuteStudentGradingReportService>();
 
         #endregion

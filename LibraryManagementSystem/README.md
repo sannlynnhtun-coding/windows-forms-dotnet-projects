@@ -1,5 +1,17 @@
 # Library Management database
 
+## Application overview
+
+Manage books, borrowers, circulation, and library reports from the Home menu. Open [LibraryManagementSystem.slnx](LibraryManagementSystem.slnx) in Visual Studio.
+
+## Workflow locations
+
+In Solution Explorer, expand **Features → Home** and open the [Dashboard workflow](LibraryManagementSystem/Features/Home/Dashboard) to find [Form1](LibraryManagementSystem/Features/Home/Dashboard/Form1.cs). [Login → SignIn](LibraryManagementSystem/Features/Login/SignIn) contains the sign-in form and authentication action.
+
+## Sign-in
+
+The bundled SQL sample account uses username `admin` and password `admin` after the sample is imported. For any other database, use the credentials assigned there.
+
 Library Management uses its own Turso database through Dapper. To migrate an
 existing installation, export a UTF-8 phpMyAdmin SQL dump with complete INSERT
 statements. Run the importer from the repository root:

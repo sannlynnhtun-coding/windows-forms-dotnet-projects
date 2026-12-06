@@ -16,12 +16,23 @@ public static class FeatureManager
         #region VaccinationImmunizationTracker workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<VaccinationImmunizationTracker.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<VaccinationImmunizationTracker.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<VaccinationImmunizationTrackerForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<VaccinationImmunizationTrackerShowVaccinationImmunizationTrackerService>();
+
         services.AddTransient<VaccinationImmunizationTrackerTask>();
+
         services.AddTransient<VaccinationImmunizationTrackerExecuteVaccinationImmunizationTrackerService>();
 
         #endregion

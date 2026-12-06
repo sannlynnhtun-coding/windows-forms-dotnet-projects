@@ -16,12 +16,23 @@ public static class FeatureManager
         #region SpaceInvadersJet workflow
 
         services.AddTransient<LoginForm>();
+
+        services.AddTransient<SpaceInvadersJet.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<SpaceInvadersJet.Features.Home.Overview.HomeShowOverviewService>();
+
         services.AddTransient<SettingsForm>();
+
         services.AddTransient<SpaceInvadersJetForm>();
+
         services.AddTransient<HistoryReportForm>();
+
         services.AddTransient<SpaceInvadersJetShowSpaceInvadersJetService>();
+
         services.AddTransient<SpaceInvadersJetTask>();
+
         services.AddTransient<SpaceInvadersJetExecuteSpaceInvadersJetService>();
 
         #endregion

@@ -21,7 +21,13 @@ public static class FeatureManager
 
         services.AddTransient<LoginForm>();
 
+        services.AddTransient<RestaurantPos.Features.Login.SignIn.LoginSignInService>();
+
         services.AddTransient<DashboardForm>();
+
+        services.AddTransient<RestaurantPos.Features.Home.Overview.HomeShowOverviewService>();
+
+        services.AddTransient<RestaurantPos.Shared.Reporting.DailySalesReader>();
 
         services.AddTransient<SettingsForm>();
 
